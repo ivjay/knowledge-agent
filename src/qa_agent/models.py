@@ -1,0 +1,266 @@
+"""Unified model interface for draft, verify, and local models.
+
+Each model function takes a system prompt and a user message, returns
+the model's text response. Models are selected by name in config.
+
+For offline tests, use MockModel which returns deterministic responses.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from abc import ABC, abstractmethod
+
+from langfuse import get_client, observe
+
+
+class BaseModel(ABC):
+    """Abstract model interface."""
+
+    @abstractmethod
+    def generate(self, system: str, user: str) -> str:
+        """Generate a response given system and user prompts."""
+        ...
+
+    @abstractmethod
+    def name(self) -> str:
+        ...
+
+
+class GeminiModel(BaseModel):
+    """Google Gemini model via google-genai SDK."""
+
+    def __init__(self, model_name: str = "gemini-3.5-flash"):
+        self._model_name = model_name
+        self._client = None
+
+    def _get_client(self):
+        if self._client is None:
+            from google import genai
+            api_key = os.getenv("GOOGLE_AI_KEY", "")
+            if not api_key:
+                raise ValueError("GOOGLE_AI_KEY not set in environment")
+            self._client = genai.Client(api_key=api_key)
+        return self._client
+
+    @observe(as_type="generation", capture_input=False, capture_output=False)
+    def generate(self, system: str, user: str) -> str:
+        client = self._get_client()
+        response = client.models.generate_content(
+            model=self._model_name,
+            contents=user,
+            config={"system_instruction": system},
+        )
+        text = response.text
+
+        # Record generation details in Langfuse
+        usage = {}
+        if hasattr(response, "usage_metadata") and response.usage_metadata:
+            um = response.usage_metadata
+            if hasattr(um, "prompt_token_count"):
+                usage["input_tokens"] = um.prompt_token_count
+            if hasattr(um, "candidates_token_count"):
+                usage["output_tokens"] = um.candidates_token_count
+
+        langfuse = get_client()
+        langfuse.update_current_generation(
+            model=self._model_name,
+            input=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            output=text,
+            usage_details=usage or None,
+        )
+        return text
+
+    def name(self) -> str:
+        return self._model_name
+
+
+class GroqModel(BaseModel):
+    """Model running on Groq (for verification with a different model)."""
+
+    def __init__(self, model_name: str = "openai/gpt-oss-120b"):
+        self._model_name = model_name
+        self._client = None
+
+    def _get_client(self):
+        if self._client is None:
+            import httpx
+            self._api_key = os.getenv("GROQ_API_KEY", "")
+            if not self._api_key:
+                raise ValueError("GROQ_API_KEY not set in environment")
+            self._client = httpx.Client(
+                base_url="https://api.groq.com/openai/v1",
+                headers={"Authorization": f"Bearer {self._api_key}"},
+                timeout=60.0,
+            )
+        return self._client
+
+    @observe(as_type="generation", capture_input=False, capture_output=False)
+    def generate(self, system: str, user: str) -> str:
+        import time
+
+        client = self._get_client()
+
+        # Retry with backoff for rate limits (Groq free tier: 30 req/min)
+        data = None
+        for attempt in range(5):
+            resp = client.post(
+                "/chat/completions",
+                json={
+                    "model": self._model_name,
+                    "messages": [
+                        {"role": "system", "content": system},
+                        {"role": "user", "content": user},
+                    ],
+                    "temperature": 0.0,
+                },
+            )
+            if resp.status_code == 429:
+                wait = min(2 ** attempt * 2, 30)
+                time.sleep(wait)
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            break
+
+        if data is None:
+            resp.raise_for_status()
+            data = resp.json()
+
+        text = data["choices"][0]["message"]["content"]
+
+        # Record generation details in Langfuse
+        usage = {}
+        if "usage" in data:
+            u = data["usage"]
+            usage["input_tokens"] = u.get("prompt_tokens", 0)
+            usage["output_tokens"] = u.get("completion_tokens", 0)
+
+        langfuse = get_client()
+        langfuse.update_current_generation(
+            model=self._model_name,
+            input=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            output=text,
+            usage_details=usage or None,
+        )
+        return text
+
+    def name(self) -> str:
+        return self._model_name
+
+
+class MockModel(BaseModel):
+    """Deterministic mock model for offline tests.
+
+    Recognizes the task from the system prompt and returns a canned response.
+    """
+
+    def __init__(self, name: str = "mock"):
+        self._name = name
+        self._handlers: dict[str, callable] = {
+            "plan": self._handle_plan,
+            "draft": self._handle_draft,
+            "claim_split": self._handle_claim_split,
+            "support_check": self._handle_support_check,
+            "relevance": self._handle_relevance,
+        }
+
+    @observe(as_type="generation", capture_input=False, capture_output=False)
+    def generate(self, system: str, user: str) -> str:
+        # Detect the task from keywords in the system prompt
+        sys_lower = system.lower()
+        if "search terms" in sys_lower or "plan" in sys_lower:
+            result = self._handle_plan(user)
+        elif "draft" in sys_lower or "write" in sys_lower or "research writer" in sys_lower:
+            result = self._handle_draft(user)
+        elif "split" in sys_lower and "claim" in sys_lower:
+            result = self._handle_claim_split(user)
+        elif "support" in sys_lower or "verify" in sys_lower:
+            result = self._handle_support_check(user)
+        elif "relevance" in sys_lower:
+            result = self._handle_relevance(user)
+        else:
+            result = f"Mock response to: {user[:100]}"
+
+        langfuse = get_client()
+        langfuse.update_current_generation(
+            model=self._name,
+            input=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            output=result,
+        )
+        return result
+
+    def _handle_plan(self, user: str) -> str:
+        """Return search terms derived from the question."""
+        words = user.strip().split()[:6]
+        return json.dumps({"search_terms": [" ".join(words)]})
+
+    def _handle_draft(self, user: str) -> str:
+        """Return a mock draft with passage citations."""
+        # Parse passage IDs from the formatted prompt: [Passage id=abc123]
+        passage_ids = re.findall(r'\[Passage id=([a-f0-9]+)\]', user)
+        if not passage_ids:
+            # Try alternate formats
+            passage_ids = re.findall(r'"id"\s*:\s*"([^"]+)"', user)
+        if not passage_ids:
+            passage_ids = re.findall(r'passage[_ ]id["\s:]+([a-f0-9]+)', user, re.IGNORECASE)
+        if not passage_ids:
+            passage_ids = ["unknown"]
+
+        sentences = []
+        for i, pid in enumerate(passage_ids[:3]):
+            sentences.append(f"This is finding {i+1} from the literature [{pid}].")
+        return " ".join(sentences)
+
+    def _handle_claim_split(self, user: str) -> str:
+        """Split text into atomic claims."""
+        sentences = [s.strip() for s in user.split(".") if s.strip()]
+        claims = []
+        for s in sentences[:5]:
+            claims.append({"claim": s + ".", "passage_ids": []})
+        return json.dumps({"claims": claims})
+
+    def _handle_support_check(self, user: str) -> str:
+        """Return a support verdict with a span from the passage."""
+        # Extract the passage text from the user message
+        span = ""
+        if "Passage:" in user:
+            passage_part = user.split("Passage:", 1)[1].strip()
+            # Take the first meaningful chunk as the span
+            words = passage_part.split()[:8]
+            span = " ".join(words)
+        return json.dumps({
+            "verdict": "supported",
+            "span": span,
+        })
+
+    def _handle_relevance(self, user: str) -> str:
+        return json.dumps({"relevant": True, "score": 0.95})
+
+    def name(self) -> str:
+        return self._name
+
+
+def get_draft_model() -> BaseModel:
+    """Get the model used for drafting answers."""
+    if os.getenv("QA_AGENT_MOCK_MODELS", "").lower() in ("1", "true", "yes"):
+        return MockModel("mock-draft")
+    return GeminiModel()
+
+
+def get_verify_model() -> BaseModel:
+    """Get the model used for verification (different from draft)."""
+    if os.getenv("QA_AGENT_MOCK_MODELS", "").lower() in ("1", "true", "yes"):
+        return MockModel("mock-verify")
+    return GroqModel()

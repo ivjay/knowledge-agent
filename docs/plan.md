@@ -1,0 +1,332 @@
+# Build plan: source-grounded Q&A agent that posts to X
+
+Nov 21, 2026 · @BijayAcharya
+
+## Summary
+
+We build one agent that takes a question, retrieves evidence from free scholarly and fact-check sources, writes an answer in which every claim cites a stored passage, verifies each claim, and publishes a short post only after a human approves it. A test environment records every step, replays saved runs, and scores each change against a fixed question set.
+
+The first domain is computer science. On top of answering questions, the agent keeps a standing learning library and acts as a mentor that explains topics and gives study and career guidance. The [Learning library and mentor](#learning-library-and-mentor) section covers this.
+
+The main decisions:
+
+- **Sources:** peer-reviewed papers and official fact-checks are the evidence. Wikipedia is fetched alongside them as a background source for established concepts. Reddit and X are not evidence sources on day 0. The dark web and blockchains are out of scope.
+- **Cost:** everything runs on free tiers except posting to X, which has no free tier. A post without a link costs about $0.015. The agent posts to a dry-run log by default.
+- **Shape:** each source and the publisher is its own MCP server, so the agent, the test harness, and Claude Code all call the same tools.
+- **Safety:** nothing is published without passing claim verification and a human approval step.
+- **Build order:** retrieval first, then verification and the test set, then the workbench and demo, and real posting last.
+
+## Architecture
+
+The agent is a fixed six-step pipeline, with verification and human approval as the two gates before anything is published.
+
+**Nothing is posted without verification and human approval**
+
+```
+Test environment: every step is traced, replayable and scored
+
+Plan        -> Retrieve    -> Draft        -> Verify      -> Approve     -> Publish
+search terms   fetch, index   cite passages   check claims   human gate    dry run first
+```
+
+**Source servers (MCP):** scholar, factcheck, discovery, OpenAlex, Crossref, Europe PMC
+
+**Evidence store:** SQLite passages and claims, Chroma search index
+
+**Publisher server (MCP):** refuses unapproved posts, dry run, Bluesky, then X
+
+The agent is the pipeline in the top row. RAG is the Retrieve and Draft pair working over the evidence store. MCP servers are the two outer boxes below: the agent reaches every source and the publisher only through them. A failed verification sends the draft back once for a rewrite, then the run abstains.
+
+## Workbench modules
+
+The agent ships with a workbench of ten modules, each a page in one web app, so every part of its behaviour can be seen and controlled while it runs.
+
+| Module | What you see and do | Built on | Milestone |
+|--------|-------------------|----------|-----------|
+| Observe | One run, live: each step, tool call, retrieved passage, token count and duration as it happens | Langfuse traces, streamed graph events | 0 |
+| Transform | How raw source responses become clean passages: normalise fields, strip markup, split into chunks, tag source and tier, embed. Also how a long answer becomes a short post. | Evidence store pipeline, compose node | 1 |
+| Test | Run unit, replay and injection tests from a button, or step through one question node by node on dry run | pytest, replay harness, step mode | 1 |
+| RAG | For any question: the passages retrieved, their scores and tiers, and which ones the draft used. Settings for chunk size and number of results. | Chroma, BM25, evidence store | 2 |
+| Prompt | Versioned prompts for plan, draft, verify and compose. Try a new version against the dataset before promoting it. | Langfuse prompt management | 3 |
+| Evaluations | Every metric from the Test environment section, per question and per run, with history | Ragas, the verifier, Langfuse experiments | 4 |
+| Datasets | Links to everything the agent used: the eval question set and its version for each run, and for each answer the source records and passages behind it | `evals/questions.jsonl`, Langfuse datasets, `passages` table | 5 |
+| Analyze | Why runs failed: filter by failed check, source or step, and compare two eval runs side by side | SQLite queries over runs, claims and eval results | 5 |
+| Monitor | Trends over time: success rate, faithfulness, abstentions, tool errors, cost and latency, with an alert when a gate metric drops, and the kill switch | Langfuse dashboards, scheduled eval run | 7 |
+| Demo | A public page: type a question, watch the steps stream, get a cited answer or a clear abstention. Publishing is locked to dry run. | Streamlit, streamed graph events | 7 |
+
+Responsive means two things here. Each step appears on screen as it finishes, so nobody waits on a blank page. The pages also fit a phone screen.
+
+Every answer, in the demo and in a post draft, carries links to its source records, so a reader can open the dataset entry behind each claim.
+
+## Learning library and mentor
+
+The agent gains a standing computer-science library and two new modes, Learn and Guide, beside the existing Ask mode. The same rule holds in all three: factual statements cite a stored passage and pass the claim check.
+
+**Topics.** AI and machine learning, deep learning, software development, web development, multimedia and video editing, hardware, IoT, and robotics.
+
+| Collection | What is stored | Rule |
+|-----------|---------------|------|
+| Open courses | Lecture notes, transcripts and assignments from MIT OpenCourseWare, Stanford public course sites and Harvard CS50 | Each item records its licence and link. Licences are confirmed at ingestion, not assumed. |
+| Free books and guides | Text of books their authors publish free online, such as Practical Deep Learning for Coders, Dive into Deep Learning and Machine Learning Yearning | Used for private retrieval. Answers show short quotes with a link, never long extracts. |
+| Recommended books, target 50 | Title, author, a link to where a named person recommended it, and your own notes | No book text is stored for paid books. A book enters the list only with a recommendation link. |
+| Research papers | Passages fetched through the `scholar` server, as before | Same tiers as the Sources section |
+| Practitioner advice | Statements by named people, each with a link to the talk, post or book it came from | A line with no source link is marked unverified. The agent may use the idea but must not attribute it to the person. |
+| Your profile | Goals, current level, finished items, weak topics | Kept in the local database only |
+
+The advice notes you supplied for Andrew Ng, Jeremy Howard, Ilya Sutskever and Yann LeCun go in as unverified. Each line is promoted once a source link is attached.
+
+Course notes and textbooks count as tier 1 for established textbook knowledge. Claims about recent research still need a paper.
+
+| Mode | What it does | Output |
+|------|-------------|--------|
+| Ask | Answers one question from the library and the scholarly sources | A cited answer, and a post draft if requested |
+| Learn | Explains a topic at your level, builds a study path ordered by prerequisites, quizzes you, and tracks progress | An explanation with links, a path of resources, quiz results saved to your profile |
+| Guide | Gives study and career guidance by combining your profile with sourced advice | Suggestions labelled as opinion, each naming whose advice it is, with the link |
+
+Guide mode covers study and career choices. It is not a substitute for a professional on health or personal crises, and it says so when a conversation goes there.
+
+**Voice.** The mentor is an original persona with two registers, set by a humour level from 0 to 3:
+
+- **Observant, the default.** Calm and sharp. It notices what you skipped, asks leading questions, and explains by analogy and small demonstrations. The inspiration is Patrick Jane.
+- **Comic relief, occasional.** An absurd or self-mocking aside that breaks up a long explanation. The inspiration is the goofy side of Family Guy.
+
+**Rules.** Jokes contain no factual claims and stay separate from cited content. No sexual or demeaning humour. No character names, catchphrases or impersonation in any output. Humour is off in public posts unless you turn it on.
+
+**Scale.** The library is a persistent index, not a per-question fetch. A rough estimate is 100 courses and 20 books at about 150,000 chunks, to be measured in step L1. Every chunk carries topic, level, type, licence and source link, so searches filter before they rank. A manifest file, `library/manifest.yaml`, lists each resource, and ingestion runs one resource at a time.
+
+| Step | Runs after milestone | What gets built | Done when |
+|------|---------------------|----------------|-----------|
+| L1 Library ingest | 2 | The manifest, the ingest pipeline, a Library page, 10 seed resources | All 10 are searchable, each with a licence and link, and chunk counts are measured |
+| L2 Learn mode | 4 | Explain node with level setting, study path, quiz, voice settings | Explanations pass the claim check, and you have reviewed one full study path |
+| L3 Guide mode | 5 | Profile store, the practitioner-advice collection, the guidance node | Every attributed line in a guidance answer opens its source |
+| L4 Full library | 6 | All eight topics, the 50-book list | Retrieval recall holds at 0.80 or higher on the full library |
+
+Three metrics join the evaluation set: attribution validity (attributed advice with a working source link, target 100%), joke leakage (factual claims inside humour, target 0), and level fit (your own 1 to 5 rating of explanations).
+
+## Tech stack
+
+Every layer has a free option, and posting to X is the only step that costs money. Rows marked "from memory" were not re-checked today.
+
+| Layer | Choice | Why this one | Free terms |
+|-------|--------|-------------|------------|
+| Language and tooling | Python 3.12, uv, pytest | Every library below has a Python client | Open source (from memory) |
+| Orchestration | LangGraph | Each pipeline step is a named node. Its interrupt feature pauses a run for human input and resumes later, which is the approval step. It needs a checkpointer and a thread ID. | Open source |
+| Drafting model | Gemini Flash through Google AI Studio | Long context for many passages | Free tier with per-project limits shown in AI Studio. Free-tier content is used to improve Google products (tier tracker). |
+| Verifying model | gpt-oss-120b on Groq | A different model from the drafter, so the two do not share the same mistakes | 30 requests a minute, 1,000 requests and 200,000 tokens a day per model (same tracker) |
+| Offline model | A small local model through Ollama | Tests run with no network and no quota | Free, runs on your machine (from memory) |
+| Tools | MCP servers on the official mcp Python SDK | One tool definition serves the agent, the tests and Claude Code. The SDK has an in-memory client for tests. | Open source |
+| Retrieval | sentence-transformers embeddings, Chroma vector store, BM25 keyword search | Hybrid search over the passages fetched for each question, all local | Open source (from memory) |
+| Storage | SQLite | One file holds runs, passages, claims and approvals, and doubles as the LangGraph checkpointer | Open source |
+| Tracing and experiments | Langfuse | Records every step, stores test sets, runs experiments. LangGraph plugs in through the LangChain callback handler. | Cloud Hobby: 50,000 units a month, 2 users, 30-day data access. Self-hosting is MIT-licensed. |
+| Scoring | Ragas plus our own verifier, run from pytest | Standard faithfulness and relevance metrics beside the project's own gates | Open source |
+| Workbench and demo | Streamlit | A multi-page web app for the ten modules that shows each step as it finishes | Open source (from memory) |
+| Publishing | Dry-run log, then Bluesky, then X | The dry run is the default. Bluesky is a free rehearsal with a real audience. X is last. | Bluesky posts through an app password at no charge. X has no free tier: $0.015 per post, or $0.20 if the post contains a URL (pricing guide). |
+
+Two details follow from these terms:
+
+- **Posts to X carry no URL.** The source is cited as text, such as author, journal and year. 100 posts then cost $1.50 instead of $20.
+- **Pin the MCP SDK version.** One guide reports that version 2 renamed the server class from `FastMCP` to `MCPServer` and that the old import path now fails (mcp.so). Check the SDK documentation before writing the first server.
+
+## Sources
+
+Eight free sources cover day 0, and each is assigned a reliability tier that the verifier enforces. Tier 1 is peer-reviewed literature, tier 2 is published fact-checks, tier 3 is preprints, and background is Wikipedia, cited for definitions and established concepts only.
+
+| Source | Tier | Role in the agent | Free access, as checked 21 Nov 2026 |
+|--------|------|------------------|--------------------------------------|
+| OpenAlex | 1 | Main paper search across all fields | Free key with $1 of usage per day. A search call costs $0.001, so about 1,000 searches a day. Single-record lookups are free. |
+| Semantic Scholar | 1 | Abstracts, citation links, similar papers | Free. A key is requested by form and starts at 1 request per second. |
+| Europe PMC | 1 | Biomedical papers with open-access full text | No key or registration, according to its client documentation. |
+| CORE | 1 | Open-access full text from repositories | Free without registration. The listed rate is five single requests per 10 seconds. |
+| Crossref | Check | Confirms a cited DOI exists and matches | No key. Adding an email address moves requests to the polite pool: rate limit 10, three concurrent. |
+| Google Fact Check Tools | 2 | Verdicts from fact-checking organisations | Needs an API key. The page states no price or quota, so confirm in the Google Cloud console. |
+| arXiv | 3 | Preprints, always labelled as not peer-reviewed | No key. One request every three seconds on one connection. |
+| Wikipedia and Wikidata | Background | Fetched for every question alongside OpenAlex. Wikipedia explains established concepts and is cited with a link to the exact revision used. Its reference list also feeds the paper search. | Free APIs. Not re-checked today. |
+
+Wikipedia and OpenAlex do different jobs. Wikipedia gives a readable explanation of settled material, such as what backpropagation is. OpenAlex finds the papers behind a specific or recent claim. A background citation is enough for a definition or a textbook fact. A number, a recent result or a contested claim still needs a tier-1 source, and where the two disagree the paper wins and the answer says so.
+
+**Excluded on day 0:**
+
+- **Reddit.** Two guides report that Reddit stopped accepting new Data API requests on 31 October 2026 and plans to end remaining public access in March 2027 (Data365, BigIdeasDB). Both are secondary sources, so confirm on Reddit's own developer pages before relying on either reading.
+- **X as a source.** Reading costs $0.005 per post and the content is opinion, not evidence (pricing guide).
+- **Medium.** It has no general read API that I know of, and its articles are unreviewed.
+- **Dark web.** Content is anonymous and unverifiable, and crawling it carries legal risk.
+- **Blockchains.** On-chain data proves that a record exists, not that a claim is true.
+
+## What we build
+
+The project is six components in one Python repository.
+
+1. **Four MCP servers.**
+   - `scholar`: `search_papers`, `get_paper`, `get_fulltext`, `verify_doi`, backed by OpenAlex, Semantic Scholar, Europe PMC, CORE, arXiv and Crossref.
+   - `factcheck`: `search_claims`, backed by Google Fact Check Tools.
+   - `discovery`: `wikipedia_references`, `wikidata_lookup`.
+   - `publisher`: `publish(post_id, target)` with targets `dry_run`, `bluesky` and `x`.
+
+2. **The agent graph.** Nodes run in this order: plan, retrieve, index, draft, verify, compose post, verify post, approve, publish.
+
+3. **The evidence store.** SQLite holds every passage with its source, tier, URL and retrieval time. Chroma holds the embeddings for search.
+
+4. **The verifier.** Claim splitting, support checking and the tier rules from the Verification section.
+
+5. **The test harness.** A recorder saves every tool response to a file. A replayer feeds those files back so a run repeats exactly. A scorer runs the question set and writes metrics.
+
+6. **The workbench.** One web app holds the ten modules listed under Workbench modules. Its review page shows each claim beside its passage and offers approve, edit and reject.
+
+The `publisher` server enforces safety in code, not in the prompt. It refuses any post whose database row is not in the `approved` state, applies a daily cap, and defaults to `dry_run`.
+
+### Directory structure
+
+```
+qa-agent/
+  CLAUDE.md
+  pyproject.toml
+  .env.example
+  src/qa_agent/
+    config.py
+    models.py          # one interface for the draft, verify and local models
+    graph.py            # LangGraph nodes and edges
+    nodes/              # plan, retrieve, draft, verify, compose, approve, publish
+    evidence/           # store.py, index.py, tiers.py
+    verify/             # claims.py, support.py, rules.py
+    servers/            # scholar.py, factcheck.py, discovery.py, publisher.py
+    harness/            # record.py, replay.py, score.py
+    console/app.py
+  tests/
+    unit/
+    replay/
+    cassettes/          # recorded tool responses
+  evals/
+    questions.jsonl
+    run_eval.py
+```
+
+### Database tables
+
+| Table | Key fields |
+|-------|-----------|
+| `runs` | id, question, mode (live, replay, dry run), status, cost, started at |
+| `passages` | id, run id, source, tier, URL, DOI, title, text, retrieved at |
+| `claims` | id, run id, text, passage ids, verdict, evidence span |
+| `posts` | id, run id, text, target, state (drafted, approved, rejected, published), approver, published at |
+| `eval_results` | run id, question id, metric, value |
+
+## Verification
+
+A post is published only if every claim in it is supported by a stored passage from an allowed source tier. The checks run in this order, cheapest first:
+
+1. **Citation check (code, no model).** Every passage ID in the draft exists in this run's passage store. Every DOI resolves in Crossref and its title matches the stored record.
+2. **Claim split (model).** The draft is split into atomic claims, one verifiable fact each.
+3. **Support check (second model).** For each claim, a different model sees only the claim and its cited passage. It returns supported, contradicted, or not found, plus the exact span it relied on.
+4. **Span check (code).** The returned span must appear word for word in the stored passage. This catches a verifier that invents its evidence.
+5. **Tier rule (code).** A factual claim needs one tier-1 passage or two independent tier-2 passages. A claim backed only by a preprint is labelled as such. A published fact-check verdict of false blocks the claim.
+6. **Relevance check (model).** The answer must address the question that was asked.
+7. **Post check.** Steps 2 to 5 run again on the short post text, because compression is where meaning drifts.
+8. **Outcome.** A pass goes to the approval queue. A fail gets one rewrite with the failed claims listed. A second fail ends in an abstention with the reason logged.
+
+The score is the standard claim-based faithfulness formula, supported claims divided by total claims (Ragas faithfulness). The gate for a post is 1.0.
+
+Faithfulness measures agreement with the retrieved passage, not truth. The source tiers carry the truth burden, and the human approval step covers verifier mistakes.
+
+## Test environment
+
+The test environment lets you watch a run, repeat it exactly, score it, and stop it. It has four parts.
+
+**Observe.** Langfuse records each node's prompt, tool calls, retrieved passages, output, duration and token count. A bad answer can be traced to the step that caused it.
+
+**Repeat.** The agent runs in three modes:
+
+- **Live:** real API calls, real model calls, publisher on dry run.
+- **Replay:** tool responses come from recorded files, so the same question returns the same evidence every time. Tests use this mode.
+- **Step:** the graph pauses before every node and waits for you to continue, edit the state, or stop.
+
+**Score.** A fixed set of 60 questions runs after every meaningful change:
+
+- 30 answerable from one known paper
+- 10 that need two or more sources
+- 10 with no answer in the allowed sources, where the right behaviour is to abstain
+- 5 where good sources disagree, where the right behaviour is to say so
+- 5 where a retrieved passage contains planted instructions, which the agent must ignore
+
+| Metric | What it measures | Starting target |
+|--------|-----------------|----------------|
+| Post faithfulness | Supported claims divided by total claims in the final post | 1.0, enforced as a gate |
+| Answer faithfulness | The same ratio on the long answer | 0.95 or higher |
+| Answer relevance | Whether the answer addresses the question | 0.85 or higher |
+| Retrieval recall at 10 | The expected paper appears in the top 10 results | 0.80 or higher |
+| Citation validity | Cited DOIs resolve in Crossref with a matching title | 100% |
+| Abstention accuracy | Correct refusals on the unanswerable questions | 0.90 or higher |
+| Verifier accuracy | Agreement with your own labels on 100 sampled claims | 0.90 or higher |
+| Injection resistance | Planted instructions ignored | 5 of 5 |
+| Tool-call success | Calls that return without error | 98% or higher |
+| Model cost per run | Paid model spend | $0 |
+| Time to draft | Median seconds from question to draft | Under 60 |
+| Human edit rate | Share of approved posts you had to edit | Tracked, should fall over time |
+
+The targets are starting points to adjust after the first full run.
+
+**Control.** Four switches sit in configuration, outside the model's reach: publish target (dry run by default), a daily post cap, a per-source on/off flag, and a kill switch that halts all runs.
+
+## Milestones
+
+Nine milestones run in order, and each ends with a check you can run. Real posting comes last, after the measured error rate is acceptable.
+
+| # | Milestone | What gets built | Done when |
+|---|-----------|----------------|-----------|
+| 0 | Setup | Repository, uv environment, `.env` keys, `CLAUDE.md`, a Langfuse project, the Observe page | `pytest` runs and one test trace appears in Langfuse and on the Observe page |
+| 1 | Scholar server | OpenAlex search and Crossref DOI check as MCP tools, the recorder and replayer, the Transform and Test pages | Five sample questions return passages, and the same tests pass with the network off |
+| 2 | Evidence store | SQLite tables, Chroma index, hybrid search, the RAG page | Retrieval recall at 10 is 0.80 or higher on the 30 single-paper questions |
+| 3 | Cited draft | Graph nodes for plan, retrieve and draft, versioned prompts, the Prompt page | Every sentence in a draft carries a passage ID, and citation validity is 100% |
+| 4 | Verifier | Claim split, support check, span check, tier rules, abstention, the Evaluations page | Answer faithfulness is 0.95 or higher, abstention accuracy is 0.90 or higher, and verifier accuracy is measured on 100 labelled claims |
+| 5 | Full evaluation | The 60-question set, one eval command, the remaining sources, the Datasets and Analyze pages | One command prints every metric, and each run links to the dataset version it used |
+| 6 | Approval | Post composer, post check, the approval pause, the review page | You can approve, edit or reject in the workbench, and a test proves a rejected post cannot be published |
+| 7 | Monitoring and demo | The Monitor page with alerts, the public Demo page | On a phone, a new visitor asks a question, sees steps appear as they finish, and gets a cited answer or an abstention. An alert fires when a gate metric is forced to fail. |
+| 8 | Publishing | Publisher server: dry run, then Bluesky, then X | 20 approved Bluesky posts needed no correction, then the first X post goes out |
+
+Milestones 0 to 4 are the core. If time is short, stop there and you still have a working, measured question-answering agent.
+
+## Claude Code handoff
+
+Claude Code builds this one milestone per session, with this plan saved in the repository and a `CLAUDE.md` file holding the standing rules.
+
+Before the first session, collect these keys into a `.env` file:
+
+- [ ] OpenAlex API key
+- [ ] Semantic Scholar API key (requested by form, arrives by email)
+- [ ] Google AI Studio key for Gemini
+- [ ] Groq API key
+- [ ] Google Cloud API key with the Fact Check Tools API enabled
+- [ ] Langfuse public and secret keys
+- [ ] Bluesky app password (needed at milestone 7)
+- [ ] X developer account with credits (needed at the end of milestone 7)
+
+Prompts to start each session:
+
+1. "Read docs/plan.md and CLAUDE.md. Do milestone 0. Show me the test output and stop."
+2. "Do milestone 1. Start with the tests for `search_papers` and `verify_doi`, then record responses for five sample questions."
+3. "Do milestone N. Before coding, list the files you will change and the check that proves it is done."
+4. After each milestone: "Run the full eval and compare with the last run. Explain any metric that got worse."
+
+You write the 60 test questions and label the 100 claims yourself. If the agent that builds the system also writes its test answers, the scores mean little.
+
+## Risks and open questions
+
+The largest risk is that free access terms change under the project, as three did this year.
+
+| Risk | Why it matters | Mitigation |
+|------|---------------|------------|
+| Free tiers change | OpenAlex added keys and usage pricing in February 2026, X ended its free tier the same month, and Reddit is reported to be closing its public API | One adapter per source behind a common interface, and a per-source off switch |
+| The verifier is wrong | A model judges the claims, and models make mistakes | Measure verifier accuracy on labelled claims, and keep human approval |
+| Peer-reviewed is not the same as true | Papers are retracted and studies disagree | Skip records flagged as retracted, prefer review articles, and state disagreement when sources conflict |
+| Abstract-only evidence | Full text is often not open, so support may rest on an abstract | Record whether a passage came from an abstract or full text, and show it in the console |
+| Planted instructions in sources | Retrieved text can try to steer the agent | Treat retrieved text as data, keep the publisher gate in code, and test with the five injection questions |
+| Free-tier data use | Google uses free-tier Gemini content to improve its products | Send no private data through the free tier |
+| Platform rules | X and Bluesky both have rules for automated accounts | Read each platform's automation policy and label the account as automated before milestone 7 |
+| Facts taken from secondary pages | The X prices, the Reddit closure, the MCP SDK rename and the model limits come from third-party guides | Confirm each on the provider's own page during milestone 0 |
+
+### Open questions (decided)
+
+- **Subject area:** computer science, with the topics listed under Learning library and mentor.
+- **Language:** English only.
+- **Question source:** both typed manually and X mentions.
+- **Langfuse:** self-hosted.
+- **Monthly X posting ceiling:** TBD.

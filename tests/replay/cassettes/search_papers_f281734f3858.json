@@ -1,0 +1,80 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "transformer attention mechanism neural networks",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4389776980",
+      "title": "Understanding the Attention Mechanism in Neural Network Transformer Models in Image Restoration Tasks",
+      "doi": "10.1109/summa60232.2023.10349626",
+      "abstract": "Recently neural network transformers models have been gaining in popularity. They are not only used in natural language processing, but also can be applied in dense prediction tasks. The attention mechanism plays the key role in this architecture. Researchers face the problems with its understanding and visualization in order to determine the optimal configuration of the neural networks. There is some research on visualization and study of attention maps in the classification problem for the Visual Transformer (ViT) model. However, the ViT model seems not suitable for image restoration tasks, and there exist insufficient number of studies of the problem of understanding the mechanism of attention in image restoration in quality improvement tasks. In this paper, the authors conduct a study on the dependence of attention maps on prior statistical information regarding processed images and on various kinds of noise and distortion. It is assumed that this study will form the basis of understanding the mechanism of attention for its further improvement.",
+      "authors": [
+        "\u041d\u0438\u043a\u0438\u0442\u0430 \u0418\u0433\u043e\u0440\u0435\u0432\u0438\u0447 \u0411\u0435\u0440\u0435\u0436\u043d\u043e\u0432",
+        "\u0410. \u0410. \u0421\u0438\u0440\u043e\u0442\u0430"
+      ],
+      "publication_year": 2023,
+      "source": "International Conference on Control Systems, Mathematical Modeling, Automation and Energy Efficiency (SUMMA)",
+      "cited_by_count": 0,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W7166499119",
+      "title": "Evolutionary Design of Self-Attention Mechanism for Transformer Neural Networks",
+      "doi": null,
+      "abstract": "Tato pr\u00e1ce se zab\u00fdv\u00e1 evolu\u010dn\u00edm n\u00e1vrhem mechanism\u016f vlastn\u00ed pozornosti pro transformerov\u00e9 neuronov\u00e9 s\u00edt\u011b. Navr\u017een\u00fd syst\u00e9m popisuje kandid\u00e1tn\u00ed mechanismy jako orientovan\u00e9 acyklick\u00e9 v\u00fdpo\u010detn\u00ed grafy a porovn\u00e1v\u00e1 dv\u011b reprezentace, kter\u00e9 jsou sou\u010d\u00e1st\u00ed n\u00e1vrhu pr\u00e1ce: krokovou reprezentaci, kter\u00e1 upravuje \u010d\u00e1sti mechanismu odd\u011blen\u011b, a f\u00fazn\u00ed reprezentaci, kter\u00e1 spojuje v\u011bt\u0161\u00ed \u010d\u00e1st v\u00fdpo\u010dtu do jednoho grafu. Pomoc\u00ed algoritmu NSGA-II optimalizuje chybu modelu a odhadovan\u00fd po\u010det operac\u00ed (FLOPs). V\u00fdsledky ukazuj\u00ed, \u017ee levn\u011bj\u0161\u00ed z\u00e1stupn\u00fd model poskytl srovnateln\u011b informativn\u00ed zp\u011btnou vazbu jako p\u0159\u00edm\u00e1 fitness v TinyBERT modelu. Rozhoduj\u00edc\u00ed vliv m\u011bla reprezentace mechanismu navr\u017een\u00e1 v t\u00e9to pr\u00e1ci: f\u00fazn\u00ed reprezentace dos\u00e1hla podobn\u00e9h pr\u016fm\u011brn\u00e9 p\u0159esnosti jako krokov\u00e1 reprezentace, ale lep\u0161\u00edch kompromis\u016f mezi kvalitou a cenou. Vybran\u00fd kandid\u00e1t dos\u00e1hl pr\u016fm\u011brn\u00e9 p\u0159esnosti 84~\\% p\u0159es dev\u011bt klasifika\u010dn\u00edch \u00faloh p\u0159i odhadovan\u00e9 n\u00e1ro\u010dnosti odpov\u00eddaj\u00edc\u00ed 0{,}622 n\u00e1sobku FLOPs p\u016fvodn\u00edho v\u00edcehlav\u00e9ho mechanismu pozornosti (MHA), ale z\u016fstal m\u00e9n\u011b p\u0159esn\u00fd ne\u017e p\u016fvodn\u00ed TinyBERT model s MHA. Pr\u00e1ce tedy neukazuje absolutn\u00ed p\u0159ekon\u00e1n\u00ed MHA, ale ov\u011b\u0159uje, \u017ee evoluce dok\u00e1\u017ee nal\u00e9zt levn\u011bj\u0161\u00ed a p\u0159enositeln\u00fd mechanismus pozornosti.",
+      "authors": [
+        "Leo\u0161 Nevoral"
+      ],
+      "publication_year": 2026,
+      "source": "Brno University of Technology Digital Library (Brno University of Technology)",
+      "cited_by_count": 0,
+      "type": "dissertation"
+    },
+    {
+      "openalex_id": "https://openalex.org/W7162941063",
+      "title": "Graph Neural Network and Transformer Attention Mechanisms in Zero-Shot Entity Typing on Social Media",
+      "doi": "10.5281/zenodo.20470975",
+      "abstract": "This report synthesises findings from 12 peer-reviewed papers addressing the following research question: How does graph neural network-based multimodal fusion compare to transformer attention mechanisms in zero-shot entity typing accuracy on social media benchmarks. Deep Residual Networks have recently been shown to significantly improve the performance of neural networks trained on ImageNet, with results beating all previous methods on this dataset by large margins in the image classification task. However, the meaning of these impressive. 7 claims were extracted from source literature; 7 were independently verified against retrieved documents. An automated multi-reviewer quality assessment produced a score of 7.6/10. This report is a machine-generated literature synthesis and does not constitute original research. Research goal: How does graph neural network-based multimodal fusion compare to transformer attention mechanisms in zero-shot entity typing accuracy on social media benchmarks? Autonomous literature synthesis. Automated review score: 7.6/10. Full text and citation available at Assignee Research.",
+      "authors": [
+        "Assignee Research"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "report"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4409999780",
+      "title": "A Hybrid Vision Transformer and Graph Neural Network Model with Attention Mechanisms for Diabetic Retinopathy Detection",
+      "doi": "10.37965/jait.2025.0645",
+      "abstract": "Diabetic Retinopathy (DR) is a foremost reason of blindness worldwide due to diabetics, highlighting the need for early and accurate detection to prevent severe vision impairment. However, current DR detection methods often fall short in capturing the intricate relationships between retinal structures and struggle to effectively utilize both local and global features within retinal images. To deal these challenges, this study introduces a novel hybrid structure that combines Vision Transformers (ViTs) with Graph Neural Networks (GNNs), augmented by attention mechanisms, for identification and classification of DR using retinal fundus images.The main objective is to build a robust structure that can accurately capture the complex spatial and temporal relationships within retinal images, thereby improving the precision and reliability of DR detection. The presented approach begins with bilateral filtering during the image pre-processing stage, which preserves essential structural details, such as blood vessels, while reducing noise. ViTs are incorporated to capture higher level features by grouping images into sequences of non-overlapping groups. These features are then used to construct spatial and temporal graphs, enabling the model to capture both detailed local information and broader sequential relationships within the retinal images. The integration of attention mechanisms within the GNNs allows the structure to concentrate on efficient features, further enhancing its detection capabilities.The outcome results illustrates that the hybrid structure outperforms several cutting-edge approaches, achieving an accuracy of 93.2% and an AUC-ROC of 0.961 on the APTOS 2019 Blindness Detection dataset. Ablation studies underscore the significance of attention mechanisms and the synergistic use of spatial and temporal graphs. Despite the structure's strong performance, its complexity and computational demands may limit its feasibility in resource-constrained settings. Future research aims to optimize the structure for such environments and extend its application to other retinal diseases.",
+      "authors": [
+        "K R Niranjan",
+        "Srinivasa Rao N",
+        "Nagesh Rangahanumaiah",
+        "Beena Ullala Mata B N",
+        "Vani Anantharamaiah"
+      ],
+      "publication_year": 2025,
+      "source": "Journal of Artificial Intelligence and Technology",
+      "cited_by_count": 11,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4408886205",
+      "title": "Applying Recurrent Neural Networks with integrated Attention Mechanism and Transformer Model for Automated Music Generation",
+      "doi": "10.63503/j.ijssic.2024.34",
+      "abstract": "One of the key applications of artificial intelligence has come out in the form of automated music generation, that is a hybrid of creativity and computational models. The main purpose of this research is to develop and understand the blend of advanced Recurrent Neural Networks(RNNs) architecture with attention mechanisms to improve the limitations of ongoing RNNs in capitalizing long term dependencies. The main targets of the model are on relevant segments of input sequences,ensuring enhanced consistency and structural strength in the generated music industry. By comparison of enhanced RNN with a Transformer based model known for its exceptional capacity to model long-range dependencies through self-assessment. Additionally to filter rhythmic exactness and style, a beat-level segmentation method is implemented into this process. The structural composition of the generated outputs is examined using a Self-Similarity Matrix (SSM), which balances between reiteration and diversity.",
+      "authors": [
+        "Aditya Kumar",
+        "Ankita Lal"
+      ],
+      "publication_year": 2024,
+      "source": "International Journal on Smart & Sustainable Intelligent Computing",
+      "cited_by_count": 7,
+      "type": "article"
+    }
+  ]
+}

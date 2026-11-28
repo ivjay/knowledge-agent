@@ -1,0 +1,12 @@
+{
+  "tool_name": "verify_doi",
+  "arguments": {
+    "doi": "10.9999/this-does-not-exist-xyz",
+    "expected_title": ""
+  },
+  "response": {
+    "valid": false,
+    "doi": "10.9999/this-does-not-exist-xyz",
+    "error": "DOI not found in Crossref"
+  }
+}

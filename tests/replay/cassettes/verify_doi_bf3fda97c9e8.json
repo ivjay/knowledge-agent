@@ -1,0 +1,16 @@
+{
+  "tool_name": "verify_doi",
+  "arguments": {
+    "doi": "10.1038/nature14539",
+    "expected_title": "Some completely wrong title"
+  },
+  "response": {
+    "valid": true,
+    "doi": "10.1038/nature14539",
+    "crossref_title": "Deep learning",
+    "type": "journal-article",
+    "publisher": "Springer Science and Business Media LLC",
+    "title_match": false,
+    "expected_title": "Some completely wrong title"
+  }
+}

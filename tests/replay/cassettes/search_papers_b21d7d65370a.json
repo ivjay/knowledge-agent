@@ -1,0 +1,84 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "reinforcement learning policy gradient",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4389317710",
+      "title": "Deep Reinforcement Learning: Policy Gradients for US Equities Trading",
+      "doi": "10.2139/ssrn.4645453",
+      "abstract": null,
+      "authors": [
+        "Miquel Noguer I Alonso",
+        "Himanshu Agrawal",
+        "David Pacheco Aznar"
+      ],
+      "publication_year": 2023,
+      "source": "SSRN Electronic Journal",
+      "cited_by_count": 2,
+      "type": "preprint"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4396854084",
+      "title": "Fill-and-Spill: Deep Reinforcement Learning Policy Gradient Methods for Reservoir Operation Decision and Control",
+      "doi": "10.1061/jwrmd5.wreng-6089",
+      "abstract": "Changes in demand, various hydrological inputs, and environmental stressors are among the issues that reservoir managers and policymakers face on a regular basis. These concerns have sparked interest in applying different techniques to determine reservoir operation policy decisions. As the resolution of the analysis increases, it becomes more difficult to effectively represent a real-world system using traditional methods such as dynamic programming and stochastic dynamic programming for determining the best reservoir operation policy. One of the challenges is the \u201ccurse of dimensionality,\u201d which means the number of samples needed to estimate an arbitrary function with a given level of accuracy grows exponentially with respect to the number of input variables (i.e., dimensionality) of the function. Deep reinforcement learning (DRL) is an intelligent approach to overcome the curses of stochastic optimization problems for reservoir operation policy decisions. To our knowledge, this study is the first attempt that examines various novel DRL continuous-action policy gradient methods, including deep deterministic policy gradients, twin delayed DDPG (TD3), and two different versions of Soft Actor-Critic (SAC18 and SAC19) for optimizing reservoir operation policy. In this study, multiple DRL techniques were implemented to find an optimal operation policy for Folsom Reservoir in California. The reservoir system supplies agricultural, municipal, hydropower, and environmental flow demands and flood control operations to the City of Sacramento. Analysis suggests that the TD3 and SAC are robust to meet the Folsom Reservoir\u2019s demands and optimize reservoir operation policies. Experiments on continuous-action spaces of reservoir policy decisions demonstrated that the DRL techniques can efficiently learn strategic policies in spaces and can overcome the curse of dimensionality and modeling.",
+      "authors": [
+        "Sadegh Sadeghi Tabas",
+        "Vidya S. Samadi"
+      ],
+      "publication_year": 2024,
+      "source": "Journal of Water Resources Planning and Management",
+      "cited_by_count": 26,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4292242300",
+      "title": "Decentralized multi-task reinforcement learning policy gradient method with momentum over networks",
+      "doi": "10.1007/s10489-022-04028-8",
+      "abstract": null,
+      "authors": [
+        "Shi Junru",
+        "Qiong Wang",
+        "Liu Muhua",
+        "Zhihang Ji",
+        "Zheng Ruijuan",
+        "Qingtao Wu"
+      ],
+      "publication_year": 2022,
+      "source": "Applied Intelligence",
+      "cited_by_count": 9,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W3094332609",
+      "title": "Positioning of the Robotic Arm using Reinforcement Learning Policy Gradient Algorithm",
+      "doi": null,
+      "abstract": null,
+      "authors": [
+        "Tymoteusz Lindner",
+        "Daniel Wyrwa\u0142",
+        "Tomasz M. Kap\u0142on"
+      ],
+      "publication_year": 2019,
+      "source": null,
+      "cited_by_count": 1,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W7120724335",
+      "title": "DyLam : a dynamic reward weighting method for reinforcement learning policy gradient algorithms",
+      "doi": null,
+      "abstract": "Reinforcement Learning (RL) is an emergent subfield of Machine Learning in which an agent interacts with an environment and leverages their experiences to learn, by trial and error, which actions are the most appropriate for each state. At each step the agent receives a positive or negative reward signal, which is the main feedback used for learning. RL finds applications in many areas, such as robotics, stock exchange, and even in cooling systems, presenting superhuman performance in learning to play board games (Chess and Go) and video games (Atari Games, Dota2, and StarCraft2). However, RL methods still struggle in environments with sparse rewards. For example, an agent may receive very few goal score rewards in a soccer game. Thus, it is hard to associate rewards (goals) with actions. Researchers frequently introduce multiple intermediary rewards to help learning and circumvent this problem. However, adequately combining multiple rewards to compose the unique reward signal used by the RL methods frequently is not an easy task. This work aims to solve this specific problem by introducing DyLam. It extends existing policy gradient methods by decomposing the reward function used in the environment and dynamically weighting each component as a function of the agent\u2019s performance on the associated task. We prove the convergence of the proposed method and show empirically that it overcomes competitor methods in the environments evaluated in terms of learning speed and, in some cases, the final performance.",
+      "authors": [
+        "Mateus Oliveira [UNESP] Machado"
+      ],
+      "publication_year": 2022,
+      "source": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Cient\u00edficas)",
+      "cited_by_count": 0,
+      "type": "dissertation"
+    }
+  ]
+}

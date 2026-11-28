@@ -1,0 +1,82 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "backpropagation gradient descent deep learning",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2799680409",
+      "title": "Understanding the Convolutional Neural Networks with Gradient Descent and Backpropagation",
+      "doi": "10.1088/1742-6596/1004/1/012028",
+      "abstract": "With the development of computer technology, the applications of machine learning are more and more extensive. And machine learning is providing endless opportunities to develop new applications. One of those applications is image recognition by using Convolutional Neural Networks (CNNs). CNN is one of the most common algorithms in image recognition. It is significant to understand its theory and structure for every scholar who is interested in this field. CNN is mainly used in computer identification, especially in voice, text recognition and other aspects of the application. It utilizes hierarchical structure with different layers to accelerate computing speed. In addition, the greatest features of CNNs are the weight sharing and dimension reduction. And all of these consolidate the high effectiveness and efficiency of CNNs with idea computing speed and error rate. With the help of other learning altruisms, CNNs could be used in several scenarios for machine learning, especially for deep learning. Based on the general introduction to the background and the core solution CNN, this paper is going to focus on summarizing how Gradient Descent and Backpropagation work, and how they contribute to the high performances of CNNs. Also, some practical applications will be discussed in the following parts. The last section exhibits the conclusion and some perspectives of future work.",
+      "authors": [
+        "Zhou Xuefei"
+      ],
+      "publication_year": 2018,
+      "source": "Journal of Physics Conference Series",
+      "cited_by_count": 44,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2427497464",
+      "title": "Learning to learn by gradient descent by gradient descent",
+      "doi": "10.48550/arxiv.1606.04474",
+      "abstract": "The move from hand-designed features to learned features in machine learning has been wildly successful. In spite of this, optimization algorithms are still designed by hand. In this paper we show how the design of an optimization algorithm can be cast as a learning problem, allowing the algorithm to learn to exploit structure in the problems of interest in an automatic way. Our learned algorithms, implemented by LSTMs, outperform generic, hand-designed competitors on the tasks for which they are trained, and also generalize well to new tasks with similar structure. We demonstrate this on a number of tasks, including simple convex problems, training neural networks, and styling images with neural art.",
+      "authors": [
+        "Marcin Andrychowicz",
+        "Misha Denil",
+        "Gomez, Sergio",
+        "Matthew W. Hoffman",
+        "David Pfau",
+        "Tom Schaul",
+        "Brendan Shillingford",
+        "Nando de Freitas"
+      ],
+      "publication_year": 2016,
+      "source": "arXiv (Cornell University)",
+      "cited_by_count": 1908,
+      "type": "preprint"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4245888765",
+      "title": "Deep Learning",
+      "doi": "10.7551/mitpress/11171.001.0001",
+      "abstract": "An accessible introduction to the artificial intelligence technology that enables computer vision, speech recognition, machine translation, and driverless cars. Deep learning is an artificial intelligence technology that enables computer vision, speech recognition in mobile phones, machine translation, AI games, driverless cars, and other applications. When we use consumer products from Google, Microsoft, Facebook, Apple, or Baidu, we are often interacting with a deep learning system. In this volume in the MIT Press Essential Knowledge series, computer scientist John Kelleher offers an accessible and concise but comprehensive introduction to the fundamental technology at the heart of the artificial intelligence revolution. Kelleher explains that deep learning enables data-driven decisions by identifying and extracting patterns from large datasets; its ability to learn from complex data makes deep learning ideally suited to take advantage of the rapid growth in big data and computational power. Kelleher also explains some of the basic concepts in deep learning, presents a history of advances in the field, and discusses the current state of the art. He describes the most important deep learning architectures, including autoencoders, recurrent neural networks, and long short-term networks, as well as such recent developments as Generative Adversarial Networks and capsule networks. He also provides a comprehensive (and comprehensible) introduction to the two fundamental algorithms in deep learning: gradient descent and backpropagation. Finally, Kelleher considers the future of deep learning\u2014major trends, possible developments, and significant challenges.",
+      "authors": [
+        "John D. Kelleher"
+      ],
+      "publication_year": 2019,
+      "source": "The MIT Press eBooks",
+      "cited_by_count": 707,
+      "type": "book"
+    },
+    {
+      "openalex_id": "https://openalex.org/W1530989012",
+      "title": "Acceleration techniques for the backpropagation algorithm",
+      "doi": "10.1007/3-540-52255-7_32",
+      "abstract": null,
+      "authors": [
+        "Fernando Mira da Silva",
+        "Lu\u00eds B. Almeida"
+      ],
+      "publication_year": 1990,
+      "source": "Lecture notes in computer science",
+      "cited_by_count": 179,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2903539381",
+      "title": "Deep learning for pedestrians: backpropagation in CNNs",
+      "doi": "10.48550/arxiv.1811.11987",
+      "abstract": "The goal of this document is to provide a pedagogical introduction to the main concepts underpinning the training of deep neural networks using gradient descent; a process known as backpropagation. Although we focus on a very influential class of architectures called \"convolutional neural networks\" (CNNs) the approach is generic and useful to the machine learning community as a whole. Motivated by the observation that derivations of backpropagation are often obscured by clumsy index-heavy narratives that appear somewhat mathemagical, we aim to offer a conceptually clear, vectorized description that articulates well the higher level logic. Following the principle of \"writing is nature's way of letting you know how sloppy your thinking is\", we try to make the calculations meticulous, self-contained and yet as intuitive as possible. Taking nothing for granted, ample illustrations serve as visual guides and an extensive bibliography is provided for further explorations. (For the sake of clarity, long mathematical derivations and visualizations have been broken up into short \"summarized views\" and longer \"detailed views\" encoded into the PDF as optional content groups. Some figures contain animations designed to illustrate important concepts in a more engaging style. For these reasons, we advise to download the document locally and open it using Adobe Acrobat Reader. Other viewers were not tested and may not render the detailed views, animations correctly.)",
+      "authors": [
+        "Laurent Bou\u00e9"
+      ],
+      "publication_year": 2018,
+      "source": "arXiv (Cornell University)",
+      "cited_by_count": 15,
+      "type": "preprint"
+    }
+  ]
+}

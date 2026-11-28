@@ -1,0 +1,83 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "convolutional neural networks image classification",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3089338121",
+      "title": "Evaluating Explanations of Convolutional Neural Network Image Classifications",
+      "doi": "10.1109/ijcnn48605.2020.9207129",
+      "abstract": "In this paper, we seek to automate the evaluation of explanations of image classification decisions made by complex convolutional neural networks (CNN). Explanation frameworks like Local Interpretable Model-agnostic Explanations (LIME) treat complex machine learning models, such as deep neural networks, as black boxes and generate human-interpretable explanations of their decisions using linear proxy models. We propose a pair of experiments to quantitatively evaluate the quality of generated explanations by measuring their sufficiency and salience. To test if a generated explanation contains sufficient information for classification, we test the ability of a trained CNN to classify that explanation properly. We test explanations for salience by training two new CNNs, one using raw image data and the other using explanations as training data, and comparing their classification precision and recall on a common set of test data. We use our new evaluation framework to test our hypothesis that LIME is able to generate explanations that are both sufficient and salient. Our results show that the generated explanations have the potential to be sufficient and salient, provided that the complexity of the explanations is enough to describe the underlying classes.",
+      "authors": [
+        "Sumeet S. Shah",
+        "John W. Sheppard"
+      ],
+      "publication_year": 2020,
+      "source": "International Joint Conference on Neural Networks (IJCNN)",
+      "cited_by_count": 9,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4402435377",
+      "title": "Convolutional Neural Network Image Classification Based on Different Color Spaces",
+      "doi": "10.26599/tst.2024.9010001",
+      "abstract": "Although Convolutional Neural Networks (CNNs) have achieved remarkable success in image classification, most CNNs use image datasets in the Red-Green-Blue (RGB) color space (one of the most commonly used color spaces). The existing literature regarding the influence of color space use on the performance of CNNs is limited. This paper explores the impact of different color spaces on image classification using CNNs. We compare the performance of five CNN models with different convolution operations and numbers of layers on four image datasets, each converted to nine color spaces. We find that color space selection can significantly affect classification accuracy, and that some classes are more sensitive to color space changes than others. Different color spaces may have different expression abilities for different image features, such as brightness, saturation, hue, etc. To leverage the complementary information from different color spaces, we propose a pseudo-Siamese network that fuses two color spaces without modifying the network architecture. Our experiments show that our proposed model can outperform the single-color-space models on most datasets. We also find that our method is simple, flexible, and compatible with any CNN and image dataset.",
+      "authors": [
+        "Zixiang Xian",
+        "Rubing Huang",
+        "Dave Towey",
+        "Chuan Yue"
+      ],
+      "publication_year": 2024,
+      "source": "Tsinghua Science & Technology",
+      "cited_by_count": 26,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4413437764",
+      "title": "Convolutional neural networks\u2014Image classification and object detection",
+      "doi": "10.1016/b978-0-443-43954-4.00002-0",
+      "abstract": null,
+      "authors": [
+        "Shuhao Wang",
+        "Gang Xu"
+      ],
+      "publication_year": 2025,
+      "source": "Elsevier eBooks",
+      "cited_by_count": 0,
+      "type": "book-chapter"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2976567403",
+      "title": "Application of Convolutional Neural Network Image Classification for a Path-Following Robot",
+      "doi": "10.1109/urtc45901.2018.9244781",
+      "abstract": "In discrete control systems, a variety of sensors are used to ensure that a robot completes the desired task as robustly as possible. Many tasks that could be readily completed by a human operator typically require a complex combination of sensors and code for a robot to complete autonomously. The purpose of this research was to develop a system in which a robot learned to follow a line the same way that a human would. This was accomplished by training a classification model using recorded images from tele-operation trials by a human operator. The training images were obtained from a forward-facing camera and each image was automatically labeled as one of three steering classes (i.e., straight, left turn, or right turn) based the button pressed on the joystick at the time the image was recorded. The convolutional neural network was built and trained using the Keras Python library with TensorFlow as its backend. The results showed that a model trained to 82% accuracy was able to navigate the course in all 40 trials that were conducted. The ground truth of each trial was recorded via a motion capture system, and a comparison of the human operator trials and the network trials showed little difference between the paths taken. The results also showed that the numerical accuracy of the network was not the best indicator of how well it would imitate human operation.",
+      "authors": [
+        "William K. Born",
+        "Christopher J. Lowrance"
+      ],
+      "publication_year": 2018,
+      "source": "IEEE MIT Undergraduate Research Technology Conference (URTC)",
+      "cited_by_count": 6,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4403678451",
+      "title": "Convolutional Neural Network Image Classification Method Integrating Classic Image Features",
+      "doi": "10.1109/iccia62557.2024.10719194",
+      "abstract": "Classic image features were once widely used in image classification but have been almost entirely replaced by neural networks today. While the performance of neural networks, especially convolutional neural networks (CNNs), is indisputable, their lack of interpretability has become a significant limitation in recent years. This paper explores the effective combination of classic image features and convolutional image features, investigating their differences and similarities. Through a series of experiments, a method is proposed to effectively integrate these two types of features by employing a multiplicative attention mechanism. This approach combines standardized MPEG-7 descriptors with convolutional features before feeding them into the fully connected layer for classification. The final model demonstrates an improvement in classification accuracy and indicates the potential of learning traditional image features from the integrated features.",
+      "authors": [
+        "Qi Hao",
+        "Jie Huang",
+        "Bin Wang",
+        "Feng Lei Zhou"
+      ],
+      "publication_year": 2024,
+      "source": "International Conference on Computational Intelligence and Applications (ICCIA)",
+      "cited_by_count": 2,
+      "type": "conference-paper"
+    }
+  ]
+}
