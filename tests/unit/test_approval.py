@@ -166,3 +166,70 @@ def test_compose_respects_280_char_limit(mock_model, prompt_store, store):
         assert len(result["post_text"]) <= 280, (
             f"Post exceeds 280 chars: {len(result['post_text'])}"
         )
+
+
+def test_approve_node_sets_awaiting_approval(store):
+    """The approve node should set run status to 'awaiting_approval'."""
+    from qa_agent.nodes.approve import approve_node
+
+    run_id = store.create_run("test question")
+    post_id = store.add_post(run_id, "Test post text")
+    state = {
+        "run_id": run_id,
+        "post_id": post_id,
+        "post_text": "Test post text",
+        "verification_passed": True,
+        "abstain": False,
+    }
+    result = approve_node(state, store)
+    assert result["approval_status"] == "awaiting_approval"
+    run = store.get_run(run_id)
+    assert run["status"] == "awaiting_approval"
+
+
+def test_approve_node_skips_on_abstain(store):
+    """The approve node should skip when the run abstained."""
+    from qa_agent.nodes.approve import approve_node
+
+    run_id = store.create_run("test question")
+    state = {
+        "run_id": run_id,
+        "post_id": "",
+        "verification_passed": False,
+        "abstain": True,
+    }
+    result = approve_node(state, store)
+    assert result["approval_status"] == "skipped"
+    run = store.get_run(run_id)
+    assert run["status"] == "not_publishable"
+
+
+def test_approve_node_skips_on_failed_verification(store):
+    """The approve node should skip when verification failed."""
+    from qa_agent.nodes.approve import approve_node
+
+    run_id = store.create_run("test question")
+    state = {
+        "run_id": run_id,
+        "post_id": "",
+        "verification_passed": False,
+        "abstain": False,
+    }
+    result = approve_node(state, store)
+    assert result["approval_status"] == "skipped"
+
+
+def test_pipeline_sets_awaiting_approval(mock_model, store, index, prompt_store, scholar):
+    """The full pipeline should set run to 'awaiting_approval' when verification passes."""
+    result = run_pipeline(
+        question="transformer attention mechanism neural networks",
+        draft_model=mock_model,
+        scholar=scholar,
+        store=store,
+        index=index,
+        prompt_store=prompt_store,
+        verify_model=mock_model,
+    )
+
+    if result.get("verification_passed") and result.get("post_id"):
+        assert result.get("approval_status") == "awaiting_approval"

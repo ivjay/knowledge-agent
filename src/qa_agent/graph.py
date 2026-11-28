@@ -16,6 +16,7 @@ from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.models import BaseModel
+from qa_agent.nodes.approve import approve_node
 from qa_agent.nodes.compose import compose_node
 from qa_agent.nodes.draft import draft_node
 from qa_agent.nodes.plan import plan_node
@@ -44,6 +45,8 @@ class PipelineState(TypedDict, total=False):
     # Compose fields (M6)
     post_text: str
     post_id: str
+    # Approval fields (M6)
+    approval_status: str
 
 
 def build_graph(
@@ -56,7 +59,8 @@ def build_graph(
 ) -> Any:
     """Build and compile the LangGraph pipeline.
 
-    Wires: plan -> retrieve -> draft -> verify -> compose.
+    Wires: plan -> retrieve -> draft -> verify -> compose -> approve.
+    The approve node marks the run as awaiting human review.
     """
 
     def _plan(state: PipelineState) -> dict:
@@ -74,6 +78,9 @@ def build_graph(
     def _compose(state: PipelineState) -> dict:
         return compose_node(state, draft_model, store, prompt_store)
 
+    def _approve(state: PipelineState) -> dict:
+        return approve_node(state, store)
+
     graph = StateGraph(PipelineState)
 
     graph.add_node("plan", _plan)
@@ -81,13 +88,15 @@ def build_graph(
     graph.add_node("draft", _draft)
     graph.add_node("verify", _verify)
     graph.add_node("compose", _compose)
+    graph.add_node("approve", _approve)
 
     graph.add_edge(START, "plan")
     graph.add_edge("plan", "retrieve")
     graph.add_edge("retrieve", "draft")
     graph.add_edge("draft", "verify")
     graph.add_edge("verify", "compose")
-    graph.add_edge("compose", END)
+    graph.add_edge("compose", "approve")
+    graph.add_edge("approve", END)
 
     return graph.compile()
 
@@ -121,10 +130,13 @@ def run_pipeline(
         app = build_graph(draft_model, verify_model, scholar, store, index, prompt_store)
         result = app.invoke({"question": question, "run_id": run_id})
 
-    # Update run status based on verification
+    # Update run status based on approval node result
+    approval = result.get("approval_status", "")
     if result.get("abstain"):
         store.update_run_status(run_id, "abstained")
         status = "abstained"
+    elif approval == "awaiting_approval":
+        status = "awaiting_approval"  # Already set by approve_node
     elif result.get("verification_passed"):
         store.update_run_status(run_id, "verified")
         status = "verified"

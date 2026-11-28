@@ -22,6 +22,7 @@ from qa_agent.servers.scholar import (
     search_semantic_scholar,
     search_arxiv,
     search_wikipedia,
+    search_europe_pmc,
 )
 from qa_agent.harness.replay import ReplayableServer
 
@@ -520,6 +521,119 @@ async def test_search_wikipedia_empty_results(monkeypatch):
     monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
 
     results = await search_wikipedia("zzz completely nonexistent topic zzz", max_results=3)
+
+    assert isinstance(results, list)
+    assert len(results) == 0
+
+
+# ---------------------------------------------------------------------------
+# Tests for search_europe_pmc
+# ---------------------------------------------------------------------------
+
+EUROPE_PMC_MOCK_RESPONSE = {
+    "resultList": {
+        "result": [
+            {
+                "pmid": "12345678",
+                "title": "CRISPR-Cas9 genome editing in human cells",
+                "doi": "10.1234/example.2023.001",
+                "abstractText": "We demonstrate efficient genome editing using CRISPR-Cas9 in human pluripotent stem cells.",
+                "authorString": "Smith J, Doe A, Johnson B",
+                "pubYear": "2023",
+                "journalTitle": "Nature Biotechnology",
+                "citedByCount": 42,
+            },
+            {
+                "pmid": "87654321",
+                "title": "mRNA vaccine efficacy against respiratory viruses",
+                "doi": "10.5678/example.2022.099",
+                "abstractText": "This study evaluates the efficacy of mRNA-based vaccines against a panel of respiratory viruses in a randomized controlled trial.",
+                "authorString": "Garcia M, Lee C",
+                "pubYear": "2022",
+                "journalTitle": "The Lancet",
+                "citedByCount": 185,
+            },
+        ],
+    },
+}
+
+
+async def test_search_europe_pmc_parses_results(monkeypatch):
+    """search_europe_pmc should parse Europe PMC JSON into structured dicts."""
+    mock_cls = _patch_httpx_client(_mock_httpx_response(json_data=EUROPE_PMC_MOCK_RESPONSE))
+    monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
+
+    results = await search_europe_pmc("CRISPR genome editing", max_results=5)
+
+    assert isinstance(results, list)
+    assert len(results) == 2
+
+    paper1 = results[0]
+    assert paper1["pmid"] == "12345678"
+    assert paper1["title"] == "CRISPR-Cas9 genome editing in human cells"
+    assert paper1["doi"] == "10.1234/example.2023.001"
+    assert "CRISPR-Cas9" in paper1["abstract"]
+    assert "Smith J" in paper1["authors"]
+    assert "Doe A" in paper1["authors"]
+    assert "Johnson B" in paper1["authors"]
+    assert len(paper1["authors"]) == 3
+    assert paper1["publication_year"] == 2023
+    assert paper1["source"] == "Nature Biotechnology"
+    assert paper1["cited_by_count"] == 42
+    assert paper1["url"] == "https://europepmc.org/article/MED/12345678"
+
+    paper2 = results[1]
+    assert paper2["pmid"] == "87654321"
+    assert paper2["title"] == "mRNA vaccine efficacy against respiratory viruses"
+    assert paper2["doi"] == "10.5678/example.2022.099"
+    assert paper2["authors"] == ["Garcia M", "Lee C"]
+    assert paper2["publication_year"] == 2022
+    assert paper2["source"] == "The Lancet"
+    assert paper2["cited_by_count"] == 185
+
+
+async def test_search_europe_pmc_handles_missing_fields(monkeypatch):
+    """search_europe_pmc should handle papers with missing optional fields."""
+    sparse_data = {
+        "resultList": {
+            "result": [
+                {
+                    "pmid": "99999999",
+                    "title": "A Preprint With Minimal Metadata",
+                    "authorString": "Anonymous A",
+                    "pubYear": "2024",
+                    "journalTitle": "bioRxiv",
+                    "citedByCount": 0,
+                    # No doi, no abstractText
+                },
+            ],
+        },
+    }
+    mock_cls = _patch_httpx_client(_mock_httpx_response(json_data=sparse_data))
+    monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
+
+    results = await search_europe_pmc("sparse metadata preprint", max_results=5)
+
+    assert len(results) == 1
+    paper = results[0]
+    assert paper["pmid"] == "99999999"
+    assert paper["title"] == "A Preprint With Minimal Metadata"
+    assert paper["doi"] is None
+    assert paper["abstract"] is None
+    assert paper["authors"] == ["Anonymous A"]
+    assert paper["publication_year"] == 2024
+    assert paper["source"] == "bioRxiv"
+    assert paper["cited_by_count"] == 0
+    assert paper["url"] == "https://europepmc.org/article/MED/99999999"
+
+
+async def test_search_europe_pmc_empty_results(monkeypatch):
+    """search_europe_pmc should return empty list when no papers found."""
+    empty_data = {"resultList": {"result": []}}
+    mock_cls = _patch_httpx_client(_mock_httpx_response(json_data=empty_data))
+    monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
+
+    results = await search_europe_pmc("zzz nonexistent biomedical topic zzz", max_results=5)
 
     assert isinstance(results, list)
     assert len(results) == 0

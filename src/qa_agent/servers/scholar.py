@@ -3,6 +3,7 @@
 Sources:
 - OpenAlex (Tier 1): main paper search
 - Semantic Scholar (Tier 1): abstracts, citations, similar papers
+- Europe PMC (Tier 1): biomedical literature (free, no key required)
 - arXiv (Tier 3): preprints, always labelled as not peer-reviewed
 - Wikipedia (Background): definitions and established concepts
 - Crossref (Check): DOI verification
@@ -27,6 +28,7 @@ OPENALEX_BASE = "https://api.openalex.org"
 CROSSREF_BASE = "https://api.crossref.org"
 S2_BASE = "https://api.semanticscholar.org/graph/v1"
 ARXIV_BASE = "https://export.arxiv.org/api/query"
+EUROPEPMC_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 WIKIPEDIA_BASE = "https://en.wikipedia.org/api/rest_v1"
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 
@@ -35,6 +37,7 @@ WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 # - Crossref: mailto for polite pool (rate limit 10, 3 concurrent)
 # - Semantic Scholar: 1 req/sec with key
 # - arXiv: 1 req every 3 seconds
+# - Europe PMC: no key required, be polite
 # - Wikipedia: no hard limit, be polite
 
 
@@ -368,6 +371,73 @@ async def search_arxiv(query: str, max_results: int = 5) -> list[dict]:
             "publication_year": year,
             "url": arxiv_url,
             "cited_by_count": 0,
+        })
+
+    return results
+
+
+# ---------------------------------------------------------------------------
+# Europe PMC
+# ---------------------------------------------------------------------------
+
+
+@server.tool(
+    name="search_europe_pmc",
+    description="Search Europe PMC for biomedical literature. Free, no API key required. Tier 1 (peer-reviewed).",
+)
+async def search_europe_pmc(query: str, max_results: int = 5) -> list[dict]:
+    """Search Europe PMC for biomedical papers matching the query.
+
+    Args:
+        query: Search terms for finding biomedical papers.
+        max_results: Maximum number of results (default 5, max 15).
+    """
+    max_results = min(max_results, 15)
+
+    params = {
+        "query": query,
+        "resultType": "core",
+        "format": "json",
+        "pageSize": max_results,
+    }
+
+    async with httpx.AsyncClient(timeout=30) as client:
+        response = await client.get(
+            f"{EUROPEPMC_BASE}/search",
+            params=params,
+        )
+        response.raise_for_status()
+
+    data = response.json()
+    papers = data.get("resultList", {}).get("result", [])
+
+    results = []
+    for paper in papers:
+        pmid = paper.get("pmid", "")
+
+        authors_str = paper.get("authorString", "")
+        authors = [a.strip() for a in authors_str.split(",") if a.strip()] if authors_str else []
+
+        pub_year = paper.get("pubYear")
+        if pub_year is not None:
+            try:
+                pub_year = int(pub_year)
+            except (ValueError, TypeError):
+                pub_year = None
+
+        # Build a URL to the Europe PMC article page
+        url = f"https://europepmc.org/article/MED/{pmid}" if pmid else None
+
+        results.append({
+            "title": paper.get("title", ""),
+            "doi": paper.get("doi"),
+            "abstract": paper.get("abstractText"),
+            "authors": authors,
+            "publication_year": pub_year,
+            "source": paper.get("journalTitle", ""),
+            "cited_by_count": paper.get("citedByCount", 0),
+            "pmid": pmid,
+            "url": url,
         })
 
     return results

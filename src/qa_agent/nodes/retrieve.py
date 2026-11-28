@@ -3,6 +3,7 @@
 Sources called per question:
 - OpenAlex (Tier 1) -- main paper search
 - Semantic Scholar (Tier 1) -- abstracts, citations
+- Europe PMC (Tier 1) -- biomedical literature
 - arXiv (Tier 3) -- preprints
 - Wikipedia (Background) -- definitions and established concepts
 """
@@ -131,6 +132,14 @@ def retrieve_node(
             if p:
                 all_passages.append(p)
                 source_counts["arxiv"] = source_counts.get("arxiv", 0) + 1
+
+        # --- Europe PMC (Tier 1) ---
+        epmc_papers = _safe_call(scholar, "search_europe_pmc", {"query": term, "max_results": 3})
+        for paper in epmc_papers:
+            p = _store_passage(store, run_id, "europe_pmc", paper, seen_titles)
+            if p:
+                all_passages.append(p)
+                source_counts["europe_pmc"] = source_counts.get("europe_pmc", 0) + 1
 
     # --- Wikipedia (Background) -- search once with the original question ---
     wiki_articles = _safe_call(scholar, "search_wikipedia", {"query": question, "max_results": 3})
