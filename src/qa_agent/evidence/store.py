@@ -61,9 +61,32 @@ CREATE TABLE IF NOT EXISTS eval_results (
     PRIMARY KEY (run_id, question_id, metric)
 );
 
+CREATE TABLE IF NOT EXISTS library_resources (
+    id            TEXT PRIMARY KEY,
+    name          TEXT NOT NULL,
+    url           TEXT NOT NULL,
+    type          TEXT NOT NULL,
+    topic         TEXT NOT NULL,
+    licence       TEXT NOT NULL DEFAULT '',
+    licence_url   TEXT,
+    description   TEXT NOT NULL DEFAULT '',
+    chunk_count   INTEGER NOT NULL DEFAULT 0,
+    ingested_at   TEXT
+);
+
+CREATE TABLE IF NOT EXISTS library_chunks (
+    id            TEXT PRIMARY KEY,
+    resource_id   TEXT NOT NULL REFERENCES library_resources(id),
+    text          TEXT NOT NULL,
+    section       TEXT NOT NULL DEFAULT '',
+    sequence      INTEGER NOT NULL DEFAULT 0,
+    metadata_json TEXT NOT NULL DEFAULT '{}'
+);
+
 CREATE INDEX IF NOT EXISTS idx_passages_run ON passages(run_id);
 CREATE INDEX IF NOT EXISTS idx_claims_run ON claims(run_id);
 CREATE INDEX IF NOT EXISTS idx_posts_run ON posts(run_id);
+CREATE INDEX IF NOT EXISTS idx_library_chunks_resource ON library_chunks(resource_id);
 """
 
 
@@ -236,5 +259,95 @@ class EvidenceStore:
     def get_eval_results(self, run_id: str) -> list[dict]:
         rows = self._conn.execute(
             "SELECT * FROM eval_results WHERE run_id = ?", (run_id,)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    # --- library resources ---
+
+    def add_resource(
+        self,
+        resource_id: str,
+        name: str,
+        url: str,
+        resource_type: str,
+        topic: str,
+        licence: str = "",
+        licence_url: str | None = None,
+        description: str = "",
+    ) -> str:
+        self._conn.execute(
+            "INSERT OR REPLACE INTO library_resources "
+            "(id, name, url, type, topic, licence, licence_url, description, ingested_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (resource_id, name, url, resource_type, topic, licence, licence_url, description, _now()),
+        )
+        self._conn.commit()
+        return resource_id
+
+    def get_resource(self, resource_id: str) -> dict | None:
+        row = self._conn.execute(
+            "SELECT * FROM library_resources WHERE id = ?", (resource_id,)
+        ).fetchone()
+        return dict(row) if row else None
+
+    def list_resources(self) -> list[dict]:
+        rows = self._conn.execute(
+            "SELECT * FROM library_resources ORDER BY name"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def update_resource_chunk_count(self, resource_id: str, count: int) -> None:
+        self._conn.execute(
+            "UPDATE library_resources SET chunk_count = ? WHERE id = ?",
+            (count, resource_id),
+        )
+        self._conn.commit()
+
+    # --- library chunks ---
+
+    def add_chunk(
+        self,
+        resource_id: str,
+        text: str,
+        section: str = "",
+        sequence: int = 0,
+        metadata_json: str = "{}",
+    ) -> str:
+        cid = _new_id()
+        self._conn.execute(
+            "INSERT INTO library_chunks (id, resource_id, text, section, sequence, metadata_json) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (cid, resource_id, text, section, sequence, metadata_json),
+        )
+        self._conn.commit()
+        return cid
+
+    def get_resource_chunks(self, resource_id: str) -> list[dict]:
+        rows = self._conn.execute(
+            "SELECT * FROM library_chunks WHERE resource_id = ? ORDER BY sequence",
+            (resource_id,),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def count_chunks(self, resource_id: str | None = None) -> int:
+        if resource_id:
+            row = self._conn.execute(
+                "SELECT COUNT(*) FROM library_chunks WHERE resource_id = ?",
+                (resource_id,),
+            ).fetchone()
+        else:
+            row = self._conn.execute("SELECT COUNT(*) FROM library_chunks").fetchone()
+        return row[0] if row else 0
+
+    def search_chunks(self, query: str, limit: int = 20) -> list[dict]:
+        """Simple text search across library chunks (FTS would be better for production)."""
+        rows = self._conn.execute(
+            "SELECT c.*, r.name as resource_name, r.type as resource_type, "
+            "r.topic, r.licence, r.url as resource_url "
+            "FROM library_chunks c "
+            "JOIN library_resources r ON c.resource_id = r.id "
+            "WHERE c.text LIKE ? "
+            "ORDER BY c.sequence LIMIT ?",
+            (f"%{query}%", limit),
         ).fetchall()
         return [dict(r) for r in rows]
