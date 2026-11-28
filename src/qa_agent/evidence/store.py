@@ -83,10 +83,31 @@ CREATE TABLE IF NOT EXISTS library_chunks (
     metadata_json TEXT NOT NULL DEFAULT '{}'
 );
 
+CREATE TABLE IF NOT EXISTS user_profiles (
+    id              TEXT PRIMARY KEY,
+    goals           TEXT NOT NULL DEFAULT '',
+    current_level   INTEGER NOT NULL DEFAULT 1,
+    finished_items  TEXT NOT NULL DEFAULT '[]',
+    weak_topics     TEXT NOT NULL DEFAULT '[]',
+    created_at      TEXT NOT NULL,
+    updated_at      TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS practitioner_advice (
+    id              TEXT PRIMARY KEY,
+    practitioner    TEXT NOT NULL,
+    statement       TEXT NOT NULL,
+    source_url      TEXT,
+    verified        INTEGER NOT NULL DEFAULT 0,
+    topic           TEXT NOT NULL DEFAULT '',
+    added_at        TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_passages_run ON passages(run_id);
 CREATE INDEX IF NOT EXISTS idx_claims_run ON claims(run_id);
 CREATE INDEX IF NOT EXISTS idx_posts_run ON posts(run_id);
 CREATE INDEX IF NOT EXISTS idx_library_chunks_resource ON library_chunks(resource_id);
+CREATE INDEX IF NOT EXISTS idx_advice_practitioner ON practitioner_advice(practitioner);
 """
 
 
@@ -351,3 +372,74 @@ class EvidenceStore:
             (f"%{query}%", limit),
         ).fetchall()
         return [dict(r) for r in rows]
+
+    # --- user profiles ---
+
+    def create_profile(self, profile_id: str = "default", goals: str = "", level: int = 1) -> str:
+        self._conn.execute(
+            "INSERT OR REPLACE INTO user_profiles "
+            "(id, goals, current_level, created_at, updated_at) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (profile_id, goals, level, _now(), _now()),
+        )
+        self._conn.commit()
+        return profile_id
+
+    def get_profile(self, profile_id: str = "default") -> dict | None:
+        row = self._conn.execute(
+            "SELECT * FROM user_profiles WHERE id = ?", (profile_id,)
+        ).fetchone()
+        return dict(row) if row else None
+
+    def update_profile(self, profile_id: str, **kwargs: str | int) -> None:
+        allowed = {"goals", "current_level", "finished_items", "weak_topics"}
+        updates = {k: v for k, v in kwargs.items() if k in allowed}
+        if not updates:
+            return
+        updates["updated_at"] = _now()
+        set_clause = ", ".join(f"{k} = ?" for k in updates)
+        values = list(updates.values()) + [profile_id]
+        self._conn.execute(
+            f"UPDATE user_profiles SET {set_clause} WHERE id = ?", values
+        )
+        self._conn.commit()
+
+    # --- practitioner advice ---
+
+    def add_advice(
+        self,
+        practitioner: str,
+        statement: str,
+        source_url: str | None = None,
+        verified: bool = False,
+        topic: str = "",
+    ) -> str:
+        aid = _new_id()
+        self._conn.execute(
+            "INSERT INTO practitioner_advice "
+            "(id, practitioner, statement, source_url, verified, topic, added_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (aid, practitioner, statement, source_url, int(verified), topic, _now()),
+        )
+        self._conn.commit()
+        return aid
+
+    def get_advice(self, practitioner: str | None = None, topic: str | None = None) -> list[dict]:
+        query = "SELECT * FROM practitioner_advice WHERE 1=1"
+        params: list = []
+        if practitioner:
+            query += " AND practitioner = ?"
+            params.append(practitioner)
+        if topic:
+            query += " AND topic = ?"
+            params.append(topic)
+        query += " ORDER BY practitioner, added_at"
+        rows = self._conn.execute(query, params).fetchall()
+        return [dict(r) for r in rows]
+
+    def verify_advice(self, advice_id: str, source_url: str) -> None:
+        self._conn.execute(
+            "UPDATE practitioner_advice SET verified = 1, source_url = ? WHERE id = ?",
+            (source_url, advice_id),
+        )
+        self._conn.commit()

@@ -175,9 +175,15 @@ class MockModel(BaseModel):
 
     @observe(as_type="generation", capture_input=False, capture_output=False)
     def generate(self, system: str, user: str) -> str:
-        # Detect the task from keywords in the system prompt
+        # Detect the task from keywords in the system prompt.
+        # Order matters: "explain" must come before "plan" because
+        # "explanation" contains "plan" as a substring.
         sys_lower = system.lower()
-        if "search terms" in sys_lower or "plan" in sys_lower:
+        if "expert educator" in sys_lower or "explain a topic" in sys_lower:
+            result = self._handle_explain(user)
+        elif "guidance" in sys_lower or "study plan" in sys_lower:
+            result = self._handle_guidance(user)
+        elif "search terms" in sys_lower or "plan" in sys_lower:
             result = self._handle_plan(user)
         elif "draft" in sys_lower or "write" in sys_lower or "research writer" in sys_lower:
             result = self._handle_draft(user)
@@ -247,6 +253,37 @@ class MockModel(BaseModel):
 
     def _handle_relevance(self, user: str) -> str:
         return json.dumps({"relevant": True, "score": 0.95})
+
+    def _handle_explain(self, user: str) -> str:
+        """Return a mock explanation with passage citations and study path."""
+        # Extract passage indices from [P<n> id=...] markers
+        pids = re.findall(r'\[P(\d+)\s+id=([a-z0-9]+)\]', user)
+        if not pids:
+            pids = [("1", "unknown")]
+        citations = " ".join(f"[P{idx}]" for idx, _ in pids[:3])
+        explanation = (
+            f"This topic is explained by the provided evidence {citations}. "
+            f"The passages cover key concepts relevant to the question."
+        )
+        study_path = [
+            {
+                "title": "Introduction to the Topic",
+                "type": "textbook",
+                "url": "https://example.com/intro",
+                "reason": "Provides foundational background.",
+            },
+        ]
+        return json.dumps({"explanation": explanation, "study_path": study_path})
+
+    def _handle_guidance(self, user: str) -> str:
+        """Return mock guidance text with attributed advice lines."""
+        return (
+            "Based on your profile and goals, I recommend focusing on "
+            "foundational concepts first, then progressing to applied projects.\n\n"
+            "— [unverified] Andrew Ng: \"Start with the basics and build up gradually.\" (no source)\n\n"
+            "Disclaimer: This guidance is informational only and does not constitute "
+            "professional advice on health, legal, financial, or personal crisis matters."
+        )
 
     def name(self) -> str:
         return self._name

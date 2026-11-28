@@ -9,8 +9,8 @@ st.sidebar.markdown("---")
 
 page = st.sidebar.radio(
     "Module",
-    ["Demo", "Observe", "Transform", "RAG", "Prompt", "Evaluations",
-     "Datasets", "Analyze", "Review", "Monitor", "Library", "Test"],
+    ["Demo", "Learn", "Guide", "Observe", "Transform", "RAG", "Prompt",
+     "Evaluations", "Datasets", "Analyze", "Review", "Monitor", "Library", "Test"],
 )
 
 st.sidebar.markdown("---")
@@ -18,6 +18,12 @@ st.sidebar.caption("QA Agent Workbench")
 
 if page == "Demo":
     from qa_agent.console._pages.demo import render
+    render()
+elif page == "Learn":
+    from qa_agent.console._pages.learn import render
+    render()
+elif page == "Guide":
+    from qa_agent.console._pages.guide import render
     render()
 elif page == "Observe":
     from qa_agent.console._pages.observe import render
