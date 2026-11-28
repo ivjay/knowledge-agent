@@ -4,6 +4,7 @@ Sources:
 - OpenAlex (Tier 1): main paper search
 - Semantic Scholar (Tier 1): abstracts, citations, similar papers
 - Europe PMC (Tier 1): biomedical literature (free, no key required)
+- CORE (Tier 1): open-access research papers (free, no key required)
 - arXiv (Tier 3): preprints, always labelled as not peer-reviewed
 - Wikipedia (Background): definitions and established concepts
 - Crossref (Check): DOI verification
@@ -29,6 +30,7 @@ CROSSREF_BASE = "https://api.crossref.org"
 S2_BASE = "https://api.semanticscholar.org/graph/v1"
 ARXIV_BASE = "https://export.arxiv.org/api/query"
 EUROPEPMC_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+CORE_BASE = "https://api.core.ac.uk/v3"
 WIKIPEDIA_BASE = "https://en.wikipedia.org/api/rest_v1"
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 
@@ -38,6 +40,7 @@ WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 # - Semantic Scholar: 1 req/sec with key
 # - arXiv: 1 req every 3 seconds
 # - Europe PMC: no key required, be polite
+# - CORE: free without registration, 5 requests per 10 seconds
 # - Wikipedia: no hard limit, be polite
 
 
@@ -438,6 +441,80 @@ async def search_europe_pmc(query: str, max_results: int = 5) -> list[dict]:
             "cited_by_count": paper.get("citedByCount", 0),
             "pmid": pmid,
             "url": url,
+        })
+
+    return results
+
+
+# ---------------------------------------------------------------------------
+# CORE (open-access research papers)
+# ---------------------------------------------------------------------------
+
+
+@server.tool(
+    name="search_core",
+    description="Search CORE for open-access research papers. Free, no API key required. Tier 1 (peer-reviewed).",
+)
+async def search_core(query: str, max_results: int = 5) -> list[dict]:
+    """Search CORE for open-access papers matching the query.
+
+    Args:
+        query: Search terms for finding papers.
+        max_results: Maximum number of results (default 5, max 10).
+    """
+    max_results = min(max_results, 10)
+
+    params = {
+        "q": query,
+        "limit": max_results,
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            response = await client.get(
+                f"{CORE_BASE}/search/works",
+                params=params,
+            )
+            response.raise_for_status()
+    except Exception:
+        return []
+
+    try:
+        data = response.json()
+    except Exception:
+        return []
+
+    papers = data.get("results", [])
+
+    results = []
+    for paper in papers:
+        authors = []
+        for author in paper.get("authors", []) or []:
+            name = author.get("name", "")
+            if name:
+                authors.append(name)
+
+        # Use abstract if available, otherwise truncate fullText
+        abstract = paper.get("abstract") or ""
+        if not abstract:
+            full_text = paper.get("fullText") or ""
+            abstract = full_text[:500] if full_text else None
+
+        pub_year = paper.get("yearPublished")
+        if pub_year is not None:
+            try:
+                pub_year = int(pub_year)
+            except (ValueError, TypeError):
+                pub_year = None
+
+        results.append({
+            "title": paper.get("title", ""),
+            "doi": paper.get("doi"),
+            "abstract": abstract,
+            "authors": authors,
+            "publication_year": pub_year,
+            "download_url": paper.get("downloadUrl"),
+            "cited_by_count": paper.get("citationCount", 0),
         })
 
     return results

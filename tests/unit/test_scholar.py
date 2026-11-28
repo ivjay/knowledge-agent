@@ -23,6 +23,7 @@ from qa_agent.servers.scholar import (
     search_arxiv,
     search_wikipedia,
     search_europe_pmc,
+    search_core,
 )
 from qa_agent.harness.replay import ReplayableServer
 
@@ -634,6 +635,103 @@ async def test_search_europe_pmc_empty_results(monkeypatch):
     monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
 
     results = await search_europe_pmc("zzz nonexistent biomedical topic zzz", max_results=5)
+
+    assert isinstance(results, list)
+    assert len(results) == 0
+
+
+# ---------------------------------------------------------------------------
+# Tests for search_core
+# ---------------------------------------------------------------------------
+
+CORE_MOCK_RESPONSE = {
+    "results": [
+        {
+            "title": "Open Access Repository Interoperability",
+            "doi": "10.1234/core.2023.001",
+            "abstract": "This paper examines interoperability standards...",
+            "authors": [{"name": "Chen W"}, {"name": "Patel R"}],
+            "yearPublished": 2023,
+            "downloadUrl": "https://core.ac.uk/download/pdf/12345.pdf",
+            "citationCount": 15,
+        },
+        {
+            "title": "Machine Learning for Document Classification",
+            "doi": "10.5678/core.2022.045",
+            "abstract": "We present a novel approach to document classification...",
+            "authors": [{"name": "Kim S"}],
+            "yearPublished": 2022,
+            "downloadUrl": "https://core.ac.uk/download/pdf/67890.pdf",
+            "citationCount": 28,
+        },
+    ],
+}
+
+
+async def test_search_core_parses_results(monkeypatch):
+    """search_core should parse CORE API JSON into structured dicts."""
+    mock_cls = _patch_httpx_client(_mock_httpx_response(json_data=CORE_MOCK_RESPONSE))
+    monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
+
+    results = await search_core("open access repositories", max_results=5)
+
+    assert isinstance(results, list)
+    assert len(results) == 2
+
+    paper1 = results[0]
+    assert paper1["title"] == "Open Access Repository Interoperability"
+    assert paper1["doi"] == "10.1234/core.2023.001"
+    assert paper1["abstract"] == "This paper examines interoperability standards..."
+    assert paper1["authors"] == ["Chen W", "Patel R"]
+    assert paper1["publication_year"] == 2023
+    assert paper1["download_url"] == "https://core.ac.uk/download/pdf/12345.pdf"
+    assert paper1["cited_by_count"] == 15
+
+    paper2 = results[1]
+    assert paper2["title"] == "Machine Learning for Document Classification"
+    assert paper2["doi"] == "10.5678/core.2022.045"
+    assert paper2["abstract"] == "We present a novel approach to document classification..."
+    assert paper2["authors"] == ["Kim S"]
+    assert paper2["publication_year"] == 2022
+    assert paper2["download_url"] == "https://core.ac.uk/download/pdf/67890.pdf"
+    assert paper2["cited_by_count"] == 28
+
+
+async def test_search_core_handles_missing_fields(monkeypatch):
+    """search_core should handle papers with missing optional fields."""
+    sparse_data = {
+        "results": [
+            {
+                "title": "A Paper With Minimal Metadata",
+                "yearPublished": 2024,
+                "citationCount": 0,
+                # No doi, no abstract, no authors, no downloadUrl
+            },
+        ],
+    }
+    mock_cls = _patch_httpx_client(_mock_httpx_response(json_data=sparse_data))
+    monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
+
+    results = await search_core("sparse metadata", max_results=5)
+
+    assert len(results) == 1
+    paper = results[0]
+    assert paper["title"] == "A Paper With Minimal Metadata"
+    assert paper["doi"] is None
+    assert paper["abstract"] is None
+    assert paper["authors"] == []
+    assert paper["publication_year"] == 2024
+    assert paper["cited_by_count"] == 0
+    assert paper["download_url"] is None
+
+
+async def test_search_core_empty_results(monkeypatch):
+    """search_core should return empty list when no papers found."""
+    empty_data = {"results": []}
+    mock_cls = _patch_httpx_client(_mock_httpx_response(json_data=empty_data))
+    monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
+
+    results = await search_core("zzz nonexistent topic zzz", max_results=5)
 
     assert isinstance(results, list)
     assert len(results) == 0

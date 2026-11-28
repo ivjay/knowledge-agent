@@ -4,6 +4,7 @@ Sources called per question:
 - OpenAlex (Tier 1) -- main paper search
 - Semantic Scholar (Tier 1) -- abstracts, citations
 - Europe PMC (Tier 1) -- biomedical literature
+- CORE (Tier 1) -- open-access research papers
 - arXiv (Tier 3) -- preprints
 - Wikipedia (Background) -- definitions and established concepts
 """
@@ -71,7 +72,7 @@ def _store_passage(
         title=title,
         text=text,
         doi=paper.get("doi"),
-        url=paper.get("url") or (f"https://doi.org/{paper['doi']}" if paper.get("doi") else None),
+        url=paper.get("url") or paper.get("download_url") or (f"https://doi.org/{paper['doi']}" if paper.get("doi") else None),
         authors=json.dumps(paper.get("authors", [])),
         year=paper.get("publication_year"),
         cited_by_count=paper.get("cited_by_count", 0),
@@ -140,6 +141,14 @@ def retrieve_node(
             if p:
                 all_passages.append(p)
                 source_counts["europe_pmc"] = source_counts.get("europe_pmc", 0) + 1
+
+        # --- CORE (Tier 1) ---
+        core_papers = _safe_call(scholar, "search_core", {"query": term, "max_results": 3})
+        for paper in core_papers:
+            p = _store_passage(store, run_id, "core", paper, seen_titles)
+            if p:
+                all_passages.append(p)
+                source_counts["core"] = source_counts.get("core", 0) + 1
 
     # --- Wikipedia (Background) -- search once with the original question ---
     wiki_articles = _safe_call(scholar, "search_wikipedia", {"query": question, "max_results": 3})

@@ -126,6 +126,46 @@ def _run_demo(question: str, mode: str, use_mock: bool) -> None:
             state="complete" if passed else "error",
         )
 
+    # Step 5: Compose post
+    post_text = ""
+    post_id = ""
+    if passed and not abstain:
+        with st.status("Composing post...", expanded=True) as status:
+            from qa_agent.nodes.compose import compose_node
+            compose_state = {
+                "question": question,
+                "draft": draft,
+                "passages": passages,
+                "run_id": run_id,
+                "verification_passed": passed,
+                "abstain": abstain,
+            }
+            compose_result = compose_node(compose_state, draft_model, store, prompt_store)
+            post_text = compose_result.get("post_text", "")
+            post_id = compose_result.get("post_id", "")
+            if post_text:
+                st.write(f"Post ({len(post_text)} chars): {post_text[:100]}...")
+            status.update(label="Post composed", state="complete")
+
+    # Step 6: Approval gate
+    with st.status("Approval gate...", expanded=True) as status:
+        from qa_agent.nodes.approve import approve_node
+        approve_state = {
+            "run_id": run_id,
+            "post_id": post_id,
+            "post_text": post_text,
+            "verification_passed": passed,
+            "abstain": abstain,
+        }
+        approve_result = approve_node(approve_state, store)
+        approval_status = approve_result.get("approval_status", "skipped")
+        if approval_status == "awaiting_approval":
+            st.write("Post queued for human review in the Review page")
+            status.update(label="Awaiting human approval", state="complete")
+        else:
+            st.write("No post to approve")
+            status.update(label="Approval skipped", state="complete")
+
     # Result
     st.markdown("---")
     if abstain:
@@ -135,10 +175,16 @@ def _run_demo(question: str, mode: str, use_mock: bool) -> None:
         st.subheader("Answer")
         st.markdown(draft)
 
-        if verify_result.get("verification_passed"):
+        if passed:
             st.success(f"Verified (faithfulness: {faithfulness:.2f})")
         else:
             st.warning(f"Verification did not fully pass (faithfulness: {faithfulness:.2f})")
+
+        # Show the composed post
+        if post_text:
+            with st.expander("Composed post (awaiting approval)"):
+                st.info(post_text)
+                st.caption(f"{len(post_text)} characters | Go to the Review page to approve or reject")
 
         # Show sources grouped by type
         if passages:
@@ -169,6 +215,7 @@ def _run_demo(question: str, mode: str, use_mock: bool) -> None:
             "faithfulness": faithfulness,
             "verification_passed": passed,
             "abstain": abstain,
+            "approval_status": approval_status,
         },
     )
     langfuse.flush()
