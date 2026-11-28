@@ -87,10 +87,15 @@ def _run_demo(question: str, mode: str, use_mock: bool) -> None:
         }
         retrieve_result = retrieve_node(retrieve_state, scholar, store, index)
         passages = retrieve_result["passages"]
-        st.write(f"Found {len(passages)} passages")
+        source_counts = {}
+        for p in passages:
+            s = p.get("source", "unknown")
+            source_counts[s] = source_counts.get(s, 0) + 1
+        source_summary = ", ".join(f"{v} {k}" for k, v in source_counts.items())
+        st.write(f"Found {len(passages)} passages ({source_summary})")
         for p in passages[:3]:
-            st.caption(f"- {p.get('title', 'Untitled')[:60]}")
-        status.update(label=f"Retrieved {len(passages)} passages", state="complete")
+            st.caption(f"- [{p.get('source', '?')}] {p.get('title', 'Untitled')[:60]}")
+        status.update(label=f"Retrieved {len(passages)} passages from {len(source_counts)} sources", state="complete")
 
     # Step 3: Draft
     with st.status("Writing cited answer...", expanded=True) as status:
@@ -135,16 +140,24 @@ def _run_demo(question: str, mode: str, use_mock: bool) -> None:
         else:
             st.warning(f"Verification did not fully pass (faithfulness: {faithfulness:.2f})")
 
-        # Show sources
+        # Show sources grouped by type
         if passages:
-            with st.expander("Sources"):
+            with st.expander(f"Sources ({len(passages)} passages)"):
+                by_source = {}
                 for p in passages:
-                    doi = p.get("doi", "")
-                    year = p.get("year", "")
-                    st.markdown(
-                        f"- **{p.get('title', 'Untitled')}** ({year}) "
-                        f"{'DOI: ' + doi if doi else ''}"
-                    )
+                    s = p.get("source", "unknown")
+                    if s not in by_source:
+                        by_source[s] = []
+                    by_source[s].append(p)
+                for source, plist in by_source.items():
+                    st.markdown(f"**{source.replace('_', ' ').title()}** ({len(plist)})")
+                    for p in plist:
+                        doi = p.get("doi", "")
+                        year = p.get("year", "")
+                        st.caption(
+                            f"- {p.get('title', 'Untitled')[:70]} ({year}) "
+                            f"{'DOI: ' + doi if doi else ''}"
+                        )
 
     # Show Langfuse trace link if available
     trace_url = langfuse.get_trace_url()
