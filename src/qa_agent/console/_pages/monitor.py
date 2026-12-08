@@ -56,21 +56,28 @@ evidence, then history):
   success over the same live runs of the last 7 days), with status
   bands by day only when the window spans two or more days.
 - Recent runs: question, status label and an "Open" link to the run.
+- Hosting diagnostics (owner only, folded): st.context.ip_address and the
+  X-Forwarded-For chain's shape (each entry as its /16 network and whether
+  it is a private or public address, never the full address), which entry
+  TRUSTED_PROXY_HOPS makes the visitor key (quota.visitor_key), the names
+  of the forwarding headers present, the data sync state
+  (console.data_sync.status) and the embedding backend (evidence.embed).
 """
 
 from __future__ import annotations
 
+import ipaddress
 import statistics
 from collections import Counter
 from datetime import datetime, timedelta, timezone
-from typing import Any
+from typing import Any, Mapping
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
 from qa_agent.config import get_settings
-from qa_agent.console import access, nav, runs, ui
+from qa_agent.console import access, data_sync, nav, quota, runs, ui
 from qa_agent.console._pages.analyze import (
     GROUP_ORDER,
     REVIEW_SCORES,
@@ -86,7 +93,7 @@ from qa_agent.console._pages.analyze import (
     status_label,
     table_height,
 )
-from qa_agent.evidence import answer_cache
+from qa_agent.evidence import answer_cache, embed
 from qa_agent.evidence.runview import ASK_ORIGINS, load_run, status_group
 from qa_agent.evidence.source_health import latency_by_source, source_health
 from qa_agent.evidence.store import REVIEW_ORIGINS, EvidenceStore
@@ -111,6 +118,10 @@ _WINDOW_KEY = "monitor_window"
 _REFUSED_KEY = "monitor_refused"
 CLEAR_CACHE_KEY = "monitor_clear_cache"
 _CACHE_NOTE_KEY = "monitor_cache_note"
+# Request headers that carry a client address or the proxy path (names only).
+FORWARDING_HEADERS = ("Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto",
+                      "X-Real-Ip", "Cf-Connecting-Ip", "True-Client-Ip", "X-Envoy-External-Address",
+                      "X-Streamlit-User")
 
 
 # ---------------------------------------------------------------------------
@@ -238,8 +249,11 @@ def _claude_spend() -> Any:
 def _model_chains(spend: Any) -> tuple[str, str]:
     """The draft and verify chains a live run started now would use:
     "Claude Opus 5.5, then gemini-3.5-flash" while Claude answers first,
-    else the free model ids (Gemini drafts, Groq verifies)."""
+    else the free model ids (Gemini drafts, Groq verifies), each ending in
+    runs.OPENROUTER_LABEL while OpenRouter is on (runs.free_model_names)."""
     gemini, groq = runs._free_names()
+    if runs.OPENROUTER_LABEL in runs.free_model_names():
+        gemini, groq = (f"{name}, then {runs.OPENROUTER_LABEL}" for name in (gemini, groq))
     if spend is not None and getattr(spend, "primary", False):
         claude = runs.claude_label(getattr(spend, "model", "") or "claude")
         return f"{claude}, then {gemini}", f"{claude}, then {groq}"
@@ -662,6 +676,145 @@ def _recent(store: EvidenceStore) -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# Hosting diagnostics (owner only)
+# ---------------------------------------------------------------------------
+
+
+def _parse_ip(raw: str | None) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
+    """An address from an X-Forwarded-For entry ("1.2.3.4", "1.2.3.4:5678",
+    "[2001:db8::1]:443", "2001:db8::1"); None when it is not one."""
+    text = (raw or "").strip()
+    if text.startswith("[") and "]" in text:
+        text = text[1:text.index("]")]
+    elif text.count(":") == 1 and "." in text:
+        text = text.split(":", 1)[0]
+    try:
+        return ipaddress.ip_address(text)
+    except ValueError:
+        return None
+
+
+def mask_ip(raw: str | None) -> str:
+    """The address's /16 network ("203.0.0.0/16"), or "not an IP"."""
+    ip = _parse_ip(raw)
+    return str(ipaddress.ip_network(f"{ip}/16", strict=False)) if ip is not None else "not an IP"
+
+
+def ip_kind(raw: str | None) -> str:
+    """public, private (incl. any other non-routable range), loopback,
+    link-local or "not an IP"."""
+    ip = _parse_ip(raw)
+    if ip is None:
+        return "not an IP"
+    if ip.is_loopback:
+        return "loopback"
+    if ip.is_link_local:
+        return "link-local"
+    return "public" if ip.is_global else "private"
+
+
+def forwarded_shape(xff: str, client_ip: str | None, hops: int) -> dict:
+    """The X-Forwarded-For chain without its addresses: per entry (left to
+    right) its position from the right, /16 network, kind, whether it equals
+    st.context.ip_address and whether it is the visitor key under
+    TRUSTED_PROXY_HOPS = ``hops`` (quota.visitor_key's rule)."""
+    entries = [e.strip() for e in (xff or "").split(",") if e.strip()]
+    count = len(entries)
+    key_index = max(0, count - max(1, hops)) if count else None
+    rows = [{
+        "position": i + 1,
+        "from_right": count - i,
+        "network": mask_ip(entry),
+        "kind": ip_kind(entry),
+        "matches_ip_address": bool(client_ip) and _parse_ip(entry) == _parse_ip(client_ip),
+        "visitor_key": i == key_index,
+    } for i, entry in enumerate(entries)]
+    return {
+        "count": count,
+        "trusted_proxy_hops": hops,
+        "visitor_position": key_index + 1 if key_index is not None else None,
+        "rows": rows,
+    }
+
+
+def forwarding_headers(headers: Mapping[str, Any] | None) -> list[str]:
+    """Which FORWARDING_HEADERS the request carried (names only, sorted)."""
+    present = {str(k).lower() for k in (headers or {}).keys()}
+    return sorted(name for name in FORWARDING_HEADERS if name.lower() in present)
+
+
+def _request_context() -> tuple[Mapping[str, Any], str, str | None]:
+    """(headers, the joined X-Forwarded-For value(s), st.context.ip_address)."""
+    try:
+        headers = st.context.headers or {}
+    except Exception:  # noqa: BLE001 - no request (bare mode)
+        headers = {}
+    try:
+        ip = st.context.ip_address
+    except Exception:  # noqa: BLE001
+        ip = None
+    return headers, quota.forwarded_for(headers), ip  # the chain quota.visitor_key reads
+
+
+def _fmt(value: Any) -> str:
+    if value is None or value == "":
+        return "—"
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    return str(value)
+
+
+def _hosting_diagnostics() -> None:
+    """Owner only: what the proxy and the hosted data sync look like here."""
+    if not access.is_owner():
+        return
+    with st.expander("Hosting diagnostics", icon=":material/dns:"):
+        headers, xff, ip = _request_context()
+        hops = quota._proxy_hops()
+        shape = forwarded_shape(xff, ip, hops)
+        st.markdown("**Visitor address**")
+        st.caption(f"st.context.ip_address: {mask_ip(ip) if ip else '—'} ({ip_kind(ip) if ip else 'none'}). "
+                   f"X-Forwarded-For: {shape['count']} entr{'y' if shape['count'] == 1 else 'ies'}. "
+                   f"Forwarding headers present: {', '.join(forwarding_headers(headers)) or 'none'}.")
+        if shape["rows"]:
+            st.dataframe(
+                [{"From the left": r["position"], "From the right": r["from_right"],
+                  "Network (/16)": r["network"], "Kind": r["kind"],
+                  "= ip_address": _fmt(r["matches_ip_address"]),
+                  "Visitor key": "◀ this one" if r["visitor_key"] else ""} for r in shape["rows"]],
+                hide_index=True, width="stretch",
+            )
+            st.caption(f"TRUSTED_PROXY_HOPS = {hops}: the visitor key is entry {shape['visitor_position']} "
+                       f"from the left ({hops} from the right). Set TRUSTED_PROXY_HOPS to the 'From the right' "
+                       "number of the entry that changes when you open the app from another network "
+                       "(a phone on mobile data), then reboot the app.")
+        else:
+            st.caption(f"TRUSTED_PROXY_HOPS = {hops}. No X-Forwarded-For header: every visitor shares one "
+                       "hourly allowance (VISITOR_HOURLY_RUNS); PUBLIC_DAILY_RUNS still caps the free models.")
+
+        sync = data_sync.status()
+        st.markdown("**Data sync**")
+        if not sync["hosted"]:
+            st.caption("Not hosted: HF_DATA_REPO and HF_TOKEN plus SPACE_ID or HF_DATA_PUSH=1 are needed. "
+                       "This process never pulls or pushes data/.")
+        else:
+            st.caption(
+                f"Dataset {sync['repo']}. Start-up pull in this process: {_fmt(sync['pull_this_process'])}; "
+                f"last pull {_fmt(sync.get('pull'))} at {_fmt(sync.get('pulled_at'))}; "
+                f"last push {_fmt(sync.get('pushed_at'))}. Pushes blocked: {_fmt(sync.get('blocked'))}"
+                f"{' (' + sync['block_reason'] + ')' if sync.get('block_reason') else ''}. "
+                f"Changed since the last sync: {_fmt(sync.get('changed'))}. Background pusher: {sync['pusher']}, "
+                f"every {_fmt(sync['push_every_min'])} min and soon after each run or review; last check "
+                f"{_fmt(sync['last_push_check'])} ({_fmt(sync['last_push_result'])})."
+            )
+
+        info = embed.describe()
+        st.markdown("**Embeddings**")
+        st.caption(f"{info['model']} on {info['backend']}, {info['threads']} thread(s), "
+                   f"{'loaded' if info['loaded'] else 'not loaded yet'}; model files in {info['cache_dir']}.")
+
+
 def _window_rows(store: EvidenceStore, window: int) -> list[dict]:
     finished = [r for r in _ask_runs(store, max(window * 4, 1000)) if _finished(r)][:window]
     return load_summaries(store, finished)
@@ -701,6 +854,7 @@ def _render_page() -> None:
         ui.empty_state("No finished ask runs", "Ask a question on the Ask page, or run the eval set.")
 
     _recent(store)
+    _hosting_diagnostics()
 
 
 def render() -> None:

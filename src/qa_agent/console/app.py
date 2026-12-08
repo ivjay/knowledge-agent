@@ -10,8 +10,8 @@ budget).
 * Public mode (the default; see console/access.py): st.navigation registers
   Ask and FAQ only, answers come from the free models, and the sidebar
   holds the Claude unlock box (access.render_claude_unlock). ``?run=<id>``
-  opens only runs started in this session or runs the answer cache made
-  public (access.can_view_run).
+  opens only runs started in this session or runs whose answer-cache entry
+  the owner pinned (access.can_view_run).
 * Owner mode (``QA_CONSOLE_OWNER=1`` in .env, or the owner password typed
   into the unlock box): every page, grouped as DESIGN.md lists them, with
   the answer review queue count (eval runs left out) in its nav title.
@@ -24,9 +24,14 @@ Each module in ``_pages/`` exposes ``render()``; console.nav registers them
 adopts ``?run=<id>`` as the current run before the page renders, so a link
 opens the same run on every page.
 
-On a Hugging Face Space, data_sync.start_background_pusher() starts (once
-per process) the thread that copies data/ to the private dataset; it is a
-no-op everywhere else (docs/deploy.md).
+Hosted (Streamlit Community Cloud with HF_DATA_PUSH=1, or a Hugging Face
+Space; see console/data_sync.py and docs/deploy.md), data/ lives in a
+private dataset: _restore_hosted_data() pulls it once per process before
+anything opens the database or the index (Streamlit Community Cloud runs no
+start script), data_sync.start_background_pusher() starts the thread that
+copies data/ back, and data_sync.request_push() after every script run asks
+it to push soon after a finished run or a saved review. All three are
+no-ops on a laptop.
 """
 
 from __future__ import annotations
@@ -45,6 +50,17 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto",  # open on desktop, a closed drawer on phones
 )
+
+
+@st.cache_resource(show_spinner="Restoring the saved data…")
+def _restore_hosted_data() -> str:
+    """data_sync.pull_hosted_data() once per process (other first sessions
+    wait for it); "skipped" on a laptop."""
+    return data_sync.pull_hosted_data()
+
+
+# First, before anything below opens data/ (the store, the index, the quota DB).
+_restore_hosted_data()
 
 
 def _review_queue_count() -> int:
@@ -67,7 +83,7 @@ def _store() -> object | None:
 
 def _guard_public_run() -> None:
     """Public mode: drop a ``?run=`` this session may not open (not started
-    here and not made public by the answer cache)."""
+    here and not pinned by the owner in the answer cache)."""
     started = st.session_state.get(runs.LAST_STARTED_KEY)
     if isinstance(started, dict):
         access.remember_run(started.get("run_id"))
@@ -102,8 +118,13 @@ if not owner:
     _guard_public_run()
 runs.bootstrap()
 
-if page_key in nav.READING:
-    with ui.read_column():
+try:
+    if page_key in nav.READING:
+        with ui.read_column():
+            page.run()
+    else:
         page.run()
-else:
-    page.run()
+finally:
+    # A finished run and a saved review each end in a script run (st.rerun
+    # included): ask the hosted pusher to push soon. A no-op on a laptop.
+    data_sync.request_push()

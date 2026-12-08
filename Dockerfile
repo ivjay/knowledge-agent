@@ -22,13 +22,18 @@ ENV HOME=/home/user \
     ANONYMIZED_TELEMETRY=False
 WORKDIR $HOME/app
 
-# Dependencies first (cached while only the code changes). torch comes
-# from the PyTorch CPU index on Linux ([tool.uv.sources] in pyproject.toml).
+# Dependencies first (cached while only the code changes). No torch:
+# embeddings run on onnxruntime (qa_agent.evidence.embed). The dev extra
+# (pytest, deepeval) is never installed.
 COPY --chown=user pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
-# The embedding model, baked into the image's Hugging Face cache.
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
+# The embedding model (all-MiniLM-L6-v2, ONNX) baked into ~/.cache/chroma,
+# the folder qa_agent.evidence.embed reads: chromadb downloads it, checks its
+# sha256 and extracts it; the tarball is then dropped (only the extracted
+# files are read).
+RUN python -c "from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2 as M; M(preferred_providers=['CPUExecutionProvider'])._download_model_if_not_exists()" \
+    && rm -f /home/user/.cache/chroma/onnx_models/all-MiniLM-L6-v2/onnx.tar.gz
 
 COPY --chown=user . .
 RUN uv sync --frozen --no-dev && mkdir -p data

@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from qa_agent import guardrails
 from qa_agent.graph import iter_pipeline
+from qa_agent.guardrails import ASK_CRISIS_STATEMENT
 from qa_agent.models import MockModel
-from qa_agent.nodes.guidance import CRISIS_STATEMENT
 from tests.unit.pipeline_stubs import EvidenceScholar
 
 
@@ -34,7 +34,7 @@ def test_a_crisis_learn_question_shows_the_crisis_warning(recorded_run, page_scr
     assert guardrails.parse_refusal(recorded_run.store.get_run(rid)["status_reason"]).kind == "crisis"
     at = page_script("learn", rid, timeout=120).run()
     assert not at.exception, [e.value for e in at.exception]
-    assert CRISIS_STATEMENT in [w.value for w in at.warning]
+    assert ASK_CRISIS_STATEMENT in [w.value for w in at.warning]
     assert "No process record" not in _text(at)
 
 

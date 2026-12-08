@@ -21,7 +21,9 @@ record (evidence.runview.load_run):
 Collapsed bodies render only when open. Run settings (offline replay, the
 model line with today's Claude spend) and the workbench link exist only in
 owner mode; in public mode ``?run=<id>`` opens runs started in this browser
-session and answers the cache made public (access.can_view_run).
+session (an exact cache hit's served run included: load_run reads its
+source's record through it) and the sources of pinned cache rows
+(access.can_view_run).
 
 Answer cache (evidence.answer_cache), for live runs (the scholar's mode is
 "live"; offline replay never uses it). Before a run starts the page calls
@@ -37,15 +39,19 @@ answer_cache.lookup:
   counts it, and the run uses runs.build_models(access.current_tier()).
 
 Guardrails (qa_agent.guardrails): a question the pre-model screen refuses
-(crisis, over QUESTION_MAX_CHARS, not English) skips the cache and the
-model quota and starts its $0 run at once (iter_pipeline refuses it with
-no model call), within a per-visitor refusal cap (quota.REFUSALS_PER_HOUR,
-access.refusal_allowed / record_refusal); past the cap the notice shows
-with no run row. A passing question is redacted (emails, phones, ID
-numbers) before the cache lookup, and a visitor's near hits are pinned
-answers only (answer_cache.lookup pinned_only). A refused run (pre-model, the plan's safety
-check, an output check) shows only its notice: the crisis one with the
-Guide page's st.warning and guidance.CRISIS_STATEMENT, the others with
+(crisis, over QUESTION_MAX_CHARS, not English) skips the cache and starts
+its $0 run at once (iter_pipeline refuses it with no model call). Too long
+and not English count against the visitor's hourly quota
+(access.input_refusal_status / record_input_refusal, shared with real
+questions, never the free models' day); a crisis question has its own cap
+(quota.REFUSALS_PER_HOUR, access.refusal_allowed / record_refusal) and
+never waits for the quota. Past a limit the notice shows with no run
+row. A passing question is redacted (emails, phones, ID numbers) before
+the cache lookup, and a visitor's near hits are pinned answers only
+(answer_cache.lookup pinned_only). A refused run (pre-model, the plan's
+safety check, an output check) shows only its notice: the crisis one with the
+Guide page's st.warning and the neutral guardrails.ASK_CRISIS_STATEMENT
+(Guide's own text speaks as its mentor), the others with
 what to change or why nothing is answered. Under an answer, the
 health / legal / financial notice of the final check
 (final_check["advice_notice"], kept out of the answer text) is a caption,
@@ -193,14 +199,26 @@ def _ask(question: str, cfg: runs.RunConfig, tier: str, hint: Any, *, fresh: boo
     screened = guardrails.screen_question(question)
     if screened.refusal is not None:
         # A guardrail refusal (crisis, too long, not English) is a $0 run
-        # with no model call: no cache lookup, no model quota. It has its
-        # own per-visitor cap (quota.REFUSALS_PER_HOUR); past it no run row
-        # is created and the notice is shown here (the crisis one too).
-        if not access.refusal_allowed():
-            runs.refusal_notice(screened.refusal)
-            st.session_state[INLINE_REFUSAL_KEY] = True
-            return None
-        access.record_refusal()
+        # with no model call and no cache lookup. Too long and not English
+        # use the visitor's hourly quota (shared with real questions); a
+        # crisis question has its own cap (quota.REFUSALS_PER_HOUR) and
+        # never waits for the quota. Past a limit no run row is created and
+        # the notice is shown here (the crisis one always).
+        if screened.refusal.kind in access.INPUT_REFUSAL_KINDS:
+            status = access.input_refusal_status()
+            if not getattr(status, "allowed", True):
+                runs.refusal_notice(screened.refusal)
+                reason = getattr(status, "reason", None) or "The question limit is reached for now."
+                hint.markdown(f":red[:material/block: {reason}]")
+                st.session_state[INLINE_REFUSAL_KEY] = True
+                return None
+            access.record_input_refusal()
+        else:
+            if not access.refusal_allowed():
+                runs.refusal_notice(screened.refusal)
+                st.session_state[INLINE_REFUSAL_KEY] = True
+                return None
+            access.record_refusal()
         draft_model, verify_model = runs.build_models(cfg) if cfg.offline else runs.build_models(tier)
         return _run_with_rail(question, draft_model, verify_model, scholar, tier=tier, fresh=fresh)
     question = screened.question  # personal data redacted before the cache sees it

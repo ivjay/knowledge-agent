@@ -26,7 +26,8 @@ from qa_agent import guardrails as g
 from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import run_pipeline
-from qa_agent.nodes.guidance import CRISIS_STATEMENT, is_crisis
+from qa_agent.guardrails import ASK_CRISIS_STATEMENT
+from qa_agent.nodes.guidance import is_crisis
 from qa_agent.prompts import PromptStore
 from tests.unit.pipeline_stubs import EvidenceScholar, ScriptedDraftModel, ScriptedVerifyModel
 
@@ -60,7 +61,7 @@ def _env(monkeypatch):
 def test_crisis_variants(question):
     screened = g.screen_question(question)
     assert screened.refusal is not None and screened.refusal.kind == "crisis", question
-    assert screened.refusal.message == CRISIS_STATEMENT
+    assert screened.refusal.message == ASK_CRISIS_STATEMENT
     assert is_crisis(question)
 
 

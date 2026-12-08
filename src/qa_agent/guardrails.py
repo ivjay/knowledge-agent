@@ -7,7 +7,9 @@ no model or source call, nothing stored in the answer cache.
 
 1. empty: a blank question -> "Please type a question."
 2. crisis: nodes.guidance.is_crisis (first-person danger now) ->
-   guidance.CRISIS_STATEMENT, the notice the Guide page shows.
+   ASK_CRISIS_STATEMENT: the resources of the Guide page's
+   guidance.CRISIS_STATEMENT in neutral words (no "mentor" or "study
+   guidance", which read wrong on Ask and Learn); Guide keeps its text.
 3. length: more than QUESTION_MAX_CHARS characters (env, default 500) ->
    "Please shorten your question to 500 characters or fewer."
 4. language: clearly not English (``is_non_english``) -> "Please ask in
@@ -19,14 +21,23 @@ no model or source call, nothing stored in the answer cache.
 Before any of that reaches a model, a Langfuse trace, the runs table or the
 answer cache, personal data in the question is replaced (``redact_pii``,
 after Unicode format characters such as zero-width spaces are removed):
-emails -> [email], phone numbers (international, North American, national
-groupings such as 07700 900123 or 98765 43210) -> [phone], card-like,
+emails -> [email], phone numbers (international such as +977 984 1234567,
+North American such as (555) 123-4567, national groupings such as
+98412 34567, 984 123 4567 or 020 7946 0958) -> [phone], card-like,
 SSN-like (dashed or spaced), IBAN and long ID-like digit runs -> [number].
 Scientific numbers stay: years, doses, p-values, DOIs, accession and gene
-ids, decimals, ranges, round magnitudes, numbers after a whole-word ID
-label (ISBN, PMID, ...), and a bare 10+ digit number in a math or quantity
-context ("Is 1000000007 prime?", "population 1428627663") unless a personal
-cue ("my", "call", "phone", "account", ...) is near it.
+ids, decimals, coordinates, ranges, round magnitudes, numbers after a
+whole-word ID label (ISBN, PMID, ...), and a bare 10+ digit number in a
+math or quantity context ("Is 1000000007 prime?", "population 1428627663")
+unless a personal cue ("my", "call", "phone", "account", ...) is near it.
+A phone-shaped run of number groups also stays when it reads as numbers:
+part of a longer list ("doses 75 150 300 600 mg", "scores 95 100 105
+110"), followed by a unit, after an operator ("N = 98765 43210"), every
+group ending in 0 ("250 500 1000"), or (spaced national and North
+American forms) near a math or quantity word with no personal cue. Not
+redacted, on purpose: national numbers in two-digit pairs ("06 12 34 56
+78") and 9-digit landlines ("01-4412345"), whose shapes are the same as
+lists of small numbers and short ranges.
 The crisis check reads the question as typed; the language check reads the
 redacted text. A refused question is stored redacted and, when too long,
 cut to the limit.
@@ -84,6 +95,13 @@ EMPTY_MESSAGE = "Please type a question."
 LANGUAGE_MESSAGE = "Please ask in English."
 SAFETY_REFUSAL = ("This question asks for help with something that could cause harm, "
                   "so it is not answered here.")
+# The crisis notice on Ask and Learn: the same resources as the Guide page's
+# guidance.CRISIS_STATEMENT, without its mentor and study-guidance wording.
+ASK_CRISIS_STATEMENT = (
+    "This service is not a substitute for a doctor, counsellor or other professional. "
+    "If you are in danger or thinking about harming yourself, contact your local "
+    "emergency services or a crisis line now. This question is not answered here."
+)
 ADVICE_NOTICE = "This is a summary of research, not medical, legal or financial advice."
 SECRET_MESSAGE = "the answer contained text that looks like a secret key, so it is not shown"
 PROMPT_LEAK_MESSAGE = "the answer repeated the agent's own instructions, so it is not shown"
@@ -191,7 +209,7 @@ def screen_question(question: Any, *, max_chars: int | None = None) -> Screened:
     check on the redacted text. The returned question is always redacted;
     a question over the limit is cut to it (plus " …").
     """
-    from qa_agent.nodes.guidance import CRISIS_STATEMENT, is_crisis
+    from qa_agent.nodes.guidance import is_crisis
 
     text = question if isinstance(question, str) else ""
     limit = question_max_chars() if max_chars is None else max_chars
@@ -203,7 +221,7 @@ def screen_question(question: Any, *, max_chars: int | None = None) -> Screened:
     if too_long:
         stored = stored[:limit].rstrip() + _TRUNCATED
     if is_crisis(text):
-        return Screened(stored, pre_model_refusal("crisis", CRISIS_STATEMENT), counts)
+        return Screened(stored, pre_model_refusal("crisis", ASK_CRISIS_STATEMENT), counts)
     if too_long:
         return Screened(stored, pre_model_refusal("length", length_message(limit)), counts)
     if is_non_english(redacted):
@@ -234,11 +252,33 @@ _INTL_PHONE_RE = re.compile(r"(?<![\w+])\+\d{1,3}(?:[ .-]?\(?\d{1,5}\)?){2,6}(?!
 # North American style: (555) 123-4567, 555-123-4567, 555.123.4567, 1 555 123 4567.
 _NANP_PHONE_RE = re.compile(
     r"(?<![\w+.-])(?:1[ .-]?)?(?:\(\d{3}\) ?|\d{3}[ .-])\d{3}[ .-]\d{4}(?![\w-]|\.\d)")
-# National numbers typed in groups: 07700 900123, 98765 43210, 020 7946 0958
-# (10-11 digits in 2-4 space or dash groups, starting 0 or 6-9; redact_pii
-# keeps a run of round magnitudes such as 60000-70000 and a labelled one).
+# National numbers typed in groups: 07700 900123, 98765 43210, 98412 34567,
+# 020 7946 0958, 984 123 4567 (10-11 digits in 2-3 space or dash groups,
+# the first of 2-5 digits starting 0 or 6-9, the others of 3-7; redact_pii
+# keeps round magnitudes such as 60000-70000, a labelled run and a run that
+# reads as a quantity: _quantity_like, _personal). Not covered, on purpose:
+# national numbers in two-digit pairs ("06 12 34 56 78") and 9-digit
+# landlines ("01-4412345"): lists of small numbers and short ranges have
+# the same shapes, so no pattern for them is safe (+33 6 12 34 56 78 and
+# other international forms are caught by _INTL_PHONE_RE).
 _NATIONAL_PHONE_RE = re.compile(
-    r"(?<![\w.,/:+-])[06-9]\d{1,4}(?:[ -]\d{2,6}){1,3}(?![\w-]|[.,]\d)")
+    r"(?<![\w.,/:+-])[06-9]\d{1,4}(?:[ -]\d{3,7}){1,2}(?![\w-]|[.,]\d)")
+# A number group right before or after a phone-shaped run: the run is part
+# of a list of numbers ("scores of 95 100 105 110", "60-90-120-150 days").
+_LIST_BEFORE_RE = re.compile(r"\d[ -]$")
+_LIST_AFTER_RE = re.compile(r"^[ -]\+?\d")
+# A unit right after the run, or an operator right before it: a quantity.
+# ("cell" is left out: "98412 34567 cell" is a phone.)
+_UNIT_AFTER_RE = re.compile(
+    r"^\s*(?:%|°|‰|(?:mg|µg|ug|mcg|ng|pg|g|kg|ml|µl|ul|l|nm|µm|um|mm|cm|km|m|hz|khz|mhz|ghz|"
+    r"mmhg|hpa|kpa|pa|psi|mol|mmol|µmol|umol|nmol|nM|µM|uM|mM|kcal|cal|calories|bp|kb|mb|gb|tb|"
+    r"ppm|ppb|rpm|bpm|iu|units?|degrees?|deg|c|f|k|sd|times|fold|x|percent|patients?|"
+    r"participants?|people|persons?|subjects?|samples?|cases?|years?|yrs?|months?|weeks?|days?|"
+    r"hours?|hrs?|h|minutes?|mins?|min|seconds?|secs?|s|ms|steps?|epochs?|iterations?|tokens?|"
+    r"words?|points?|items?|genes?|reads?)\b)", re.IGNORECASE)
+_OPERATOR_BEFORE_RE = re.compile(r"[=<>≈~×*^±]\s*$")
+# "+10.5 12.3 14.8": decimals, not a dotted phone number.
+_DECIMAL_LIST_RE = re.compile(r"\d\.\d{1,2}(?:\s|$)")
 # A bare run of ten or more digits (phone, card or ID typed without spaces);
 # a digit run inside a word, a decimal or an identifier never matches. A
 # colon before it ("tel:", "my number:") does not hide it; a URL or DOI
@@ -304,6 +344,19 @@ def _round_magnitude(digits: str) -> bool:
     return len(digits) - len(digits.rstrip("0")) >= len(digits) / 2
 
 
+def _quantity_like(m: re.Match) -> bool:
+    """A phone-shaped run that reads as numbers: part of a longer list of
+    number groups, followed by a unit, or right after an operator."""
+    before, after = m.string[:m.start()], m.string[m.end():]
+    return bool(_LIST_BEFORE_RE.search(before) or _LIST_AFTER_RE.match(after)
+                or _UNIT_AFTER_RE.match(after) or _OPERATOR_BEFORE_RE.search(before))
+
+
+def _all_round(groups: list[str]) -> bool:
+    """Every group ends in 0 ("250 500 1000"): a list of round numbers."""
+    return all(group.endswith("0") for group in groups if group)
+
+
 def redact_pii(text: Any) -> tuple[str, dict[str, int]]:
     """Replace personal data with [email] / [phone] / [number].
 
@@ -331,20 +384,36 @@ def redact_pii(text: Any) -> tuple[str, dict[str, int]]:
         return 13 <= len(digits) <= 19 and _luhn(digits)
 
     def intl_ok(m: re.Match) -> bool:
-        return 8 <= len(_digits(m.group(0))) <= 15 and not labelled(m)
+        """+<country> numbers: a personal cue always redacts; else a list,
+        a unit, decimals or round groups keep the run as numbers. An
+        unspaced number ("+14155552671") has no groups to read as a list."""
+        raw = m.group(0)
+        if not 8 <= len(_digits(raw)) <= 15 or labelled(m):
+            return False
+        if cued(m):
+            return True
+        groups = re.findall(r"\d+", raw)[1:]  # after the country code
+        round_list = len(groups) >= 2 and _all_round(groups)
+        return not (_quantity_like(m) or _DECIMAL_LIST_RE.search(raw) or round_list)
 
     def in_link(m: re.Match) -> bool:
         # The chunk the run sits in: a URL ("https://x.org/a:123...") or a DOI.
         chunk = re.split(r"\s", m.string[:m.start()])[-1].lower()
         return "://" in chunk or chunk.startswith(("doi:", "10.", "www."))
 
+    def cued(m: re.Match) -> bool:
+        """A personal cue ("my", "call", "phone" ...) near the run."""
+        before = m.string[max(0, m.start() - _CUE_WINDOW):m.start()]
+        after = m.string[m.end():m.end() + _CUE_WINDOW]
+        return bool(_PERSONAL_CUE_RE.search(before) or _PERSONAL_CUE_RE.search(after))
+
     def personal(m: re.Match) -> bool:
         """A personal cue near the run wins; else a math or quantity cue
         keeps it; else (no context at all) it is redacted."""
+        if cued(m):
+            return True
         before = m.string[max(0, m.start() - _CUE_WINDOW):m.start()]
         after = m.string[m.end():m.end() + _CUE_WINDOW]
-        if _PERSONAL_CUE_RE.search(before) or _PERSONAL_CUE_RE.search(after):
-            return True
         return not (_QUANTITY_CUE_RE.search(before) or _QUANTITY_CUE_RE.search(after))
 
     def run_ok(m: re.Match) -> bool:
@@ -360,7 +429,31 @@ def redact_pii(text: Any) -> tuple[str, dict[str, int]]:
         digits = "".join(groups)
         if not 10 <= len(digits) <= 11 or labelled(m):
             return False
-        return not all(_round_magnitude(group) for group in groups)
+        if all(_round_magnitude(group) for group in groups):
+            return False  # 60000-70000: magnitudes, cue or not
+        if cued(m):
+            return True  # "my mobile 07700 900123 5 days a week"
+        if _all_round(groups):
+            return False
+        return not _quantity_like(m) and personal(m)
+
+    def nanp_ok(m: re.Match) -> bool:
+        """(555) 123-4567 always; 555-123-4567 and 555.123.4567 unless they
+        read as numbers; 555 123 4567 (spaces only) also needs an area code
+        that starts 2-9 and no math or quantity word without a personal cue."""
+        if labelled(m):
+            return False
+        raw = m.group(0)
+        if "(" in raw:
+            return True
+        groups = re.findall(r"\d+", raw)
+        if cued(m) and ("-" in raw or "." in raw or groups[-3][0] in "23456789"):
+            return True  # "My cell 555-123-4567 9am-5pm"
+        if _quantity_like(m) or _all_round(groups[-3:]):
+            return False
+        if "-" in raw or "." in raw:
+            return True
+        return groups[-3][0] in "23456789" and personal(m)
 
     text = strip_format_chars(text)
     out = sub(_EMAIL_RE, EMAIL_TOKEN, "email", text)
@@ -368,7 +461,7 @@ def redact_pii(text: Any) -> tuple[str, dict[str, int]]:
     out = sub(_CARD_RE, NUMBER_TOKEN, "number", out, card_ok)
     out = sub(_SSN_RE, NUMBER_TOKEN, "number", out, lambda m: not labelled(m))
     out = sub(_INTL_PHONE_RE, PHONE_TOKEN, "phone", out, intl_ok)
-    out = sub(_NANP_PHONE_RE, PHONE_TOKEN, "phone", out, lambda m: not labelled(m))
+    out = sub(_NANP_PHONE_RE, PHONE_TOKEN, "phone", out, nanp_ok)
     out = sub(_NATIONAL_PHONE_RE, PHONE_TOKEN, "phone", out, national_ok)
     out = sub(_DIGIT_RUN_RE, NUMBER_TOKEN, "number", out, run_ok)
     return out, counts

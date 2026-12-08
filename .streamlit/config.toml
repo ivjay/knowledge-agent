@@ -4,9 +4,21 @@
 # defined so the Settings appearance toggle keeps working. Fonts load from
 # Google Fonts through Streamlit's quoted "'Family':URL" syntax: no local
 # assets, no new Python dependencies. Every key is listed by
-# `streamlit config show` for Streamlit 1.67. client.toolbarMode is left at
-# its default (auto) so the owner keeps Rerun and Clear cache locally; a
-# deployment that wants "minimal" sets it in its own config.
+# `streamlit config show` for Streamlit 1.67.
+#
+# This file is also the hosted app's config: Streamlit Community Cloud reads
+# .streamlit/config.toml at the repository root (it sets the port and
+# address itself, so none are set here). The toolbar is "minimal" so public
+# visitors never see Rerun, Clear cache or Deploy; locally, run with
+# `--client.toolbarMode=auto` to get them back. Secrets never go here
+# (.streamlit/secrets*.toml is gitignored).
+
+[server]
+headless = true
+runOnSave = false
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false

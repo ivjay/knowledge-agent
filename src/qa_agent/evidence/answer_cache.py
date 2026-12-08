@@ -181,7 +181,8 @@ def near_threshold() -> float:
 
 
 def default_embed(text: str) -> Any:
-    """The MiniLM encoder evidence.index already loads (never a second copy)."""
+    """The MiniLM encoder evidence.index already loads (never a second copy;
+    the onnxruntime encoder of evidence.embed)."""
     from qa_agent.evidence.index import _get_embed_model
 
     return _get_embed_model().encode(text)

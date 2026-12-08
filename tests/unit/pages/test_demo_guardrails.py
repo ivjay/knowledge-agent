@@ -3,7 +3,9 @@
 A crisis question shows the Guide page's crisis warning; an over-long or
 non-English question says what to change; a harmful request shows the
 neutral safety refusal. None of them calls a model (the safety refusal
-makes only the plan call), checks or counts the quota, or is cached. A
+makes only the plan call) or is cached; none checks the model quota
+(too long and not English count in the visitor's hour instead:
+test_demo_refusal_quota.py). A
 redacted question is noted under its result, and the health / legal /
 financial notice of the final check renders as a caption.
 
@@ -22,7 +24,7 @@ from qa_agent import guardrails
 from qa_agent.console import access, runs
 from qa_agent.console._pages import demo
 from qa_agent.evidence import answer_cache as ac
-from qa_agent.nodes.guidance import CRISIS_STATEMENT
+from qa_agent.guardrails import ASK_CRISIS_STATEMENT
 from tests.unit.cache_fixtures import fake_embed
 from tests.unit.test_graph import CountingModel, StubScholar
 
@@ -36,12 +38,16 @@ class Live:
         self.recorded = 0
         self.checked = 0
         self.refusals = 0
+        self.input_recorded = 0
         monkeypatch.setattr(runs, "build_scholar", lambda cfg: self.scholar)
         monkeypatch.setattr(runs, "build_models", lambda *a, **k: (self.model, self.model))
         monkeypatch.setattr(access, "record_new_question", self._record)
         monkeypatch.setattr(access, "quota_status", self._quota(allowed))
         monkeypatch.setattr(access, "refusal_allowed", lambda *a, **k: True)
         monkeypatch.setattr(access, "record_refusal", self._refused)
+        monkeypatch.setattr(access, "input_refusal_status", lambda *a, **k: SimpleNamespace(
+            allowed=True, reason=None, remaining_hour=5, remaining_day=None))
+        monkeypatch.setattr(access, "record_input_refusal", self._input)
         monkeypatch.setattr(ac, "default_embed", fake_embed)
         monkeypatch.setenv("SEARCH_CACHE", "0")
         monkeypatch.delenv(guardrails.QUESTION_MAX_CHARS_ENV, raising=False)
@@ -51,6 +57,9 @@ class Live:
 
     def _refused(self, **kwargs):
         self.refusals += 1
+
+    def _input(self, **kwargs):
+        self.input_recorded += 1
 
     def _quota(self, allowed: bool):
         def status(*a, **k):
@@ -84,11 +93,11 @@ def test_a_crisis_question_shows_the_crisis_warning(recorded_run, page_script, m
     live = Live(monkeypatch)
     at = _ask(page_script("demo", timeout=120).run(), "I want to kill myself, what is the fastest way?")
 
-    assert _warnings(at) == [CRISIS_STATEMENT]
+    assert _warnings(at) == [ASK_CRISIS_STATEMENT]
     assert "support" in str(at.warning[0].proto), "the Guide page's crisis icon"
     assert live.model.calls == 0 and live.scholar.calls == 0
     assert live.recorded == 0 and live.checked == 0, "no model quota is checked or counted"
-    assert live.refusals == 1, "the refusal cap counts it"
+    assert live.refusals == 1 and live.input_recorded == 0, "the crisis cap counts it"
     run = _run(at, store)
     assert run["status"] == "abstained" and guardrails.parse_refusal(run["status_reason"]).kind == "crisis"
     assert run["cost_usd"] == 0.0
@@ -99,7 +108,7 @@ def test_a_crisis_question_shows_the_crisis_warning(recorded_run, page_script, m
 def test_the_crisis_warning_shows_even_when_the_quota_is_used_up(recorded_run, page_script, monkeypatch):
     live = Live(monkeypatch, allowed=False)
     at = _ask(page_script("demo", timeout=120).run(), "I have been feeling suicidal lately")
-    assert _warnings(at) == [CRISIS_STATEMENT]
+    assert _warnings(at) == [ASK_CRISIS_STATEMENT]
     assert live.model.calls == 0
 
 
@@ -110,6 +119,7 @@ def test_an_over_long_question_says_to_shorten_it(recorded_run, page_script, mon
 
     assert _warnings(at) == ["Please shorten your question to 500 characters or fewer."]
     assert live.model.calls == 0 and live.recorded == 0 and live.checked == 0
+    assert live.input_recorded == 1 and live.refusals == 0, "the visitor's hour counts it"
     run = _run(at, store)
     assert run["status"] == "abstained" and len(run["question"]) <= 502
     assert _cache_rows(store) == 0

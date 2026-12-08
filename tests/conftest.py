@@ -12,7 +12,8 @@ httpx2, used by the anthropic SDK) request to a host other than localhost
 raises RuntimeError before a socket opens.
 Off by default because the Langfuse client exports spans in a background
 thread (with keys in .env the guard would only produce error logs), the
-sentence-transformers model must already be in the local cache, and live
+all-MiniLM-L6-v2 ONNX model (qa_agent.evidence.embed, chromadb's cache) must
+already be downloaded, and live
 tests fail under it by design.
 """
 

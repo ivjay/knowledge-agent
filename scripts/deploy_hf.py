@@ -34,6 +34,7 @@ EXCLUDE_PATTERNS: tuple[str, ...] = (
     ".env",
     "*/.env",
     ".env.local",
+    ".streamlit/secrets*.toml",  # scripts/scc_secrets.py output, Streamlit secrets
     "data/*",
     "chroma_data/*",
     "*.db",

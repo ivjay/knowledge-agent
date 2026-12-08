@@ -72,9 +72,10 @@ in replay (no network) / record_missing:
   record_missing calls only the missing ones (rate limiters and the
   OpenAlex budget apply inside the tools).
 - retrieve, library leg and ranking: local Chroma (data/chroma) and SQLite;
-  the sentence-transformers model all-MiniLM-L6-v2 is loaded from the
-  HuggingFace cache. Replay sets HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1
-  (the model must be cached); record_missing leaves the hub reachable.
+  all-MiniLM-L6-v2 runs on onnxruntime (qa_agent.evidence.embed) from
+  chromadb's model folder (or QA_EMBED_CACHE_DIR); the files must already
+  be there for an offline replay. Replay also sets HF_HUB_OFFLINE=1 and
+  TRANSFORMERS_OFFLINE=1; record_missing leaves the hub reachable.
   Chroma product telemetry: ANONYMIZED_TELEMETRY=False.
 - verify_doi / get_paper (Crossref, DataCite, OpenAlex/S2 lookups): no node
   calls them on the eval path; the runner only reads state["doi_checks"],

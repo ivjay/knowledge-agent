@@ -133,3 +133,50 @@ def test_visitor_key_without_a_forwarded_ip_is_one_shared_visitor():
     assert quota.visitor_key({}, "sess-1") == quota.visitor_key(None, "sess-1") == quota.ANON_VISITOR
     assert quota.visitor_key({}, "sess-1") == quota.visitor_key({}, "sess-2")
     assert quota.visitor_key({"X-Forwarded-For": "  "}, "sess-1") == quota.ANON_VISITOR
+
+
+def _old_unkeyed(address: str) -> str:
+    import hashlib
+
+    return "ip:" + hashlib.sha256(f"qa-visitor:{address}".encode()).hexdigest()[:32]
+
+
+def test_visitor_key_is_keyed_with_a_server_secret(monkeypatch):
+    """The quota file is pushed to the dataset and kept in its history: a
+    key anyone can recompute from a public prefix would let a reader
+    brute-force every stored IP. With a secret, nobody without it can."""
+    monkeypatch.setenv("TRUSTED_PROXY_HOPS", "1")
+    monkeypatch.setenv("VISITOR_HASH_KEY", "secret-one")
+    one = quota.visitor_key({"X-Forwarded-For": "203.0.113.57"})
+    assert one.startswith("ip:") and one != _old_unkeyed("203.0.113.57")
+    assert quota.visitor_key({"X-Forwarded-For": "203.0.113.57"}) == one  # stable
+    monkeypatch.setenv("VISITOR_HASH_KEY", "secret-two")
+    assert quota.visitor_key({"X-Forwarded-For": "203.0.113.57"}) != one  # rotation unlinks history
+
+
+def test_visitor_key_falls_back_to_a_key_derived_from_the_owner_password(monkeypatch):
+    monkeypatch.setenv("TRUSTED_PROXY_HOPS", "1")
+    monkeypatch.delenv("VISITOR_HASH_KEY", raising=False)
+    monkeypatch.setenv("QA_OWNER_PASSWORD", "owner-pass")
+    key = quota.visitor_key({"X-Forwarded-For": "203.0.113.57"})
+    assert key != _old_unkeyed("203.0.113.57")
+    assert "owner-pass" not in key
+    monkeypatch.setenv("QA_OWNER_PASSWORD", "other-pass")
+    assert quota.visitor_key({"X-Forwarded-For": "203.0.113.57"}) != key
+
+
+def test_visitor_key_reads_every_forwarded_for_line(monkeypatch):
+    """A client line plus a proxy line (kept apart by Streamlit): the key is
+    the proxy's entry, not whatever the client sent first."""
+    from streamlit.runtime.context import StreamlitHeaders
+
+    monkeypatch.setenv("TRUSTED_PROXY_HOPS", "1")
+    real = quota.visitor_key({"X-Forwarded-For": "203.0.113.7"})
+    for spoof in ("6.6.6.1", "6.6.6.2"):
+        headers = StreamlitHeaders([("X-Forwarded-For", spoof), ("X-Forwarded-For", "203.0.113.7")])
+        assert quota.forwarded_for(headers) == f"{spoof}, 203.0.113.7"
+        assert quota.visitor_key(headers) == real
+    # A plain mapping with differently cased duplicate names is joined too.
+    assert quota.forwarded_for({"x-forwarded-for": "1.1.1.1", "X-Forwarded-For": "203.0.113.7"}) == \
+        "1.1.1.1, 203.0.113.7"
+    assert quota.forwarded_for(None) == ""

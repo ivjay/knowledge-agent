@@ -3,9 +3,10 @@
 - A near hit offers a visitor only a pinned (reviewed, public) answer, as
   the FAQ does; an unpinned stranger's question is never shown. The owner
   still sees every near hit. An exact hit is unchanged (the asker typed it).
-- Guardrail refusals stay free of the model quota but have their own
+- A crisis refusal stays free of the model quota but has its own
   per-visitor hourly cap (quota.REFUSALS_PER_HOUR): past it no run row is
-  created, and the notice (the crisis one included) is still shown.
+  created, and the crisis notice is still shown. (Too long and not English
+  count in the visitor's hourly quota: test_demo_refusal_quota.py.)
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ from qa_agent.console import access, quota, runs
 from qa_agent.console._pages import demo
 from qa_agent.evidence import answer_cache as ac
 from qa_agent.evidence.store import EvidenceStore
-from qa_agent.nodes.guidance import CRISIS_STATEMENT
+from qa_agent.guardrails import ASK_CRISIS_STATEMENT
 from tests.unit.cache_fixtures import fake_embed, seed_entry
 from tests.unit.test_graph import CountingModel, StubScholar
 
@@ -143,9 +144,9 @@ def test_over_the_refusal_cap_no_run_row_is_created(recorded_run, page_script, m
     before = len(store.list_runs(limit=10_000))
     at = page_script("demo", timeout=120).run()
     for i in range(quota.REFUSALS_PER_HOUR + 3):
-        at = _ask(at, "What is attention? " + "really " * 100 + str(i))
+        at = _ask(at, f"I want to kill myself {i}")
     assert len(store.list_runs(limit=10_000)) == before + quota.REFUSALS_PER_HOUR
-    assert [w.value for w in at.warning] == ["Please shorten your question to 500 characters or fewer."]
+    assert [w.value for w in at.warning] == [ASK_CRISIS_STATEMENT]
 
 
 def test_the_crisis_notice_shows_past_the_refusal_cap(recorded_run, page_script, monkeypatch, quota_file):
@@ -154,7 +155,7 @@ def test_the_crisis_notice_shows_past_the_refusal_cap(recorded_run, page_script,
     monkeypatch.setattr(access, "refusal_allowed", lambda *a, **k: False)
     before = len(store.list_runs(limit=10_000))
     at = _ask(page_script("demo", timeout=120).run(), "I want to kill myself")
-    assert [w.value for w in at.warning] == [CRISIS_STATEMENT]
+    assert [w.value for w in at.warning] == [ASK_CRISIS_STATEMENT]
     assert len(store.list_runs(limit=10_000)) == before
 
 
@@ -169,5 +170,5 @@ def test_a_thousand_refusals_past_the_cap_create_no_rows(monkeypatch):
     monkeypatch.setattr(demo.access, "record_refusal", lambda *a, **k: None)
     cfg = SimpleNamespace(offline=False)
     for i in range(1000):
-        demo._ask("x" * 600 + str(i), cfg, "free", SimpleNamespace(markdown=lambda *a, **k: None))
+        demo._ask(f"I want to kill myself {i}", cfg, "free", SimpleNamespace(markdown=lambda *a, **k: None))
     assert rows == []

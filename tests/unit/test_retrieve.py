@@ -1642,11 +1642,14 @@ def test_a_real_s2_429_reaches_retrieve_as_rate_limited(store, index, span, live
                                                         tmp_path):
     """End to end through the real scholar server and MCP wrapper, httpx on a
     MockTransport: S2 answers 429, OpenAlex answers. The 429 is recorded as
-    rate limited, S2 cools down, and the next run skips S2 without a request."""
+    rate limited, S2 cools down, and the next run skips S2 without a request.
+    Anonymous (no key, whatever .env holds): one request, never retried."""
     import httpx
 
     from qa_agent.servers import scholar as scholar_mod
 
+    monkeypatch.delenv("SEMANTIC_SCHOLAR_API_KEY", raising=False)
+    monkeypatch.setenv("S2_COOLDOWN_PATH", str(tmp_path / "s2_cooldown.json"))
     monkeypatch.setattr(scholar_mod, "OPENALEX_BUDGET_PATH", tmp_path / "openalex_budget.json")
     seen: list[str] = []
 

@@ -2,7 +2,7 @@
 
 Everything runs offline on a temp database: runs are written through the
 EvidenceStore API, the embed function is a tiny bag-of-words stand-in (no
-sentence-transformers model is loaded) and the mock predicate is injected
+embedding model is loaded) and the mock predicate is injected
 where a test needs a "real" model.
 """
 

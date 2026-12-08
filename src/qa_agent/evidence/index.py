@@ -89,7 +89,10 @@ from qa_agent.config import get_settings
 
 logger = logging.getLogger(__name__)
 
-# Embedding model loaded lazily to avoid startup cost when not needed.
+# Embedding model loaded lazily to avoid startup cost when not needed:
+# all-MiniLM-L6-v2 on onnxruntime (qa_agent.evidence.embed; the vectors match
+# the sentence-transformers ones the index was built with). Tests may set
+# _embed_model to a fake.
 _EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 _embed_model = None
 
@@ -112,10 +115,13 @@ def _lock_timeout() -> float:
 
 
 def _get_embed_model():
+    """The process's text encoder (embed.get_encoder(): one per process,
+    thread-safe), unless a test put a fake in _embed_model."""
     global _embed_model
     if _embed_model is None:
-        from sentence_transformers import SentenceTransformer
-        _embed_model = SentenceTransformer(_EMBED_MODEL_NAME)
+        from qa_agent.evidence.embed import get_encoder
+
+        _embed_model = get_encoder()
     return _embed_model
 
 
@@ -612,7 +618,7 @@ class EvidenceIndex:
         self, query: str, top_k: int = 20, run_id: str | None = None, where: dict | None = None,
         embedding: Any = None,
     ) -> list[dict]:
-        """Search using sentence-transformers embeddings: exact cosine over
+        """Search using all-MiniLM-L6-v2 embeddings: exact cosine over
         the matching documents when filtered, Chroma's HNSW query otherwise.
         ``embedding`` is the query's, when the caller computed it already."""
         if embedding is None:

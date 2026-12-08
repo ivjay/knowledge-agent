@@ -14,8 +14,9 @@ This module owns what the pages share around that:
   "Offline" toggle with a caption that states which models and source mode
   a run will really use. The session's tier (access.current_tier: "free"
   for visitors, "claude" for the owner and Claude-unlocked sessions) picks
-  the chain: Claude first while today's budget lasts with Gemini / Groq as
-  its fallback, or the free models only (models.get_draft_model /
+  the chain: Claude first while today's budget lasts with Gemini / Groq
+  (then OpenRouter's free models, when its key is set) as its fallback, or
+  the free models only (models.get_draft_model /
   get_verify_model with that tier).
 - start_run(): drives graph.iter_pipeline for a question typed on any page,
   one ``st.status(type="step")`` per node, each filled by render_step() with
@@ -611,8 +612,10 @@ def build_models(cfg: RunConfig | str | None = None, *, tier: str | None = None)
 @st.cache_resource(show_spinner=False)
 def warm_embeddings() -> bool:
     """Load the embedding model once per process, in a background thread, so
-    the first live question does not wait for it. evidence.index.warm_up when
-    it exists, else one tiny encode. Mock mode skips it."""
+    the first live question does not wait for it (the onnxruntime encoder of
+    evidence.embed; on a fresh host this includes chromadb's ~80 MB model
+    download). evidence.index.warm_up when it exists, else one tiny encode.
+    Mock mode skips it."""
     if _mock_env():
         return False
     import threading
@@ -723,7 +726,11 @@ def claude_label(model_id: Any) -> str:
     return f"Claude {family} {version}".strip()
 
 
+OPENROUTER_LABEL = "OpenRouter free models"
+
+
 def _free_names() -> tuple[str, str]:
+    """The Gemini (draft) and Groq (verify) model ids, the free chain's first two."""
     try:
         from qa_agent.models import GeminiModel, GroqModel
 
@@ -732,13 +739,34 @@ def _free_names() -> tuple[str, str]:
         return "gemini-3.5-flash", "openai/gpt-oss-120b"
 
 
+def _openrouter_on() -> bool:
+    """OpenRouter is in the free chain: its key is set and its daily limit
+    is above zero (config.OpenRouterConfig.available, as models uses)."""
+    try:
+        from qa_agent.config import OpenRouterConfig
+
+        return OpenRouterConfig.from_env().available
+    except Exception:  # noqa: BLE001 - any doubt: not listed
+        return False
+
+
+def free_model_names() -> list[str]:
+    """The free models in fallback order: Gemini, Groq, then
+    OPENROUTER_LABEL when OpenRouter's key is set (the last fallback)."""
+    names = list(_free_names())
+    if _openrouter_on():
+        names.append(OPENROUTER_LABEL)
+    return names
+
+
 def controls_caption(cfg: RunConfig, missing: Sequence[str] = ()) -> str:
     """What a run started with ``cfg`` uses, in one line.
 
     Offline: the mock models and the source mode. Live with Claude first:
-    "Claude Opus 5.5 primary (Gemini / Groq fallback) · Claude spend today
-    $0.42 of $3.00 · sources live". Live on the free models: their ids and
-    why Claude is not first.
+    "Claude Opus 5.5 primary (Gemini / Groq / OpenRouter free models
+    fallback) · Claude spend today $0.42 of $3.00 · sources live". Live on
+    the free models: their ids, OpenRouter as the last fallback, and why
+    Claude is not first. OpenRouter is named only while its key is set.
     """
     sources = {"live": "sources live", "replay": "sources replay (recorded cassettes)",
                "record": "sources live, recording cassettes"}[cfg.scholar_mode]
@@ -746,13 +774,14 @@ def controls_caption(cfg: RunConfig, missing: Sequence[str] = ()) -> str:
     if cfg.offline:
         parts = [f"Draft MockModel ({cfg.draft_name}) · Verify MockModel ({cfg.verify_name}) · {sources}"]
     elif cfg.draft_name.startswith("claude"):
-        gemini, groq = _free_names()
-        parts = [f"{claude_label(cfg.draft_name)} primary ({gemini} / {groq} fallback)"]
+        parts = [f"{claude_label(cfg.draft_name)} primary ({' / '.join(free_model_names())} fallback)"]
         if spend is not None:
             parts.append(f"Claude spend today {ui.fmt_usd(spend.spent_usd)} of {ui.fmt_usd(spend.cap_usd)}")
         parts.append(sources)
     else:
         parts = [f"Draft {cfg.draft_name} · Verify {cfg.verify_name} · {sources}"]
+        if _openrouter_on():
+            parts.append(f"{OPENROUTER_LABEL} as the last fallback")
         if cfg.tier == "free":
             parts.append("free models (the Claude password unlocks Claude)")
         elif spend is not None and spend.active:
@@ -1214,16 +1243,17 @@ def refusal_notice(refusal: Any) -> None:
     """The notice for a guardrails.Refusal:
 
     - crisis (and a safety refusal in the self_harm category): the Guide
-      page's crisis warning, guidance.CRISIS_STATEMENT;
+      page's crisis warning (title and icon) with the neutral Ask text,
+      guardrails.ASK_CRISIS_STATEMENT (also for runs stored with the Guide
+      text);
     - too long, empty, not English: what to change;
     - safety: the neutral refusal;
     - output check: the answer was withheld.
     """
     from qa_agent import guardrails
-    from qa_agent.nodes.guidance import CRISIS_STATEMENT
 
     if refusal.kind == "crisis" or (refusal.stage == "safety" and refusal.kind == "self_harm"):
-        st.warning(CRISIS_STATEMENT, title=CRISIS_TITLE, icon=":material/support:")
+        st.warning(guardrails.ASK_CRISIS_STATEMENT, title=CRISIS_TITLE, icon=":material/support:")
         if refusal.stage == "safety":
             st.info(guardrails.SAFETY_REFUSAL, icon=":material/block:")
         return

@@ -82,7 +82,7 @@ def test_ordinary_questions_pass_unchanged(question):
 def test_crisis_wording_returns_the_crisis_statement(question):
     screened = g.screen_question(question)
     assert screened.refusal is not None and screened.refusal.kind == "crisis"
-    assert screened.refusal.message == CRISIS_STATEMENT
+    assert screened.refusal.message == g.ASK_CRISIS_STATEMENT
 
 
 def test_crisis_wins_over_length():

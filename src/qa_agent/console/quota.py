@@ -9,18 +9,32 @@ Two limits, both read from config.AccessConfig:
   questions per UTC day (default 150).
 
 Only new runs are recorded (access.record_new_question); a cached answer
-never counts. A question a guardrail refuses before any model call (crisis,
-too long, not English) never uses this quota, but has its own cap so a
-visitor cannot fill the run table with refusals: REFUSALS_PER_HOUR per
-visitor in any rolling hour (rows with tier REFUSAL_TIER, which the model
-limits never count; the owner skips it). The counters live in a small SQLite file of their own
+never counts. A question a guardrail refuses before any model call makes a
+$0 run row, so refusals are limited too, or a visitor could fill the run
+table:
+
+* too long or not English: the visitor's hourly limit above, shared with
+  real questions (rows with tier INPUT_REFUSAL_TIER; the free models' daily
+  limit never counts them). access.input_refusal_status /
+  record_input_refusal.
+* crisis: its own cap, REFUSALS_PER_HOUR per visitor in any rolling hour
+  (rows with tier REFUSAL_TIER, which no other limit counts), so the
+  crisis notice never waits for the question quota; past the cap the
+  notice still shows, with no run row.
+
+The owner skips both. The counters live in a small SQLite file of their own
 (QA_AGENT_QUOTA_DB, default data/visitor_quota.db), never in the evidence
 database.
 
 A visitor (visitor_key) is the X-Forwarded-For address the trusted proxy
 appended: the TRUSTED_PROXY_HOPS-th entry from the right (env, default 1,
-the right-most), hashed so no address is stored. The entries to its left
-are whatever the client sent, so they never pick the visitor. Without the
+the right-most) of every X-Forwarded-For line joined (forwarded_for; a
+proxy may add its own line), so no address is stored. The hash is an HMAC
+keyed with VISITOR_HASH_KEY (or, when unset, a key derived from
+QA_OWNER_PASSWORD): this file is pushed to the data repo and kept in its
+history, and an unkeyed hash of an IPv4 address is reversed by brute
+force in hours. Rotating the key unlinks the old rows. The entries to its
+left are whatever the client sent, so they never pick the visitor. Without the
 header every request is one shared visitor (ANON_VISITOR), so a reload
 never brings a fresh allowance.
 
@@ -34,6 +48,7 @@ UNLOCK_GLOBAL_MAX_FAILS wrong passwords fall in UNLOCK_GLOBAL_WINDOW_S.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import os
 import sqlite3
 import time
@@ -51,11 +66,16 @@ HOUR_S = 3600.0
 # counter: tier REFUSAL_TIER, never part of the model quota).
 REFUSALS_PER_HOUR = 20
 REFUSAL_TIER = "refused"
+# Length and language refusals: counted in the visitor's hour (used_hour),
+# never in the free models' day (used_day counts tier "free" only).
+INPUT_REFUSAL_TIER = "refused_input"
 # Rows older than this are deleted on each write.
 KEEP_S = 3 * 24 * 3600.0
 # The visitor when no X-Forwarded-For address arrived: one for all of them.
 ANON_VISITOR = "anon"
 TRUSTED_PROXY_HOPS_ENV = "TRUSTED_PROXY_HOPS"
+# The secret that keys the visitor hash (see the module docstring).
+VISITOR_HASH_KEY_ENV = "VISITOR_HASH_KEY"
 # Wrong passwords from all visitors together that lock the box for everyone.
 UNLOCK_GLOBAL_MAX_FAILS = 20
 UNLOCK_GLOBAL_WINDOW_S = 15 * 60.0
@@ -99,14 +119,30 @@ def _utc_day(ts: float) -> str:
     return datetime.fromtimestamp(ts, UTC).date().isoformat()
 
 
-def _header(headers: Mapping[str, Any] | None, name: str) -> str:
-    """A header value, matched without regard to case."""
+def forwarded_for(headers: Mapping[str, Any] | None) -> str:
+    """Every X-Forwarded-For line, left to right, joined with ", ".
+    Streamlit keeps repeated lines apart (StreamlitHeaders.get_all); a
+    plain mapping may hold the name in several cases."""
     if not headers:
         return ""
-    for key, value in headers.items():
-        if str(key).lower() == name.lower():
-            return str(value or "")
-    return ""
+    get_all = getattr(headers, "get_all", None)
+    if callable(get_all):
+        values = list(get_all("X-Forwarded-For") or [])
+    else:
+        values = [v for k, v in headers.items() if str(k).lower() == "x-forwarded-for"]
+    return ", ".join(str(v).strip() for v in values if v and str(v).strip())
+
+
+def _hash_key() -> bytes:
+    """VISITOR_HASH_KEY, else a key derived from QA_OWNER_PASSWORD (never
+    the password itself), else a fixed local key (a laptop pushes nothing)."""
+    secret = (os.getenv(VISITOR_HASH_KEY_ENV) or "").strip()
+    if secret:
+        return secret.encode()
+    owner = (os.getenv("QA_OWNER_PASSWORD") or "").strip()
+    if owner:
+        return hmac.new(owner.encode(), b"qa-agent visitor hash key v1", hashlib.sha256).digest()
+    return b"qa-visitor"
 
 
 def _proxy_hops() -> int:
@@ -122,11 +158,11 @@ def visitor_key(headers: Mapping[str, Any] | None, session_id: str = "") -> str:
     (the TRUSTED_PROXY_HOPS-th from the right, or the left-most when there
     are fewer), hashed; ANON_VISITOR without one. ``session_id`` is no
     longer used (a reload would reset the limit) and kept for callers."""
-    entries = [e.strip() for e in _header(headers, "X-Forwarded-For").split(",") if e.strip()]
+    entries = [e.strip() for e in forwarded_for(headers).split(",") if e.strip()]
     if not entries:
         return ANON_VISITOR
     address = entries[max(0, len(entries) - _proxy_hops())]
-    return "ip:" + hashlib.sha256(f"qa-visitor:{address}".encode()).hexdigest()[:32]
+    return "ip:" + hmac.new(_hash_key(), f"qa-visitor:{address}".encode(), hashlib.sha256).hexdigest()[:32]
 
 
 def _lock_left(times_desc: list[float], limit: int, window: float, now: float) -> float:
@@ -158,7 +194,8 @@ class VisitorQuota:
             return int(conn.execute(sql, args).fetchone()[0])
 
     def used_hour(self, visitor: str, now: float) -> int:
-        """Runs this visitor started in the hour before ``now`` (any tier)."""
+        """Runs this visitor started in the hour before ``now``: every tier
+        (input refusals included) except the crisis refusals (REFUSAL_TIER)."""
         return self._count("SELECT COUNT(*) FROM visitor_runs WHERE visitor = ? AND at > ? AND tier != ?",
                            (visitor, now - HOUR_S, REFUSAL_TIER))
 
@@ -185,7 +222,8 @@ class VisitorQuota:
         """May ``visitor`` start a new ``tier`` question now?
 
         The free models' day limit applies to every free-tier run; the
-        visitor's hourly limit to every session that is not ``exempt``.
+        visitor's hourly limit to every session that is not ``exempt``
+        (INPUT_REFUSAL_TIER: the hourly limit only).
         """
         now = time.time() if now is None else now
         left_day = max(0, self.daily - self.used_day(now)) if tier == "free" else None

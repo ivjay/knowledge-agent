@@ -2,7 +2,9 @@
 
 1. Pull data/ from the private dataset HF_DATA_REPO (qa_agent.hf_sync; a
    no-op without HF_DATA_REPO and HF_TOKEN, and a failed pull never stops
-   the app).
+   the app), then set HF_DATA_PULLED=1 so the console's own start-up pull
+   (console/data_sync.pull_hosted_data, for Streamlit Community Cloud,
+   which runs no start script) does not download the dataset again.
 2. Run the Streamlit console on PORT (default 7860, the Space's app_port).
 3. On SIGTERM (a Space restart or rebuild) stop Streamlit, then push data/
    once more if it changed (only on a Space; see hf_sync.on_space).
@@ -47,9 +49,11 @@ def streamlit_command(env: Mapping[str, str] | None = None) -> list[str]:
 
 def pull_data() -> None:
     from qa_agent import hf_sync
+    from qa_agent.console.data_sync import PULLED_ENV
 
     result = hf_sync.pull_from_env()
     logger.info("Data pull: %s", result.status)
+    os.environ[PULLED_ENV] = "1"  # inherited by the Streamlit child
 
 
 def launch(cmd: list[str]) -> subprocess.Popen:

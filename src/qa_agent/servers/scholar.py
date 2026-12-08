@@ -23,8 +23,11 @@ Rate limits are enforced by ``qa_agent.servers.ratelimit`` (awaited, never
 - Crossref: 10 requests/s, mailto for the polite pool
 - Semantic Scholar: one request per 1.1 s. A 429 with Retry-After is
   retried once after it (at most 30 s) unless that would pass the caller's
-  deadline (ratelimit.start_deadline); a 429 without one is not retried.
-  When it gives up it pauses S2 (ratelimit.start_cooldown: Retry-After,
+  deadline (ratelimit.start_deadline). A 429 without one is retried once
+  only with SEMANTIC_SCHOLAR_API_KEY set, after S2_KEYED_RETRY_WAIT
+  (1.2 s, then the 1 req/s limiter) and only when the caller's deadline
+  leaves room: a keyed bare 429 usually means another request took this
+  second's slot. An anonymous bare 429 is never retried. When it gives up it pauses S2 (ratelimit.start_cooldown: Retry-After,
   else S2_COOLDOWN_DEFAULT = 60 s, at most S2_COOLDOWN_MAX); retrieve skips
   S2 until the pause ends. Without SEMANTIC_SCHOLAR_API_KEY a 429 also
   starts a shared cooldown of S2_ANON_COOLDOWN (600 s) in a file every
@@ -119,6 +122,9 @@ DATACITE_PREFIXES = ("10.48550", "10.5281")
 S2_FIELDS = "title,abstract,externalIds,authors,year,venue,citationCount,publicationTypes"
 S2_ATTEMPTS = 2
 S2_MAX_BACKOFF = 30.0
+# A keyed client's bare 429 (no Retry-After): one retry after this many
+# seconds (just over the 1 req/s spacing), when the deadline allows.
+S2_KEYED_RETRY_WAIT = 1.2
 # Pause after S2 rate-limited us: its Retry-After, else this; never longer
 # than S2_COOLDOWN_MAX. 429s lasted at least 20 s at 4 s spacing and had
 # lifted after a 60 s pause (2026-12-06).
@@ -837,10 +843,14 @@ async def _s2_get(path: str, params: dict, attempts: int = S2_ATTEMPTS) -> httpx
     Returns the response (which may be a 404 for single-paper lookups). A
     429 with Retry-After is retried after it (at most S2_MAX_BACKOFF s),
     ``attempts`` requests in all, unless the wait would pass the caller's
-    deadline; a 429 without Retry-After is not retried. When it gives up it
+    deadline. A 429 without Retry-After is retried once, after
+    S2_KEYED_RETRY_WAIT and the 1 req/s limiter, only with a key and only
+    when the deadline leaves room (_s2_keyed_retry_fits); an anonymous one
+    is never retried (its shared cooldown applies). When it gives up it
     starts S2's cooldown (_s2_cool_down) and raises SourceError(status=429).
     """
     source = "semantic_scholar"
+    keyed_retried = False
     for attempt in range(attempts):
         await ratelimit.SEMANTIC_SCHOLAR.acquire()
         response = await _get(
@@ -851,6 +861,13 @@ async def _s2_get(path: str, params: dict, attempts: int = S2_ATTEMPTS) -> httpx
             return response
         retry_after = _retry_after_seconds(response)
         if retry_after is None:
+            if (not keyed_retried and attempt < attempts - 1 and _s2_has_key()
+                    and _s2_keyed_retry_fits()):
+                keyed_retried = True
+                logger.info("Semantic Scholar answered 429 to a keyed request; one retry in %.1f s",
+                            S2_KEYED_RETRY_WAIT)
+                await ratelimit.backoff_sleep(S2_KEYED_RETRY_WAIT)
+                continue
             _s2_cool_down(None)
             raise SourceError(source, "rate limited (no Retry-After)", status=429)
         if attempt == attempts - 1:
@@ -866,6 +883,14 @@ async def _s2_get(path: str, params: dict, attempts: int = S2_ATTEMPTS) -> httpx
             )
         await ratelimit.backoff_sleep(wait)
     raise SourceError(source, f"rate limited after {attempts} attempts", status=429)
+
+
+def _s2_keyed_retry_fits() -> bool:
+    """True when S2_KEYED_RETRY_WAIT plus one shortest request (and the
+    limiter's spacing) still fit before the caller's deadline (always
+    without one)."""
+    remaining = ratelimit.deadline_remaining()
+    return remaining is None or S2_KEYED_RETRY_WAIT + ratelimit.MIN_REQUEST_TIMEOUT < remaining
 
 
 def _s2_cool_down(retry_after: float | None) -> None:

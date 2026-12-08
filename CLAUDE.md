@@ -7,7 +7,13 @@ marks each answer correct, partly correct or wrong. The build plan is in
 docs/plan.md.
 
 ## Pipeline
-answer cache -> plan -> retrieve -> draft -> verify -> final_check -> answer -> (human answer review)
+guardrails -> answer cache -> plan -> retrieve -> draft -> verify -> final_check -> answer -> (human answer review)
+- guardrails (src/qa_agent/guardrails.py, no model): a pre-model screen
+  refuses crisis (a crisis-line notice), over QUESTION_MAX_CHARS and
+  non-English questions at $0, and redacts PII (emails, phones, ID
+  numbers) before any model, trace or cache sees it; the plan's safety
+  field refuses harmful requests; output checks after final_check drop
+  uncited URLs and withhold an answer with a secret or prompt text.
 - answer cache: an exact repeat of an earlier question is served as a new
   run at $0, with no model or source call; a near match is only offered.
 - retrieve: sources run at once under one step deadline; live search
@@ -34,9 +40,12 @@ answer cache -> plan -> retrieve -> draft -> verify -> final_check -> answer -> 
 - Both share a $3 daily cap (ANTHROPIC_DAILY_BUDGET_USD); about $0.06 a question.
 - Draft-type fallback: Gemini 3.5 Flash (GOOGLE_AI_KEY)
 - Verify-type fallback: GPT-OSS-120B via Groq (GROQ_API_KEY)
-- Public free tier: visitors get Gemini drafts and Groq checks, within
-  VISITOR_HOURLY_RUNS and PUBLIC_DAILY_RUNS. Claude only after
-  CLAUDE_ACCESS_PASSWORD (or QA_OWNER_PASSWORD) is typed in the sidebar.
+- Last fallback: OpenRouter free (:free) models (OPENROUTER_API_KEY),
+  50 requests a day counted locally (OPENROUTER_DAILY_LIMIT).
+- Public free tier: Gemini -> Groq -> OpenRouter (when its key is set),
+  never Claude, within VISITOR_HOURLY_RUNS and PUBLIC_DAILY_RUNS. Claude
+  only after CLAUDE_ACCESS_PASSWORD (or QA_OWNER_PASSWORD) is typed in
+  the sidebar.
 - Offline: MockModel for replay tests
 
 ## Rules
@@ -64,5 +73,12 @@ answer cache -> plan -> retrieve -> draft -> verify -> final_check -> answer -> 
 - QA_AGENT_LIVE_TESTS=1 uv run pytest tests/live -q (free judges only)
 - uv run python -m qa_agent.check_env
 - uv run streamlit run src/qa_agent/console/app.py
-- uv run python scripts/deploy_hf.py (deploy to the Hugging Face Space; docs/deploy.md)
-- uv run python scripts/hf_data_sync.py (sync data/ with the HF data repo; docs/deploy.md)
+- Hosting (docs/deploy.md): Streamlit Community Cloud is the main host. It
+  deploys from GitHub (branch qa-agent-v2, main file
+  src/qa_agent/console/app.py); there is no deploy script.
+- uv run python scripts/scc_secrets.py (.env -> .streamlit/secrets.scc.toml
+  to paste into the SCC app's Secrets, then delete; never commit it)
+- uv run python scripts/hf_data_sync.py create|push|pull (the private HF
+  dataset that keeps data/ between restarts; create makes it, push seeds it)
+- Alternative host: uv run python scripts/deploy_hf.py (Hugging Face Docker
+  Space; never let it and SCC push to the same HF_DATA_REPO)

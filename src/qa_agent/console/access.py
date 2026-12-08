@@ -5,7 +5,10 @@ The hosted app is fully public and has no login. Three kinds of session:
 * Visitor (the default): the Ask and FAQ pages, answers from the free
   models (current_tier() == "free"), the visitor quota (console/quota.py),
   and ``?run=<id>`` opens only runs started in this browser session or runs
-  the answer cache made public (can_view_run).
+  whose answer-cache row is pinned (reviewed correct, as on the public FAQ;
+  can_view_run). An exact cache hit still renders: its served run is a run
+  of this session, and runview.load_run reads the source's record through
+  it without a check on the source.
 * Claude session: the same pages, but answers come from Claude. The sidebar
   box (render_claude_unlock) takes CLAUDE_ACCESS_PASSWORD; the session
   then skips the visitor limit (Claude has its own daily dollar budget)
@@ -297,11 +300,14 @@ def remember_run(run_id: Any, state: MutableMapping | None = None) -> None:
 
 
 def _is_public_run(store: Any, run_id: str) -> bool:
-    """answer_cache.is_public_run, imported lazily; any failure means no."""
+    """answer_cache.is_public_run(pinned_only=True), imported lazily: only a
+    pinned row (an answer the owner reviewed correct, listed on the public
+    FAQ) makes a run public; another visitor's unpinned question stays
+    private. Any failure means no."""
     try:
         from qa_agent.evidence import answer_cache
 
-        return bool(answer_cache.is_public_run(store, run_id))
+        return bool(answer_cache.is_public_run(store, run_id, pinned_only=True))
     except Exception as exc:  # noqa: BLE001 - a missing or broken cache shows nothing
         logger.debug("is_public_run(%s) unknown: %s", run_id, exc)
         return False
@@ -309,7 +315,8 @@ def _is_public_run(store: Any, run_id: str) -> bool:
 
 def can_view_run(store: Any, run_id: Any, state: MutableMapping | None = None) -> bool:
     """Whether this session may open ``run_id``: always for the owner; else a
-    run started in this session, or one the answer cache made public."""
+    run started in this session (a served cache hit included), or the source
+    of a pinned answer-cache row (_is_public_run)."""
     if not run_id:
         return False
     if _owner(state):
@@ -400,11 +407,44 @@ def quota_status(state: MutableMapping | None = None, *,
         return quota.QuotaStatus(True, None, None, None)
 
 
+INPUT_REFUSAL_KINDS = frozenset({"length", "language"})
+"""Pre-model refusal kinds counted in the visitor's hourly quota
+(input_refusal_status); a crisis refusal never is (refusal_allowed)."""
+
+
+def input_refusal_status(state: MutableMapping | None = None, *,
+                         headers: Mapping[str, Any] | None = None) -> Any:
+    """quota.QuotaStatus for a question refused for its length or language:
+    the visitor's hourly limit only (shared with real questions; the free
+    models' day limit does not apply). The owner, and Claude sessions while
+    Claude is ready, skip it. A broken quota file allows it (logged)."""
+    from qa_agent.console import quota
+
+    exempt = _owner(state) or _quota_tier(state) == "claude"
+    try:
+        return quota.VisitorQuota().status(visitor_key(state, headers=headers),
+                                           tier=quota.INPUT_REFUSAL_TIER, exempt=exempt)
+    except Exception as exc:  # noqa: BLE001 - a broken quota file must not hide the notice
+        logger.warning("Visitor quota unknown, allowing the refused question: %s", exc)
+        return quota.QuotaStatus(True, None, None, None)
+
+
+def record_input_refusal(*, state: MutableMapping | None = None,
+                         headers: Mapping[str, Any] | None = None) -> None:
+    """Count one length or language refusal in this visitor's hour."""
+    from qa_agent.console import quota
+
+    try:
+        quota.VisitorQuota().record(visitor_key(state, headers=headers), tier=quota.INPUT_REFUSAL_TIER)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Could not record a refused question in the visitor quota: %s", exc)
+
+
 def refusal_allowed(state: MutableMapping | None = None, *,
                     headers: Mapping[str, Any] | None = None) -> bool:
-    """May a question a guardrail refused be recorded as a run (quota.
-    REFUSALS_PER_HOUR per visitor)? The owner always may; a broken quota
-    file allows it (logged)."""
+    """May a crisis question (or another refusal outside INPUT_REFUSAL_KINDS)
+    be recorded as a run (quota.REFUSALS_PER_HOUR per visitor)? The owner
+    always may; a broken quota file allows it (logged)."""
     from qa_agent.console import quota
 
     if _owner(state):

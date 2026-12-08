@@ -1,5 +1,9 @@
 # Environment
 .env
+# Streamlit: .streamlit/config.toml is tracked (theme, Community Cloud
+# settings); secrets never are (secrets.scc.toml: scripts/scc_secrets.py).
+.streamlit/secrets.toml
+.streamlit/secrets.*.toml
 .venv/
 venv/
 

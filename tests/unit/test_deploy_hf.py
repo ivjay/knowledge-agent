@@ -185,6 +185,12 @@ def test_dockerfile_follows_the_space_rules():
     assert "scripts/space_start.py" in text
 
 
+def test_dockerfile_bakes_the_onnx_model_not_torch():
+    text = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+    assert "sentence_transformers" not in text and "SentenceTransformer" not in text
+    assert "ONNXMiniLM_L6_V2" in text and "_download_model_if_not_exists" in text
+
+
 def test_dockerignore_keeps_secrets_and_data_out():
     lines = {line.strip() for line in (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()}
     for needed in (".env", "data/", ".venv/", ".claude/", "**/__pycache__/"):
@@ -196,17 +202,34 @@ def test_uv_lock_is_no_longer_ignored():
     assert "uv.lock" not in lines
 
 
-def test_torch_comes_from_the_cpu_index_on_linux_only():
+def test_torch_and_sentence_transformers_are_gone():
+    """Embeddings run on onnxruntime (qa_agent.evidence.embed): no torch, no
+    PyTorch CPU index, nothing in the lock pulls either."""
     import tomllib
 
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     names = [re.split(r"[<>=!~\[; ]", dep, maxsplit=1)[0].lower() for dep in project["project"]["dependencies"]]
-    assert "torch" in names and "huggingface-hub" in names
-    sources = project["tool"]["uv"]["sources"]["torch"]
-    sources = sources if isinstance(sources, list) else [sources]
-    assert sources == [{"index": "pytorch-cpu", "marker": "sys_platform == 'linux'"}]
-    index = {i["name"]: i for i in project["tool"]["uv"]["index"]}["pytorch-cpu"]
-    assert index["url"] == "https://download.pytorch.org/whl/cpu" and index["explicit"] is True
+    assert "torch" not in names and "sentence-transformers" not in names
+    assert {"onnxruntime", "tokenizers", "chromadb", "huggingface-hub"} <= set(names)
+    uv = project["tool"]["uv"]
+    assert "sources" not in uv and "index" not in uv
+    lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    locked = {pkg["name"] for pkg in lock["package"]}
+    assert not locked & {"torch", "sentence-transformers", "transformers", "scipy", "scikit-learn"}
+    assert {"onnxruntime", "tokenizers"} <= locked
+
+
+def test_dev_tools_are_an_extra_so_a_plain_uv_sync_skips_them():
+    """Streamlit Community Cloud runs uv sync on uv.lock: an optional extra
+    is never installed without --extra, unlike a [dependency-groups] dev."""
+    import tomllib
+
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    dev = " ".join(project["project"]["optional-dependencies"]["dev"])
+    assert "pytest" in dev and "deepeval" in dev
+    assert "dependency-groups" not in project
+    names = [re.split(r"[<>=!~\[; ]", dep, maxsplit=1)[0].lower() for dep in project["project"]["dependencies"]]
+    assert "pytest" not in names and "deepeval" not in names
 
 
 # --- entrypoint ------------------------------------------------------------------
@@ -238,3 +261,17 @@ def test_entrypoint_pulls_then_serves_then_pushes(monkeypatch):
     monkeypatch.setattr(space_start, "install_signal_handlers", lambda proc: None)
     assert space_start.main() == 0
     assert events == ["pull", "launch", "wait", "push"]
+
+
+def test_entrypoint_tells_the_console_it_already_pulled(monkeypatch):
+    """The console's own start-up pull (for Streamlit Community Cloud) must
+    not download the dataset a second time inside the Docker Space."""
+    from qa_agent import hf_sync
+    from qa_agent.console import data_sync
+
+    monkeypatch.setenv(data_sync.PULLED_ENV, "0")  # restored (removed) after the test
+    monkeypatch.setattr(hf_sync, "pull_from_env", lambda: hf_sync.PullResult(status="kept"))
+    space_start.pull_data()
+    import os
+
+    assert os.environ[data_sync.PULLED_ENV] == "1"

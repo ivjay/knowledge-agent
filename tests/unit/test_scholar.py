@@ -1790,3 +1790,134 @@ async def test_source_error_reaches_the_mcp_caller_with_its_status(monkeypatch):
     assert "HTTP 503" in str(exc.value)
     cause = exc.value.__cause__
     assert isinstance(cause, SourceError) and cause.status == 503
+
+
+# ===========================================================================
+# 10. Semantic Scholar with a key: one quick retry after a bare 429
+# ===========================================================================
+# A keyed client may send 1 request a second; a 429 without Retry-After
+# usually means a request from elsewhere took this second's slot. One retry
+# after S2_KEYED_RETRY_WAIT (~1.2 s, through the 1 req/s limiter) when the
+# caller's deadline allows; an anonymous 429 is never retried (cooldown).
+
+
+def _keyed(monkeypatch):
+    monkeypatch.setenv("SEMANTIC_SCHOLAR_API_KEY", "test-key-not-real")
+
+
+def _s2_then(*responses):
+    """A handler that answers the given responses in order (the last repeats),
+    recording the fake clock at each request."""
+    state = {"n": 0}
+
+    def handler(req):
+        i = min(state["n"], len(responses) - 1)
+        state["n"] += 1
+        return responses[i]()
+    return handler
+
+
+def _bare_429():
+    return _json(429, {"message": "Too Many Requests."})
+
+
+def _ok():
+    return _json(200, S2_MOCK_RESPONSE)
+
+
+def test_the_keyed_retry_wait_is_about_one_point_two_seconds():
+    assert 1.1 <= scholar_mod.S2_KEYED_RETRY_WAIT <= 1.5
+
+
+async def test_s2_keyed_bare_429_retries_once_and_answers(monkeypatch, offline_guards):
+    _keyed(monkeypatch)
+    times: list[float] = []
+
+    def handler(req):
+        times.append(offline_guards.now)
+        return _bare_429() if len(times) == 1 else _ok()
+
+    seen = _route(monkeypatch, handler)
+    assert len(await search_semantic_scholar("attention", max_results=3)) == 2
+    assert len(seen) == 2
+    assert all(r.headers.get("x-api-key") == "test-key-not-real" for r in seen)
+    assert scholar_mod.S2_KEYED_RETRY_WAIT in offline_guards.sleeps
+    # The two requests keep S2's one-request-a-second spacing.
+    assert times[1] - times[0] >= ratelimit.SEMANTIC_SCHOLAR.min_interval - 1e-9
+    assert ratelimit.cooldown_remaining("semantic_scholar") == 0.0
+    assert scholar_mod.s2_cooldown_remaining() == 0.0
+
+
+async def test_s2_keyed_two_bare_429s_give_up_after_one_retry(monkeypatch, offline_guards, tmp_path):
+    monkeypatch.setenv("S2_COOLDOWN_PATH", str(tmp_path / "s2_cooldown.json"))
+    _keyed(monkeypatch)
+    now = [100.0]
+    monkeypatch.setattr(ratelimit, "monotonic", lambda: now[0])
+    seen = _route(monkeypatch, _s2_then(_bare_429))
+    with pytest.raises(SourceError) as exc:
+        await search_semantic_scholar("attention", max_results=3)
+    assert exc.value.status == 429
+    assert len(seen) == 2, "exactly one retry"
+    assert offline_guards.sleeps.count(scholar_mod.S2_KEYED_RETRY_WAIT) == 1
+    assert ratelimit.cooldown_remaining("semantic_scholar") == pytest.approx(scholar_mod.S2_COOLDOWN_DEFAULT)
+    assert not (tmp_path / "s2_cooldown.json").exists(), "the shared anonymous cooldown is not used with a key"
+
+
+async def test_s2_keyed_retry_happens_once_even_with_more_attempts(monkeypatch, offline_guards):
+    _keyed(monkeypatch)
+    seen = _route(monkeypatch, _s2_then(_bare_429))
+    with pytest.raises(SourceError):
+        await scholar_mod._s2_get("/paper/search", {"query": "x"}, attempts=5)
+    assert len(seen) == 2
+    assert offline_guards.sleeps.count(scholar_mod.S2_KEYED_RETRY_WAIT) == 1
+
+
+async def test_s2_keyed_bare_429_is_not_retried_past_the_deadline(monkeypatch, offline_guards):
+    _keyed(monkeypatch)
+    seen = _route(monkeypatch, _s2_then(_bare_429, _ok))
+    ratelimit.start_deadline(1.5)  # 1.2 s wait + the 1 s minimum request time do not fit
+    try:
+        with pytest.raises(SourceError) as exc:
+            await search_semantic_scholar("attention", max_results=3)
+    finally:
+        ratelimit.clear_deadline()
+    assert exc.value.status == 429
+    assert len(seen) == 1
+    assert scholar_mod.S2_KEYED_RETRY_WAIT not in offline_guards.sleeps
+    assert ratelimit.cooldown_remaining("semantic_scholar") > 0
+
+
+async def test_s2_keyed_bare_429_retries_within_a_roomy_deadline(monkeypatch, offline_guards):
+    _keyed(monkeypatch)
+    seen = _route(monkeypatch, _s2_then(_bare_429, _ok))
+    ratelimit.start_deadline(10.0)
+    try:
+        assert len(await search_semantic_scholar("attention", max_results=3)) == 2
+    finally:
+        ratelimit.clear_deadline()
+    assert len(seen) == 2
+
+
+async def test_s2_anonymous_bare_429_is_never_retried(monkeypatch, offline_guards, tmp_path):
+    monkeypatch.setenv("S2_COOLDOWN_PATH", str(tmp_path / "s2_cooldown.json"))
+    seen = _route(monkeypatch, _s2_then(_bare_429, _ok))
+    with pytest.raises(SourceError) as exc:
+        await search_semantic_scholar("attention", max_results=3)
+    assert exc.value.status == 429
+    assert len(seen) == 1
+    assert scholar_mod.S2_KEYED_RETRY_WAIT not in offline_guards.sleeps
+    assert scholar_mod.s2_cooldown_remaining() > 0, "anonymous 429s use the shared cooldown"
+
+
+async def test_s2_keyed_429_with_retry_after_still_uses_retry_after(monkeypatch, offline_guards):
+    _keyed(monkeypatch)
+    calls = {"n": 0}
+
+    def handler(req):
+        calls["n"] += 1
+        return httpx.Response(429, json={}, headers={"Retry-After": "5"}) if calls["n"] == 1 else _ok()
+
+    _route(monkeypatch, handler)
+    assert len(await search_semantic_scholar("attention", max_results=3)) == 2
+    assert 5.0 in offline_guards.sleeps
+    assert scholar_mod.S2_KEYED_RETRY_WAIT not in offline_guards.sleeps
