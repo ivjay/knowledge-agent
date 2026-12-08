@@ -1,0 +1,110 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do graph convolutional networks classify",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "9be29f6d32358b46cfcb489e52e13c11bc1172ea",
+      "title": "Multi-View Spatial-Temporal Graph Convolutional Networks With Domain Generalization for Sleep Stage Classification",
+      "doi": "10.1109/TNSRE.2021.3110665",
+      "arxiv_id": "2109.01824",
+      "abstract": "Sleep stage classification is essential for sleep assessment and disease diagnosis. Although previous attempts to classify sleep stages have achieved high classification performance, several challenges remain open: 1) How to effectively utilize time-varying spatial and temporal features from multi-channel brain signals remains challenging. Prior works have not been able to fully utilize the spatial topological information among brain regions. 2) Due to the many differences found in individual biological signals, how to overcome the differences of subjects and improve the generalization of deep neural networks is important. 3) Most deep learning methods ignore the interpretability of the model to the brain. To address the above challenges, we propose a multi-view spatial-temporal graph convolutional networks (MSTGCN) with domain generalization for sleep stage classification. Specifically, we construct two brain view graphs for MSTGCN based on the functional connectivity and physical distance proximity of the brain regions. The MSTGCN consists of graph convolutions for extracting spatial features and temporal convolutions for capturing the transition rules among sleep stages. In addition, attention mechanism is employed for capturing the most relevant spatial-temporal information for sleep stage classification. Finally, domain generalization and MSTGCN are integrated into a unified framework to extract subject-invariant sleep features. Experiments on two public datasets demonstrate that the proposed model outperforms the state-of-the-art baselines.",
+      "authors": [
+        "Zi-Yu Jia",
+        "You-Fang Lin",
+        "Jing Wang",
+        "Xiaojun Ning",
+        "Yuanlai He",
+        "R. Zhou",
+        "Yuhan Zhou",
+        "L. Lehman"
+      ],
+      "publication_year": 2021,
+      "venue": "IEEE transactions on neural systems and rehabilitation engineering",
+      "cited_by_count": 272,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "00955596ffe04360888b876c32c22db9bd716dd6",
+      "title": "Jumping Knowledge Based Spatial-Temporal Graph Convolutional Networks for Automatic Sleep Stage Classification",
+      "doi": "10.1109/TNSRE.2022.3176004",
+      "arxiv_id": null,
+      "abstract": "A novel jumping knowledge spatial-temporal graph convolutional network (JK-STGCN) is proposed in this paper to classify sleep stages. Based on this method, different types of multi-channel bio-signals, including electroencephalography (EEG), electromyogram (EMG), electrooculogram (EOG), and electrocardiogram (ECG) are utilized to classify sleep stages, after extracting features by a standard convolutional neural network (CNN) named FeatureNet. Intrinsic connections among different bio-signal channels from the identical epoch and neighboring epochs can be obtained through two adaptive adjacency matrices learning methods. A jumping knowledge spatial-temporal graph convolution module helps the JK-STGCN model to extract spatial features from the graph convolutions efficiently and temporal features are extracted from its common standard convolutions to learn the transition rules among sleep stages. Experimental results on the ISRUC-S3 dataset showed that the overall accuracy achieved 0.831 and the F1-score and Cohen kappa reached 0.814 and 0.782, respectively, which are the competitive classification performance with the state-of-the-art baselines. Further experiments on the ISRUC-S3 dataset are also conducted to evaluate the execution efficiency of the JK-STGCN model. The training time on 10 subjects is 2621s and the testing time on 50 subjects is 6.8s, which indicates its highest calculation speed compared with the existing high-performance graph convolutional networks and U-Net architecture algorithms. Experimental results on the ISRUC-S1 dataset also demonstrate its generality, whose accuracy, F1-score, and Cohen kappa achieve 0.820, 0.798, and 0.767 respectively.",
+      "authors": [
+        "Xiaopeng Ji",
+        "Yan Li",
+        "P. Wen"
+      ],
+      "publication_year": 2022,
+      "venue": "IEEE transactions on neural systems and rehabilitation engineering",
+      "cited_by_count": 46,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "dde33e51823df7a2a813395595140d95624b4251",
+      "title": "Modeling students\u2019 performance using graph convolutional networks",
+      "doi": "10.1007/s40747-022-00647-3",
+      "arxiv_id": null,
+      "abstract": "Many models were recently proposed to classify students, relying on a large amount of pre-labeled data to verify their classification effectiveness. However, those models lack to accurately classify students into various behavioral patterns, employing nominal class labels, rather than ordinal ones. Meanwhile, such models cannot analyze high-dimensional learning behaviors among learners according to students\u2019 interaction with course videos. Since online learning data are huge, the main challenges associated with data are insufficient labeling and classification using nominal class labels. In this study, we proposed a model based on Graph Convolutional Network, as a semi-supervised classification task to classify students\u2019 engagement in various behavioral patterns. First, we proposed a label function to label datasets instead of manual labeling, in which input and output data are labeled for classification to provide a learning foundation for future data processing. Accordingly, we hypothesized four behavioral patterns, namely (\u201cHigh-engagement\u201d, \u201cNormal-engagement\u201d, \u201cAt-risk\u201d, and \u201cPotential-At-risk\u201d) based on students' engagement with course videos and their performance on the assessments/quizzes conducted after. Then, we built a heterogeneous knowledge graph representing learners, course videos as entities, and capturing semantic relationships among students according to shared knowledge concepts in videos. Our model intrinsically works for heterogeneous knowledge graphs as a semi-supervised node classification task. It was evaluated on a real-world dataset across multiple settings to achieve a better predictive classification model. Experiment results showed that the proposed model can predict with an accuracy of 84% and an f1-score of 78% compared to baseline approaches.",
+      "authors": [
+        "A. Mubarak",
+        "Han Cao",
+        "Ibrahim M. Hezam",
+        "Fei Hao"
+      ],
+      "publication_year": 2022,
+      "venue": "Complex & Intelligent Systems",
+      "cited_by_count": 44,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "c751ab01aedc2888a7fe6e8b4f77ab1afa94072f",
+      "title": "Protein Interface Prediction using Graph Convolutional Networks",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Alex Fout",
+        "Jonathon Byrd",
+        "Basir Shariat",
+        "A. Ben-Hur"
+      ],
+      "publication_year": 2017,
+      "venue": "Neural Information Processing Systems",
+      "cited_by_count": 891,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "866d210922c666c7ab00f9e9cf69a25efc9f19ce",
+      "title": "Developing Graph Convolutional Networks and Mutual Information for Arrhythmic Diagnosis Based on Multichannel ECG Signals",
+      "doi": "10.3390/ijerph191710707",
+      "arxiv_id": null,
+      "abstract": "Cardiovascular diseases, like arrhythmia, as the leading causes of death in the world, can be automatically diagnosed using an electrocardiogram (ECG). The ECG-based diagnostic has notably resulted in reducing human errors. The main aim of this study is to increase the accuracy of arrhythmia diagnosis and classify various types of arrhythmias in individuals (suffering from cardiovascular diseases) using a novel graph convolutional network (GCN) benefitting from mutual information (MI) indices extracted from the ECG leads. In this research, for the first time, the relationships of 12 ECG leads measured using MI as an adjacency matrix were illustrated by the developed GCN and included in the ECG-based diagnostic method. Cross-validation methods were applied to select both training and testing groups. The proposed methodology was validated in practice by applying it to the large ECG database, recently published by Chapman University. The GCN-MI structure with 15 layers was selected as the best model for the selected database, which illustrates a very high accuracy in classifying different types of rhythms. The classification indicators of sensitivity, precision, specificity, and accuracy for classifying heart rhythm type, using GCN-MI, were computed as 98.45%, 97.89%, 99.85%, and 99.71%, respectively. The results of the present study and its comparison with other studies showed that considering the MI index to measure the relationship between cardiac leads has led to the improvement of GCN performance for detecting and classifying the type of arrhythmias, in comparison to the existing methods. For example, the above classification indicators for the GCN with the identity adjacency matrix (or GCN-Id) were reported to be 68.24%, 72.83%, 95.24%, and 92.68%, respectively.",
+      "authors": [
+        "Bahare Andayeshgar",
+        "Fardin Abdali-Mohammadi",
+        "Majid Sepahvand",
+        "A. Daneshkhah",
+        "A. Almasi",
+        "N. Salari"
+      ],
+      "publication_year": 2022,
+      "venue": "International Journal of Environmental Research and Public Health",
+      "cited_by_count": 30,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "dominant",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Domination",
+      "abstract": "Domination or dominant may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Domination&oldid=1376509963",
+      "revision": "1376509963",
+      "source": "wikipedia",
+      "word_count": 425,
+      "timestamp": "2026-09-24T16:06:42Z"
+    },
+    {
+      "title": "Dominance (genetics)",
+      "abstract": "In genetics, dominance is the phenomenon of one variant (allele) of a gene on a chromosome masking or overriding the effect of a different variant of the same gene on the other copy of the chromosome. The masking or overriding variant is said to be dominant and the other recessive. This state of having two different variants of the same gene, one on each copy of the chromosome, is originally caused by a mutation in one of the genes, either new or inherited. The terms autosomal dominant and autosomal recessive are used to describe gene variants on non-sex chromosomes (autosomes) and their associated traits, while those on sex chromosomes (allosomes) are termed X-linked dominant, X-linked recessive or Y-linked; these have an inheritance and presentation pattern that depends on the sex of both the parent and the child. Since there is only one Y chromosome, Y-linked traits cannot be dominant or recessive. Additionally, there are other forms of dominance, such as incomplete dominance, in which a gene variant has a partial effect compared to when it is present on both chromosomes, and co-dominance, in which different variants on each chromosome both show their associated traits.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dominance_(genetics)&oldid=1388347148",
+      "revision": "1388347148",
+      "source": "wikipedia",
+      "word_count": 2854,
+      "timestamp": "2026-11-27T19:30:29Z"
+    },
+    {
+      "title": "BDSM",
+      "abstract": "BDSM is a variety of often erotic practices or roleplaying involving bondage, discipline, dominance and submission, sadomasochism, and other related interpersonal dynamics. Given the wide range of practices, some of which may be engaged in by people who do not consider themselves to be practising BDSM, inclusion in the BDSM community or subculture often is said to depend on self-identification and shared experience.",
+      "url": "https://en.wikipedia.org/w/index.php?title=BDSM&oldid=1389768723",
+      "revision": "1389768723",
+      "source": "wikipedia",
+      "word_count": 22845,
+      "timestamp": "2026-12-05T15:26:13Z"
+    }
+  ]
+}

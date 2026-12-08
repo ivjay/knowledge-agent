@@ -1,0 +1,31 @@
+{
+  "tool_name": "openalex_top_works",
+  "arguments": {
+    "topic_ids": [
+      "T11612"
+    ],
+    "per_topic": 2
+  },
+  "response": {
+    "T11612": [
+      {
+        "id": "W2964121744",
+        "title": "Adam: A Method for Stochastic Optimization",
+        "doi": "",
+        "year": 2015,
+        "cited_by_count": 140775,
+        "topic_id": "T11612",
+        "url": "https://openalex.org/W2964121744"
+      },
+      {
+        "id": "W1522301498",
+        "title": "Adam: A Method for Stochastic Optimization",
+        "doi": "10.48550/arxiv.1412.6980",
+        "year": 2014,
+        "cited_by_count": 97722,
+        "topic_id": "T11612",
+        "url": "https://doi.org/10.48550/arxiv.1412.6980"
+      }
+    ]
+  }
+}

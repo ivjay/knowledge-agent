@@ -1,0 +1,8 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "<script>alert('xss')</script>",
+    "max_results": 3
+  },
+  "response": []
+}

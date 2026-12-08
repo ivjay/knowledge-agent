@@ -1,0 +1,49 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What is the melting point of",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "physics/9911042v2",
+      "title": "Melting in large sodium clusters: An orbital-free molecular dynamics study",
+      "doi": null,
+      "abstract": "The melting-like transition in sodium clusters Na_N, with N=55, 92, and 142 is studied by using constant-energy molecular dynamics simulations. An orbital-free version of the Car-Parrinello technique is used which scales linearly with system size allowing investigation of the thermal behaviour of large clusters. The ground state isomer of Na_142 (an uncomplete three-shell icosahedron) melts in two steps: the first one (at approx. 240 K) is characterized by the high mobility of the atoms located on the cluster surface; the second, homogeneous melting (at approx. 270 K), involves diffusive motion of all the atoms across the cluster. For the case of Na_92, the icosahedral structure has a larger number of surface vacancies, and melts in two well separated steps, surface melting at approx. 130 K and homogeneous melting at approx. 240 K. Na_55, a complete two-shell icosahedron, melts in a single stage at approx. 190 K. Our results on homogeneous melting for Na_142 and Na_92 are in excellent agreement with recent experimental determinations of melting temperatures and latent heats. However, the experimentally observed enhancement of the melting temperature around N=55 is not reproduced by the calculations.",
+      "authors": [
+        "Andres Aguado",
+        "Jose M. Lopez",
+        "Julio A. Alonso",
+        "M. J. Stott"
+      ],
+      "publication_year": 1999,
+      "url": "http://arxiv.org/abs/physics/9911042v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "cond-mat/0206425v6",
+      "title": "Melting of crystalline solids",
+      "doi": "10.1016/j.ssc.2010.06.017",
+      "abstract": "It is suggested that at the melting temperature the thermal phonon vibration is in self-resonance with the lattice vibration of the surface atomic/molecular layer. This self resonance occurs at a well defined temperature and triggers the detachment of the atomic/molecular sheet or platelets from the surface of the crystal. Thermodynamic data of five substances is used to test this hypothesis. The calculated average phonon vibrational wavelengths are equal with or harmonics of the d-spacing of the atomic/molecular sheets. The proposed model is able to explain all of the features of melting.",
+      "authors": [
+        "Jozsef Garai"
+      ],
+      "publication_year": 2002,
+      "url": "http://arxiv.org/abs/cond-mat/0206425v6",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1006.2480v2",
+      "title": "Glassy aspects of melting dynamics (On melting dynamics and the glass transition, Part I)",
+      "doi": "10.1063/1.3506841",
+      "abstract": "The following properties are in the present literature associated with the behavior of super-cooled glass-forming liquids: faster than exponential growth of the relaxation time, dynamical heterogeneities, growing point-to-set correlation length, crossover from mean field behavior to activated dynamics. In this paper we argue that these properties are also present in a much simpler situation, namely the melting of the bulk of an ordered phase beyond a first order phase transition point. This is a promising path towards a better theoretical, numerical and experimental understanding of the above phenomena and of the physics of super-cooled liquids. We discuss in detail the analogies and the differences between the glass and the bulk melting transitions.",
+      "authors": [
+        "Florent Krzakala",
+        "Lenka Zdeborov\u00e1"
+      ],
+      "publication_year": 2010,
+      "url": "http://arxiv.org/abs/1006.2480v2",
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "graph",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Graph",
+      "abstract": "Graph may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Graph&oldid=1384894878",
+      "revision": "1384894878",
+      "source": "wikipedia",
+      "word_count": 161,
+      "timestamp": "2026-11-10T17:52:38Z"
+    },
+    {
+      "title": "Graph theory",
+      "abstract": "In mathematics and computer science, graph theory is the study of graphs, which are mathematical structures used to model pairwise relations between objects. A graph in this context is made up of vertices which are connected by edges. A distinction is made between undirected graphs, where edges link two vertices symmetrically, and directed graphs, where edges link two vertices asymmetrically. Graphs are one of the principal objects of study in discrete mathematics.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Graph_theory&oldid=1383702052",
+      "revision": "1383702052",
+      "source": "wikipedia",
+      "word_count": 8298,
+      "timestamp": "2026-11-04T07:00:00Z"
+    },
+    {
+      "title": "Graph (discrete mathematics)",
+      "abstract": "In discrete mathematics, particularly in graph theory, a graph is a structure consisting of a set of objects where some pairs of the objects are in some sense \"related\". The objects are represented by abstractions called vertices and each of the related pairs of vertices is called an edge. Typically, a graph is depicted in diagrammatic form as a set of dots or circles for the vertices, joined by lines or curves for the edges.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Graph_(discrete_mathematics)&oldid=1382577559",
+      "revision": "1382577559",
+      "source": "wikipedia",
+      "word_count": 3562,
+      "timestamp": "2026-10-29T09:28:45Z"
+    }
+  ]
+}

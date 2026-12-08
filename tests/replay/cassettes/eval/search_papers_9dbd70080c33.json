@@ -1,0 +1,92 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How do graph convolutional networks classify",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2916106175",
+      "title": "Simplifying Graph Convolutional Networks",
+      "doi": "10.48550/arxiv.1902.07153",
+      "abstract": "Graph Convolutional Networks (GCNs) and their variants have experienced significant attention and have become the de facto methods for learning graph representations. GCNs derive inspiration primarily from recent deep learning approaches, and as a result, may inherit unnecessary complexity and redundant computation. In this paper, we reduce this excess complexity through successively removing nonlinearities and collapsing weight matrices between consecutive layers. We theoretically analyze the resulting linear model and show that it corresponds to a fixed low-pass filter followed by a linear classifier. Notably, our experimental evaluation demonstrates that these simplifications do not negatively impact accuracy in many downstream applications. Moreover, the resulting model scales to larger datasets, is naturally interpretable, and yields up to two orders of magnitude speedup over FastGCN.",
+      "authors": [
+        "Felix Wu",
+        "Tianyi Zhang",
+        "Amauri Holanda de Souza Junior",
+        "Christopher Fifty",
+        "Tao Yu",
+        "Kilian Q. Weinberger"
+      ],
+      "publication_year": 2019,
+      "source": "International Conference on Machine Learning",
+      "cited_by_count": 4631,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2610034660",
+      "title": "Dynamic graph convolutional networks",
+      "doi": "10.1016/j.patcog.2019.107000",
+      "abstract": null,
+      "authors": [
+        "Franco Manessi",
+        "Alessandro Rozza",
+        "Mario Manzo"
+      ],
+      "publication_year": 2019,
+      "source": "Pattern Recognition",
+      "cited_by_count": 544,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2947873642",
+      "title": "Explainability Techniques for Graph Convolutional Networks",
+      "doi": "10.48550/arxiv.1905.13686",
+      "abstract": "Graph Networks are used to make decisions in potentially complex scenarios but it is usually not obvious how or why they made them. In this work, we study the explainability of Graph Network decisions using two main classes of techniques, gradient-based and decomposition-based, on a toy dataset and a chemistry task. Our study sets the ground for future development as well as application to real-world problems.",
+      "authors": [
+        "Federico Baldassarre",
+        "Hossein Azizpour"
+      ],
+      "publication_year": 2019,
+      "source": "arXiv",
+      "cited_by_count": 424,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2519887557",
+      "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+      "doi": "10.48550/arxiv.1609.02907",
+      "abstract": "We present a scalable approach for semi-supervised learning on graph-structured data that is based on an efficient variant of convolutional neural networks which operate directly on graphs. We motivate the choice of our convolutional architecture via a localized first-order approximation of spectral graph convolutions. Our model scales linearly in the number of graph edges and learns hidden layer representations that encode both local graph structure and features of nodes. In a number of experiments on citation networks and on a knowledge graph dataset we demonstrate that our approach outperforms related methods by a significant margin.",
+      "authors": [
+        "Thomas Kipf",
+        "Max Welling"
+      ],
+      "publication_year": 2016,
+      "source": "arXiv",
+      "cited_by_count": 46457,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2765323781",
+      "title": "Topology Adaptive Graph Convolutional Networks",
+      "doi": "10.48550/arxiv.1710.10370",
+      "abstract": "Spectral graph convolutional neural networks (CNNs) require approximation to the convolution to alleviate the computational complexity, resulting in performance loss. This paper proposes the topology adaptive graph convolutional network (TAGCN), a novel graph convolutional network defined in the vertex domain. We provide a systematic way to design a set of fixed-size learnable filters to perform convolutions on graphs. The topologies of these filters are adaptive to the topology of the graph when they scan the graph to perform convolution. The TAGCN not only inherits the properties of convolutions in CNN for grid-structured data, but it is also consistent with convolution as defined in graph signal processing. Since no approximation to the convolution is needed, TAGCN exhibits better performance than existing spectral CNNs on a number of data sets and is also computationally simpler than other recent methods.",
+      "authors": [
+        "Jian Du",
+        "Shanghang Zhang",
+        "Guanhang Wu",
+        "Jos\u00e9 M. F. Moura",
+        "Soummya Kar"
+      ],
+      "publication_year": 2017,
+      "source": "arXiv",
+      "cited_by_count": 519,
+      "type": "preprint",
+      "is_retracted": false
+    }
+  ]
+}

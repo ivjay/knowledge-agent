@@ -1,0 +1,81 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is the chemical formula for",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2032327937",
+      "title": "CHEMICAL PEEL-WHAT\u02bcS IN THE FORMULA",
+      "doi": "10.1097/00006534-199408000-00038",
+      "abstract": null,
+      "authors": [
+        "Melvyn I. Dinner",
+        "J. Sheldon Artz"
+      ],
+      "publication_year": 1994,
+      "source": "Plastic & Reconstructive Surgery",
+      "cited_by_count": 17,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2004501988",
+      "title": "What to expect of the high-school student in chemical formula and equation writing",
+      "doi": "10.1021/ed005p304",
+      "abstract": null,
+      "authors": [
+        "O. L. Brauer"
+      ],
+      "publication_year": 1928,
+      "source": "Journal of Chemical Education",
+      "cited_by_count": 0,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2068275350",
+      "title": "What is measured when you measure a resistance?\u2014The Landauer formula revisited",
+      "doi": "10.1147/rd.323.0384",
+      "abstract": "We re-examine the question of what constitutes the physically relevant quantum-mechanical expression for the resistance of a disordered conductor in light of recent experimental and theoretical advances in our understanding of the conducting properties of mesoscopic systems. It is shown that in the absence of a magnetic field, the formula proposed by B\u00fcttiker, which expresses the current response of a multi-port conductor in terms of transmission matrices, is derivable straightforwardly from linear response theory. We also present a general formalism for solving these equations for the resistance given the scattering matrix. This Landauer-type formula reduces to g=(e2/h)Tr(tt\u2020), where g is the conductance and t is the transmission matrix, for the two-probe case. It is suggested that this formula provides the best description of the present class of experiments performed in two-probe or multi-probe measuring configurations, and that the subtleties leading to various different Landauer formulae are not relevant to these experiments. This is not because of the large number of channels in real conductors, but is due to the fact that apparently no present experiment probes a \u201clocal chemical potential\u201d in the conductor. Certain standard objections to deriving a Landauer-type formula from linear response theory are answered. Applications of this formula to fluctuations in disordered multi-probe conductors are discussed.",
+      "authors": [
+        "A. Douglas Stone",
+        "Aaron Szafer"
+      ],
+      "publication_year": 1988,
+      "source": "IBM Journal of Research and Development",
+      "cited_by_count": 523,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4394073705",
+      "title": "NOMAD Chemical Formulas and Calculation IDs",
+      "doi": "10.6084/m9.figshare.19319783",
+      "abstract": "all-formula.csv contains two columns: calc_id (Calculation ID) and formula (Chemical Formula). These were restricted to VASP DFT calculations, and do not include noble gases nor radioactive elements. Some calculation IDs have missing chemical formulas. The list has also been filtered down to unique (non-reduced) chemical formulas in unique-formula.csv along with the calc_id-s for each unique formula. No structural information is included directly in this data. REALLY, what you're probably interested most in is unique-reduced-formula.csv. because it is the most curated and is directly usable with e.g. pymatgen. What this contains is three columns: calc_id, reduced_formula, and factor which correspond to the Calculation ID, the reduced formula (e.g. Si2O4 --> SiO2), and the factor (e.g. for Si2O4 --> SiO2 the factor is 2). The formulas were first parsed via pymatgen.core.Composition class. Going from all-formula.csv to unique-formula.csv to unique-reduced-formula.csv gives 11680557 --> 764431 --> 695612 rows. Finally, bad-formula.csv just contains the formulas that were skipped during processing (i.e. couldn't be processed with pymatgen.core.Composition for various reasons, 15 in total). The data was downloaded on 2022-03-07. See the links below (esp. nomad-examples GitHub repository) for details on the data download and filtering process.",
+      "authors": [
+        "Sterling G. Baird"
+      ],
+      "publication_year": 2022,
+      "source": "Figshare",
+      "cited_by_count": 2,
+      "type": "dataset",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2010095450",
+      "title": "HOW I ATTEMPT TO TEACH THE MEANING OF A CHEMICAL FORMULA TO HIGH SCHOOL JUNIORS1",
+      "doi": "10.1111/j.1949-8594.1911.tb03312.x",
+      "abstract": null,
+      "authors": [
+        "Frank B. Wade"
+      ],
+      "publication_year": 1911,
+      "source": "School Science and Mathematics",
+      "cited_by_count": 0,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

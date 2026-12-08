@@ -1,0 +1,62 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What optimizers are most commonly used",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Behavioral Patterns and Mean-Field Games in Epidemiological Models.",
+      "doi": "10.1007/s11538-026-01801-5",
+      "abstract": "We introduce a new type of Mean Field Game epidemiological models, in which subpopulations have different behavioral patterns: some people exhibit a type of \"rational\" self interested behavior by choosing Nash-equilibrium long-term strategies while others follow pre-specified \"non-rational\" patterns (e.g., either sticking to their usual habits or trying to mimic those around them). Our new B-MFG models allow for occasional behavioral switches, which rational individuals also take into account when formulating their Nash-equilibrium strategies. Although this modeling approach is general, here we develop it for individuals choosing their \"contact rates\" within a particular Susceptible-Infected-Recovered-Susceptible-Dead (SIRSD) epidemic model. The latter is based on a frequency-based force of infection with proportionate mixing and the mortality rate that rapidly increases once the proportion of infected individuals exceeds some prescribed threshold, resulting in a strain on medical resources. Numerical tests illustrate the properties of our model and highlight the ways in which additional/non-rational behavioral patterns and behavioral switching increase the impact of infectious diseases. The paper aims to build a bridge between two distinct communities of epidemiological modelers and to promote the consideration of behavioral patterns in broader Mean Field Games literature.",
+      "authors": [
+        "Buckley F",
+        "Vladimirsky A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43104166",
+      "url": "https://europepmc.org/article/MED/43104166"
+    },
+    {
+      "title": "Evaluation of machine learning models for classification of fertilization status of African clawed frog (xenopus laevis) by use of synthetic images.",
+      "doi": "10.1371/journal.pone.0360384",
+      "abstract": "The African clawed frog (Xenopus laevis) has been a pivotal model organism providing valuable insights into cell biology, developmental biology, and human disease. Fast and accurate identification of fertilized embryos versus unfertilized X. laevis eggs is crucial for time sensitive experimental applications such as assessing the efficacy of sperm cryopreservation and artificial fertilization. Traditionally, this task has relied on manual annotation, a labor-intensive process. To address this challenge, we developed a convolutional neural network (CNN)-based tool using the YOLOv10b (\"You only look once version 10 balanced accuracy\") architecture to detect and quantify fertilized and unfertilized eggs in images. Our tool leveraged synthetic data generation to automate the creation of 1,194 training and validation images and annotations, significantly reducing the need for manual annotation. Through testing on 120 synthetic and 20 experimental images, we evaluated the performance of three optimizer models: Adam, AdamW, and SGD. The accuracy when testing the synthetic data was 87% for the Adam model, 89% for the AdamW model, and 90% for the SGD. On the other hand, the median percentage embryo classification accuracy (ECA) values were 97% (Adam), 95% (AdamW), and 96% (SGD). Our results demonstrate the feasibility of rapid development of machine learning tools for classification of fertilization making it a valuable tool for improving the efficiency in laboratory operation for biomedical researchers and resource centers that use X. laevis as a model organism. The codes to image synthesizing, training, and testing along with the Graphical User Interface (GUI) were made publicly available on GitHub and Open Science Framework (OSF).",
+      "authors": [
+        "Srivastava GN",
+        "Pandey M",
+        "Bist K",
+        "Chapagain S",
+        "Anderson C",
+        "Shaidani NI",
+        "Horb ME",
+        "Wolenski P",
+        "Tiersch TR",
+        "Liu Y."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43013536",
+      "url": "https://europepmc.org/article/MED/43013536"
+    },
+    {
+      "title": "Fully connected neural network model for predicting postthrombotic syndrome in patients with deep vein thrombosis.",
+      "doi": "10.21037/cdt-2025-385",
+      "abstract": "<h4>Background</h4>Postthrombotic syndrome (PTS) is the most common complication of deep vein thrombosis (DVT) and, despite anticoagulation, affects 20-50% of patients with DVT. Prediction models, primarily based on linear regression, struggle with the complex, nonlinear relationships in clinical data. This study thus aimed to develop and validate a PTS risk prediction model incorporating a fully connected neural network (FCNN) in a large DVT patient dataset to support clinical decision-making.<h4>Methods</h4>This retrospective study used data from lower-extremity DVT cases at a single vascular surgery center. An FCNN model for predicting PTS risk was constructed via TensorFlow (Google), with feature selection, model building, and validation phases being completed. The model was evaluated according to metrics of accuracy, sensitivity, specificity, and area under the receiver operating characteristic curve (AUC), as well as fivefold cross-validation.<h4>Results</h4>Out of 212 enrolled patients with DVT, 67 (31.6%) developed PTS within 6 months of the initial DVT diagnosis. The FCNN model predicted PTS with 80.43% accuracy, demonstrating high stability and reliability. On the test set (n=46), the model achieved a sensitivity of 78.6%, a specificity of 78.1%, and an AUC of 0.82.<h4>Conclusions</h4>The FCNN-based PTS risk prediction model is a promising artificial intelligence tool for vascular surgery and can aid in early intervention and treatment decisions in patients with DVT. Future work should include data integration from multiple centers and external validation of the model to enhance its universality and accuracy.",
+      "authors": [
+        "Chen H",
+        "Yu Z",
+        "Li L",
+        "Qiu P",
+        "Zhao D."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42719272",
+      "url": "https://europepmc.org/article/MED/42719272"
+    }
+  ]
+}

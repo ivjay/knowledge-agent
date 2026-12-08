@@ -1,0 +1,47 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does dropout work?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Gone for Good? Determinants of School Dropout in Southern Italy",
+      "doi": null,
+      "abstract": "Dropping out of school has recently become an issue of major policy concern in Italy. A series of reforms of secondary school objectives, programmes and organizational design have been proposed to adapt the public school system to evolutions in the labour market and to increase overall educational attainment. The aim of the present paper is to gain some insight into the causes of dropping out of school and, more generally, of the factors that induce parents to review their choices about their child\u00c3\u00c2\u00a2\u00c3\u00c2\u00c3\u00c2s schooling careers. To this end we make use of data from the \u00c3\u00c2\u00a2\u00c3\u00c2\u00c3\u00c2school dropout survey\u00c3\u00c2\u00a2\u00c3\u00c2\u00c3\u00c2 undertaken in Salerno Province by the Centre for Labour Economics and Economic Policy (CELPE). The survey collected a range of information on adolescent young people and their families over the period 2004-06. The paper proposes a model of sequential decision making by parents where the decision can be reviewed in the light of new information emerging about the ability and opportunities of the child in profiting from education relative to her outside (in the unskilled market). The model allows interpretation of such dropout and return behaviour and emphasises the separate role of economic capacity (opportunity costs) and cultural capacity (ability to disentangle signals about future opportunities) for equilibrium decision making. Analysis of the data confirms the role of both economic and cultural capacity of the family of origin in shaping observed choices about drop-out and return to school by individuals in our sample. Interestingly we find that whilst poor performance at, and low attachment to, school \u00c3\u00c2\u00a2\u00c3\u00c2\u00c3\u00c2 measured by repetition of the school year through end of year failure and attendance records - is a key determinant of initial dropping out, the former does not seem to affect subsequent return to education. An important implication of the results presented here are that, in addition to the factors explicitly identified in the theoretical framework, dropping out behaviour is appears to be strongly influenced by mismatches between school and student. The answer to the question in the title of this paper, interpreted in its normative sense, therefore is no: the process of allocation of talents to school tracks is subject to many trial errors and revisions by families and many of those who leave school return to it subsequently.young people; school dropout; human capital;",
+      "authors": [
+        "O'Higgins, Shane Niall",
+        "Barone, Adriana",
+        "D'Amato, Marcello",
+        "Caroleo, Floro Ernesto"
+      ],
+      "publication_year": null,
+      "download_url": "https://core.ac.uk/download/6293532.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Socioeconomic determinants of primary school dropout: The logistic model analysis",
+      "doi": null,
+      "abstract": "This paper describes the socioeconomic determinants of primary school dropout in Uganda with the aid of a logistic model analysis using the 2004 National Service Delivery Survey data. The Objectives were to establish the; household socioeconomic factors that influence dropout of pupils given free education and any possible policy alternatives to curb dropout of pupils. Various logistic regressions of primary school dropout were estimated and these took the following dimensions; rural-urban, gender, and age-cohort. After model estimation, marginal effects for each of the models were obtained. The analysis of the various coefficients was done across all models. The results showed the insignificance of distance to school, gender of pupil, gender of household head and total average amount of school dues paid by students in influencing dropout of pupils thus showing the profound impact Universal Primary Education has had on both access to primary education and pupil dropout. Also the results vindicated the importance of parental education, household size and proportion of economically active household members in influencing the chances of pupil dropout. The study finally calls for government to; keep a keen eye on non-school fees payments by parents to schools as these have the potential to increase to unsustainable levels by most households especially in rural areas; roll-out adult education across the entire country; and expand free universal education to secondary and vocational levels as it would allow some of those who can not afford secondary education to continue with schooling. This has the effect of reducing the number of unproductive members in the household.School dropouts, Primary education, education, EPRC, Consumer/Household Economics, Institutional and Behavioral Economics, Labor and Human Capital, Livestock Production/Industries, Research Methods/ Statistical Methods, Resource /Energy Economics and Policy,",
+      "authors": [
+        "Isoke, Doreen",
+        "Nakajjo, Alex",
+        "Okumu, Ibrahim Mike"
+      ],
+      "publication_year": null,
+      "download_url": "https://core.ac.uk/download/6372700.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Dropout Prevention Intervention Implementation Guide",
+      "doi": "10.26153/tsw/1503",
+      "abstract": "The Dropout Prevention Intervention Implementation Guide\u00a0provides practitioners and administrators with a framework of an evidence-based dropout prevention intervention to implement a research-based program, Project GOAL. The guide also provides an overview of Project GOAL and explains the importance of each intervention component. Examples illustrate how the intervention might look in a school setting.Educatio",
+      "authors": [
+        "The Meadows Center for Preventing Educational Risk"
+      ],
+      "publication_year": 2011,
+      "download_url": "https://core.ac.uk/download/211385258.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "Are larger language models always more",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "4a9ac49dc374e1f873ff7d993e3afe50097195fc",
+      "title": "What do Large Language Models Need for Machine Translation Evaluation?",
+      "doi": "10.48550/arXiv.2410.03278",
+      "arxiv_id": "2410.03278",
+      "abstract": "Leveraging large language models (LLMs) for various natural language processing tasks has led to superlative claims about their performance. For the evaluation of machine translation (MT), existing research shows that LLMs are able to achieve results comparable to fine-tuned multilingual pre-trained language models. In this paper, we explore what translation information, such as the source, reference, translation errors and annotation guidelines, is needed for LLMs to evaluate MT quality. In addition, we investigate prompting techniques such as zero-shot, Chain of Thought (CoT) and few-shot prompting for eight language pairs covering high-, medium- and low-resource languages, leveraging varying LLM variants. Our findings indicate the importance of reference translations for an LLM-based evaluation. While larger models do not necessarily fare better, they tend to benefit more from CoT prompting, than smaller models. We also observe that LLMs do not always provide a numerical score when generating evaluations, which poses a question on their reliability for the task. Our work presents a comprehensive analysis for resource-constrained and training-less LLM-based evaluation of machine translation. We release the accrued prompt templates, code and data publicly for reproducibility.",
+      "authors": [
+        "Shen-Bin Qian",
+        "Archchana Sindhujan",
+        "Minnie Kabra",
+        "Diptesh Kanojia",
+        "Constantin Or\u0103san",
+        "Tharindu Ranasinghe",
+        "Fr\u00e9d\u00e9ric Blain"
+      ],
+      "publication_year": 2024,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 15,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "a23d109578ebe16652df0fdd46c4c11476c309e0",
+      "title": "From Code to Play: Benchmarking Program Search for Games Using Large Language Models",
+      "doi": "10.48550/arXiv.2412.04057",
+      "arxiv_id": "2412.04057",
+      "abstract": "Large language models (LLMs) have shown impressive capabilities in generating program code, opening exciting opportunities for applying program synthesis to games. In this work, we explore the potential of LLMs to directly synthesize usable code for a wide range of gaming applications, focusing on two programming languages, Python and Java. We use an evolutionary hill-climbing algorithm, where the mutations and seeds of the initial programs are controlled by LLMs. For Python, the framework covers various game-related tasks, including five miniature versions of Atari games, ten levels of Baba is You, an environment inspired by Asteroids, and a maze generation task. For Java, the framework contains 12 games from the TAG tabletop games framework. Across 29 tasks, we evaluated 12 language models for Python and 8 for Java. Our findings suggest that the performance of LLMs depends more on the task than on model size. While larger models generate more executable programs, these do not always result in higher-quality solutions but are much more expensive. No model has a clear advantage, although on any specific task, one model may be better. Trying many models on a problem and using the best results across them is more reliable than using just one.",
+      "authors": [
+        "Manuel Eberhardinger",
+        "J. Goodman",
+        "A. Dockhorn",
+        "Diego P\u00e9rez-Li\u00e9bana",
+        "Raluca D. Gaina",
+        "Duygu \u00c7akmak",
+        "S. Maghsudi",
+        "Simon Lucas"
+      ],
+      "publication_year": 2024,
+      "venue": "IEEE Transactions on Games",
+      "cited_by_count": 9,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "6bfa59d8667b809dccf1cdc0ac65b93be2f5c945",
+      "title": "Probing Large Language Models for Scalar Adjective Lexical Semantics and Scalar Diversity Pragmatics",
+      "doi": "10.48550/arXiv.2404.03301",
+      "arxiv_id": "2404.03301",
+      "abstract": "Scalar adjectives pertain to various domain scales and vary in intensity within each scale (e.g. certain is more intense than likely on the likelihood scale). Scalar implicatures arise from the consideration of alternative statements which could have been made. They can be triggered by scalar adjectives and require listeners to reason pragmatically about them. Some scalar adjectives are more likely to trigger scalar implicatures than others. This phenomenon is referred to as scalar diversity. In this study, we probe different families of Large Language Models such as GPT-4 for their knowledge of the lexical semantics of scalar adjectives and one specific aspect of their pragmatics, namely scalar diversity. We find that they encode rich lexical-semantic information about scalar adjectives. However, the rich lexical-semantic knowledge does not entail a good understanding of scalar diversity. We also compare current models of different sizes and complexities and find that larger models are not always better. Finally, we explain our probing results by leveraging linguistic intuitions and model training objectives.",
+      "authors": [
+        "Fangru Lin",
+        "Daniel Altshuler",
+        "J. Pierrehumbert"
+      ],
+      "publication_year": 2024,
+      "venue": "International Conference on Language Resources and Evaluation",
+      "cited_by_count": 5,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "85b292a8e5c0c297ed5262c80b521b83aa0555ac",
+      "title": "Grounding Visual Illusions in Language: Do Vision-Language Models Perceive Illusions Like Humans?",
+      "doi": "10.48550/arXiv.2311.00047",
+      "arxiv_id": "2311.00047",
+      "abstract": "Vision-Language Models (VLMs) are trained on vast amounts of data captured by humans emulating our understanding of the world. However, known as visual illusions, human's perception of reality isn't always faithful to the physical world. This raises a key question: do VLMs have the similar kind of illusions as humans do, or do they faithfully learn to represent reality? To investigate this question, we build a dataset containing five types of visual illusions and formulate four tasks to examine visual illusions in state-of-the-art VLMs. Our findings have shown that although the overall alignment is low, larger models are closer to human perception and more susceptible to visual illusions. Our dataset and initial findings will promote a better understanding of visual illusions in humans and machines and provide a stepping stone for future computational models that can better align humans and machines in perceiving and communicating about the shared visual world. The code and data are available at https://github.com/vl-illusion/dataset.",
+      "authors": [
+        "Yichi Zhang",
+        "Jiayi Pan",
+        "Yuchen Zhou",
+        "Rui Pan",
+        "Joyce Chai"
+      ],
+      "publication_year": 2023,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 49,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "8e3760ca1901a9864a88875bdadc848d39d6f102",
+      "title": "CogBattery: Human-Referenced Evaluation of Cognitive Task Behavior and Structure in Language Models",
+      "doi": null,
+      "arxiv_id": "2607.24999",
+      "abstract": "Human cognitive tasks let us compare language models with humans under controlled conditions. Yet a model can reproduce the direction of a human effect while making different errors. CogBattery evaluates 54 open-weight language models on text adaptations of 13 cognitive paradigms, comparing each with human data from its source study. Like humans, models respond more to n-back lures than to controls, yet they make far more false alarms on ordinary non-targets. Most models'reported confidence separates correct from incorrect answers less well than humans'does, and most always choose the same wager, including models that classify accurately. These patterns span many model families. Across tasks, model scores share two dimensions. The first is closely tied to scale, yet larger models are not consistently closer to humans. Predefined cognitive groupings show no reliable predictive advantage over random groupings of the same size. These results show that matching human effect directions does not establish human-like behavior. CogBattery provides condition-level human references for testing errors and confidence reports in new models.",
+      "authors": [
+        "Deng-Zhe Hou",
+        "Ling-Yu Jiang",
+        "Fang-Zhou Lin",
+        "Kazunori D. Yamada"
+      ],
+      "publication_year": 2026,
+      "venue": "",
+      "cited_by_count": 2,
+      "publication_types": []
+    }
+  ]
+}

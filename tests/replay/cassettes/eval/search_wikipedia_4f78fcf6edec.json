@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "prevent",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Prevention",
+      "abstract": "Prevention or Prevent may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Prevention&oldid=1378640145",
+      "revision": "1378640145",
+      "source": "wikipedia",
+      "word_count": 280,
+      "timestamp": "2026-10-05T11:23:18Z"
+    },
+    {
+      "title": "'No Way to Prevent This,' Says Only Nation Where This Regularly Happens",
+      "abstract": "\"'No Way to Prevent This,' Says Only Nation Where This Regularly Happens\" is the recurring headline of articles published by the American news satire organization The Onion after mass shootings in the United States. The articles satirize and lament the country's failure, unique among developed countries, to prevent gun violence.",
+      "url": "https://en.wikipedia.org/w/index.php?title=%27No_Way_to_Prevent_This,%27_Says_Only_Nation_Where_This_Regularly_Happens&oldid=1381217191",
+      "revision": "1381217191",
+      "source": "wikipedia",
+      "word_count": 2212,
+      "timestamp": "2026-10-20T19:20:11Z"
+    },
+    {
+      "title": "Preventer",
+      "abstract": "A gybe preventer, preventer, or jibe-guard, is a mechanical device on a sailing vessel which limits the boom's ability to swing unexpectedly across the boat due to an unplanned accidental jibe.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Preventer&oldid=1177991926",
+      "revision": "1177991926",
+      "source": "wikipedia",
+      "word_count": 822,
+      "timestamp": "2023-09-30T23:31:10Z"
+    }
+  ]
+}

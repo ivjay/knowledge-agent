@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "federated",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Federated",
+      "abstract": "Federated may refer to:Federated state, a constituent state within a federal state\nFederated school, a model of administration in some educational institutions\nFederated congregation, a type of religious congregation",
+      "url": "https://en.wikipedia.org/w/index.php?title=Federated&oldid=1327288803",
+      "revision": "1327288803",
+      "source": "wikipedia",
+      "word_count": 179,
+      "timestamp": "2025-12-13T17:46:32Z"
+    },
+    {
+      "title": "Federated learning",
+      "abstract": "Federated learning is a machine learning technique in a setting where multiple entities collaboratively train a model while keeping their data decentralized, rather than centrally stored. A defining characteristic of federated learning is data heterogeneity. Because client data is decentralized, data samples held by each client may not be independently and identically distributed.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Federated_learning&oldid=1388272095",
+      "revision": "1388272095",
+      "source": "wikipedia",
+      "word_count": 6366,
+      "timestamp": "2026-11-27T10:39:36Z"
+    },
+    {
+      "title": "Federated States of Micronesia",
+      "abstract": "The Federated States of Micronesia (FSM), or simply Micronesia, is an island country in Micronesia, a region of Oceania. The federation encompasses the majority of the Caroline Islands and consists of four states\u2014from west to east: Yap, Chuuk, Pohnpei, and Kosrae\u2014that span the western Pacific just north of the equator for a longitudinal distance of almost 2,700\u00a0km (1,700\u00a0mi). Together, the states comprise around 607 islands and a combined land area of approximately 702\u00a0km2 or 271\u00a0sq\u00a0mi.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Federated_States_of_Micronesia&oldid=1389681083",
+      "revision": "1389681083",
+      "source": "wikipedia",
+      "word_count": 5512,
+      "timestamp": "2026-12-05T02:03:31Z"
+    }
+  ]
+}

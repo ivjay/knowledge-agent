@@ -1,0 +1,53 @@
+{
+  "tool_name": "openalex_topics",
+  "arguments": {
+    "query": "hash table",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "id": "T11269",
+      "name": "Algorithms and Data Compression",
+      "description": "This cluster of papers focuses on the development and optimization of algorithms for compressing and indexing text data, with applications to genomic data, string matching, suffix arrays, and entropy-based compression techniques.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/string-matching', 'display_name': 'string matching', 'score': 0.5559}",
+        "{'id': 'https://openalex.org/keywords/lossless-compression', 'display_name': 'lossless compression', 'score': 0.2766}",
+        "{'id': 'https://openalex.org/keywords/sorting-algorithms', 'display_name': 'sorting algorithms', 'score': 0.354}",
+        "{'id': 'https://openalex.org/keywords/huffman-coding', 'display_name': 'Huffman coding', 'score': 0.3374}",
+        "{'id': 'https://openalex.org/keywords/string-algorithms', 'display_name': 'string algorithms', 'score': 0.8188}",
+        "{'id': 'https://openalex.org/keywords/text-compression', 'display_name': 'text compression', 'score': 0.6188}",
+        "{'id': 'https://openalex.org/keywords/approximate-string-matching', 'display_name': 'approximate string matching', 'score': 0.3357}",
+        "{'id': 'https://openalex.org/keywords/source-coding', 'display_name': 'source coding', 'score': 0.2364}",
+        "{'id': 'https://openalex.org/keywords/edit-distance', 'display_name': 'edit distance', 'score': 0.2861}",
+        "{'id': 'https://openalex.org/keywords/hash-tables', 'display_name': 'hash tables', 'score': 0.3228}"
+      ],
+      "subfield": "Theoretical Computer Science",
+      "field": "Mathematics",
+      "domain": "Physical Sciences",
+      "works_count": 59096,
+      "url": "https://openalex.org/T11269"
+    },
+    {
+      "id": "T10742",
+      "name": "Peer-to-Peer Network Technologies",
+      "description": "This cluster of papers focuses on scalable peer-to-peer network architectures, including overlay networks, distributed systems, content delivery, routing protocols, multicast, and resilient networks. It covers topics such as file sharing, internet applications, and efficient data storage and retrieval in large-scale decentralized systems.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/peer-to-peer-networks', 'display_name': 'peer-to-peer networks', 'score': 0.4608}",
+        "{'id': 'https://openalex.org/keywords/distributed-hash-tables', 'display_name': 'distributed hash tables', 'score': 0.6847}",
+        "{'id': 'https://openalex.org/keywords/overlay-networks', 'display_name': 'overlay networks', 'score': 0.4772}",
+        "{'id': 'https://openalex.org/keywords/peer-to-peer-file-sharing', 'display_name': 'peer-to-peer file sharing', 'score': 0.3928}",
+        "{'id': 'https://openalex.org/keywords/bittorrent', 'display_name': 'BitTorrent', 'score': 0.5998}",
+        "{'id': 'https://openalex.org/keywords/peer-to-peer-streaming', 'display_name': 'peer-to-peer streaming', 'score': 0.8134}",
+        "{'id': 'https://openalex.org/keywords/peer-to-peer-overlay-networks', 'display_name': 'peer-to-peer overlay networks', 'score': 0.7417}",
+        "{'id': 'https://openalex.org/keywords/peer-to-peer', 'display_name': 'peer-to-peer', 'score': 0.4474}",
+        "{'id': 'https://openalex.org/keywords/application-layer-multicast', 'display_name': 'application layer multicast', 'score': 0.855}",
+        "{'id': 'https://openalex.org/keywords/unstructured-peer-to-peer-networks', 'display_name': 'unstructured peer-to-peer networks', 'score': 0.9148}"
+      ],
+      "subfield": "Computer Networks and Communications",
+      "field": "Computer Science",
+      "domain": "Physical Sciences",
+      "works_count": 39562,
+      "url": "https://openalex.org/T10742"
+    }
+  ]
+}

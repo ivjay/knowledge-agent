@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What approaches exist for making deep",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2306.11113v2",
+      "title": "Learn to Accumulate Evidence from All Training Samples: Theory and Practice",
+      "doi": null,
+      "abstract": "Evidential deep learning, built upon belief theory and subjective logic, offers a principled and computationally efficient way to turn a deterministic neural network uncertainty-aware. The resultant evidential models can quantify fine-grained uncertainty using the learned evidence. To ensure theoretically sound evidential models, the evidence needs to be non-negative, which requires special activation functions for model training and inference. This constraint often leads to inferior predictive performance compared to standard softmax models, making it challenging to extend them to many large-scale datasets. To unveil the real cause of this undesired behavior, we theoretically investigate evidential models and identify a fundamental limitation that explains the inferior performance: existing evidential activation functions create zero evidence regions, which prevent the model to learn from training samples falling into such regions. A deeper analysis of evidential activation functions based on our theoretical underpinning inspires the design of a novel regularizer that effectively alleviates this fundamental limitation. Extensive experiments over many challenging real-world datasets and settings confirm our theoretical findings and demonstrate the effectiveness of our proposed approach.",
+      "authors": [
+        "Deep Pandey",
+        "Qi Yu"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2306.11113v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2301.00942v1",
+      "title": "Deep Learning and Computational Physics (Lecture Notes)",
+      "doi": null,
+      "abstract": "These notes were compiled as lecture notes for a course developed and taught at the University of the Southern California. They should be accessible to a typical engineering graduate student with a strong background in Applied Mathematics.   The main objective of these notes is to introduce a student who is familiar with concepts in linear algebra and partial differential equations to select topics in deep learning. These lecture notes exploit the strong connections between deep learning algorithms and the more conventional techniques of computational physics to achieve two goals. First, they use concepts from computational physics to develop an understanding of deep learning algorithms. Not surprisingly, many concepts in deep learning can be connected to similar concepts in computational physics, and one can utilize this connection to better understand these algorithms. Second, several novel deep learning algorithms can be used to solve challenging problems in computational physics. Thus, they offer someone who is interested in modeling a physical phenomena with a complementary set of tools.",
+      "authors": [
+        "Deep Ray",
+        "Orazio Pinti",
+        "Assad A. Oberai"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2301.00942v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1912.06732v2",
+      "title": "On the approximation of rough functions with deep neural networks",
+      "doi": null,
+      "abstract": "Deep neural networks and the ENO procedure are both efficient frameworks for approximating rough functions. We prove that at any order, the ENO interpolation procedure can be cast as a deep ReLU neural network. This surprising fact enables the transfer of several desirable properties of the ENO procedure to deep neural networks, including its high-order accuracy at approximating Lipschitz functions. Numerical tests for the resulting neural networks show excellent performance for approximating solutions of nonlinear conservation laws and at data compression.",
+      "authors": [
+        "Tim De Ryck",
+        "Siddhartha Mishra",
+        "Deep Ray"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1912.06732v2",
+      "cited_by_count": 0
+    }
+  ]
+}

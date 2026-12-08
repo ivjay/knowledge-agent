@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "have",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Have",
+      "abstract": "Give, giving, to give may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Have&oldid=1385832201",
+      "revision": "1385832201",
+      "source": "wikipedia",
+      "word_count": 152,
+      "timestamp": "2026-11-15T12:04:26Z"
+    },
+    {
+      "title": "To Have and Have Not (film)",
+      "abstract": "To Have and Have Not is a 1944 American romantic war adventure film directed by Howard Hawks, loosely based on Ernest Hemingway's 1937 novel of the same name. It stars Humphrey Bogart, Walter Brennan and Lauren Bacall; it also features Dolores Moran, Hoagy Carmichael, Sheldon Leonard, Dan Seymour, and Marcel Dalio. The plot, centered on the romance between a freelancing fisherman in Martinique and a beautiful American drifter, is complicated by the growing French resistance in Vichy France.",
+      "url": "https://en.wikipedia.org/w/index.php?title=To_Have_and_Have_Not_(film)&oldid=1389044564",
+      "revision": "1389044564",
+      "source": "wikipedia",
+      "word_count": 6516,
+      "timestamp": "2026-12-01T13:37:30Z"
+    },
+    {
+      "title": "To Have and Have Not",
+      "abstract": "To Have and Have Not is a novel by Ernest Hemingway published in 1937 by Charles Scribner's Sons. The book follows Harry Morgan, a fishing boat captain out of Key West, Florida. To Have and Have Not was Hemingway's fourth novel, and second set in the United States, after The Torrents of Spring.",
+      "url": "https://en.wikipedia.org/w/index.php?title=To_Have_and_Have_Not&oldid=1384233936",
+      "revision": "1384233936",
+      "source": "wikipedia",
+      "word_count": 817,
+      "timestamp": "2026-11-07T07:06:29Z"
+    }
+  ]
+}

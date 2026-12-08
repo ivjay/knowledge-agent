@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does LSTM solve the vanishing",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2605.17108v1",
+      "title": "Parallel Recursive LSTM",
+      "doi": null,
+      "abstract": "Transformers have become the dominant architecture for sequence modeling by using self-attention to enable expressive and highly parallel processing. However, the resulting quadratic time and memory costs limit efficiency in long-context settings. Recurrent models such as LSTMs provide explicit nonlinear state updates and strong state-tracking capabilities, yet their strictly sequential computation limits parallelism. We introduce the Parallel Recursive LSTM (PR-LSTM), a hierarchical recurrent architecture that replaces left-to-right recurrence with recursive nonlinear state composition over a balanced computation tree. Tokens are first mapped independently to latent states, which are then recursively merged by a learned gated composition block. This structure uses the reduction pattern underlying parallel scans as a fixed execution schedule, rather than assuming an associative recurrence. As a result, PR-LSTM retains nonlinear gated state representations while reducing recurrent parallel depth from linear to logarithmic. Empirically, PR-LSTM achieves strong sequence-length generalization on formal-language benchmarks, solving more tasks than standard RNN, LSTM, and Transformer baselines, while avoiding the quadratic scaling of attention. These results suggest that recurrent computation can be reorganized hierarchically to expose parallelism without restricting the transition dynamics to linear or associative forms.",
+      "authors": [
+        "Tristan Gaudreault",
+        "Yongyi Mao"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2605.17108v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2601.16325v1",
+      "title": "Does Gravity Care About Electric Charge? A Minimalist Model and Experimental Test",
+      "doi": null,
+      "abstract": "Does gravity care about electric charge? Precision tests of the weak equivalence principle achieve remarkable sensitivity but deliberately minimize electric charge on test masses, leaving this fundamental question experimentally open. We present a minimalist framework coupling electromagnetism to linearized gravity through conservation of a complex charge-mass current, predicting charge-dependent violations $\u0394a/g = \u03ba(q/m)$. Remarkably, this prediction occupies unexplored experimental territory precisely because precision gravity tests avoid charge variation. We identify this as a significant gap and propose a modified torsion balance experiment where $q/m$ is treated as a controlled variable. Such an experiment could test whether gravitational acceleration depends on electric charge, probing physics in genuinely new parameter space. This work exemplifies how theoretical minimalism can reveal overlooked opportunities in fundamental physics.",
+      "authors": [
+        "Renato Vieira dos Santos"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2601.16325v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2606.09602v1",
+      "title": "Zermelo's navigation problem through the lens of quantum annealing: How the Landau-Zener approximation leads to an efficient classical solution",
+      "doi": null,
+      "abstract": "The river-crossing problem, also known as Zermelo's navigation problem, is a classic example of an optimization problem with practical relevance and a scalable degree of complexity. It asks for the optimal trajectory of a vessel moving through a water flow field and provides a setting in which physics, variational methods, and optimization are naturally intertwined. We state a version of Zermelo's problem and then solve it as formulate it as an adiabatic quantum-computing problem using quantum trits, or qutrits for short. The construction includes a penalty term that enforces the prescribed boundary conditions and an exploration term that allows the system to move through intermediate configurations toward the optimal feasible path. In the adiabatic description, the evolution proceeds through a sequence of avoided crossings, so that the resulting fidelity can be estimated using the Landau-Zener formula. Remarkably, the regime in which this approximation is valid also provides a deterministic way to identify the correct solution with computational effort that scales only quadratically with the problem size. Thus, a quantum formulation initially motivated by the apparent exponential complexity of the problem reveals an underlying classical structure that can be exploited efficiently. Our approach also provides a pedagogical illustration of how a real-world optimization problem can be cast into a quantum-annealing framework and then analyzed using the Schr\u00f6dinger equation, avoided crossings, and Landau-Zener theory.",
+      "authors": [
+        "S\u00f8lve Selst\u00f8",
+        "Tor Kristian Dahle",
+        "Sergiy Denysov",
+        "Yves-Laurent Ariel Rezus",
+        "Leiv \u00d8yehaug"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2606.09602v1",
+      "cited_by_count": 0
+    }
+  ]
+}

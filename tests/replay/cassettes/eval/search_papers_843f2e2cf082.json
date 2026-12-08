@@ -1,0 +1,83 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What are the exact thoughts of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2607290460",
+      "title": "What are thoughts?",
+      "doi": "10.7275/64mw-7v24",
+      "abstract": null,
+      "authors": [
+        "Mark Aronszajn"
+      ],
+      "publication_year": 1991,
+      "source": "Scholarworks (University of Massachusetts Amherst)",
+      "cited_by_count": 0,
+      "type": "dissertation",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1985376192",
+      "title": "The Subject-Matter of Exact Thought",
+      "doi": "10.1038/043156a0",
+      "abstract": null,
+      "authors": [
+        "Alfred Bray Kempe"
+      ],
+      "publication_year": 1890,
+      "source": "Nature",
+      "cited_by_count": 4,
+      "type": "other",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4385571045",
+      "title": "Towards Understanding Chain-of-Thought Prompting: An Empirical Study of What Matters",
+      "doi": "10.18653/v1/2023.acl-long.153",
+      "abstract": "Chain-of-Thought (CoT) prompting can dramatically improve the multi-step reasoning abilities of large language models (LLMs). CoT explicitly encourages the LLM to generate intermediate rationales for solving a problem, by providing a series of reasoning steps in the demonstrations. Despite its success, there is still little understanding of what makes CoT prompting effective and which aspects of the demonstrated reasoning steps contribute to its performance. In this paper, we show that CoT reasoning is possible even with invalid demonstrations - prompting with invalid reasoning steps can achieve over 80-90% of the performance obtained using CoT under various metrics, while still generating coherent lines of reasoning during inference. Further experiments show that other aspects of the rationales, such as being relevant to the query and correctly ordering the reasoning steps, are much more important for effective CoT reasoning. Overall, these findings both deepen our understanding of CoT prompting, and open up new questions regarding LLMs\u2019 capability to learn to reason in context.",
+      "authors": [
+        "Boshi Wang",
+        "Sewon Min",
+        "Xiang Bo Deng",
+        "Jiaming Shen",
+        "You Wu",
+        "Luke Zettlemoyer",
+        "Huan Sun"
+      ],
+      "publication_year": 2023,
+      "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "cited_by_count": 522,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4234136730",
+      "title": "The Characterization of What is Logical Taking the Exact Sciences as Point Of Departure",
+      "doi": "10.1007/978-1-4020-6727-3_1",
+      "abstract": null,
+      "authors": [],
+      "publication_year": 2008,
+      "source": "Springer eBooks",
+      "cited_by_count": 0,
+      "type": "book-chapter",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4249700929",
+      "title": "The Political Thought of John Locke: An Historical Account of the Argument of the 'Two Treatises of Government'",
+      "doi": "10.1017/cbo9780511558436",
+      "abstract": "This study provides a comprehensive reinterpretation of the meaning of Locke's political thought. John Dunn restores Locke's ideas to their exact context, and so stresses the historical question of what Locke in the Two Treatises of Government was intending to claim. By adopting this approach, he reveals the predominantly theological character of all Locke's thinking about politics and provides a convincing analysis of the development of Locke's thought. In a polemical concluding section, John Dunn argues that liberal and Marxist interpretations of Locke's politics have failed to grasp his meaning. Locke emerges as not merely a contributor to the development of English constitutional thought, or as a reflector of socio-economic change in seventeenth-century England, but as essentially a Calvinist natural theologian.",
+      "authors": [
+        "John Dunn"
+      ],
+      "publication_year": 1969,
+      "source": "Cambridge University Press eBooks",
+      "cited_by_count": 924,
+      "type": "book",
+      "is_retracted": false
+    }
+  ]
+}

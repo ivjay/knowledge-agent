@@ -1,0 +1,103 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "Is batch normalization always better than",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "366f3c236886792aa0e806ac957869752d1cb2a5",
+      "title": "An Adaptive Batch Normalization in Deep Learning",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Wael Alsobhi",
+        "Tarik K. Alafif",
+        "A. Abdel-Hakim",
+        "Weiwei Zong"
+      ],
+      "publication_year": 2022,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "50505a10213d59ff74000996f15ef302477062b0",
+      "title": "Learning Less Generalizable Patterns for Better Test-Time Adaptation",
+      "doi": "10.5220/0011893800003417",
+      "arxiv_id": null,
+      "abstract": "Deep neural networks often fail to generalize outside of their training distribution, particularly when only a single data domain is available during training. While test-time adaptation has yielded encouraging results in this setting, we argue that to reach further improvements, these approaches should be combined with training procedure mod-i\ufb01cations aiming to learn a more diverse set of patterns. Indeed, test-time adaptation methods usually have to rely on a limited representation because of the shortcut learning phenomenon: only a subset of the available predictive patterns is learned with standard training. In this paper, we \ufb01rst show that the combined use of existing training-time strategies and test-time batch normalization, a simple adaptation method, does not always improve upon the test-time adaptation alone on the PACS benchmark. Furthermore, experiments on Of\ufb01ce-Home show that very few training-time methods improve upon standard training, with or without test-time batch normalization. Therefore, we propose a novel approach that mitigates the shortcut learning behavior by having an additional classi\ufb01cation branch learn less predictive and generalizable patterns. Our experiments show that our method improves upon the state-of-the-art re-sults on both benchmarks and bene\ufb01ts the most to test-time batch normalization.",
+      "authors": [
+        "T. Duboudin",
+        "E. Dellandr\u00e9a",
+        "Corentin Abgrall",
+        "Gilles H\u00e9naff",
+        "Liming Luke Chen"
+      ],
+      "publication_year": 2023,
+      "venue": "VISIGRAPP",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "9336d5f6919ae6d1d1af5de963a5c87f50ba5a52",
+      "title": "Learning Less Generalizable Patterns with an Asymmetrically Trained Double Classifier for Better Test-Time Adaptation",
+      "doi": "10.48550/arXiv.2210.09834",
+      "arxiv_id": "2210.09834",
+      "abstract": "Deep neural networks often fail to generalize outside of their training distribution, in particular when only a single data domain is available during training. While test-time adaptation has yielded encouraging results in this setting, we argue that, to reach further improvements, these approaches should be combined with training procedure modifications aiming to learn a more diverse set of patterns. Indeed, test-time adaptation methods usually have to rely on a limited representation because of the shortcut learning phenomenon: only a subset of the available predictive patterns is learned with standard training. In this paper, we first show that the combined use of existing training-time strategies, and test-time batch normalization, a simple adaptation method, does not always improve upon the test-time adaptation alone on the PACS benchmark. Furthermore, experiments on Office-Home show that very few training-time methods improve upon standard training, with or without test-time batch normalization. We therefore propose a novel approach using a pair of classifiers and a shortcut patterns avoidance loss that mitigates the shortcut learning behavior by reducing the generalization ability of the secondary classifier, using the additional shortcut patterns avoidance loss that encourages the learning of samples specific patterns. The primary classifier is trained normally, resulting in the learning of both the natural and the more complex, less generalizable, features. Our experiments show that our method improves upon the state-of-the-art results on both benchmarks and benefits the most to test-time batch normalization.",
+      "authors": [
+        "T. Duboudin",
+        "E. Dellandr\u00e9a",
+        "Corentin Abgrall",
+        "Gilles H\u00e9naff",
+        "Limin Chen"
+      ],
+      "publication_year": 2022,
+      "venue": "arXiv.org",
+      "cited_by_count": 4,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "fe317783cec58bcab0e6ae494bcbd46eab70d4ff",
+      "title": "One-Shot Unsupervised Cross-Domain Person Re-Identification",
+      "doi": "10.1109/TCSVT.2023.3293130",
+      "arxiv_id": null,
+      "abstract": "Cross-domain person re-identification is challenging due to the notorious domain shift problem. Most of the existing unsupervised cross-domain person ReID methods require a large number of unlabeled target-domain samples for adaptation. However, large scale of training data are not always available due to public privacy. Domain generalization methods have inferior adaptation ability without seeing any target domain data. Inspired by the few-shot learning capability of human vision system, we propose a novel setting, one-shot unsupervised cross-domain for person ReID and study the ability of adaptation using the minimum number of image in the target domain during training. Specifically, we first propose a novel Group Normalization (GN) based domain generalizable ReID model. We show that the GN based model could strike a better balance between model discrimination and generalization ability, compared with the Batch Normalization (BN) and Instance Normalization (IN) counterparts, and is more suitable for domain generalizable ReID baseline model. Then besides the supervised feature learning task in the source domain, we introduce two self-supervised learning tasks using the one-shot target domain data to further improve the generalization ability of the ReID model. We carefully design model architecture and perform model training to reduce overfitting to the one-shot target domain. Extensive experiments demonstrate the effectiveness of our approach for one-shot unsupervised cross-domain ReID. Our approach can be extended to few-shot setting and increasing the number of shot up to 1,000 images can steadily increase the performance, which provides practical values to the community.",
+      "authors": [
+        "Guang-Xing Han",
+        "Xuan Zhang",
+        "Chong-Rong Li"
+      ],
+      "publication_year": 2024,
+      "venue": "IEEE transactions on circuits and systems for video technology (Print)",
+      "cited_by_count": 13,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "8a43a5f65604c9f5647e74715fb67ae5a8aa421b",
+      "title": "Skin Disease Detection System",
+      "doi": "10.1109/SMART63812.2024.10882263",
+      "arxiv_id": null,
+      "abstract": "Given the fact that some of these diseases are difficult to establish diagnosis, including psoriasis, melanoma, eczema, seborrheic keratoses, and basal cell carcinoma, demand for better and more accurate diagnostic methods is always real. This paper will develop the application of CNN models based on the images sourced from the DermNet dataset to automatically classify the above five dermatological conditions. In addition, this dataset was processed with image scaling, normalization, and augmentation to ensure consistency and robustness of the method. The dimensionality was determined by feature extraction with the design of multiple convolutional layers of the CNN architecture. The model compilation was made by setting sparse categorical cross-entropy as the loss function combined with the Adam optimizer. The learned hyperparameters are the changes in the learning rate, batch size, and dropout rates. The metrics with Fl-score, precision, and recall set the means for judging the effectiveness of the model as all classes were said to score high accuracy for classification. This research, therefore, only serves to establish that AI models are relevant in the field of dermatology, though, there should be more research and clinical validation indeed.",
+      "authors": [
+        "Fahad Rehman",
+        "Mohd Aalim",
+        "Nayeemur Rahman",
+        "Saurabh Chaudhary"
+      ],
+      "publication_year": 2024,
+      "venue": "SMART",
+      "cited_by_count": 4,
+      "publication_types": [
+        "Conference"
+      ]
+    }
+  ]
+}

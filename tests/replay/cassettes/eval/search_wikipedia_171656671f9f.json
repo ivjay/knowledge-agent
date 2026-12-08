@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "q-learning",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Q-learning",
+      "abstract": "Q-learning is a reinforcement learning algorithm that trains an agent to assign values to its possible actions based on its current state, without requiring a model of the environment (model-free). It can handle problems with stochastic transitions and rewards without requiring adaptations.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Q-learning&oldid=1386419601",
+      "revision": "1386419601",
+      "source": "wikipedia",
+      "word_count": 3451,
+      "timestamp": "2026-11-18T12:23:42Z"
+    },
+    {
+      "title": "Reinforcement learning",
+      "abstract": "In machine learning and optimal control, reinforcement learning (RL) is concerned with how an intelligent agent should take actions in a dynamic environment in order to maximize a reward signal. Reinforcement learning is one of the three basic machine learning paradigms, alongside supervised learning and unsupervised learning.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Reinforcement_learning&oldid=1389788509",
+      "revision": "1389788509",
+      "source": "wikipedia",
+      "word_count": 8621,
+      "timestamp": "2026-12-05T18:25:25Z"
+    },
+    {
+      "title": "International Conference on Learning Representations",
+      "abstract": "The International Conference on Learning Representations (ICLR) is a machine learning conference typically held in late April or early May each year. Along with NeurIPS and ICML, it is one of the three primary conferences of highest impact and reputation in machine learning and artificial intelligence research.",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Conference_on_Learning_Representations&oldid=1384330353",
+      "revision": "1384330353",
+      "source": "wikipedia",
+      "word_count": 271,
+      "timestamp": "2026-11-07T19:30:12Z"
+    }
+  ]
+}

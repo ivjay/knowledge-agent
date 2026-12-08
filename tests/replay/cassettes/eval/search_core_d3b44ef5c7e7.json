@@ -1,0 +1,45 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What is the proof that P",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Why Proof? What is a Proof?",
+      "doi": null,
+      "abstract": "This paper is concerned with real proofs as opposed to formal proofs, and specifically with the ultimate reason of real proofs (\u2018Why Proof?\u2019) and with the notion of real proof (\u2018What is a Proof?\u2019). Several people believed and still believe that real proofs can be represented by formal proofs. A recent example is provided by Macintyre who claims that \u201cone could go on to translate \u201d all \u201cclassical informal proofs into formal proofs of some accepted formal system\u201d, where such translations \u201cdo map informal proofs to formal proofs \u201d (Macintyre 2005, p. 2420). This view is to a certain extent implicit in Frege \u2013 to a certain extent only, because according to Frege in a sense \u201cevery inference is non-formal in that the premises as well as the conclusions have their thought-contents which occur in this particular manner of connection only in that inference \u201d (Frege 1984, p. 318). Anyway, the view that real proofs can be represented by formal proofs is explicitly stated by Hilbert and Gentzen",
+      "authors": [
+        "CELLUCCI, Carlo",
+        "Carlo Cellucci"
+      ],
+      "publication_year": 2008,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Proof in dynamic geometry contexts",
+      "doi": null,
+      "abstract": "Proof lies at the heart of mathematics yet we know from research in mathematics education that proof is an elusive concept for many mathematics students. The question that this paper raises is whether the introduction of dynamic geometry software will improve the situation \u2013 or whether it make the transition from informal to formal proof in mathematics even harder. Through discussion of research into innovative teaching approaches with computers the paper examines whether such approaches can assist pupils in developing a conceptual framework for proof, and in appropriating proof as a means to illuminate geometrical ideas",
+      "authors": [
+        "Hoyles, Celia",
+        "Jones, Keith"
+      ],
+      "publication_year": 1998,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Proof in dynamic geometry contexts",
+      "doi": null,
+      "abstract": "Proof lies at the heart of mathematics yet we know from research in mathematics education that proof is an elusive concept for many mathematics students. The question that this paper raises is whether the introduction of dynamic geometry software will improve the situation \u2013 or whether it make the transition from informal to formal proof in mathematics even harder. Through discussion of research into innovative teaching approaches with computers the paper examines whether such approaches can assist pupils in developing a conceptual framework for proof, and in appropriating proof as a means to illuminate geometrical ideas",
+      "authors": [
+        "Hoyles, Celia",
+        "Jones, Keith"
+      ],
+      "publication_year": 1998,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

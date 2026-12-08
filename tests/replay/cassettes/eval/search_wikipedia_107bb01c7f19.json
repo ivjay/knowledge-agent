@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "will",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Will",
+      "abstract": "Will may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Will&oldid=1372959389",
+      "revision": "1372959389",
+      "source": "wikipedia",
+      "word_count": 395,
+      "timestamp": "2026-09-03T04:50:11Z"
+    },
+    {
+      "title": "WiLL",
+      "abstract": "The WiLL brand was a marketing approach shared by a small group of Japanese companies who decided to offer products and services that focused on a younger demographic from August 1999 until July 2004 in Japan. The companies that participated were the Kao Corporation, Toyota, Asahi Breweries, Panasonic, Kinki Nippon Tourist Company, Ltd, Ezaki Glico Candy, and Kokuyo Co., Ltd.. Toyota also engaged in a similar \"youth oriented\" approach in North America, with the Project Genesis program. This selective marketing experiment reflected a Japanese engineering philosophy called Kansei engineering, which was used by other Japanese companies. All products were listed online at \"willshop.com\".",
+      "url": "https://en.wikipedia.org/w/index.php?title=WiLL&oldid=1381291207",
+      "revision": "1381291207",
+      "source": "wikipedia",
+      "word_count": 2766,
+      "timestamp": "2026-10-21T10:40:19Z"
+    },
+    {
+      "title": "WILL",
+      "abstract": "WILL may refer to:WILL (AM), a radio station, licensed to Urbana, Illinois, United States\nWILL-FM, a radio station, licensed to Urbana, Illinois, United States\nWILL-TV, a television station, licensed to Urbana, Illinois, United States\nWisconsin Institute for Law and Liberty, a conservative law firm\nWomen in Law and Litigation (\"WILL\"), in India\nRadin Inten II International Airport ",
+      "url": "https://en.wikipedia.org/w/index.php?title=WILL&oldid=1367308461",
+      "revision": "1367308461",
+      "source": "wikipedia",
+      "word_count": 105,
+      "timestamp": "2026-08-02T08:25:19Z"
+    }
+  ]
+}

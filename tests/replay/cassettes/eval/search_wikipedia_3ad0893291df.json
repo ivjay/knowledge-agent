@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "regularization",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Regularization",
+      "abstract": "Regularization may refer to:Regularization (linguistics)\nRegularization (mathematics)\nRegularization (physics)\nRegularization \nRegularization Law, an Israeli law intended to retroactively legalize settlements",
+      "url": "https://en.wikipedia.org/w/index.php?title=Regularization&oldid=1075202630",
+      "revision": "1075202630",
+      "source": "wikipedia",
+      "word_count": 68,
+      "timestamp": "2022-03-04T13:50:24Z"
+    },
+    {
+      "title": "Regularization (mathematics)",
+      "abstract": "In mathematics, statistics, finance, and computer science, particularly in machine learning and inverse problems, regularization is a process that converts the answer to a problem to a simpler one. It is often used in solving ill-posed problems or to prevent overfitting. There is a strong connection between regularization methods and Bayesian approaches for solving such ill-posed problems.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Regularization_(mathematics)&oldid=1387110524",
+      "revision": "1387110524",
+      "source": "wikipedia",
+      "word_count": 3237,
+      "timestamp": "2026-11-22T16:17:58Z"
+    },
+    {
+      "title": "Ridge regression",
+      "abstract": "Ridge regression is a method of estimating the coefficients of multiple-regression models in scenarios where the variables are highly correlated. It has been used in many fields including econometrics, chemistry, and engineering. It is a widely used method of regularization of ill-posed problem inverse problems. It is particularly useful to mitigate the problem of multicollinearity in linear regression, which commonly occurs in models with large numbers of parameters. In general, the method provides improved efficiency in parameter estimation problems in exchange for a tolerable amount of bias.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ridge_regression&oldid=1365109207",
+      "revision": "1365109207",
+      "source": "wikipedia",
+      "word_count": 3388,
+      "timestamp": "2026-07-20T08:38:42Z"
+    }
+  ]
+}

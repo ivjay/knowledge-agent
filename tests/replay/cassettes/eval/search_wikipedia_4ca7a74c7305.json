@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "obsolete",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Obsolescence",
+      "abstract": "Obsolescence is the process of becoming antiquated, out of date, old-fashioned, no longer in general use, no longer useful, or superseded by innovation, or the condition of being in such a state. When used in a biological sense, it means imperfect or rudimentary when compared with the corresponding part of other organisms. The international standard IEC 62402:2019 Obsolescence Management defines obsolescence as the \"transition from available to unavailable from the manufacturer in accordance with the original specification\".",
+      "url": "https://en.wikipedia.org/w/index.php?title=Obsolescence&oldid=1389573813",
+      "revision": "1389573813",
+      "source": "wikipedia",
+      "word_count": 1430,
+      "timestamp": "2026-12-04T14:20:40Z"
+    },
+    {
+      "title": "The Obsolete Man",
+      "abstract": "\"The Obsolete Man\" is episode 65 of the American television anthology series The Twilight Zone, starring Burgess Meredith as Romney Wordsworth, the accused, and Fritz Weaver as the Chancellor. It originally aired on June 2, 1961, on CBS. The story was later adapted for The Twilight Zone Radio Dramas starring Jason Alexander as Wordsworth.",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Obsolete_Man&oldid=1383379462",
+      "revision": "1383379462",
+      "source": "wikipedia",
+      "word_count": 1003,
+      "timestamp": "2026-11-02T11:07:54Z"
+    },
+    {
+      "title": "List of United States congressional districts",
+      "abstract": "Congressional districts in the United States are electoral divisions of the purpose of electing members of the United States House of Representatives. The number of voting seats within the House of Representatives is currently set at 435, with each one representing an average of 761,169 people following the 2020 United States census. The number of voting seats has applied since 1913, excluding a temporary increase to 437 after the admissions of Alaska and Hawaii. The total number of state members is capped by the Reapportionment Act of 1929. In addition, each of the five inhabited U.S. territories and the federal district of Washington, D.C., sends a non-voting delegate to the House of Representatives.",
+      "url": "https://en.wikipedia.org/w/index.php?title=List_of_United_States_congressional_districts&oldid=1389197453",
+      "revision": "1389197453",
+      "source": "wikipedia",
+      "word_count": 5568,
+      "timestamp": "2026-12-02T08:14:24Z"
+    }
+  ]
+}

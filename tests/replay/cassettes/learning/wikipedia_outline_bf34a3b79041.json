@@ -1,0 +1,64 @@
+{
+  "tool_name": "wikipedia_outline",
+  "arguments": {
+    "query": "gradient descent",
+    "max_links": 20
+  },
+  "response": {
+    "title": "Gradient descent",
+    "extract": "Gradient descent is a method for unconstrained mathematical optimization. It is a first-order iterative algorithm for minimizing a differentiable multivariate function.",
+    "revision": 1388836834,
+    "url": "https://en.wikipedia.org/w/index.php?title=Gradient_descent&oldid=1388836834",
+    "links": [
+      {
+        "title": "Mathematical optimization",
+        "extract": "Mathematical optimization (alternatively spelled optimisation) or mathematical programming is the selection of a best element, with regard to some criteria, from some set of available alternatives. It is generally divided into two subfields: discrete optimization and continuous optimization.",
+        "revision": 1388470972,
+        "url": "https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972"
+      },
+      {
+        "title": "Iterative method",
+        "extract": "In computational mathematics, an iterative method is a mathematical procedure that uses an initial value to generate a sequence of improving approximate solutions for a class of problems, in which the i-th approximation (called an \"iterate\") is derived from the previous ones. A specific implementation with termination criteria for a given iterative method like gradient descent, hill climbing, Newton's method, or quasi-Newton methods like BFGS, is an algorithm of an iterative method or a method of successive approximation.",
+        "revision": 1359099885,
+        "url": "https://en.wikipedia.org/w/index.php?title=Iterative_method&oldid=1359099885"
+      },
+      {
+        "title": "Algorithm",
+        "extract": "In mathematics and computer science, an algorithm ( ) is a finite sequence of mathematically rigorous instructions, typically used to solve a class of specific problems or to perform a computation. Algorithms are used as specifications for performing calculations and data processing.",
+        "revision": 1388808511,
+        "url": "https://en.wikipedia.org/w/index.php?title=Algorithm&oldid=1388808511"
+      },
+      {
+        "title": "Differentiable function",
+        "extract": "In mathematical analysis, a real or complex function of a single variable is differentiable if its derivative exists at each point in its domain. For real-valued functions of a real variable, the graph of a differentiable function has a non-vertical tangent line at each interior point in its domain.",
+        "revision": 1385829916,
+        "url": "https://en.wikipedia.org/w/index.php?title=Differentiable_function&oldid=1385829916"
+      },
+      {
+        "title": "Function (mathematics)",
+        "extract": "In mathematics, a function from a set X to a set Y assigns to each element of X exactly one element of Y. The set X is called the domain of the function and the set Y is called the codomain of the function. Functions were originally the idealization of how a varying quantity depends on another quantity.",
+        "revision": 1389487087,
+        "url": "https://en.wikipedia.org/w/index.php?title=Function_(mathematics)&oldid=1389487087"
+      },
+      {
+        "title": "Gradient",
+        "extract": "In vector calculus, the gradient ∇f of a scalar-valued differentiable function f of several variables is the vector field (or vector-valued function) whose value at a point p gives the direction and the rate of fastest increase. The nabla symbol ∇, pronounced \"del\", denotes the vector differential operator.",
+        "revision": 1387558924,
+        "url": "https://en.wikipedia.org/w/index.php?title=Gradient&oldid=1387558924"
+      },
+      {
+        "title": "Local search (optimization)",
+        "extract": "In computer science, local search (LS) is a numerical, heuristic or metaheuristic method for solving computationally hard optimization problems. Local search can be used on problems that can be formulated as finding a solution that maximizes (or minimizes) a criterion among an objective function (criterion) among a number of candidate solutions.",
+        "revision": 1387563252,
+        "url": "https://en.wikipedia.org/w/index.php?title=Local_search_(optimization)&oldid=1387563252"
+      },
+      {
+        "title": "Global optimization",
+        "extract": "Global optimization is a branch of operations research, applied mathematics, and numerical analysis that attempts to find the global minimum or maximum of a function or a set of functions on a given set. It is usually described as a minimization problem because the maximization of the real-valued function g(x) is equivalent to the minimization of the function f(x):=(−1)⋅g(x).",
+        "revision": 1297429442,
+        "url": "https://en.wikipedia.org/w/index.php?title=Global_optimization&oldid=1297429442"
+      }
+    ]
+  },
+  "trimmed": "hand-trimmed for the unit tests: the first 8 lead links kept"
+}

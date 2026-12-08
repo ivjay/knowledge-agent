@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "instructgpt",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "GPT-3",
+      "abstract": "Generative Pre-trained Transformer 3 (GPT-3) was a large language model released by OpenAI in 2020 as part of the company's GPT series of models.",
+      "url": "https://en.wikipedia.org/w/index.php?title=GPT-3&oldid=1388593452",
+      "revision": "1388593452",
+      "source": "wikipedia",
+      "word_count": 4885,
+      "timestamp": "2026-11-28T23:28:46Z"
+    },
+    {
+      "title": "ChatGPT",
+      "abstract": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. It uses large language models\u00a0\u2013 specifically generative pre-trained transformers (GPTs)\u00a0\u2013 to generate text in response to user prompts. ChatGPT popularized the use of generative AI and accelerated the ongoing AI boom, a period marked by rapid investment and public attention toward AI. OpenAI operates the service on a freemium model.",
+      "url": "https://en.wikipedia.org/w/index.php?title=ChatGPT&oldid=1389198202",
+      "revision": "1389198202",
+      "source": "wikipedia",
+      "word_count": 13536,
+      "timestamp": "2026-12-02T08:20:17Z"
+    },
+    {
+      "title": "Jev (AI model)",
+      "abstract": "Jev is a proprietary artificial intelligence model developed by TypeSafe AI, a San Francisco\u2013based company founded in 2024. It was released in limited early access on 15 September 2026, alongside the announcement of a US$40\u00a0million seed round led by DCVC.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jev_(AI_model)&oldid=1388607201",
+      "revision": "1388607201",
+      "source": "wikipedia",
+      "word_count": 1111,
+      "timestamp": "2026-11-29T00:44:08Z"
+    }
+  ]
+}

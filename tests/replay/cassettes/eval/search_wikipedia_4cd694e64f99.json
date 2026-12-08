@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "deep",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Deep",
+      "abstract": "Deep may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deep&oldid=1381197020",
+      "revision": "1381197020",
+      "source": "wikipedia",
+      "word_count": 275,
+      "timestamp": "2026-10-20T16:37:09Z"
+    },
+    {
+      "title": "Deep Purple",
+      "abstract": "Deep Purple are an English rock band formed in London in 1968. They are considered to be among the pioneers of heavy metal and modern hard rock, although their musical style has varied throughout their career. Originally formed as a psychedelic rock and progressive rock band, they shifted to a heavier sound with their 1970 album Deep Purple in Rock. Deep Purple have been referred to as being part of the \"unholy trinity of British hard rock and heavy metal in the early to mid-'70s\", alongside Led Zeppelin and Black Sabbath. Listed in the 1975 Guinness Book of World Records as \"the globe's loudest band\" for a 1972 concert at London's Rainbow Theatre, they have sold over 100\u00a0million records worldwide. Deep Purple have also generated several successful spinoff bands, including Rainbow, Whitesnake, and Gillan.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deep_Purple&oldid=1389651862",
+      "revision": "1389651862",
+      "source": "wikipedia",
+      "word_count": 16058,
+      "timestamp": "2026-12-04T23:01:53Z"
+    },
+    {
+      "title": "Deep Blue",
+      "abstract": "Deep Blue may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deep_Blue&oldid=1357173391",
+      "revision": "1357173391",
+      "source": "wikipedia",
+      "word_count": 361,
+      "timestamp": "2026-06-01T04:02:51Z"
+    }
+  ]
+}

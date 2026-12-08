@@ -1,0 +1,90 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What are diffusion models and how",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W7242346459",
+      "title": "What, Where, and How: Understanding and Unlearning Visual Features in Diffusion Models",
+      "doi": "10.48550/arxiv.2612.02745",
+      "abstract": "Concept unlearning aims to erase unwanted knowledge from pretrained diffusion models while preserving their generative capabilities. While existing approaches target complete semantic concepts (e.g. art styles, objects, identities), fine-grained visual features, like facial expressions, colors, textures, and object states, pose a distinct challenge: they are shared across diverse concepts and often entangled with semantic information that must be retained. In this work, we take the first steps toward visual feature unlearning by addressing three fundamental questions: what constitutes a visual feature, where does it influence generation, and how can it be selectively removed? First, we investigate the representation geometry of visual features, examining their dimensionality, transferability, and entanglement with neighboring features and underlying concepts. Our analysis reveals that features show compact and transferable semantic representations, yet geometric compactness does not necessarily imply disentanglement or selective removability. Second, tracking feature dynamics across attention layers and denoising steps exposes asymmetric representations and localized editing trade-offs between feature removal and content preservation. Guided by these insights, we introduce a training-free, closed-form unlearning framework that leverages feature geometry and layerwise localization to suppress targeted attributes while preserving related concepts. Ultimately, our findings and framework provide a principled foundation for fine-grained feature unlearning in generative diffusion models.",
+      "authors": [
+        "Arani Roy",
+        "Kaushik Roy"
+      ],
+      "publication_year": 2026,
+      "source": "arXiv",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4293327156",
+      "title": "Understanding Diffusion Models: A Unified Perspective",
+      "doi": "10.48550/arxiv.2208.11970",
+      "abstract": "Diffusion models have shown incredible capabilities as generative models; indeed, they power the current state-of-the-art models on text-conditioned image generation such as Imagen and DALL-E 2. In this work we review, demystify, and unify the understanding of diffusion models across both variational and score-based perspectives. We first derive Variational Diffusion Models (VDM) as a special case of a Markovian Hierarchical Variational Autoencoder, where three key assumptions enable tractable computation and scalable optimization of the ELBO. We then prove that optimizing a VDM boils down to learning a neural network to predict one of three potential objectives: the original source input from any arbitrary noisification of it, the original source noise from any arbitrarily noisified input, or the score function of a noisified input at any arbitrary noise level. We then dive deeper into what it means to learn the score function, and connect the variational perspective of a diffusion model explicitly with the Score-based Generative Modeling perspective through Tweedie's Formula. Lastly, we cover how to learn a conditional distribution using diffusion models via guidance.",
+      "authors": [
+        "Calvin Luo"
+      ],
+      "publication_year": 2022,
+      "source": "arXiv",
+      "cited_by_count": 721,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4386072220",
+      "title": "How to Backdoor Diffusion Models?",
+      "doi": "10.1109/cvpr52729.2023.00391",
+      "abstract": "Diffusion models are state-of-the-art deep learning empowered generative models that are trained based on the principle of learning forward and reverse diffusion processes via progressive noise-addition and denoising. To gain a better understanding of the limitations and potential risks, this paper presents the first study on the robustness of diffusion models against backdoor attacks. Specifically, we propose BadDiffusion, a novel attack framework that engineers compromised diffusion processes during model training for backdoor implantation. At the inference stage, the backdoored diffusion model will behave just like an untam-pered generator for regular data inputs, while falsely generating some targeted outcome designed by the bad actor upon receiving the implanted trigger signal. Such a critical risk can be dreadful for downstream tasks and applications built upon the problematic model. Our extensive experiments on various backdoor attack settings show that BadDiffusion can consistently lead to compromised diffusion models with high utility and target specificity. Even worse, BadDiffusion can be made cost-effective by simply finetuning a clean pre-trained diffusion model to implant backdoors. We also explore some possible countermeasures for risk mitigation. Our results call attention to potential risks and possible misuse of diffusion models. Our code is available on https://github.com/IBM/BadDiffusion.",
+      "authors": [
+        "Sheng-Yen Chou",
+        "Pin\u2010Yu Chen",
+        "Tsung-Yi Ho"
+      ],
+      "publication_year": 2023,
+      "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "cited_by_count": 217,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4360884927",
+      "title": "Diffusion Models in Vision: A Survey",
+      "doi": "10.1109/tpami.2023.3261988",
+      "abstract": "Denoising diffusion models represent a recent emerging topic in computer vision, demonstrating remarkable results in the area of generative modeling. A diffusion model is a deep generative model that is based on two stages, a forward diffusion stage and a reverse diffusion stage. In the forward diffusion stage, the input data is gradually perturbed over several steps by adding Gaussian noise. In the reverse stage, a model is tasked at recovering the original input data by learning to gradually reverse the diffusion process, step by step. Diffusion models are widely appreciated for the quality and diversity of the generated samples, despite their known computational burdens, i.e., low speeds due to the high number of steps involved during sampling. In this survey, we provide a comprehensive review of articles on denoising diffusion models applied in vision, comprising both theoretical and practical contributions in the field. First, we identify and present three generic diffusion modeling frameworks, which are based on denoising diffusion probabilistic models, noise conditioned score networks, and stochastic differential equations. We further discuss the relations between diffusion models and other deep generative models, including variational auto-encoders, generative adversarial networks, energy-based models, autoregressive models and normalizing flows. Then, we introduce a multi-perspective categorization of diffusion models applied in computer vision. Finally, we illustrate the current limitations of diffusion models and envision some interesting directions for future research.",
+      "authors": [
+        "Florinel-Alin Croitoru",
+        "Vlad Hondru",
+        "Radu Tudor Ionescu",
+        "Mubarak Shah"
+      ],
+      "publication_year": 2023,
+      "source": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "cited_by_count": 3143,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4280605483",
+      "title": "Diffusion Models for Adversarial Purification",
+      "doi": "10.48550/arxiv.2205.07460",
+      "abstract": "Adversarial purification refers to a class of defense methods that remove adversarial perturbations using a generative model. These methods do not make assumptions on the form of attack and the classification model, and thus can defend pre-existing classifiers against unseen threats. However, their performance currently falls behind adversarial training methods. In this work, we propose DiffPure that uses diffusion models for adversarial purification: Given an adversarial example, we first diffuse it with a small amount of noise following a forward diffusion process, and then recover the clean image through a reverse generative process. To evaluate our method against strong adaptive attacks in an efficient and scalable way, we propose to use the adjoint method to compute full gradients of the reverse generative process. Extensive experiments on three image datasets including CIFAR-10, ImageNet and CelebA-HQ with three classifier architectures including ResNet, WideResNet and ViT demonstrate that our method achieves the state-of-the-art results, outperforming current adversarial training and adversarial purification methods, often by a large margin. Project page: https://diffpure.github.io.",
+      "authors": [
+        "Weili Nie",
+        "Brandon Guo",
+        "Yujia Huang",
+        "Chaowei Xiao",
+        "Arash Vahdat",
+        "Animashree Anandkumar"
+      ],
+      "publication_year": 2022,
+      "source": "International Conference on Machine Learning",
+      "cited_by_count": 990,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

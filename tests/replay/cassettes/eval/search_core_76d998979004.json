@@ -1,0 +1,81 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How do graph convolutional networks classify",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Local Graph Convolutional Networks for Cross-Modal Hashing",
+      "doi": "10.1145/3474085.3475346",
+      "abstract": "Cross-modal hashing aims to map the data of different modalities into a common binary space to accelerate the retrieval speed. Recently, deep cross-modal hashing methods have shown promising performance by applying deep neural networks to facilitate feature learning. However, the known supervised deep methods mainly rely on the labeled information of datasets, which is insufficient to characterize the latent structures that exist among different modalities. To mitigate this problem, in this paper, we propose to use Graph Convolutional Networks (GCNs) to exploit the local structure information of datasets for cross-modal hash learning. Specifically, a local graph is constructed according to the neighborhood relationships between samples in deep feature spaces and fed into GCNs to generate graph embeddings. Then, a within-modality loss is designed to measure the inner products between deep features and graph embeddings so that hashing networks and GCNs can be jointly optimized. By taking advantage of GCNs to assist model's training, the performance of hashing networks can be improved. Extensive experiments on benchmarks verify the effectiveness of the proposed method",
+      "authors": [
+        "Sen Wang",
+        "Chen, Zhi",
+        "Jianglin Lu",
+        "Zhi Chen",
+        "Zheng Zhang",
+        "Zhang, Zheng",
+        "Zhang, Yudong",
+        "Wang, Sen",
+        "Lu, Jianglin",
+        "Yudong Chen",
+        "Huang, Zi",
+        "Zi Huang"
+      ],
+      "publication_year": 2021,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Beyond Low-pass Filtering: Graph Convolutional Networks with Automatic Filtering",
+      "doi": "10.1109/tkde.2022.3186016",
+      "abstract": "Graph convolutional networks are becoming indispensable for deep learning\nfrom graph-structured data. Most of the existing graph convolutional networks\nshare two big shortcomings. First, they are essentially low-pass filters, thus\nthe potentially useful middle and high frequency band of graph signals are\nignored. Second, the bandwidth of existing graph convolutional filters is\nfixed. Parameters of a graph convolutional filter only transform the graph\ninputs without changing the curvature of a graph convolutional filter function.\nIn reality, we are uncertain about whether we should retain or cut off the\nfrequency at a certain point unless we have expert domain knowledge. In this\npaper, we propose Automatic Graph Convolutional Networks (AutoGCN) to capture\nthe full spectrum of graph signals and automatically update the bandwidth of\ngraph convolutional filters. While it is based on graph spectral theory, our\nAutoGCN is also localized in space and has a spatial form. Experimental results\nshow that AutoGCN achieves significant improvement over baseline methods which\nonly work as low-pass filters.Comment: Accepted to IEEE Transactions on Knowledge and Data Engineerin",
+      "authors": [
+        "Jiang, Jing",
+        "Jiang, J",
+        "Long, Guodong",
+        "Long, G",
+        "Zhang, C",
+        "Wu, Z",
+        "Pan, Shirui",
+        "Zhang, Chengqi",
+        "Wu, Zonghan",
+        "Pan, S",
+        "Chengqi Zhang",
+        "Guodong Long",
+        "Shirui Pan",
+        "Zonghan Wu",
+        "Jing Jiang"
+      ],
+      "publication_year": 2022,
+      "download_url": "https://core.ac.uk/download/462870532.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Unsupervised Domain Adaptive Graph Convolutional Networks",
+      "doi": "10.1145/3366423.3380219",
+      "abstract": "Graph convolutional networks (GCNs) have achieved impressive success in many graph related analytics tasks. However, most GCNs only work in a single domain (graph) incapable of transferring knowledge from/to other domains (graphs), due to the challenges in both graph representation learning and domain adaptation over graph structures. In this paper, we present a novel approach, unsupervised domain adaptive graph convolutional networks (UDA-GCN), for domain adaptation learning for graphs. To enable effective graph representation learning, we first develop a dual graph convolutional network component, which jointly exploits local and global consistency for feature aggregation. An attention mechanism is further used to produce a unified representation for each node in different graphs. To facilitate knowledge transfer between graphs, we propose a domain adaptive learning module to optimize three different loss functions, namely source classifier loss, domain classifier loss, and target classifier loss as a whole, thus our model can differentiate class labels in the source domain, samples from different domains, the class labels from the target domain, respectively. Experimental results on real-world datasets in the node classification task validate the performance of our method, compared to state-of-the-art graph neural network algorithms",
+      "authors": [
+        "Zhou, C",
+        "Wu, M",
+        "Wu, Man",
+        "Man Wu",
+        "Pan, S",
+        "Zhu, Xingquan",
+        "Shirui Pan",
+        "Xingquan Zhu",
+        "Chang, X",
+        "Zhou, Chuan",
+        "Xiaojun Chang",
+        "Chang, Xiaojun",
+        "Pan, Shirui",
+        "Chuan Zhou",
+        "Zhu, X"
+      ],
+      "publication_year": 2020,
+      "download_url": "https://core.ac.uk/download/479340499.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

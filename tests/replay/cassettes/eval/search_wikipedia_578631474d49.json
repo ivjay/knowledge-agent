@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "experts",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Expert",
+      "abstract": "An expert is somebody who has a broad and deep understanding and competence in terms of knowledge, skill, and experience in a particular field or area of study, derived from both practice and education. Informally, an expert is someone widely recognized as a reliable source of technique or skill whose faculty for judging or deciding rightly, justly, or wisely is accorded authority and status by peers or the public in a specific well-distinguished domain. An expert, more generally, is a person with extensive knowledge or ability based on research, experience, or occupation and in a particular area of study. Experts are called in for advice on their respective subject, but they do not always agree on the particulars of a field of study. An expert can be believed, by virtue of credentials, training, education, profession, publication or experience, to have special knowledge of a subject beyond that of the average person, sufficient that others may officially rely upon the individual's opinion on that topic. Historically, an expert was referred to as a sage. The individual was usually a profound thinker distinguished for wisdom and sound judgment.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Expert&oldid=1371427407",
+      "revision": "1371427407",
+      "source": "wikipedia",
+      "word_count": 5800,
+      "timestamp": "2026-08-26T10:43:00Z"
+    },
+    {
+      "title": "Mixture of experts",
+      "abstract": "Mixture of experts (MoE) is a machine learning technique where multiple expert networks (learners) are used to divide a problem space into homogeneous regions. MoE represents a form of ensemble learning. They were also called committee machines.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mixture_of_experts&oldid=1384652250",
+      "revision": "1384652250",
+      "source": "wikipedia",
+      "word_count": 5017,
+      "timestamp": "2026-11-09T10:12:40Z"
+    },
+    {
+      "title": "Product of experts",
+      "abstract": "Product of experts (PoE) is a machine learning technique. It models a probability distribution by combining the output from several simpler distributions.\nIt was proposed by Geoffrey Hinton in 1999, along with an algorithm for training the parameters of such a system.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Product_of_experts&oldid=1297371670",
+      "revision": "1297371670",
+      "source": "wikipedia",
+      "word_count": 306,
+      "timestamp": "2025-06-25T19:55:57Z"
+    }
+  ]
+}

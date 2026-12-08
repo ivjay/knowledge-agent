@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikibooks",
+    "query": "TCP congestion control",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Communication Networks/TCP and UDP Protocols/Congestion Control",
+      "url": "https://en.wikibooks.org/wiki/Communication_Networks/TCP_and_UDP_Protocols/Congestion_Control",
+      "snippet": "adjust the traffic. TCP congestion control algorithms are used to detect and control congestion. The following are the congestion algorithms we will be",
+      "project": "wikibooks"
+    },
+    {
+      "title": "Communication Networks/TCP and UDP Protocols",
+      "url": "https://en.wikibooks.org/wiki/Communication_Networks/TCP_and_UDP_Protocols",
+      "snippet": "adjust the traffic. TCP congestion control algorithms are used to detect and control congestion. The following are the congestion algorithms we will be",
+      "project": "wikibooks"
+    },
+    {
+      "title": "CCNA Certification/Transport Layer",
+      "url": "https://en.wikibooks.org/wiki/CCNA_Certification/Transport_Layer",
+      "snippet": "ports. TCP stands for Transmission Control Protocol, while UDP stands for User Datagram Protocol. Other options are the Datagram Congestion Control Protocol",
+      "project": "wikibooks"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is the exact number of",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "What Multi-Artifact CT Classifiers Learn: Shortcuts, Hidden Confusions, and Localisation Targets",
+      "doi": "10.21203/rs.3.rs-11733275/v1",
+      "abstract": "<title>Abstract</title>  <p>Automated quality control in computed tomography begins by identifying which artifacts a reconstruction contains, because every correction is artifact-specific. Progress on this task is reported as a gain in F1 or exact-match accuracy, always measured under one choice of image normalisation. We show that this choice determines what the reported number means. We build a synthetic corpus in which beam-hardening, ring, metal-streak, and scatter operators are injected independently, so that the four-label presence vector is exact by construction and severity is recorded: 2,400 reconstructions split disjointly by phantom, with 360 more at severities outside the training range. A multi-label convolutional network reaches 0.9965 macro-F1 and 0.9860 exact-match accuracy, compared with 0.9811 and 0.9302, respectively, for gradient boosting on fourteen hand-designed features. Three findings transfer beyond this corpus. First, the feature-based models identify beam hardening and scatter from overall brightness rather than from cupping shape: two brightness features alone reach 0.797 macro-F1, and the network loses nothing when that cue is removed. Second, this shortcut conceals the confusion predicted by the underlying physics, since removing brightness raises beam-hardening/scatter confusion from 6.6% to 42.1%. Third, occlusion shows that the annotated metal region is neither necessary nor sufficient for detection, indicating that mask-overlap scores penalise a model for identifying the correct evidence.</p>",
+      "authors": [
+        "Varshini RK",
+        "Goswami M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Qualitative Analysis of a Stool DNA-Based Colorectal Cancer Screening Service in a Federally Qualified Health Center.",
+      "doi": "10.5888/pcd23.260471",
+      "abstract": "Colorectal cancer (CRC) screening is underutilized in underserved populations, contributing to racial, ethnic, and socioeconomic disparities in CRC incidence and outcomes. In February 2025, UMMA Health, a federally qualified health center in Los Angeles that serves predominantly low-income Hispanic/Latino and Black patient populations, transitioned from fecal immunochemical testing (FIT) to triennial stool DNA-FIT (sDNA-FIT) kits. After implementation, screening rates declined from the previous median of 43.6% in February 2025 to 27.9% by August 2025, prompting a qualitative evaluation of patient experiences with the new workflow. From July to November 2025, we conducted a focus group discussion and individual semistructured telephone interviews. We recruited 15 study participants by telephone call or text message, including 4 focus group participants and 11 interviewees. Participants were English- and Spanish-speaking patients aged 45 to 75 years with an sDNA-FIT order. Interviews were conducted in English or Spanish, according to patient preference, with an interpreter as needed, and explored experiences with test kit completion, outreach, and access to results. Transcripts were analyzed by using workflow-based process mapping and thematic analysis. All but 2 participants completed their kits. Patients who did not complete kits were more difficult to recruit in part because they seemed unaware of the CRC screening process. Moreover, a substantial drop-off occurred between the number of kits that were returned (n = 13) and the number of patients who accessed their results (n = 5). Patients reported difficulty navigating online result portals, uncertainty about expected follow-up communication, and anxiety due to inaccessible results. The results of the qualitative workflow analysis suggested that standardization of access to results and proactive outreach via text message campaigns may improve CRC screening rates in this patient population.",
+      "authors": [
+        "Chen SW",
+        "Liang E",
+        "Jham M",
+        "Ryan G",
+        "Chung PJ."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43056185",
+      "url": "https://europepmc.org/article/MED/43056185"
+    },
+    {
+      "title": "Positive assortment can impair the evolution of public goods",
+      "doi": "10.64898/2026.11.30.770341",
+      "abstract": "Positive assortment, the tendency of cooperators to interact with each other, is the standard explanation for cooperation: kin selection and spatial structure both work by bringing cooperators together, and relatedness is the usual measure of how much they do. This view rests largely on models with linear, additive benefits, in which every act of cooperation has the same effect. Most biological public goods, however, are nonlinear, from microbial enzymes and the growth factors of cancer cells to collective action in animal and human groups: their benefit requires a minimum number of producers, levels off, or becomes harmful in excess. I show that for such goods assortment can hinder cooperation, and I give an exact condition for when it does. Even when every additional producer increases the benefit, higher relatedness can reduce cooperation when groups are founded by a few individuals or, in social insects, colonies are founded by a queen with few mates; it cannot when groups are clonal or grow by reproduction and immigration. When the good is harmful in excess, assortment can reduce cooperation even when additional production would be best for the group or increase it beyond what is best. Relatedness alone is therefore not enough to predict how much cooperation evolves: one also needs to know how the benefit changes with the number of producers and how groups form. <h4>Significance Statement</h4>  Cooperation is thought to evolve more easily when cooperators live together, as relatives or in clusters of cells, and relatedness is the usual measure of how much they do. This idea comes from models in which every act of help adds the same benefit. Many real goods differ: microbial enzymes and the growth factors of cancer cells work only when enough cells produce them, and some become harmful when too many do. For such goods, living together can make cooperation rarer, even when every additional producer helps, or push it beyond what is good for the group. Relatedness alone cannot predict which: one also needs to know how the benefit depends on the number of producers and how groups form.",
+      "authors": [
+        "Archetti M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

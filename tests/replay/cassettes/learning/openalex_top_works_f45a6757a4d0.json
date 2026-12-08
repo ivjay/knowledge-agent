@@ -1,0 +1,31 @@
+{
+  "tool_name": "openalex_top_works",
+  "arguments": {
+    "topic_ids": [
+      "T10138"
+    ],
+    "per_topic": 2
+  },
+  "response": {
+    "T10138": [
+      {
+        "id": "W2158733823",
+        "title": "Random early detection gateways for congestion avoidance",
+        "doi": "10.1109/90.251892",
+        "year": 1993,
+        "cited_by_count": 6745,
+        "topic_id": "T10138",
+        "url": "https://doi.org/10.1109/90.251892"
+      },
+      {
+        "id": "W2159715570",
+        "title": "Rate Control for Communication Networks: Shadow Prices, Proportional Fairness and Stability",
+        "doi": "10.1057/palgrave.jors.2600523",
+        "year": 1998,
+        "cited_by_count": 5872,
+        "topic_id": "T10138",
+        "url": "https://doi.org/10.1057/palgrave.jors.2600523"
+      }
+    ]
+  }
+}

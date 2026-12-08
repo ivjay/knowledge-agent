@@ -1,0 +1,124 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is retrieval-augmented generation for knowledge",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "88884b8806262a4095036041e3567d450dba39f7",
+      "title": "Active Retrieval Augmented Generation",
+      "doi": "10.48550/arXiv.2305.06983",
+      "arxiv_id": "2305.06983",
+      "abstract": "Despite the remarkable ability of large language models (LMs) to comprehend and generate language, they have a tendency to hallucinate and create factually inaccurate output. Augmenting LMs by retrieving information from external knowledge resources is one promising solution. Most existing retrieval augmented LMs employ a retrieve-and-generate setup that only retrieves information once based on the input. This is limiting, however, in more general scenarios involving generation of long texts, where continually gathering information throughout generation is essential. In this work, we provide a generalized view of active retrieval augmented generation, methods that actively decide when and what to retrieve across the course of the generation. We propose Forward-Looking Active REtrieval augmented generation (FLARE), a generic method which iteratively uses a prediction of the upcoming sentence to anticipate future content, which is then utilized as a query to retrieve relevant documents to regenerate the sentence if it contains low-confidence tokens. We test FLARE along with baselines comprehensively over 4 long-form knowledge-intensive generation tasks/datasets. FLARE achieves superior or competitive performance on all tasks, demonstrating the effectiveness of our method. Code and datasets are available at https://github.com/jzbjyb/FLARE.",
+      "authors": [
+        "Zhengbao Jiang",
+        "Frank F. Xu",
+        "Luyu Gao",
+        "Zhiqing Sun",
+        "Qian Liu",
+        "Jane Dwivedi-Yu",
+        "Yiming Yang",
+        "James P. Callan",
+        "Graham Neubig"
+      ],
+      "publication_year": 2023,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 1057,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "6d95d447814f7733da50d81d82b345aa40c6de2a",
+      "title": "Can Knowledge-Graph-based Retrieval Augmented Generation Really Retrieve What You Need?",
+      "doi": "10.48550/arXiv.2510.16582",
+      "arxiv_id": "2510.16582",
+      "abstract": "Retrieval-Augmented Generation (RAG) based on knowledge graphs (KGs) enhances large language models (LLMs) by providing structured and interpretable external knowledge. However, existing KG-based RAG methods struggle to retrieve accurate and diverse information from text-rich KGs for complex real-world queries. Process Reward Models (PRMs) offer a way to align the retrieval process of KG-based RAG with query-specific knowledge requirements, but they heavily rely on process-level supervision signals that are expensive and hard to obtain on KGs. To address this challenge, we propose GraphFlow, a framework that efficiently retrieves accurate and diverse knowledge required for real-world queries from text-rich KGs. GraphFlow employs a transition-based flow matching objective to jointly optimize a retrieval policy and a flow estimator. The flow estimator factorizes the reward of the retrieval outcome into the intermediate retrieval states. Such reward factorization guides the retrieval policy to retrieve candidates from KGs in proportion to their reward. This allows GraphFlow to explore high-quality regions of KGs that yield diverse and relevant results. We evaluate GraphFlow on the STaRK benchmark, which includes real-world queries from multiple domains over text-rich KGs. GraphFlow outperforms strong KG-RAG baselines, including GPT-4o, by 10% on average in hit rate and recall. It also shows strong generalization to unseen KGs, demonstrating its effectiveness and robustness.",
+      "authors": [
+        "Jun-Chi Yu",
+        "Yu-Jie Liu",
+        "Jindong Gu",
+        "P. Torr",
+        "Dong-Zhan Zhou"
+      ],
+      "publication_year": 2025,
+      "venue": "Neural Information Processing Systems",
+      "cited_by_count": 16,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "b75230181c0306dcbfe079434975671c9142ccf6",
+      "title": "A Systematic Exploration of Knowledge Graph Alignment with Large Language Models in Retrieval Augmented Generation",
+      "doi": "10.1609/aaai.v39i24.34716",
+      "arxiv_id": null,
+      "abstract": "Retrieval Augmented Generation (RAG) with Knowledge Graphs (KGs) is an effective way to enhance Large Language Models (LLMs). Due to the natural discrepancy between structured KGs and sequential LLMs, KGs must be linearized to text before being inputted into LLMs, leading to the problem of KG Alignment with LLMs (KGA). However, recent KG+RAG methods only consider KGA as a simple step without comprehensive and in-depth explorations, leaving three essential problems unclear: (1) What are the factors and their effects in KGA? (2) How do LLMs understand KGs? (3) How to improve KG+RAG by KGA? To fill this gap, we conduct systematic explorations on KGA, where we first define the problem of KGA and subdivide it into the graph transformation phase (graph-to-graph) and the linearization phase (graph-to-text). In the graph transformation phase, we study graph features at the node, edge, and full graph levels from low to high granularity. In the linearization phase, we study factors on formats, orders, and templates from structural to token levels. We conduct substantial experiments on 15 typical LLMs and three common datasets. Our main findings include: (1) The centrality of the KG affects the final generation; formats have the greatest impact on KGA; orders are model-dependent, without an optimal order adapting for all models; the templates with special token separators are better. (2) LLMs understand KGs by a unique mechanism, different from processing natural sentences, and separators play an important role. (3) We achieved 7.3% average performance improvements on four common LLMs on the KGQA task by combining the optimal factors to enhance KGA.",
+      "authors": [
+        "Shiyu Tian",
+        "Shuyue Xing",
+        "Xingrui Li",
+        "Yangyang Luo",
+        "Cai-Xia Yuan",
+        "Wei Chen",
+        "Hui-Xing Jiang",
+        "Xiao-Jie Wang"
+      ],
+      "publication_year": 2025,
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "cited_by_count": 13,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "c2d2d5872357f2d4b95cf068ba9703f925040ca1",
+      "title": "Dynamic and Parametric Retrieval-Augmented Generation",
+      "doi": "10.1145/3726302.3731692",
+      "arxiv_id": "2506.06704",
+      "abstract": "Retrieval-Augmented Generation (RAG) has become a foundational paradigm for enhancing large language models (LLMs) with external knowledge, playing an important role in modern information retrieval and knowledge-intensive NLP applications. Standard RAG systems typically adopt a static retrieve-then-generate pipeline and rely on in-context knowledge injection, which can be suboptimal for complex tasks that require multihop reasoning, adaptive information access, and deeper integration of external knowledge. Motivated by these limitations, the research community has moved beyond static retrieval and in-context knowledge injection. Among the emerging directions, this tutorial delves into two rapidly growing and complementary research directions on RAG: Dynamic RAG and Parametric RAG. Dynamic RAG explores how LLMs can actively decide when and what to retrieve during generation, enabling real-time adaptation to evolving information needs. Parametric RAG rethinks how the retrieved knowledge should be incorporated, moving from input-level to parameter-level knowledge injection for improved efficiency and effectiveness. This tutorial offers a comprehensive overview of recent advances in both directions. It provides participants with the theoretical foundations and actionable insights needed to build flexible and scalable RAG systems.",
+      "authors": [
+        "Wei-Hang Su",
+        "Qing-Yao Ai",
+        "Jingtao Zhan",
+        "Qian Dong",
+        "Yi-Qun Liu"
+      ],
+      "publication_year": 2025,
+      "venue": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval",
+      "cited_by_count": 18,
+      "publication_types": [
+        "Book",
+        "JournalArticle",
+        "Conference",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "64ee29d6ddb2c2167a201783ddd4d0a9b744f352",
+      "title": "Understand What LLM Needs: Dual Preference Alignment for Retrieval-Augmented Generation",
+      "doi": "10.1145/3696410.3714717",
+      "arxiv_id": "2406.18676",
+      "abstract": "Retrieval-augmented generation (RAG) has effectively mitigated the hallucination problem of large language models (LLMs). However, the difficulty of aligning the retriever with the LLMs' diverse knowledge preferences inevitably poses a challenge in developing a reliable RAG system. To address this issue, we propose DPA-RAG, a universal framework designed to align diverse knowledge preferences within RAG systems. Specifically, we initially introduce a preference knowledge construction pipeline and incorporate five novel query augmentation strategies to alleviate preference data scarcity. Based on preference data, DPA-RAG accomplishes both external and internal preference alignment: 1) It jointly integrates pairwise, pointwise, and contrastive preference alignment abilities into the reranker, achieving external preference alignment among RAG components. 2) It further introduces a pre-aligned stage before vanilla Supervised Fine-tuning (SFT), enabling LLMs to implicitly capture knowledge aligned with their reasoning preferences, achieving LLMs' internal alignment. Experimental results across four knowledge-intensive QA datasets demonstrate that DPA-RAG outperforms all baselines and seamlessly integrates both black-box and open-sourced LLM readers. Further qualitative analysis and discussions provide empirical guidance for achieving reliable RAG systems. Our code and example dataset are available at https://github.com/dongguanting/DPA-RAG.",
+      "authors": [
+        "Guanting Dong",
+        "Yutao Zhu",
+        "Cheng-Hao Zhang",
+        "Zechen Wang",
+        "Ji-Rong Wen",
+        "Zhicheng Dou"
+      ],
+      "publication_year": 2024,
+      "venue": "The Web Conference",
+      "cited_by_count": 61,
+      "publication_types": [
+        "JournalArticle",
+        "Book",
+        "Conference"
+      ]
+    }
+  ]
+}

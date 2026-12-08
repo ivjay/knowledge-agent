@@ -1,0 +1,59 @@
+{
+  "tool_name": "search_open_library",
+  "arguments": {
+    "query": "B-tree",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "title": "The Bean Trees",
+      "authors": [
+        "Barbara Kingsolver"
+      ],
+      "year": 1988,
+      "edition_count": 31,
+      "ebook_access": "borrowable",
+      "url": "https://openlibrary.org/works/OL1846863W"
+    },
+    {
+      "title": "A symmetric concurrent B-tree algorithm",
+      "authors": [
+        "Vladimir Lanin"
+      ],
+      "year": 1986,
+      "edition_count": 4,
+      "ebook_access": "public",
+      "url": "https://openlibrary.org/works/OL12295314W"
+    },
+    {
+      "title": "The second tree from the corner",
+      "authors": [
+        "E. B. White"
+      ],
+      "year": 1954,
+      "edition_count": 17,
+      "ebook_access": "borrowable",
+      "url": "https://openlibrary.org/works/OL483404W"
+    },
+    {
+      "title": "Modern B-Tree Techniques",
+      "authors": [
+        "Goetz Graefe"
+      ],
+      "year": 2011,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL21366089W"
+    },
+    {
+      "title": "Random B-trees with inserts and deletes",
+      "authors": [
+        "Theodore Johnson"
+      ],
+      "year": 1989,
+      "edition_count": 2,
+      "ebook_access": "public",
+      "url": "https://openlibrary.org/works/OL12263275W"
+    }
+  ]
+}

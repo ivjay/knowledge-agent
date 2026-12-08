@@ -1,0 +1,52 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What are the scaling laws for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2412.07942v1",
+      "title": "Neural Scaling Laws Rooted in the Data Distribution",
+      "doi": null,
+      "abstract": "Deep neural networks exhibit empirical neural scaling laws, with error decreasing as a power law with increasing model or data size, across a wide variety of architectures, tasks, and datasets. This universality suggests that scaling laws may result from general properties of natural learning tasks. We develop a mathematical model intended to describe natural datasets using percolation theory. Two distinct criticality regimes emerge, each yielding optimal power-law neural scaling laws. These regimes, corresponding to power-law-distributed discrete subtasks and a dominant data manifold, can be associated with previously proposed theories of neural scaling, thereby grounding and unifying prior works. We test the theory by training regression models on toy datasets derived from percolation theory simulations. We suggest directions for quantitatively predicting language model scaling.",
+      "authors": [
+        "Ari Brill"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2412.07942v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2408.11029v2",
+      "title": "Scaling Law with Learning Rate Annealing",
+      "doi": null,
+      "abstract": "We find that the cross-entropy loss curves of neural language models empirically adhere to a scaling law with learning rate (LR) annealing over training steps: $$L(s) = L_0 + A\\cdot S_1^{-\u03b1} - C\\cdot S_2,$$ where $L(s)$ is the validation loss at step $s$, $S_1$ is the area under the LR curve, $S_2$ is the LR annealing area, and $L_0$, $A$, $C$, $\u03b1$ are constant parameters. This formulation takes into account two factors: (1) power-law scaling over data size, and (2) the additional loss reduction during LR annealing. Therefore, this formulation can describe the full loss curve at each step, rather than the single loss point at the end of training. Applying the scaling law with LR annealing and fitting only one or two training curves, we can accurately predict the loss at any given step across any learning rate scheduler (LRS). This approach significantly reduces computational cost in formulating scaling laws while providing more accuracy and expressiveness for training dynamics. Extensive experiments demonstrate that our findings hold across a range of hyper-parameters and model architectures, and our equation can extend to scaling effect of model sizes. Moreover, our formulation provides accurate theoretical verification and explanation for empirical results observed in numerous previous studies, particularly those focusing on LR schedule and annealing. We believe that this work is promising to enhance the understanding of LLM training dynamics while greatly democratizing scaling laws, and it can guide researchers in refining training strategies (e.g. critical LRS) for further LLMs.",
+      "authors": [
+        "Howe Tissue",
+        "Venus Wang",
+        "Lu Wang"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2408.11029v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2402.04177v3",
+      "title": "Scaling Laws for Downstream Task Performance of Large Language Models",
+      "doi": null,
+      "abstract": "Scaling laws provide important insights that can guide the design of large language models (LLMs). Existing work has primarily focused on studying scaling laws for pretraining (upstream) loss. However, in transfer learning settings, in which LLMs are pretrained on an unsupervised dataset and then finetuned on a downstream task, we often also care about the downstream performance. In this work, we study the scaling behavior in a transfer learning setting, where LLMs are finetuned for machine translation tasks. Specifically, we investigate how the choice of the pretraining data and its size affect downstream performance (translation quality) as judged by: downstream cross-entropy and translation quality metrics such as BLEU and COMET scores. Our experiments indicate that the size of the finetuning dataset and the distribution alignment between the pretraining and downstream data significantly influence the scaling behavior. With sufficient alignment, both downstream cross-entropy and translation quality scores improve monotonically with more pretraining data. In such cases, we show that it is possible to predict the downstream translation quality metrics with good accuracy using a log-law. However, there are cases where moderate misalignment causes the downstream translation scores to fluctuate or get worse with more pretraining, whereas downstream cross-entropy monotonically improves. By analyzing these, we provide new practical insights for choosing appropriate pretraining data.",
+      "authors": [
+        "Berivan Isik",
+        "Natalia Ponomareva",
+        "Hussein Hazimeh",
+        "Dimitris Paparas",
+        "Sergei Vassilvitskii",
+        "Sanmi Koyejo"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2402.04177v3",
+      "cited_by_count": 0
+    }
+  ]
+}

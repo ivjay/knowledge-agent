@@ -1,0 +1,108 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do convolutional neural networks classify",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "abd1c342495432171beb7ca8fd9551ef13cbd0ff",
+      "title": "ImageNet classification with deep convolutional neural networks",
+      "doi": "10.1145/3065386",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "A. Krizhevsky",
+        "I. Sutskever",
+        "Geoffrey E. Hinton"
+      ],
+      "publication_year": 2012,
+      "venue": "Communications of the ACM",
+      "cited_by_count": 133702,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "0dca29b6a5ea2fe2b6373aba9fe0ab829c06fd78",
+      "title": "Using Convolutional Neural Networks to Classify Hate-Speech",
+      "doi": "10.18653/v1/W17-3013",
+      "arxiv_id": null,
+      "abstract": "The paper introduces a deep learning-based Twitter hate-speech text classification system. The classifier assigns each tweet to one of four predefined categories: racism, sexism, both (racism and sexism) and non-hate-speech. Four Convolutional Neural Network models were trained on resp. character 4-grams, word vectors based on semantic information built using word2vec, randomly generated word vectors, and word vectors combined with character n-grams. The feature set was down-sized in the networks by max-pooling, and a softmax function used to classify tweets. Tested by 10-fold cross-validation, the model based on word2vec embeddings performed best, with higher precision than recall, and a 78.3% F-score.",
+      "authors": [
+        "Bj\u00f6rn Gamb\u00e4ck",
+        "U. Sikdar"
+      ],
+      "publication_year": 2017,
+      "venue": "ALW@ACL",
+      "cited_by_count": 570,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "4b42af5998d2a5145665285c457ce5280581bc17",
+      "title": "Deep-Learning Convolutional Neural Networks Accurately Classify Genetic Mutations in Gliomas",
+      "doi": "10.3174/ajnr.A5667",
+      "arxiv_id": null,
+      "abstract": "MR imaging data and molecular information were retrospectively obtained from The Cancer Imaging Archives for 259 patients with either low- or high-grade gliomas. A convolutional neural network was trained to classify IDH1 mutation status, 1p/19q codeletion, and MGMT promotor methylation status. Classification had high accuracy: IDH1 mutation status, 94%; 1p/19q codeletion, 92%; and MGMT promotor methylation status, 83%. The authors conclude that this shows the feasibility of a deep-learning CNN approach for the accurate classification of individual genetic mutations of both low- and high-grade gliomas and that the relevant MR imaging features acquired from an added dimensionality-reduction technique are concordant with existing literature, showing that neural networks are capable of learning key imaging components without prior feature selection or human directed training. BACKGROUND AND PURPOSE: The World Health Organization has recently placed new emphasis on the integration of genetic information for gliomas. While tissue sampling remains the criterion standard, noninvasive imaging techniques may provide complimentary insight into clinically relevant genetic mutations. Our aim was to train a convolutional neural network to independently predict underlying molecular genetic mutation status in gliomas with high accuracy and identify the most predictive imaging features for each mutation. MATERIALS AND METHODS: MR imaging data and molecular information were retrospectively obtained from The Cancer Imaging Archives for 259 patients with either low- or high-grade gliomas. A convolutional neural network was trained to classify isocitrate dehydrogenase 1 (IDH1) mutation status, 1p/19q codeletion, and O6-methylguanine-DNA methyltransferase (MGMT) promotor methylation status. Principal component analysis of the final convolutional neural network layer was used to extract the key imaging features critical for successful classification. RESULTS: Classification had high accuracy: IDH1 mutation status, 94%; 1p/19q codeletion, 92%; and MGMT promotor methylation status, 83%. Each genetic category was also associated with distinctive imaging features such as definition of tumor margins, T1 and FLAIR suppression, extent of edema, extent of necrosis, and textural features. CONCLUSIONS: Our results indicate that for The Cancer Imaging Archives dataset, machine-learning approaches allow classification of individual genetic mutations of both low- and high-grade gliomas. We show that relevant MR imaging features acquired from an added dimensionality-reduction technique demonstrate that neural networks are capable of learning key imaging components without prior feature selection or human-directed training.",
+      "authors": [
+        "P. Chang",
+        "J. Grinband",
+        "B. Weinberg",
+        "Michelle D. Bardis",
+        "M. Khy",
+        "G. Cadena",
+        "M. Su",
+        "S. Cha",
+        "C. Filippi",
+        "D. Bota",
+        "P. Baldi",
+        "L. Poisson",
+        "Rajan Jain",
+        "D. Chow"
+      ],
+      "publication_year": 2018,
+      "venue": "American Journal of Neuroradiology",
+      "cited_by_count": 403,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "d4f415941ddf044d8e288334ce7989bebcd597c7",
+      "title": "Brain tumor segmentation and detection in MRI using convolutional neural networks and VGG16",
+      "doi": "10.1177/18758592241311184",
+      "arxiv_id": null,
+      "abstract": "Background In this research, we explore the application of Convolutional Neural Networks (CNNs) for the development of an automated cancer detection system, particularly for MRI images. By leveraging deep learning and image processing techniques, we aim to build a system that can accurately detect and classify tumors in medical images. The system's performance depends on several stages, including image enhancement, segmentation, data augmentation, feature extraction, and classification. Through these stages, CNNs can be effectively trained to detect tumors in MRI images with high accuracy. This automated cancer detection system can assist healthcare professionals in diagnosing cancer more quickly and accurately, improving patient outcomes. The integration of deep learning and image processing in medical diagnostics has the potential to revolutionize healthcare, making it more efficient and accessible. Methods In this paper, we examine the failure of semantic segmentation by predicting the mean intersection over union (mIoU), which is a standard evaluation metric for segmentation tasks. mIoU calculates the overlap between the predicted segmentation map and the ground truth segmentation map, offering a way to evaluate the model's performance. A low mIoU indicates poor segmentation, suggesting that the model has failed to accurately classify parts of the image. To further improve the robustness of the system, we introduce a deep neural network capable of predicting the mIoU of a segmentation map. The key innovation here is the ability to predict the mIoU without needing access to ground truth data during testing. This allows the system to estimate how well the model is performing on a given image and detect potential failure cases early in the process. The proposed method not only predicts the mIoU but also uses the expected mIoU value to detect failure events. For instance, if the predicted mIoU falls below a certain threshold, the system can flag this as a potential failure, prompting further investigation or triggering a safety mechanism in the autonomous vehicle. This mechanism can prevent the vehicle from making decisions based on faulty segmentation, improving safety and performance. Furthermore, the system is designed to handle imbalanced data, which is a common challenge in training deep learning models. In autonomous driving, certain objects, such as pedestrians or cyclists, might appear much less frequently than other objects like vehicles or roads. The imbalance can cause the model to be biased toward the more frequent objects. By leveraging the expected mIoU, the method can effectively balance the influence of different object classes, ensuring that the model does not overlook critical elements in the scene. This approach offers a novel way of not only training the model to be more accurate but also incorporating failure prediction as an additional layer of safety. It is a significant step forward in ensuring that autonomous systems, especially self-driving cars, operate in a safe and reliable manner, minimizing the risk of accidents caused by misinterpretations of visual data. In summary, this research introduces a deep learning model that predicts segmentation performance and detects failure events by using the mIoU metric. By improving both the accuracy of semantic segmentation and the detection of failures, we contribute to the development of more reliable autonomous driving systems. Moreover, the technique can be extended to other domains where segmentation plays a critical role, such as medical imaging or robotics, enhancing their ability to function safely and effectively in complex environments. Results and Discussion Brain tumor detection from MRI images is a critical task in medical image analysis that can significantly impact patient outcomes. By leveraging a hybrid approach that combines traditional image processing techniques with modern deep learning methods, this research aims to create an automated system that can segment and identify brain tumors with high accuracy and efficiency. Deep learning techniques, particularly CNNs, have proven to be highly effective in medical image analysis due to their ability to learn complex features from raw image data. The use of deep learning for automated brain tumor segmentation provides several benefits, including faster processing times, higher accuracy, and more consistent results compared to traditional manual methods. As a result, this research not only contributes to the development of advanced methods for brain tumor detection but also demonstrates the potential of deep learning in revolutionizing medical image analysis and assisting healthcare professionals in diagnosing and treating brain tumors more effectively. Conclusion In conclusion, this research demonstrates the potential of deep learning techniques, particularly CNNs, in automating the process of brain tumor detection from MRI images. By combining traditional image processing methods with deep learning, we have developed an automated system that can quickly and accurately segment tumors from MRI scans. This system has the potential to assist healthcare professionals in diagnosing and treating brain tumors more efficiently, ultimately improving patient outcomes. As deep learning continues to evolve, we expect these systems to become even more accurate, robust, and widely applicable in clinical settings. The use of deep learning for brain tumor detection represents a significant step forward in medical image analysis, and its integration into clinical workflows could greatly enhance the speed and accuracy of diagnosis, ultimately saving lives. The suggested plan also includes a convolutional neural network-based classification technique to improve accuracy and save computation time. Additionally, the categorization findings manifest as images depicting either a healthy brain or one that is cancerous. CNN, a form of deep learning, employs a number of feed-forward layers. Additionally, it functions using Python. The Image Net database groups the images. The database has already undergone training and preparation. Therefore, we have completed the final training layer. Along with depth, width, and height feature information, CNN also extracts raw pixel values.We then use the Gradient decent-based loss function to achieve a high degree of precision. We can determine the training accuracy, validation accuracy, and validation loss separately. 98.5% of the training is accurate. Similarly, both validation accuracy and validation loss are high.",
+      "authors": [
+        "S. Ganesh",
+        "R. Gomathi",
+        "Suriyan Kannadhasan"
+      ],
+      "publication_year": 2025,
+      "venue": "Cancer Biomarkers",
+      "cited_by_count": 28,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "0c4952fd584a9a48247c926d397af772a671f816",
+      "title": "Music genre classification with parallel convolutional neural networks and capuchin search algorithm",
+      "doi": "10.1038/s41598-025-90619-7",
+      "arxiv_id": null,
+      "abstract": "With the primary objective of creating playlists that suggest songs, interest in music genre categorization has grown thanks to high-tech multimedia tools. To develop a strong music classifier that can quickly classify unlabeled music and enhance consumers\u2019 experiences with media players and music files, machine learning and deep learning ideas are required. This study presents a unique method that blends convolutional neural network (CNN) models as an ensemble system to detect musical genres. The method makes use of discrete wavelet transform (DWT), mel frequency cepstral coefficients (MFCC), and short-time fourier transform (STFT) characteristics to provide a comprehensive framework for expressing stylistic qualities in music. To do this, each model\u2019s hyperparameters are generated using the capuchin search algorithm (CapSA). Preprocessing the original signals, feature description utilizing DWT, MFCC, and STFT signal matrices, CNN model optimization to extract signal features, and music genre identification based on combined features make up the four main components of the technique. By integrating many signal processing techniques and CNN models, this study advances the field of music genre classification and provides possible insights into the blending of diverse musical components for improved classification accuracy. The GTZAN and Extended-Ballroom datasets were the two used in the studies. The average classification accuracy of 96.07 and 96.20 for each database, respectively, show how well our suggested strategy performs when compared to earlier, comparable methods.",
+      "authors": [
+        "Yuxing Zhang",
+        "Teng Li"
+      ],
+      "publication_year": 2025,
+      "venue": "Scientific Reports",
+      "cited_by_count": 17,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

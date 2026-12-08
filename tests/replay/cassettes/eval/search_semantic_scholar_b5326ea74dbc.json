@@ -1,0 +1,96 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does the Adam optimizer adapt",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "26029090e6a00ad70c67d4f9c0a6d8654dabd927",
+      "title": "Analysing Digits with Sequential Convolutional Neural Networks and Adam Optimizer",
+      "doi": "10.1109/ICITEICS61368.2024.10625453",
+      "arxiv_id": null,
+      "abstract": "Numerical analysis is the focus of this study, which employs the Adam optimizer in conjunction with CNNs. Computer vision and deep learning have enabled exact number recognition, which is crucial for many current applications such as optical character recognition and automated document processing. The chosen Sequential CNN design is perfect for efficient feature representation and extraction of basic services because of its pooling and convolutional layers. The Adam optimizer's ability to adjust the learning rate makes model training more efficient and speeds up convergence. Improving the model's accuracy is the main focus of the study. This may be achieved by methods such as regularisation, data augmentation, and hyperparameter tuning. Using assessment tools such as confusion matrices and classification reports, you may find out everything about the model's strengths and weaknesses. The model's capacity to produce and adapt to new numerical data sets is proven as it undergoes training, evaluation, and optimisation. The positive outcomes achieved by integrating a well-designed Sequential CNN with the Adam optimizer demonstrate the method's applicability to digit identification issues. This paper contributes to the ongoing discussion in computer vision and machine learning by exploring the complexities of digit analysis utilising Sequential CNNs and the Adam optimizer. The study does more than just establish a social solid foundation for accurate number identification; it also paves the way for future advancements in the broader area of AI applications as it shows a perfect precision.",
+      "authors": [
+        "Muskan Agarwal",
+        "K. Gill",
+        "Sonal Malhotra",
+        "Swati Devliyal"
+      ],
+      "publication_year": 2024,
+      "venue": "2024 IEEE International Conference on Information Technology, Electronics and Intelligent Communication Systems (ICITEICS)",
+      "cited_by_count": 1,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "41110e874b2a110bb145a5f9374ae817db75e657",
+      "title": "Towards Deep Robot Learning with Optimizer applicable to Non-stationary Problems",
+      "doi": "10.1109/IEEECONF49454.2021.9382621",
+      "arxiv_id": "2007.15890",
+      "abstract": "This paper proposes a new optimizer for deep learning, named d-AmsGrad. In the real-world data, noise and outliers cannot be excluded from dataset to be used for learning robot skills. This problem is especially striking for robots that learn by collecting data in real time, which cannot be sorted manually. Several noise-robust optimizers have therefore been developed to resolve this problem, and one of them, named Ams-Grad, which is a variant of Adam optimizer, has a proof of its convergence. However, in practice, it does not improve learning performance in robotics scenarios. This reason is hypothesized that most of robot learning problems are non-stationary, but AmsGrad assumes the maximum second momentum during learning to be stationarily given. In order to adapt to the non-stationary problems, an improved version, which slowly decays the maximum second momentum, is proposed. The proposed optimizer has the same capability of reaching the global optimum as baselines, and its performance outperformed that of the baselines in robotics problems.",
+      "authors": [
+        "Taisuke Kobayashi"
+      ],
+      "publication_year": 2020,
+      "venue": "IEEE/SICE International Symposium on System Integration",
+      "cited_by_count": 9,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "310ff91038d45fc9145dc1600af4cf5d4dd9a674",
+      "title": "Enhancing Robot Navigation in Crowded Environments with Deep Reinforcement Learning",
+      "doi": "10.1007/s13369-025-10519-w",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Fatma Zohra Ouamane",
+        "F. Cherif",
+        "Meftah Zouai"
+      ],
+      "publication_year": 2025,
+      "venue": "The Arabian journal for science and engineering",
+      "cited_by_count": 2,
+      "publication_types": []
+    },
+    {
+      "s2_id": "e5365c1dcc49ad0778368057e41878f0073e17c0",
+      "title": "Continual Learning of Numerous Tasks from Long-tail Distributions",
+      "doi": "10.48550/arXiv.2404.02754",
+      "arxiv_id": "2404.02754",
+      "abstract": "Continual learning, an important aspect of artificial intelligence and machine learning research, focuses on developing models that learn and adapt to new tasks while retaining previously acquired knowledge. Existing continual learning algorithms usually involve a small number of tasks with uniform sizes and may not accurately represent real-world learning scenarios. In this paper, we investigate the performance of continual learning algorithms with a large number of tasks drawn from a task distribution that is long-tail in terms of task sizes. We design one synthetic dataset and two real-world continual learning datasets to evaluate the performance of existing algorithms in such a setting. Moreover, we study an overlooked factor in continual learning, the optimizer states, e.g. first and second moments in the Adam optimizer, and investigate how it can be used to improve continual learning performance. We propose a method that reuses the optimizer states in Adam by maintaining a weighted average of the second moments from previous tasks. We demonstrate that our method, compatible with most existing continual learning algorithms, effectively reduces forgetting with only a small amount of additional computational or memory costs, and provides further improvements on existing continual learning algorithms, particularly in a long-tail task sequence.",
+      "authors": [
+        "Liwei Kang",
+        "W. Lee"
+      ],
+      "publication_year": 2024,
+      "venue": "arXiv.org",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "f9c3a37b539ed71df7d72731da042a4c82453bd4",
+      "title": "ELRA: Exponential learning rate adaption gradient descent optimization method",
+      "doi": "10.48550/arXiv.2309.06274",
+      "arxiv_id": "2309.06274",
+      "abstract": "We present a novel, fast (exponential rate adaption), ab initio (hyper-parameter-free) gradient based optimizer algorithm. The main idea of the method is to adapt the learning rate $\\alpha$ by situational awareness, mainly striving for orthogonal neighboring gradients. The method has a high success and fast convergence rate and does not rely on hand-tuned parameters giving it greater universality. It can be applied to problems of any dimensions n and scales only linearly (of order O(n)) with the dimension of the problem. It optimizes convex and non-convex continuous landscapes providing some kind of gradient. In contrast to the Ada-family (AdaGrad, AdaMax, AdaDelta, Adam, etc.) the method is rotation invariant: optimization path and performance are independent of coordinate choices. The impressive performance is demonstrated by extensive experiments on the MNIST benchmark data-set against state-of-the-art optimizers. We name this new class of optimizers after its core idea Exponential Learning Rate Adaption - ELRA. We present it in two variants c2min and p2min with slightly different control. The authors strongly believe that ELRA will open a completely new research direction for gradient descent optimize.",
+      "authors": [
+        "Alexander Kleinsorge",
+        "S. Kupper",
+        "Alexander Fauck",
+        "Felix Rothe"
+      ],
+      "publication_year": 2023,
+      "venue": "arXiv.org",
+      "cited_by_count": 4,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

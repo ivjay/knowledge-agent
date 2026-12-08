@@ -1,0 +1,80 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How many angels can dance on",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2092029392",
+      "title": "Auxin Distribution and Plant Pattern Formation: How Many Angels Can Dance on the Point of PIN?",
+      "doi": "10.1016/j.cell.2005.06.005",
+      "abstract": null,
+      "authors": [
+        "Ottoline Leyser"
+      ],
+      "publication_year": 2005,
+      "source": "Cell",
+      "cited_by_count": 156,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2066134723",
+      "title": "How Many Angels Can Dance on a Pinhead?",
+      "doi": "10.1037/h0021040",
+      "abstract": null,
+      "authors": [
+        "W. Dixon Ward"
+      ],
+      "publication_year": 1966,
+      "source": "American Psychologist",
+      "cited_by_count": 0,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4413108489",
+      "title": "How Many Angels Can Dance on the Head of a Pin?",
+      "doi": "10.1007/s10508-025-03165-8",
+      "abstract": null,
+      "authors": [
+        "Charles A. Moser"
+      ],
+      "publication_year": 2025,
+      "source": "Archives of Sexual Behavior",
+      "cited_by_count": 0,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2418074984",
+      "title": "How many angels can dance on the head of a pin?",
+      "doi": null,
+      "abstract": null,
+      "authors": [
+        "P W Alberti"
+      ],
+      "publication_year": 1996,
+      "source": "PubMed",
+      "cited_by_count": 1,
+      "type": "editorial",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2099924437",
+      "title": "How Many Angels Can Dance on the Point of a Needle? Transcendental Theology Meets Modal Metaphysics",
+      "doi": "10.1093/mind/fzr004",
+      "abstract": "We argue that certain modal questions raise serious problems for a modal metaphysics on which we are permitted to quantify unrestrictedly over all possibilia. In particular, we argue that, on reasonable assumptions, both David Lewis's modal realism and Timothy Williamson's necessitism are saddled with the remarkable conclusion that there is some cardinal number of the form \u2135\u03b1 such that there could not be more than \u2135\u03b1-many angels in existence. In the last section, we make use of similar ideas to draw a moral for a recent debate in meta-ontology.",
+      "authors": [
+        "John Hawthorne",
+        "Gabriel Uzquiano"
+      ],
+      "publication_year": 2011,
+      "source": "Mind",
+      "cited_by_count": 68,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

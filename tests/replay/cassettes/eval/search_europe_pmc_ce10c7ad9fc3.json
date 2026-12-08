@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Are larger language models always more",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "A Fixed Budget Value Analysis of Few-Shot Medical Vision-Language Model Adaptation.",
+      "doi": "10.1007/s10278-026-02517-7",
+      "abstract": "Selecting between visual-only and language-informed adaptation is a moving target imaging informatics decision. The same scarce target labels train both the candidate strategies and provide evidence for choosing between them. We introduce a fixed budget, policy value framework for evaluating whether this choice is worthwhile. Four medical vision-language models (BiomedCLIP, PubMedCLIP, MedCLIP, and MedSigLIP) were evaluated across chest radiography and seven MedMNIST tasks at 1-16 shots per class, with external multilabel validation on NIH ChestX-ray14. We compared visual and language-anchored probes and evaluated label-free, support-informed, cross-validated, and held-out meta-selection rules. Policy value was defined as the macro-AUROC gain over always using the visual probe at the same annotation cost. At one shot, language anchoring was superior in 31% of encoder-task combinations, yielding an optimistic oracle opportunity of at most 0.026 macro-AUROC. No deployable selector demonstrated a practically meaningful positive held-out value. Selector value was non-positive at one shot and at most\u2009+\u20090.002 at four shots, with aggregate hierarchical confidence intervals including zero, with the external test demonstrating the same pattern. Harmful language choices were more frequent and larger than beneficial choices, so selection accuracy did not translate into policy value. Controlled class description interventions changed the sign and magnitude of the language effect, demonstrating a genuine yet encoder- and task-dependent opportunity. Under the evaluated fixed budgets, direct visual adaptation was the most dependable use of target labels. Imaging informatics evaluations should report policy value, negative transfer severity, and annotation cost, rather than only selection accuracy.",
+      "authors": [
+        "Liatsis P",
+        "Zifan A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43056014",
+      "url": "https://europepmc.org/article/MED/43056014"
+    },
+    {
+      "title": "Situation models support referential prediction at 36 months of age.",
+      "doi": "10.1037/dev0002277",
+      "abstract": "Adults generate causally structured situation models during comprehension and use them to predict upcoming referents. In an eye-tracked comprehension task, 36-month-olds (<i>N</i> = 115) did the same, using story-provided information to predict which character could plausibly be mentioned next. In critical sentences, such as \"She asked the goose with the boots to play with her,\" children treated \"the goose\" as unambiguous even in a story with two geese, looking toward the target animal before disambiguating information arrived if one goose was described as having left the scene earlier in the story. Success in this task implies predictive use of a situation model to infer reference to a still-present character. Individual differences in language skills predicted inference generation, and exploratory analyses suggested children with language delay did not generate these inferences. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+      "authors": [
+        "Yuile AR",
+        "Fisher C",
+        "Borovsky A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42821384",
+      "url": "https://europepmc.org/article/MED/42821384"
+    },
+    {
+      "title": "Scaling Language Models Show Diminishing Returns in Divergent Creativity.",
+      "doi": "10.3390/jintelligence14100244",
+      "abstract": "Recent advances in language models have revealed emerging capabilities in generating novel associations and exploring conceptual spaces, which are central processes underlying divergent creativity. However, as language models continue to scale up, a critical question remains unanswered: whether scaling can progressively enhance their capacity for divergent creativity. The relationship between model size and divergent creativity is our focus herein. In Study 1, we employed the Divergent Association Task to measure divergent word association. The results showed that larger language models demonstrated higher divergent creative performance. Notably, scaling language models yielded diminishing returns in the task. Study 2 assessed divergent creativity beyond word association, through a movie plot summary task, and also found that larger language models exhibited diminishing returns in the writing task. We further adjusted model temperatures as a robustness check, with the same pattern consistently replicated across both studies. These findings suggest that scaling alone may be insufficient to continuously improve the divergent creativity of language models, highlighting the importance of understanding their capabilities as they become increasingly integrated into human activities.",
+      "authors": [
+        "Zhuo Y",
+        "Tong S",
+        "Du H",
+        "Peng K."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42930958",
+      "url": "https://europepmc.org/article/MED/42930958"
+    }
+  ]
+}

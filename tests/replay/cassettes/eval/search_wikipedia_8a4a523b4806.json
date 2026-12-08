@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "dropout",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "The Dropout",
+      "abstract": "The Dropout is an American biographical drama television miniseries about the rise and fall of Elizabeth Holmes, founder of the disgraced biotechnology company Theranos; she is played by Amanda Seyfried. Created by Elizabeth Meriwether, the series is based on the ABC News podcast of the same name hosted by Rebecca Jarvis. The series features an ensemble supporting cast, including Naveen Andrews, Elizabeth Marvel, William H. Macy, Stephen Fry, Mary Lynn Rajskub, Bill Irwin, Utkarsh Ambudkar, LisaGay Hamilton, Michael Ironside, Laurie Metcalf, Anne Archer, and Sam Waterston. It is the first television project produced by Searchlight Television.",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Dropout&oldid=1388682666",
+      "revision": "1388682666",
+      "source": "wikipedia",
+      "word_count": 3231,
+      "timestamp": "2026-11-29T12:22:39Z"
+    },
+    {
+      "title": "Dropout",
+      "abstract": "Dropout or drop out may refer to:Dropping out, prematurely leaving school, college or university",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dropout&oldid=1316427963",
+      "revision": "1316427963",
+      "source": "wikipedia",
+      "word_count": 266,
+      "timestamp": "2025-10-12T11:38:43Z"
+    },
+    {
+      "title": "Dropout (streaming service)",
+      "abstract": "Dropout is an American comedy subscription streaming service run by the production company of the same name, founded in September 2018. Its ad-free original shows are mainly composed of live play, such as Dimension 20 hosted by Brennan Lee Mulligan, improv comedy and panel shows like Game Changer and its spinoff Make Some Noise, both hosted by Dropout owner and CEO Sam Reich, and Very Important People hosted by Vic Michaelis. Dropout's series often feature a rotating cast of regular comedians and performers.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dropout_(streaming_service)&oldid=1388560016",
+      "revision": "1388560016",
+      "source": "wikipedia",
+      "word_count": 5263,
+      "timestamp": "2026-11-28T20:09:03Z"
+    }
+  ]
+}

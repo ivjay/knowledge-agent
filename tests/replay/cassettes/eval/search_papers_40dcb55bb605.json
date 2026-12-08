@@ -1,0 +1,94 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How does neural style transfer create",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2962750014",
+      "title": "Neural Style Transfer: A Review",
+      "doi": "10.1109/tvcg.2019.2921336",
+      "abstract": "The seminal work of Gatys et al. demonstrated the power of Convolutional Neural Networks (CNNs) in creating artistic imagery by separating and recombining image content and style. This process of using CNNs to render a content image in different styles is referred to as Neural Style Transfer (NST). Since then, NST has become a trending topic both in academic literature and industrial applications. It is receiving increasing attention and a variety of approaches are proposed to either improve or extend the original NST algorithm. In this paper, we aim to provide a comprehensive overview of the current progress towards NST. We first propose a taxonomy of current algorithms in the field of NST. Then, we present several evaluation methods and compare different NST algorithms both qualitatively and quantitatively. The review concludes with a discussion of various applications of NST and open problems for future research. A list of papers discussed in this review, corresponding codes, pre-trained models and more comparison results are publicly available at: https://osf.io/f8tu4/.",
+      "authors": [
+        "Yongcheng Jing",
+        "Yezhou Yang",
+        "Zunlei Feng",
+        "Jingwen Ye",
+        "Yizhou Yu",
+        "Mingli Song"
+      ],
+      "publication_year": 2019,
+      "source": "IEEE Transactions on Visualization and Computer Graphics",
+      "cited_by_count": 1067,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2733509922",
+      "title": "Laplacian-Steered Neural Style Transfer",
+      "doi": "10.1145/3123266.3123425",
+      "abstract": "Neural Style Transfer based on Convolutional Neural Networks (CNN) aims to synthesize a new image that retains the high-level structure of a content image, rendered in the low-level texture of a style image. This is achieved by constraining the new image to have high-level CNN features similar to the content image, and lower-level CNN features similar to the style image. However in the traditional optimization objective, low-level features of the content image are absent, and the low-level features of the style image dominate the low-level detail structures of the new image. Hence in the synthesized image, many details of the content image are lost, and a lot of inconsistent and unpleasing artifacts appear. As a remedy, we propose to steer image synthesis with a novel loss function: the Laplacian loss. The Laplacian matrix (\"Laplacian\" in short), produced by a Laplacian operator, is widely used in computer vision to detect edges and contours. The Laplacian loss measures the difference of the Laplacians, and correspondingly the difference of the detail structures, between the content image and a new image. It is flexible and compatible with the traditional style transfer constraints. By incorporating the Laplacian loss, we obtain a new optimization objective for neural style transfer named Lapstyle. Minimizing this objective will produce a stylized image that better preserves the detail structures of the content image and eliminates the artifacts. Experiments show that Lapstyle produces more appealing stylized images with less artifacts, without compromising their \"stylishness\".",
+      "authors": [
+        "Shaohua Li",
+        "Xinxing Xu",
+        "Liqiang Nie",
+        "Tat-Seng Chua"
+      ],
+      "publication_year": 2017,
+      "source": "ACM International Conference on Multimedia (ACM MM)",
+      "cited_by_count": 117,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4296900456",
+      "title": "ArtFID: Quantitative Evaluation of Neural Style Transfer",
+      "doi": "10.1007/978-3-031-16788-1_34",
+      "abstract": null,
+      "authors": [
+        "Matthias Wright",
+        "Bj\u00f6rn Ommer"
+      ],
+      "publication_year": 2022,
+      "source": "Lecture notes in computer science",
+      "cited_by_count": 175,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2782490852",
+      "title": "Neural Style Transfer for Audio Spectograms",
+      "doi": "10.48550/arxiv.1801.01589",
+      "abstract": "There has been fascinating work on creating artistic transformations of images by Gatys. This was revolutionary in how we can in some sense alter the 'style' of an image while generally preserving its 'content'. In our work, we present a method for creating new sounds using a similar approach, treating it as a style-transfer problem, starting from a random-noise input signal and iteratively using back-propagation to optimize the sound to conform to filter-outputs from a pre-trained neural architecture of interest. For demonstration, we investigate two different tasks, resulting in bandwidth expansion/compression, and timbral transfer from singing voice to musical instruments. A feature of our method is that a single architecture can generate these different audio-style-transfer types using the same set of parameters which otherwise require different complex hand-tuned diverse signal processing pipelines.",
+      "authors": [
+        "Prateek Verma",
+        "Julius O. Smith"
+      ],
+      "publication_year": 2018,
+      "source": "arXiv",
+      "cited_by_count": 78,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3201184102",
+      "title": "Neural Style Transfer: A Critical Review",
+      "doi": "10.1109/access.2021.3112996",
+      "abstract": "Neural Style Transfer (NST) is a class of software algorithms that allows us to transform scenes, change/edit the environment of a media with the help of a Neural Network. NST finds use in image and video editing software allowing image stylization based on a general model, unlike traditional methods. This made NST a trending topic in the entertainment industry as professional editors/media producers create media faster and offer the general public recreational use. In this paper, the current progress in Neural Style Transfer with all related aspects such as still images and videos is presented critically. The authors looked at the different architectures used and compared their advantages and limitations. Multiple literature reviews focus on the Neural Style Transfer of images and cover Generative Adversarial Networks (GANs) that generate video. As per the authors\u2019 knowledge, this is the only research article that looks at image and video style transfer, particularly mobile devices with high potential usage. This article also reviewed the challenges faced in applying for video neural style transfer in real-time on mobile devices and presents research gaps with future research directions. NST, a fascinating deep learning application, has considerable research and application potential in the coming years.",
+      "authors": [
+        "Akhil Singh",
+        "Vaibhav Jaiswal",
+        "Gaurav Joshi",
+        "Adith Sanjeeve",
+        "Shilpa Gite",
+        "Ketan V. Kotecha"
+      ],
+      "publication_year": 2021,
+      "source": "IEEE Access",
+      "cited_by_count": 106,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

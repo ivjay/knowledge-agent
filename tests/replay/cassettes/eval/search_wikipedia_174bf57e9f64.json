@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "also",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Also",
+      "abstract": "Also or ALSO may refer to:Advanced Life Support in Obstetrics, a program developed by the American Academy of Family Physicians\nAls\u00f3-Feh\u00e9r County, a historic administrative county (comitatus) of the Kingdom of Hungary\nALSO Holding, a Swiss distribution and logistics company",
+      "url": "https://en.wikipedia.org/w/index.php?title=Also&oldid=1310833944",
+      "revision": "1310833944",
+      "source": "wikipedia",
+      "word_count": 93,
+      "timestamp": "2025-09-11T21:23:12Z"
+    },
+    {
+      "title": "Advanced Life Support in Obstetrics",
+      "abstract": " Advanced Life Support in Obstetrics (ALSO) is a program that was developed by the American Academy of Family Physicians (AAFP). This course helps physicians, certified nurse midwives (CNM), registered nurses, and other health care providers involved in potential emergencies in the perinatal care of mothers. This course is important and even required in some hospitals for family practice physicians as well as a learning tool in most family practice residency programs. ALSO was developed by Damos and Beasley, from the Department of Family Medicine at the University of Wisconsin.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Advanced_Life_Support_in_Obstetrics&oldid=1384083565",
+      "revision": "1384083565",
+      "source": "wikipedia",
+      "word_count": 302,
+      "timestamp": "2026-11-06T13:55:04Z"
+    },
+    {
+      "title": "Als\u00f3\u00f6rs",
+      "abstract": "Als\u00f3\u00f6rs is a village in Veszpr\u00e9m county, Hungary.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Als%C3%B3%C3%B6rs&oldid=1377058112",
+      "revision": "1377058112",
+      "source": "wikipedia",
+      "word_count": 19,
+      "timestamp": "2026-09-27T18:21:58Z"
+    }
+  ]
+}

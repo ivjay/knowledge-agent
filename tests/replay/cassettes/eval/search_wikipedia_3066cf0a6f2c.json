@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "how it works",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "How It Works",
+      "abstract": "How It Works is the fourth studio album from Australian punk-rock group Bodyjar. The album peaked number 19 on the ARIA Charts. The track \"Not the Same\" was featured in the 2001 skateboarding video game Tony Hawk's Pro Skater 3 as well as the 2002 motocross video game MX Superfly. The album was released in the US through Nitro Records to coincide with the band's appearance on the 2001 Warped Tour.",
+      "url": "https://en.wikipedia.org/w/index.php?title=How_It_Works&oldid=1362487486",
+      "revision": "1362487486",
+      "source": "wikipedia",
+      "word_count": 312,
+      "timestamp": "2026-07-04T07:40:05Z"
+    },
+    {
+      "title": "How Fascism Works",
+      "abstract": "How Fascism Works: The Politics of Us and Them is a 2018 nonfiction book by Jason Stanley, the former Jacob Urowsky Professor of Philosophy at Yale University. Since 2025 he has been the Bissell-Heyd Chair in American Studies at the University of Toronto\u2019s Munk School of Global Affairs & Public Policy, with a cross-appointment in philosophy. His move to Canada has been widely reported as motivated by growing concerns over political interference in U.S. universities, restrictions on academic freedom, and his desire to raise his children in a more stable democratic environment. Stanley, whose parents were refugees of Nazi Germany, describes strategies employed by fascist regimes, which includes normalizing the \"intolerable\". Features of this are already evident, according to Stanley, in the politics of the United States, the Philippines, Brazil, Russia, and Hungary. The book was reissued in 2020 with a new preface in which Stanley describes how global events have substantiated his concern that fascist rhetoric is showing up in politics and policies around the world.",
+      "url": "https://en.wikipedia.org/w/index.php?title=How_Fascism_Works&oldid=1384466412",
+      "revision": "1384466412",
+      "source": "wikipedia",
+      "word_count": 1275,
+      "timestamp": "2026-11-08T10:22:28Z"
+    },
+    {
+      "title": "How Music Works",
+      "abstract": "How Music Works is a non-fiction book by David Byrne, an American musician, composer, and writer best known for his work with the group Talking Heads. He discusses the form and influence of music in a non-linear narrative fashion, using a variety of experiences from his career to create something part autobiography and part music theory. The book was published through McSweeney's on September 12, 2012, and was named as one of Amazon.com's \"Best Books of the Month\" in that same month. It has received mainly positive reviews.",
+      "url": "https://en.wikipedia.org/w/index.php?title=How_Music_Works&oldid=1384383618",
+      "revision": "1384383618",
+      "source": "wikipedia",
+      "word_count": 870,
+      "timestamp": "2026-11-08T00:21:46Z"
+    }
+  ]
+}

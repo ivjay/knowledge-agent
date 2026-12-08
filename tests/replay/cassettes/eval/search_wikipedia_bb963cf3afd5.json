@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "wrote",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Writing",
+      "abstract": "Writing is the act of creating a persistent, usually visual representation of language on a surface. As a structured system of communication, writing is also known as written language. Historically, written languages have emerged as a way to record corresponding spoken languages. A particular set of symbols, called a script, as well as the rules by which they encode a particular spoken language, is known as a writing system. In some rare cases, writing may be tactile rather than visual.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Writing&oldid=1386415714",
+      "revision": "1386415714",
+      "source": "wikipedia",
+      "word_count": 8791,
+      "timestamp": "2026-11-18T11:45:13Z"
+    },
+    {
+      "title": "Murder, She Wrote",
+      "abstract": "Murder, She Wrote is an American crime drama television series, created by Peter S. Fischer, Richard Levinson, and William Link, starring Angela Lansbury, and produced and distributed by Universal Television for the CBS network. The series focuses on the life of Jessica Fletcher, a mystery writer and amateur detective, who becomes involved in solving murders that take place in the fictional town of Cabot Cove, Maine, as well as across the United States and abroad. The program ran for 12 seasons from September 30, 1984, to May 19, 1996, for a total of 264 episodes and included among its recurring cast Tom Bosley, William Windom, and Ron Masak.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Murder,_She_Wrote&oldid=1387238640",
+      "revision": "1387238640",
+      "source": "wikipedia",
+      "word_count": 5542,
+      "timestamp": "2026-11-23T03:14:18Z"
+    },
+    {
+      "title": "List of Murder, She Wrote episodes",
+      "abstract": "This is a list of Murder, She Wrote episodes in the order that they originally aired on CBS. Most of the episodes took place either in Jessica Fletcher's fictional hometown of Cabot Cove, Maine, or in New York City, but her travels promoting books or visiting relatives and friends led to cases throughout the United States and around the world.",
+      "url": "https://en.wikipedia.org/w/index.php?title=List_of_Murder,_She_Wrote_episodes&oldid=1388976275",
+      "revision": "1388976275",
+      "source": "wikipedia",
+      "word_count": 4255,
+      "timestamp": "2026-12-01T04:45:52Z"
+    }
+  ]
+}

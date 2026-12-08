@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do graph convolutional networks classify",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "EPI-SPA Net: hypergraph-based deep learning framework for seizure detection and propagation analysis in EEG signals.",
+      "doi": "10.3389/frai.2026.1962680",
+      "abstract": "Epilepsy is a chronic neurological disorder characterized by recurring seizures brought on by aberrant brain electrical activity. However, existing methods fail to effectively capture complex spatio-temporal dependencies in noisy electroencephalogram (EEG) signals. These limitations reduce the robustness and reliability of automated seizure detection. To overcome this, a novel EPI-SPA Net has been proposed for automated seizure detection using EEG signals. The Empirical Wavelet Transform (EWT) is employed to suppress noise and artifacts while preserving seizure-related frequency components. A Spatio-Temporal Hypergraph Neural Network (STH-NNet) is introduced to extract discriminative EEG features by jointly learning higher-order spatial connectivity and long-range temporal dependencies. The extracted features are then further processed using a Capsule Network to classify each 4-s EEG window as seizure or non-seizure. A temporal convolutional segmentation network (TCSN) converts the window scores into seizure events with onset and offset times. Finally, an exploratory lobe-level propagation analysis measures the order and delay of lobe recruitment directly from the EEG, and a Graph Sample and Aggregate (GraphSAGE) network with a Directional Conformer estimates this order. The proposed EPI-SPA Net achieves an overall accuracy of 93.1%, a precision of 96.0%, a recall of 55.7%, an F1-score of 70.5%, and a Cohen's \u03ba of 0.669. Lobe recruitment orders were more consistent within patients than between patients (Kendall \u03c4 0.371 vs. 0.008, <i>p</i> < 0.001). Thus, the proposed EPI-SPA Net combines automated seizure detection with an exploratory analysis of seizure propagation from scalp EEG, which may support the clinical assessment of epileptic seizures.",
+      "authors": [
+        "Manjupriya R",
+        "Anny Leema A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43115476",
+      "url": "https://europepmc.org/article/MED/43115476"
+    },
+    {
+      "title": "A spatiotemporal deep learning framework for detecting unusual human activity in surveillance videos.",
+      "doi": "10.1371/journal.pone.0355690",
+      "abstract": "With smart gadgets and computers everywhere, real-time video monitoring is now necessary to keep people secure and lower the chance of unexpected human actions. However, current surveillance systems have a lot of trouble effectively spotting unusual actions in real life. Most of the advanced anomaly detection algorithms are trained and tested on synthetic or simulated video datasets. These datasets frequently do not show how complicated and different real-life settings can be. Because of this, their usefulness and capacity to be used in real life are still restricted. We propose a transfer learning-based hybrid deep framework for finding unusual activity in real-world surveillance. We test the model using raw video streams from a subset of the UCF-Crime dataset that shows actual situations of people doing things. First, a pre-trained DenseNet-201, a convolutional neural network, extracts spatial data from video frames that have already been processed. A Bidirectional Long Short-Term Memory (Bi-LSTM) network is used to describe temporal relationships between video sequences in a useful way. The spatial data and the Bi-LSTM's temporal representations are then integrated to make anomaly identification more precise and dependable. This integrated spatiotemporal architecture identifies abnormal actions of human beings in challenging monitoring situations. The model that was recommended performs better than the state of art methods. It gets 95.04% accuracy on the UCF50 dataset and 62.04% on the untrimmed UCF-Crime dataset. These results suggest that the model performs effective in real-life scenarios.",
+      "authors": [
+        "Kumar M",
+        "Biswas M",
+        "Patel AK",
+        "Kumar A",
+        "Abhishek K",
+        "Shafeeq B M A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42777070",
+      "url": "https://europepmc.org/article/MED/42777070"
+    },
+    {
+      "title": "Dynamic Determinants of the TLR4/MD2/Glycolipid Binding Unveiled Through Graph Neural Networks.",
+      "doi": "10.1002/cbic.70581",
+      "abstract": "Molecular dynamics (MD) simulations provide insights about the molecular world, but only if analyzed properly. Determining the relevant dynamics in a protein-ligand system often becomes the main bottleneck of the analysis. Here, we analyze the performance of graph neural networks (GNNs) trained on the MD simulations of several complexes of the innate immunity receptor TLR4/MD2 with different glycolipids to disentangle the atomic/molecular characteristics that determine the agonist/antagonist activity. By systematically evaluating distinct atomic subselections, we found that the classification performance of our model is higher for backbone-based subselections compared to all-atom representations. These findings indicate that dynamical differences in the agonist-antagonist behavior are primarily modulated by collective dynamics of TLR4/MD2 rather than specific ligand-residue interactions located at MD2. After analyzing the connectivity of the nodes along the simulations, MD2-polar rim and surrounding regions play a different behavior upon the binding of agonist or antagonist glycolipids, indicating a key role in the modulation of TLR4 activity. This work shows how MD simulation analysis through GNNs provides a powerful tool to extract meaningful atomic information to identify functionally relevant binding features in protein-ligand complexes.",
+      "authors": [
+        "Mart\u00edn-C\u00e1mara O",
+        "Array\u00e1s-Ruiz \u00c1",
+        "Cuevas-Zuvir\u00eda B",
+        "Mart\u00edn-Santamar\u00eda S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43032989",
+      "url": "https://europepmc.org/article/MED/43032989"
+    }
+  ]
+}

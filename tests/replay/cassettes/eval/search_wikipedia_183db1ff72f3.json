@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "point",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Point",
+      "abstract": "Point or points may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Point&oldid=1363373031",
+      "revision": "1363373031",
+      "source": "wikipedia",
+      "word_count": 573,
+      "timestamp": "2026-07-09T20:02:19Z"
+    },
+    {
+      "title": "Point-to-Point Protocol",
+      "abstract": "In computer networking, Point-to-Point Protocol (PPP) is a data link layer communication protocol between two routers directly without any host or any other networking in between. It can provide loop detection, authentication, transmission encryption, and data compression.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Point-to-Point_Protocol&oldid=1385132426",
+      "revision": "1385132426",
+      "source": "wikipedia",
+      "word_count": 2362,
+      "timestamp": "2026-11-12T01:39:23Z"
+    },
+    {
+      "title": "The Point!",
+      "abstract": "The Point! is the sixth studio album by American songwriter and musician Harry Nilsson, released in late 1970. It was accompanied by an animated film adaptation directed by Fred Wolf, which aired in early February 1971 on the ABC-TV network. Its lead single, \"Me and My Arrow\", peaked at number 34 on the Billboard Hot 100.",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Point!&oldid=1385952778",
+      "revision": "1385952778",
+      "source": "wikipedia",
+      "word_count": 1638,
+      "timestamp": "2026-11-16T02:50:33Z"
+    }
+  ]
+}

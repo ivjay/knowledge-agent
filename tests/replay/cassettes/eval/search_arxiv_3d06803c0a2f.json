@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does the Adam optimizer adapt",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2608.05136v2",
+      "title": "The Loss Does Not See the Basis, but Adam Does",
+      "doi": null,
+      "abstract": "Different optimization algorithms can find very different solutions to the same problem. Gradient descent (GD) exhibits a low-rank bias in overparameterized problems when initialized near zero, while Adam does not. GD is rotationally equivariant: rotating both factors of a factored model $W = UV^\\top$ by an orthogonal matrix leaves the loss unchanged, and GD's solution rotates accordingly. In contrast, Adam is not. We show that any algorithm using only the current gradient and respecting rotational symmetry amounts to a left-preconditioner depending only on the gradient's Gram matrix. This gives a norm-based test, which passes for the spectral norm in Muon and fails for Adam's $\\ell_\\infty$ norm. Empirically, nine optimizers fall into groups consistent with the test on underdetermined matrix sensing. Sharing Adam's second moment across coordinates gradually recovers a low-rank bias, and its solutions approach GD's as the stepsize decreases. On four hyperspectral scenes, Adam's solutions are hundreds to thousands of times further from GD's than two GD runs with different step sizes are from each other. In transformers and LoRA adapters, Adam separates two rotationally equivalent models from the first iteration, and learns higher-rank attention updates. Overall, recovering particular solutions depends on the optimizer's invisible coordinate basis, as well as how fast it grows small singular values relative to large ones.",
+      "authors": [
+        "Devender Singh"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2608.05136v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2508.02719v1",
+      "title": "ZetA: A Riemann Zeta-Scaled Extension of Adam for Deep Learning",
+      "doi": null,
+      "abstract": "This work introduces ZetA, a novel deep learning optimizer that extends Adam by incorporating dynamic scaling based on the Riemann zeta function. To the best of our knowledge, ZetA is the first optimizer to apply zeta-based gradient scaling within deep learning optimization. The method improves generalization and robustness through a hybrid update mechanism that integrates adaptive damping, cosine similarity-based momentum boosting, entropy-regularized loss, and Sharpness-Aware Minimization (SAM)-style perturbations. Empirical evaluations on SVHN, CIFAR10, CIFAR100, STL10, and noisy CIFAR10 consistently show test accuracy improvements over Adam. All experiments employ a lightweight fully connected network trained for five epochs under mixed-precision settings. The results demonstrate that ZetA is a computationally efficient and robust alternative to Adam, particularly effective in noisy or high-granularity classification tasks.",
+      "authors": [
+        "Samiksha BC"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2508.02719v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2103.02205v2",
+      "title": "Gradual Fine-Tuning for Low-Resource Domain Adaptation",
+      "doi": null,
+      "abstract": "Fine-tuning is known to improve NLP models by adapting an initial model trained on more plentiful but less domain-salient examples to data in a target domain. Such domain adaptation is typically done using one stage of fine-tuning. We demonstrate that gradually fine-tuning in a multi-stage process can yield substantial further gains and can be applied without modifying the model or learning objective.",
+      "authors": [
+        "Haoran Xu",
+        "Seth Ebner",
+        "Mahsa Yarmohammadi",
+        "Aaron Steven White",
+        "Benjamin Van Durme",
+        "Kenton Murray"
+      ],
+      "publication_year": 2021,
+      "url": "http://arxiv.org/abs/2103.02205v2",
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is batch normalization and why",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "b661520bf0061b7d96ccf12016e351dd3a6ee780",
+      "title": "What is the Effect of Importance Weighting in Deep Learning?",
+      "doi": null,
+      "arxiv_id": "1812.03372",
+      "abstract": "Importance-weighted risk minimization is a key ingredient in many machine learning algorithms for causal inference, domain adaptation, class imbalance, and off-policy reinforcement learning. While the effect of importance weighting is well-characterized for low-capacity misspecified models, little is known about how it impacts over-parameterized, deep neural networks. This work is inspired by recent theoretical results showing that on (linearly) separable data, deep linear networks optimized by SGD learn weight-agnostic solutions, prompting us to ask, for realistic deep networks, for which many practical datasets are separable, what is the effect of importance weighting? We present the surprising finding that while importance weighting impacts models early in training, its effect diminishes over successive epochs. Moreover, while L2 regularization and batch normalization (but not dropout), restore some of the impact of importance weighting, they express the effect via (seemingly) the wrong abstraction: why should practitioners tweak the L2 regularization, and by how much, to produce the correct weighting effect? Our experiments confirm these findings across a range of architectures and datasets.",
+      "authors": [
+        "Jonathon Byrd",
+        "Zachary Chase Lipton"
+      ],
+      "publication_year": 2018,
+      "venue": "International Conference on Machine Learning",
+      "cited_by_count": 554,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "b8a14428931b17c00e3bda0f938a261c09cd6126",
+      "title": "Stochastic Neuron Dynamics for Adversarially Robust Vision Transformers",
+      "doi": "10.1109/ACCESS.2026.3756986",
+      "arxiv_id": null,
+      "abstract": "Spiking Vision Transformers (SViTs) combine the representational power of vision transformers with the event-driven efficiency of spiking neural networks, but, like other deep networks, they are vulnerable to adversarial perturbations. Following the Feynman\u2013Kac view of noise injection in residual networks, we study stochastic membrane dynamics as a defense for SViTs. We introduce noise-injected leaky integrate-and-fire (NI-LIF) neurons, which add random noise, scaled by the spread of the input current, to the membrane potential after batch normalization and before the firing threshold, and we place them in the spiking blocks of a Spikformer-style architecture (SViT-NI). For static images, the time steps then act as independent noise samples that the classifier averages, forming an ensemble over the noise. We show that noise placed before the threshold makes the expected firing response of each neuron Lipschitz continuous in its input, for a fixed noise scale, with a constant that decreases in inverse proportion to the noise level, whereas the deterministic neuron responds discontinuously. This is a property of single neurons, not a robustness guarantee for the network. In single-run experiments, SViT-NI reaches a clean accuracy comparable to that of a deterministic Spikformer trained with the same recipe on CIFAR-10, CIFAR-100 and Mini-ImageNet, and on CIFAR10-DVS it is comparable to the published Spikformer result. On CIFAR-10, under non-adaptive FGSM and PGD attacks, it improves the average robust accuracy by 1.7 and 3.3 percentage points. Because the deterministic baseline also differs in its temporal integration, these gains cannot be attributed to the noise alone. We discuss why these attacks give only an upper bound on robustness and what a complete adaptive evaluation requires. Code is available at https://github.com/labsroy007/SpikingVisionTransformer",
+      "authors": [
+        "Sudipta Roy",
+        "Sirshendu Das",
+        "Tanmoy Chanda",
+        "Tanushree Meena",
+        "Mohna Chakraborty",
+        "B. Bozorgtabar",
+        "D. Mahapatra"
+      ],
+      "publication_year": 2026,
+      "venue": "IEEE Access",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "a2e93485b76fda025b3ddf43c386b792b1fc66bc",
+      "title": "Explainable AI-Based Satellite Telemetry Fault Diagnosis System",
+      "doi": "10.1109/ICNGWCET70105.2026.11800238",
+      "arxiv_id": null,
+      "abstract": "A satellite mission requires consistent monitoring of onboard subsystems for its continuity. Modern spacecraft like ESA's OPS-SAT CubeSat produce dense, high-dimensional telemetry. Traditional threshold-based alarm systems identify deviations but cannot explain why an anomaly occurred, which subsystem is responsible, or what corrective action an operator should take. This paper introduces a practical, end-to-end Explainable AI (XAI) system for satellite telemetry fault diagnosis that closely connects four components: a near-real-time telemetry ingestion pipeline, a Fully Connected Neural Network (FCNN) anomaly detector with dropout regularization and batch normalization, a Knowledge Graph (KG) built from ESA ADCS subsystem relationships for root-cause reasoning, and a Retrieval-Augmented Generation (RAG) module supported by a locally hosted Ollama large language model (LLM). This module combines graph-derived context with retrieved domain documents to create natural-language explanations and suggestions for corrective actions. The system is tested on the public ESA OPS-SAT anomaly detection dataset across nine ADCS telemetry channels (CADC0872-CADC0880). The FCNN, trained on 18 custom statistical and dynamic features with a 1,275/319/529 train/validation/test split, achieves a test accuracy of 97.54%, precision of 96.30%, recall of 92.04%, F1-score of 94.12%, and ROC-AUC of 99.11% at a decision threshold of 0.77. Our findings have been shown to be on par with or better than state-of-the-art studies. Our system has been verified using a FastAPI back-end, a Next.js operator panel, and an interactive fault diagnosis chat with capabilities of telemetry replay, anomaly insertion, and conversational explanation of faults. We discuss limitations like persisting false positives and difficulties with live or orbit validation and plan further research steps toward onboard usage and multi-mission learning.",
+      "authors": [
+        "Sonali S. Sonavane",
+        "Om Manoj Pajgade",
+        "Vishwapal Narayan Shinde",
+        "Yashraj Padmakant Dudhe",
+        "Bhagyashri R. Wankar",
+        "Komal Jadhav"
+      ],
+      "publication_year": 2026,
+      "venue": "2026 2nd International Conference on Next-Gen Wireless Communication and Emerging Technologies (ICNGWCET)",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "ac8f5c247487188005a5826d171543c770162b4e",
+      "title": "Training BatchNorm Only in Neural Architecture Search and Beyond",
+      "doi": "10.48550/arXiv.2112.00265",
+      "arxiv_id": "2112.00265",
+      "abstract": "This work investigates the usage of batch normalization in neural architecture search (NAS). Specifically, Frankle et al. find that training BatchNorm only can achieve nontrivial performance. Furthermore, Chen et al. claim that training BatchNorm only can speed up the training of the one-shot NAS supernet over ten times. Critically, there is no effort to understand 1) why training BatchNorm only can find the perform-well architectures with the reduced supernet-training time, and 2) what is the difference between the train-BN-only supernet and the standard-train supernet. We begin by showing that the train-BN-only networks converge to the neural tangent kernel regime, obtain the same training dynamics as train all parameters theoretically. Our proof supports the claim to train BatchNorm only on supernet with less training time. Then, we empirically disclose that train-BN-only supernet provides an advantage on convolutions over other operators, cause unfair competition between architectures. This is due to only the convolution operator being attached with BatchNorm. Through experiments, we show that such unfairness makes the search algorithm prone to select models with convolutions. To solve this issue, we introduce fairness in the search space by placing a BatchNorm layer on every operator. However, we observe that the performance predictor in Chen et al. is inapplicable on the new search space. To this end, we propose a novel composite performance indicator to evaluate networks from three perspectives: expressivity, trainability, and uncertainty, derived from the theoretical property of BatchNorm. We demonstrate the effectiveness of our approach on multiple NAS-benchmarks (NAS-Bench101, NAS-Bench-201) and search spaces (DARTS search space and MobileNet search space).",
+      "authors": [
+        "Yi-Chen Zhu",
+        "Jie Du",
+        "Yu-Qing Zhu",
+        "Yi Wang",
+        "Zhi-Cai Ou",
+        "Fei-Fei Feng",
+        "Jian Tang"
+      ],
+      "publication_year": 2021,
+      "venue": "arXiv.org",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "41297c4449960f9164fa067a6273884b4ee501ac",
+      "title": "CARE What Fails: Contrastive Anchored-REflection for Verifiable Multimodal",
+      "doi": "10.48550/arXiv.2512.19554",
+      "arxiv_id": "2512.19554",
+      "abstract": "Group-relative reinforcement learning with verifiable rewards (RLVR) often wastes the most informative data it already has the failures. When all rollouts are wrong, gradients stall; when one happens to be correct, the update usually ignores why the others are close-but-wrong, and credit can be misassigned to spurious chains. We present CARE (Contrastive Anchored REflection), a failure-centric post-training framework for multimodal reasoning that turns errors into supervision. CARE combines: (i) an anchored-contrastive objective that forms a compact subgroup around the best rollout and a set of semantically proximate hard negatives, performs within-subgroup z-score normalization with negative-only scaling, and includes an all-negative rescue to prevent zero-signal batches; and (ii) Reflection-Guided Resampling (RGR), a one-shot structured self-repair that rewrites a representative failure and re-scores it with the same verifier, converting near-misses into usable positives without any test-time reflection. CARE improves accuracy and training smoothness while explicitly increasing the share of learning signal that comes from failures. On Qwen2.5-VL-7B, CARE lifts macro-averaged accuracy by 4.6 points over GRPO across six verifiable visual-reasoning benchmarks; with Qwen3-VL-8B it reaches competitive or state-of-the-art results on MathVista and MMMU-Pro under an identical evaluation protocol.",
+      "authors": [
+        "Yong-Xin Wang",
+        "Zhicheng YANG",
+        "Meng Cao",
+        "Ming-Fei Han",
+        "Hao-Kun Lin",
+        "Ying-Ying Zhu",
+        "Xiao-Jun Chang",
+        "Xiao-Dan Liang"
+      ],
+      "publication_year": 2025,
+      "venue": "arXiv.org",
+      "cited_by_count": 6,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is the backpropagation algorithm?",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W86972778",
+      "title": "Speeding up Backpropagation",
+      "doi": "10.1016/b978-0-444-88400-8.50022-4",
+      "abstract": null,
+      "authors": [
+        "Fernando Mira da Silva",
+        "Lu\u00eds B. Almeida"
+      ],
+      "publication_year": 1990,
+      "source": "Elsevier eBooks",
+      "cited_by_count": 174,
+      "type": "book-chapter",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2000174080",
+      "title": "The backpropagation algorithm on grid and hypercube architectures",
+      "doi": "10.1016/0167-8191(90)90084-m",
+      "abstract": null,
+      "authors": [
+        "Xiru Zhang",
+        "Michael McKenna",
+        "Jill P. Mesirov",
+        "David L. Waltz"
+      ],
+      "publication_year": 1990,
+      "source": "Parallel Computing",
+      "cited_by_count": 52,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3016391357",
+      "title": "Backpropagation and the brain",
+      "doi": "10.1038/s41583-020-0277-3",
+      "abstract": null,
+      "authors": [
+        "Timothy Lillicrap",
+        "Adam Santoro",
+        "Luke Marris",
+        "Colin J. Akerman",
+        "Geoffrey E. Hinton"
+      ],
+      "publication_year": 2020,
+      "source": "Nature reviews. Neuroscience",
+      "cited_by_count": 1440,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2892242726",
+      "title": "Dendritic cortical microcircuits approximate the backpropagation algorithm",
+      "doi": "10.48550/arxiv.1810.11393",
+      "abstract": "Deep learning has seen remarkable developments over the last years, many of them inspired by neuroscience. However, the main learning mechanism behind these advances - error backpropagation - appears to be at odds with neurobiology. Here, we introduce a multilayer neuronal network model with simplified dendritic compartments in which error-driven synaptic plasticity adapts the network towards a global desired output. In contrast to previous work our model does not require separate phases and synaptic learning is driven by local dendritic prediction errors continuously in time. Such errors originate at apical dendrites and occur due to a mismatch between predictive input from lateral interneurons and activity from actual top-down feedback. Through the use of simple dendritic compartments and different cell-types our model can represent both error and normal activity within a pyramidal neuron. We demonstrate the learning capabilities of the model in regression and classification tasks, and show analytically that it approximates the error backpropagation algorithm. Moreover, our framework is consistent with recent observations of learning between brain areas and the architecture of cortical microcircuits. Overall, we introduce a novel view of learning on dendritic cortical circuits and on how the brain may solve the long-standing synaptic credit assignment problem.",
+      "authors": [
+        "Jo\u00e3o Sacramento",
+        "Rui Ponte Costa",
+        "Yoshua Bengio",
+        "Walter Senn"
+      ],
+      "publication_year": 2018,
+      "source": "neural information processing systems",
+      "cited_by_count": 289,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2792697259",
+      "title": "Analysis of Artificial Neural Network Accuracy Using Backpropagation Algorithm In Predicting Process (Forecasting)",
+      "doi": "10.30645/ijistech.v1i1.4",
+      "abstract": "Artificial Neural Networks are a computational paradigm formed based on the neural structure of intelligent organisms to gain better knowledge. Artificial neural networks are often used for various computing purposes. One of them is for prediction (forecasting) data. The type of artificial neural network that is often used for prediction is the artificial neural network backpropagation because the backpropagation algorithm is able to learn from previous data and recognize the data pattern. So from this pattern backpropagation able to analyze and predict what will happen in the future. In this study, the data to be predicted is Human Development Index data from 2011 to 2015. Data sourced from the Central Bureau of Statistics of North Sumatra. This research uses 5 architectural models: 3-8-1, 3-18-1, 3-28-1, 3-16-1 and 3-48-1. From the 5 models of this architecture, the best accuracy is obtained from the architectural model 3-48-1 with 100% accuracy rate, with the epoch of 5480 iterations and MSE 0.0006386600 with error level 0.001 to 0.05. Thus, backpropagation algorithm using 3-48-1 model is good enough when used for data prediction.",
+      "authors": [
+        "Sandy Putra Siregar",
+        "Anjar Wanto"
+      ],
+      "publication_year": 2017,
+      "source": "IJISTECH (International Journal Of Information System & Technology)",
+      "cited_by_count": 149,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

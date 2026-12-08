@@ -1,0 +1,89 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How do different regularization techniques compare:",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2900511962",
+      "title": "A Comparison of Regularization Techniques in Deep Neural Networks",
+      "doi": "10.3390/sym10110648",
+      "abstract": "Artificial neural networks (ANN) have attracted significant attention from researchers because many complex problems can be solved by training them. If enough data are provided during the training process, ANNs are capable of achieving good performance results. However, if training data are not enough, the predefined neural network model suffers from overfitting and underfitting problems. To solve these problems, several regularization techniques have been devised and widely applied to applications and data analysis. However, it is difficult for developers to choose the most suitable scheme for a developing application because there is no information regarding the performance of each scheme. This paper describes comparative research on regularization techniques by evaluating the training and validation errors in a deep neural network model, using a weather dataset. For comparisons, each algorithm was implemented using a recent neural network library of TensorFlow. The experiment results showed that an autoencoder had the worst performance among schemes. When the prediction accuracy was compared, data augmentation and the batch normalization scheme showed better performance than the others.",
+      "authors": [
+        "Ismoilov Nusrat",
+        "Sung-Bong Jang"
+      ],
+      "publication_year": 2018,
+      "source": "Symmetry",
+      "cited_by_count": 217,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2787469398",
+      "title": "Modern regularization methods for inverse problems",
+      "doi": "10.1017/s0962492918000016",
+      "abstract": "Regularization methods are a key tool in the solution of inverse problems. They are used to introduce prior knowledge and allow a robust approximation of ill-posed (pseudo-) inverses. In the last two decades interest has shifted from linear to nonlinear regularization methods, even for linear inverse problems. The aim of this paper is to provide a reasonably comprehensive overview of this shift towards modern nonlinear regularization methods, including their analysis, applications and issues for future research. In particular we will discuss variational methods and techniques derived from them, since they have attracted much recent interest and link to other fields, such as image processing and compressed sensing. We further point to developments related to statistical inverse problems, multiscale decompositions and learning theory.",
+      "authors": [
+        "Martin Benning",
+        "Martin Burger"
+      ],
+      "publication_year": 2018,
+      "source": "Acta Numerica",
+      "cited_by_count": 590,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2953045501",
+      "title": "Regularization Techniques for Learning with Matrices",
+      "doi": "10.48550/arxiv.0910.0610",
+      "abstract": "There is growing body of learning problems for which it is natural to organize the parameters into matrix, so as to appropriately regularize the parameters under some matrix norm (in order to impose some more sophisticated prior knowledge). This work describes and analyzes a systematic method for constructing such matrix-based, regularization methods. In particular, we focus on how the underlying statistical properties of a given problem can help us decide which regularization function is appropriate. Our methodology is based on the known duality fact: that a function is strongly convex with respect to some norm if and only if its conjugate function is strongly smooth with respect to the dual norm. This result has already been found to be a key component in deriving and analyzing several learning algorithms. We demonstrate the potential of this framework by deriving novel generalization and regret bounds for multi-task learning, multi-class learning, and kernel learning.",
+      "authors": [
+        "Sham M. Kakade",
+        "Shai Shalev\u2010Shwartz",
+        "Ambuj Tewari"
+      ],
+      "publication_year": 2009,
+      "source": "arXiv",
+      "cited_by_count": 105,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2001216194",
+      "title": "Nonlinear regularization techniques for seismic tomography",
+      "doi": "10.1016/j.jcp.2009.10.020",
+      "abstract": null,
+      "authors": [
+        "Ignace Loris",
+        "Huub Douma",
+        "Guust Nolet",
+        "Ingrid C. Daubechies",
+        "Carl J. Regone"
+      ],
+      "publication_year": 2009,
+      "source": "Journal of Computational Physics",
+      "cited_by_count": 67,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1591801644",
+      "title": "Recurrent Neural Network Regularization",
+      "doi": "10.48550/arxiv.1409.2329",
+      "abstract": "We present a simple regularization technique for Recurrent Neural Networks (RNNs) with Long Short-Term Memory (LSTM) units. Dropout, the most successful technique for regularizing neural networks, does not work well with RNNs and LSTMs. In this paper, we show how to correctly apply dropout to LSTMs, and show that it substantially reduces overfitting on a variety of tasks. These tasks include language modeling, speech recognition, image caption generation, and machine translation.",
+      "authors": [
+        "Wojciech Zaremba",
+        "Ilya Sutskever",
+        "Oriol Vinyals"
+      ],
+      "publication_year": 2014,
+      "source": "arXiv",
+      "cited_by_count": 3780,
+      "type": "preprint",
+      "is_retracted": false
+    }
+  ]
+}

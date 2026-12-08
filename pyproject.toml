@@ -17,6 +17,8 @@ dependencies = [
     "google-genai>=1.0",
     "plotly>=7.2.0",
     "pyyaml>=6.0",
+    "pypdf>=7.2.0",
+    "anthropic>=1,<2",
 ]
 
 [project.optional-dependencies]
@@ -36,3 +38,9 @@ packages = ["src/qa_agent"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "unit: fast offline unit test",
+    "replay: runs the pipeline against recorded cassettes, offline",
+    "injection: planted-instruction resistance test (offline, replay cassettes)",
+    "live: needs network and real keys; deselected unless QA_AGENT_LIVE_TESTS=1",
+]

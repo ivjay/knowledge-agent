@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What are the differences between GANs,",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2307.16275v1",
+      "title": "Stylized Projected GAN: A Novel Architecture for Fast and Realistic Image Generation",
+      "doi": null,
+      "abstract": "Generative Adversarial Networks are used for generating the data using a generator and a discriminator, GANs usually produce high-quality images, but training GANs in an adversarial setting is a difficult task. GANs require high computation power and hyper-parameter regularization for converging. Projected GANs tackle the training difficulty of GANs by using transfer learning to project the generated and real samples into a pre-trained feature space. Projected GANs improve the training time and convergence but produce artifacts in the generated images which reduce the quality of the generated samples, we propose an optimized architecture called Stylized Projected GANs which integrates the mapping network of the Style GANs with Skip Layer Excitation of Fast GAN. The integrated modules are incorporated within the generator architecture of the Fast GAN to mitigate the problem of artifacts in the generated images.",
+      "authors": [
+        "Md Nurul Muttakin",
+        "Malik Shahid Sultan",
+        "Robert Hoehndorf",
+        "Hernando Ombao"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2307.16275v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2002.04112v4",
+      "title": "Connecting GANs, MFGs, and OT",
+      "doi": "10.1137/22M1499534",
+      "abstract": "Generative adversarial networks (GANs) have enjoyed tremendous success in image generation and processing, and have recently attracted growing interests in financial modelings. This paper analyzes GANs from the perspectives of mean-field games (MFGs) and optimal transport. More specifically, from the game theoretical perspective, GANs are interpreted as MFGs under Pareto Optimality criterion or mean-field controls; from the optimal transport perspective, GANs are to minimize the optimal transport cost indexed by the generator from the known latent distribution to the unknown true distribution of data. The MFGs perspective of GANs leads to a GAN-based computational method (MFGANs) to solve MFGs: one neural network for the backward Hamilton-Jacobi-Bellman equation and one neural network for the forward Fokker-Planck equation, with the two neural networks trained in an adversarial way. Numerical experiments demonstrate superior performance of this proposed algorithm, especially in the higher dimensional case, when compared with existing neural network approaches.",
+      "authors": [
+        "Haoyang Cao",
+        "Xin Guo",
+        "Mathieu Lauri\u00e8re"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2002.04112v4",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2011.00844v4",
+      "title": "Do 2D GANs Know 3D Shape? Unsupervised 3D shape reconstruction from 2D Image GANs",
+      "doi": null,
+      "abstract": "Natural images are projections of 3D objects on a 2D image plane. While state-of-the-art 2D generative models like GANs show unprecedented quality in modeling the natural image manifold, it is unclear whether they implicitly capture the underlying 3D object structures. And if so, how could we exploit such knowledge to recover the 3D shapes of objects in the images? To answer these questions, in this work, we present the first attempt to directly mine 3D geometric cues from an off-the-shelf 2D GAN that is trained on RGB images only. Through our investigation, we found that such a pre-trained GAN indeed contains rich 3D knowledge and thus can be used to recover 3D shape from a single 2D image in an unsupervised manner. The core of our framework is an iterative strategy that explores and exploits diverse viewpoint and lighting variations in the GAN image manifold. The framework does not require 2D keypoint or 3D annotations, or strong assumptions on object shapes (e.g. shapes are symmetric), yet it successfully recovers 3D shapes with high precision for human faces, cats, cars, and buildings. The recovered 3D shapes immediately allow high-quality image editing like relighting and object rotation. We quantitatively demonstrate the effectiveness of our approach compared to previous methods in both 3D shape reconstruction and face rotation. Our code is available at https://github.com/XingangPan/GAN2Shape.",
+      "authors": [
+        "Xingang Pan",
+        "Bo Dai",
+        "Ziwei Liu",
+        "Chen Change Loy",
+        "Ping Luo"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2011.00844v4",
+      "cited_by_count": 0
+    }
+  ]
+}

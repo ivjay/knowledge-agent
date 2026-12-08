@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does contrastive learning work for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "How does Contrastive Learning Organize Images?",
+      "doi": null,
+      "abstract": "Contrastive learning, a dominant self-supervised technique, emphasizes\nsimilarity in representations between augmentations of the same input and\ndissimilarity for different ones. Although low contrastive loss often\ncorrelates with high classification accuracy, recent studies challenge this\ndirect relationship, spotlighting the crucial role of inductive biases. We\ndelve into these biases from a clustering viewpoint, noting that contrastive\nlearning creates locally dense clusters, contrasting the globally dense\nclusters from supervised learning. To capture this discrepancy, we introduce\nthe \"RLD (Relative Local Density)\" metric. While this cluster property can\nhinder linear classification accuracy, leveraging a Graph Convolutional Network\n(GCN) based classifier mitigates this, boosting accuracy and reducing parameter\nrequirements. The code is available\n\\href{https://github.com/xsgxlz/How-does-Contrastive-Learning-Organize-Images/tree/main}{here}",
+      "authors": [
+        "Lu, Yao",
+        "Zhang, Yunzhe",
+        "Xuan, Qi"
+      ],
+      "publication_year": 2023,
+      "download_url": "https://core.ac.uk/download/566484982.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Learning in Markov Random Fields with Contrastive Free Energies",
+      "doi": null,
+      "abstract": "Learning Markov random field (MRF) models is  notoriously hard due to the presence of a global  normalization factor. In this paper we present a  new framework for learning MRF models based  on the contrastive free energy (CF) objective  function. In this scheme the parameters are updated  in an attempt to match the average statistics  of the data distribution and a distribution  which is (partially or approximately) &quot;relaxed&quot; to  the equilibrium distribution. We show that maximum  likelihood, mean field, contrastive divergence  and pseudo-likelihood objectives can be  understood in this paradigm. Moreover, we propose  and study a new learning algorithm: the &quot;kstep  Kikuchi/Bethe approximation&quot;. This algorithm  is then tested on a conditional random field  model with &quot;skip-chain&quot; edges to model long  range interactions in text data. It is demonstrated  that with no loss in accuracy, the training time  is brought down on average from 19 hours (BP  based learning) to 83 minutes, an order of magnitude  improvement",
+      "authors": [
+        "Welling, Max",
+        "Sutton, Charles",
+        "Max Welling",
+        "Charles Sutton"
+      ],
+      "publication_year": 2005,
+      "download_url": "https://core.ac.uk/download/28977218.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Learning Representations with Contrastive Self-Supervised Learning for Histopathology Applications",
+      "doi": null,
+      "abstract": "Unsupervised learning has made substantial progress over the last few years, especially by means of contrastive self-supervised learning. The dominating dataset for benchmarking self-supervised learning has been ImageNet, for which recent methods are approaching the performance achieved by fully supervised training. The ImageNet dataset is however largely object-centric, and it is not clear yet what potential those methods have on widely different datasets and tasks that are not object-centric, such as in digital pathology.While self-supervised learning has started to be explored within this area with encouraging results, there is reason to look closer at how this setting differs from natural images and ImageNet. In this paper we make an in-depth analysis of contrastive learning for histopathology, pin-pointing how the contrastive objective will behave differently due to the characteristics of histopathology data. Using SimCLR and H&amp;E stained images as a representative setting for contrastive self-supervised learning in histopathology, we bring forward a number of considerations, such as view generation for the contrastive objectiveand hyper-parameter tuning. In a large battery of experiments, we analyze how the downstream performance in tissue classification will be affected by these considerations. The results point to how contrastive learning can reduce the annotation effort within digital pathology, but that the specific dataset characteristics need to be considered. To take full advantage of the contrastive learning objective, different calibrations of view generation and hyper-parameters are required. Our results pave the way for realizing the full potential of self-supervised learning for histopathology applications. Code and trained models are available at https://github.com/k-stacke/ssl-pathology",
+      "authors": [
+        "Eilertsen, Gabriel",
+        "Stacke, Karin",
+        "Unger, Jonas",
+        "Lundstr\u00f6m, Claes"
+      ],
+      "publication_year": 2022,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

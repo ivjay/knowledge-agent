@@ -1,0 +1,90 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How does neural architecture search find",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3035267174",
+      "title": "Does Unsupervised Architecture Representation Learning Help Neural Architecture Search?",
+      "doi": "10.48550/arxiv.2006.06936",
+      "abstract": "Existing Neural Architecture Search (NAS) methods either encode neural architectures using discrete encodings that do not scale well, or adopt supervised learning-based methods to jointly learn architecture representations and optimize architecture search on such representations which incurs search bias. Despite the widespread use, architecture representations learned in NAS are still poorly understood. We observe that the structural properties of neural architectures are hard to preserve in the latent space if architecture representation learning and search are coupled, resulting in less effective search performance. In this work, we find empirically that pre-training architecture representations using only neural architectures without their accuracies as labels considerably improve the downstream architecture search efficiency. To explain these observations, we visualize how unsupervised architecture representation learning better encourages neural architectures with similar connections and operators to cluster together. This helps to map neural architectures with similar performance to the same regions in the latent space and makes the transition of architectures in the latent space relatively smooth, which considerably benefits diverse downstream search strategies.",
+      "authors": [
+        "Yan Shen",
+        "Yu Zheng",
+        "Wei Ao",
+        "Xiao Zeng",
+        "Mi Zhang"
+      ],
+      "publication_year": 2020,
+      "source": "neural information processing systems",
+      "cited_by_count": 105,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2885311373",
+      "title": "Neural Architecture Search: A Survey",
+      "doi": "10.48550/arxiv.1808.05377",
+      "abstract": "Deep Learning has enabled remarkable progress over the last years on a variety of tasks, such as image recognition, speech recognition, and machine translation. One crucial aspect for this progress are novel neural architectures. Currently employed architectures have mostly been developed manually by human experts, which is a time-consuming and error-prone process. Because of this, there is growing interest in automated neural architecture search methods. We provide an overview of existing work in this field of research and categorize them according to three dimensions: search space, search strategy, and performance estimation strategy.",
+      "authors": [
+        "Thomas Elsken",
+        "Jan Hendrik Metzen",
+        "Frank Hutter"
+      ],
+      "publication_year": 2018,
+      "source": "arXiv",
+      "cited_by_count": 3091,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2946547492",
+      "title": "Neural Architecture Search",
+      "doi": "10.1007/978-3-030-05318-5_3",
+      "abstract": "Deep Learning has enabled remarkable progress over the last years on a variety of tasks, such as image recognition, speech recognition, and machine translation. One crucial aspect for this progress are novel neural architectures. Currently employed architectures have mostly been developed manually by human experts, which is a time-consuming and error-prone process. Because of this, there is growing interest in automated neural architecture search methods. We provide an overview of existing work in this field of research and categorize them according to three dimensions: search space, search strategy, and performance estimation strategy.",
+      "authors": [
+        "Thomas Elsken",
+        "Jan Hendrik Metzen",
+        "Frank Hutter"
+      ],
+      "publication_year": 2019,
+      "source": "The Springer series on challenges in machine learning",
+      "cited_by_count": 890,
+      "type": "book-chapter",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2553303224",
+      "title": "Neural Architecture Search with Reinforcement Learning",
+      "doi": "10.48550/arxiv.1611.01578",
+      "abstract": "Neural networks are powerful and flexible models that work well for many difficult learning tasks in image, speech and natural language understanding. Despite their success, neural networks are still hard to design. In this paper, we use a recurrent network to generate the model descriptions of neural networks and train this RNN with reinforcement learning to maximize the expected accuracy of the generated architectures on a validation set. On the CIFAR-10 dataset, our method, starting from scratch, can design a novel network architecture that rivals the best human-invented architecture in terms of test set accuracy. Our CIFAR-10 model achieves a test error rate of 3.65, which is 0.09 percent better and 1.05x faster than the previous state-of-the-art model that used a similar architectural scheme. On the Penn Treebank dataset, our model can compose a novel recurrent cell that outperforms the widely-used LSTM cell, and other state-of-the-art baselines. Our cell achieves a test set perplexity of 62.4 on the Penn Treebank, which is 3.6 perplexity better than the previous state-of-the-art model. The cell can also be transferred to the character language modeling task on PTB and achieves a state-of-the-art perplexity of 1.214.",
+      "authors": [
+        "Barret Zoph",
+        "Quoc Viet Le"
+      ],
+      "publication_year": 2016,
+      "source": "arXiv",
+      "cited_by_count": 6581,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2981406437",
+      "title": "BANANAS: Bayesian Optimization with Neural Architectures for Neural Architecture Search",
+      "doi": "10.1609/aaai.v35i12.17233",
+      "abstract": "Over the past half-decade, many methods have been considered for neural architecture search (NAS). Bayesian optimization (BO), which has long had success in hyperparameter optimization, has recently emerged as a very promising strategy for NAS when it is coupled with a neural predictor. Recent work has proposed different instantiations of this framework, for example, using Bayesian neural networks or graph convolutional networks as the predictive model within BO. However, the analyses in these papers often focus on the full-fledged NAS algorithm, so it is difficult to tell which individual components of the framework lead to the best performance. In this work, we give a thorough analysis of the \"BO + neural predictor framework\" by identifying five main components: the architecture encoding, neural predictor, uncertainty calibration method, acquisition function, and acquisition function optimization. We test several different methods for each component and also develop a novel path-based encoding scheme for neural architectures, which we show theoretically and empirically scales better than other encodings. Using all of our analyses, we develop a final algorithm called BANANAS, which achieves state-of-the-art performance on NAS search spaces. We adhere to the NAS research checklist (Lindauer and Hutter 2019) to facilitate best practices, and our code is available at https://github.com/naszilla/naszilla.",
+      "authors": [
+        "Colin White",
+        "Willie Neiswanger",
+        "Yash Savani"
+      ],
+      "publication_year": 2021,
+      "source": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "cited_by_count": 448,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

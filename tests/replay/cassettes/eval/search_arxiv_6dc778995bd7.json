@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "Is batch normalization always better than",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2607.08783v3",
+      "title": "LieBN: Batch Normalization over Lie Groups",
+      "doi": null,
+      "abstract": "Manifold-valued measurements are prevalent in various machine learning tasks. Recent advances have extended Deep Neural Networks (DNNs) to operate on manifolds. These extensions have been accompanied by normalization techniques tailored to different geometries, collectively referred to as Riemannian normalization. However, most existing Riemannian normalization methods are either designed for specific manifolds or fail to effectively normalize manifold-valued sample distributions. To address these limitations, we propose LieBN, a framework for Riemannian Batch Normalization (RBN) over Lie groups. Our approach leverages the theoretically convenient left- and right-invariant metrics, which naturally exist in every Lie group, and provides theoretical guarantees for controlling the Riemannian mean and variance. We instantiate LieBN across nine distinct geometries: four on the Symmetric Positive Definite (SPD) manifold, one on the group of rotation matrices, and four on the manifold of full-rank correlation matrices. Notably, among the SPD metrics, we introduce a novel right-invariant metric and extend three existing Lie group structures via matrix power deformation. Experiments on different manifolds validate the effectiveness of our framework. The code is available at https://github.com/GitZH-Chen/LieBN.git.",
+      "authors": [
+        "Ziheng Chen",
+        "Yue Song",
+        "Rui Wang",
+        "Xiao-Jun Wu",
+        "Nicu Sebe"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2607.08783v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2610.04881v1",
+      "title": "Energy-performance tradeoffs in server farms with batch services and setup times",
+      "doi": "10.1016/j.peva.2025.102468",
+      "abstract": "Data centers consume a large amount of energy, much of which is wasted due to idle servers. Turning off idle servers might be an effective power-saving solution; however, there is a trade-off between energy savings and system performance. Hence, we propose a setup queueing model with a batching policy that allows servers to process a set of jobs simultaneously to minimize power consumption while maintaining acceptable performance. We consider an M/M/c/SET--BATCH queue, a multi-server batch service queue with a fixed batch size and setup times, and some variants, including systems in which idle servers delay before turning off or systems in which the batch size is dynamic. We analyze the steady-state probabilities and system performance of the M/M/c/SET--BATCH system and its variants. Our analysis of the M/M/c/SET--BATCH system with lower computational complexity is made possible by utilizing the special structure of the model. In addition, we use simulations to compare the M/M/c/SET--BATCH model with some other variants with different setup time distributions. The results suggest that the model performs better when the setup time has a larger coefficient of variation. Our results indicate that the batching policy enhances the system performance, especially when we allow servers to be idle before turning them off.",
+      "authors": [
+        "Thu Le-Anh",
+        "Tuan Phung-Duc"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2610.04881v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2504.08793v2",
+      "title": "Constraint Programming Models For Serial Batch Scheduling With Minimum Batch Size",
+      "doi": "10.1016/j.orp.2025.100352",
+      "abstract": "In serial batch (s-batch) scheduling, jobs are grouped in batches and processed sequentially within their batch. This paper considers multiple parallel machines, nonidentical job weights and release times, and sequence-dependent setup times between batches of different families. Although s-batch has been widely studied in the literature, very few papers have taken into account a minimum batch size, typical in practical settings such as semiconductor manufacturing and the metal industry. The problem with this minimum batch size requirement has been mostly tackled with dynamic programming and meta-heuristics, and no article has ever used constraint programming (CP) to do so. This paper fills this gap by proposing, three CP models for s-batching with minimum batch size: (i) an \\textit{Interval Assignment} model that computes and bounds the size of the batches using the presence literals of interval variables of the jobs. (ii) A \\textit{Global} model that exclusively uses global constraints that track the size of the batches over time. (iii) And a \\textit{Hybrid} model that combines the benefits of the extra global constraints with the efficiency of the sum-of-presences constraints to ensure the minimum batch sizes. The computational experiments on standard cases compare the three CP models with two existing mixed-integer programming (MIP) models from the literature. The results demonstrate the versatility of the proposed CP models to handle multiple variations of s-batching; and their ability to produce, in large instances, better solutions than the MIP models faster.",
+      "authors": [
+        "Jorge A. Huertas",
+        "Pascal Van Hentenryck"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2504.08793v2",
+      "cited_by_count": 0
+    }
+  ]
+}

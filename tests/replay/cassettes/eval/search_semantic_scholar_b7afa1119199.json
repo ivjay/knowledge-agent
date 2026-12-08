@@ -1,0 +1,101 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "Is pre-training always necessary for good",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "540b5b4919d345e4da3cc4f3e8a7862329bf41a2",
+      "title": "What makes ImageNet good for transfer learning?",
+      "doi": "10.48550/arXiv.1608.08614",
+      "arxiv_id": "1608.08614",
+      "abstract": "The tremendous success of ImageNet-trained deep features on a wide range of transfer tasks begs the question: what are the properties of the ImageNet dataset that are critical for learning good, general-purpose features? This work provides an empirical investigation of various facets of this question: Is more pre-training data always better? How does feature quality depend on the number of training examples per class? Does adding more object classes improve performance? For the same data budget, how should the data be split into classes? Is fine-grained recognition necessary for learning good features? Given the same number of training classes, is it better to have coarse classes or fine-grained classes? Which is better: more classes or more examples per class? To answer these and related questions, we pre-trained CNN features on various subsets of the ImageNet dataset and evaluated transfer performance on PASCAL detection, PASCAL action classification, and SUN scene classification tasks. Our overall findings suggest that most changes in the choice of pre-training data long thought to be critical do not significantly affect transfer performance.? Given the same number of training classes, is it better to have coarse classes or fine-grained classes? Which is better: more classes or more examples per class?",
+      "authors": [
+        "Minyoung Huh",
+        "Pulkit Agrawal",
+        "Alexei A. Efros"
+      ],
+      "publication_year": 2016,
+      "venue": "arXiv.org",
+      "cited_by_count": 727,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "54f644a13ee6ce75e0b9f6a819b3b2ed877f5518",
+      "title": "The La prevenzione delle infezioni catetere venoso centrale correlate: uno studio osservazionale in terapia intensiva",
+      "doi": "10.4081/scenario.2026.647",
+      "arxiv_id": null,
+      "abstract": "Introduction: catheter-related bloodstream infection are one of the most frequent infections in hospital and they are associated with increased mortality. The aim of this study was to describe knowledge on recommendations for the prevention of catheter-related bloodstream infection in intensive care pre-post training intervention and their application.\nMaterials and Methods: we conducted an observational study before and after. We included nurses and physicians in the intensive care unit. Knowledge was measured with a questionnaire built ad hoc, while their implementation by observations with a checklist.\nResults: thirty-six nurses and 10 physicians were included. Seventy-eight two percent of the staff wore jewelry during work. Dressing management was compliant in 100% of cases, but hand hygiene only in 81.3%. The knowledge wasn\u2019t always increased and good practices were not always applied.\nConclusions: training support to improve knowledge, but its implementation isn't always adequate. Training is necessary, but with different strategies such as simulations and focused on the most critical aspects. The check list could be adopted to monitor and to conduct prevalence survey.",
+      "authors": [
+        "L. Marinelli",
+        "Patrizia Di Giacomo",
+        "M. Mattioli"
+      ],
+      "publication_year": 2026,
+      "venue": "Scenario\u00ae - Il Nursing nella sopravvivenza",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "ace49430a342d86ccdf85f56252e571150d97833",
+      "title": "Effectiveness of Physical Activity and Android-based SDIDTK Application on Motor Development of Preschool Children",
+      "doi": "10.23917/fisiomu.v6i2.8426",
+      "arxiv_id": null,
+      "abstract": "Introduction: A developmental process always accompanies a child's growth. Children whose growth is good will experience good development as well. Pre-school children begin to be taught activities related to academics, namely recognising letters and numbers, counting, memorising prayers and songs, writing and even reading. These academic abilities must be based on the readiness or maturity of the child's development of gross motor, fine motor, observation, speech and social. To make pre-school children become children who are ready at the next level of education, it is necessary to stimulate proper development by training many children to do physical activities. And to detect children's development, there needs to be an instrument that is fast, easy and precise, one of which is the SDIDTK application based on android. Research objective to determine the effectiveness of physical activity and SDIDTK application based on android on the motor development of PAUD children. Methods: experimental with a total sample of 50 people divided into control and treatment groups. Results: The group that was given physical activity treatment and SDIDTK measurement assistance based on android to parents had better motor development than the control group. Conclusion: physical activity is beneficial for children to improve motor development.",
+      "authors": [
+        "Rena Mailani",
+        "Mona Oktarina",
+        "Farahdina Bachtiar",
+        "Agustiyawan Agustiyawan",
+        "Jun Yanti Magdalena",
+        "Ichlasul Adzani",
+        "Dyas Laksmita Utami",
+        "I. Nugraha",
+        "Fathiya Qorrii'aina Mulkan"
+      ],
+      "publication_year": 2025,
+      "venue": "FISIO MU Physiotherapy Evidences",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "354cbd3cff9f0a97e6896afc81db32f3239ebca5",
+      "title": "[Laboratory errors \u2013 why the laboratory is not (always) to blame].",
+      "doi": "10.1024/0040-5930/a000652",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "R. Savoca"
+      ],
+      "publication_year": 2015,
+      "venue": "Therapeutische Umschau. Revue the\u0301rapeutique",
+      "cited_by_count": 1,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "299e932f1d8a532dab7709e369929fc4b121cb0f",
+      "title": "MEDICAL PROBLEMS OF CONTRACEPTION",
+      "doi": "10.1136/bmj.2.3784.118",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [],
+      "publication_year": 1933,
+      "venue": "",
+      "cited_by_count": 2,
+      "publication_types": [
+        "Review"
+      ]
+    }
+  ]
+}

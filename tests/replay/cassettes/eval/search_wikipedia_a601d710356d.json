@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "proof",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Proof",
+      "abstract": "Proof most often refers to:Proof (truth), argument or sufficient evidence for the truth of a proposition\nAlcohol proof, a measure of an alcoholic drink's strength",
+      "url": "https://en.wikipedia.org/w/index.php?title=Proof&oldid=1379778971",
+      "revision": "1379778971",
+      "source": "wikipedia",
+      "word_count": 674,
+      "timestamp": "2026-10-11T22:16:26Z"
+    },
+    {
+      "title": "Proof of work",
+      "abstract": "Proof of work is a form of cryptographic proof in which one party proves to others that a certain amount of a specific computational effort has been expended. Verifiers can subsequently confirm this expenditure with minimal effort on their part. The concept was first proposed by Moni Naor and Cynthia Dwork in 1993 as a way to deter denial-of-service attacks and other service abuses such as spam on a network by requiring some work from a service requester, usually meaning processing time by a computer. Extending the work of Cynthia Dwork and Moni Naor, Adam Back formally described a proof of work system called Hashcash as a protection against email spam in 1997. The term \"proof of work\" was coined and formalized in a 1999 paper by Markus Jakobsson and Ari Juels. The concept was adapted to digital tokens by Hal Finney in 2004 through the idea of \"reusable proof of work\" using the 160-bit secure hash algorithm 1 (SHA-1).",
+      "url": "https://en.wikipedia.org/w/index.php?title=Proof_of_work&oldid=1388546146",
+      "revision": "1388546146",
+      "source": "wikipedia",
+      "word_count": 4492,
+      "timestamp": "2026-11-28T18:33:35Z"
+    },
+    {
+      "title": "Alp\u00f6ge's proof of the Riemann hypothesis",
+      "abstract": "On 20 November 2026, Levent Alp\u00f6ge released a formal proof of the Riemann hypothesis, a long-standing open problem in mathematics and one of the Millennium Prize Problems. Alp\u00f6ge is a mathematician with a background in number theory who has been employed by artificial intelligence company Anthropic since 2024. He used an internal version of Claude, one of the company's large language models, to develop an argument proving not only the classical Riemann hypothesis, but also the generalized Riemann hypothesis for Dirichlet L-functions.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis&oldid=1389882814",
+      "revision": "1389882814",
+      "source": "wikipedia",
+      "word_count": 6236,
+      "timestamp": "2026-12-06T07:07:18Z"
+    }
+  ]
+}

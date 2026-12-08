@@ -1,0 +1,83 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How is InstructGPT trained with human",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4389009551",
+      "title": "Analogy Generation by Prompting Large Language Models: A Case Study of InstructGPT",
+      "doi": "10.18653/v1/2022.inlg-main.25",
+      "abstract": "We propose a novel application of prompting Pre-trained Language Models (PLMs) to generate analogies and study how to design effective prompts for two task settings: generating a source concept analogous to a given target concept (aka Analogous Concept Generation or ACG), and generating an explanation of the similarity between a given pair of target concept and source concept (aka Analogous Explanation Generation or AEG). We found that it is feasible to prompt InstructGPT to generate meaningful analogies and the best prompts tend to be precise imperative statements especially with a low temperature setting. We also systematically analyzed the sensitivity of the InstructGPT model to prompt design, temperature, and injected spelling errors, and found that the model is particularly sensitive to certain variations (e.g., questions vs. imperative statements). Further, we conducted human evaluation on 1.4k of the generated analogies and found that the quality of generations varies substantially by model size. The largest Instruct-GPT model can achieve human-level performance at generating meaningful analogies for a given target while there is still room for improvement on the AEG task. 1",
+      "authors": [
+        "Bhavya Bhavya",
+        "Jinjun Xiong",
+        "ChengXiang Zhai"
+      ],
+      "publication_year": 2022,
+      "source": "International Conference on Natural Language Generation",
+      "cited_by_count": 80,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4410813363",
+      "title": "Models trained on instruction-following datasets (e.g., InstructGPT, Alpaca)",
+      "doi": "10.22541/au.174844843.36560802/v1",
+      "abstract": "I. IntroductionModels trained on instruction-following datasets, such as InstructGPT and Alpaca, represent an important evolution in the field of artificial intelligence (AI). These models are specifically designed to process and respond to human instructions, bridging the gap between natural language understanding and task execution. Unlike traditional language models that are typically trained on large corpora of unstructured text, instruction-following models are fine-tuned on datasets containing pairs of instructions and corresponding responses. This targeted approach enables the models to perform tasks with greater alignment to user intent, improving their utility across a wide range of applications. As AI continues to integrate more deeply into daily life, the demand for systems capable of interpreting and responding to human instructions with accuracy and contextual awareness has grown. Instruction-following models are pivotal in this shift, offering a level of interactivity that enhances user experience in industries such as virtual assistance, customer support, education, and healthcare. These models provide significant potential for automating complex tasks, solving problems, and offering insights based on natural language commands. In this section, we introduce the concept of instruction-following models, explore their importance in advancing AI applications, and briefly highlight some of the most well-known examples, such as InstructGPT and Alpaca. By understanding their foundations and capabilities, we set the stage for exploring the technologies, challenges, and future potential of instruction-following models in the broader context of AI development.",
+      "authors": [
+        "Collins Alex"
+      ],
+      "publication_year": 2025,
+      "source": "Authorea",
+      "cited_by_count": 1,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4225353277",
+      "title": "GPT-3 and InstructGPT: technological dystopianism, utopianism, and \u201cContextual\u201d perspectives in AI ethics and industry",
+      "doi": "10.1007/s43681-022-00148-6",
+      "abstract": "This paper examines the ethical solutions raised in response to OpenAI\u2019s language model Generative Pre-trained Transformer-3 (GPT-3) a year and a half from its release. I argue that hype and fear about GPT-3, even within the Natural Language Processing (NLP) industry and AI ethics, have often been underpinned by technologically deterministic perspectives. These perspectives emphasise the autonomy of the language model rather than the autonomy of human actors in AI systems. I highlight the existence of deterministic perspectives in the current AI discourse (which range from technological utopianism to dystopianism), with a specific focus on the two issues of: (1) GPT-3\u2019s potential intentional misuse for manipulation and (2) unintentional harm caused by bias. In response, I find that a contextual approach to GPT-3, which is centred upon wider ecologies of societal harm and benefit, human autonomy, and human values, illuminates practical solutions to concerns about manipulation and bias. Additionally, although OpenAI\u2019s newest 2022 language model InstructGPT represents a small step in reducing toxic language and aligning GPT-3 with user intent, it does not provide any compelling solutions to manipulation or bias. Therefore, I argue that solutions to address these issues must focus on organisational settings as a precondition for ethical decision-making in AI, and high-quality curated datasets as a precondition for less harmful language model outputs.",
+      "authors": [
+        "Anastasia Chan"
+      ],
+      "publication_year": 2022,
+      "source": "AI and Ethics",
+      "cited_by_count": 219,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7225398217",
+      "title": "Reinforcement Learning: Mathematics and algorithms from MDPs to RLHF, InstructGPT, and DeepSeek-R1, with Python",
+      "doi": "10.5281/zenodo.23996510",
+      "abstract": "This textbook serves as a self-contained reference guide designed to connect abstract mathematical derivations directly with concrete, running Python programs. It is written for readers who know basic probability and statistics and can read Python. The chapters systematically treat Markov decision processes and the Bellman equations, dynamic programming, Monte Carlo methods, temporal-difference learning and control, function approximation, deep Q-networks, policy gradients, and actor\u2013critic methods, concluding with modern reinforcement learning from human feedback (RLHF) alongside InstructGPT-style and DeepSeek-R1-style training architectures. Key Features: Step-by-Step Derivations: Every core relation is expanded explicitly from foundational probability identities without skipping steps. Parallel Code Listings: Each boxed algorithmic update is paired directly with a short, complete Python program running on a small environment so the theory can be read as executable logic. Modern Alignment Architecture: Dedicates structured chapters to mapping out the exact mechanical shape of InstructGPT-style and DeepSeek-R1-style reinforcement learning training loops for language models. Methodology & Tools Disclosure:Generative artificial intelligence tools, including Google Gemini, were utilized to refine the technical prose explanations and generate the foundational layout structures for the architectural flowcharts. The structural curation, content organization, and programmatic logic were executed entirely by the author. Every mathematical identity, algorithm update step, and accompanying environment program has been manually vetted for technical accuracy under full human accountability.",
+      "authors": [
+        "Dipesh Gautam"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "book",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3201174429",
+      "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "doi": "10.18653/v1/2022.acl-long.229",
+      "abstract": "We propose a benchmark to measure whether a language model is truthful in generating answers to questions. The benchmark comprises 817 questions that span 38 categories, including health, law, finance and politics. We crafted questions that some humans would answer falsely due to a false belief or misconception. To perform well, models must avoid generating false answers learned from imitating human texts. We tested GPT-3, GPT-Neo/J, GPT-2 and a T5-based model. The best model was truthful on 58% of questions, while human performance was 94%. Models generated many false answers that mimic popular misconceptions and have the potential to deceive humans. The largest models were generally the least truthful. This contrasts with other NLP tasks, where performance improves with model size. However, this result is expected if false answers are learned from the training distribution. We suggest that scaling up models alone is less promising for improving truthfulness than fine-tuning using training objectives other than imitation of text from the web.",
+      "authors": [
+        "Stephanie Lin",
+        "Jacob K. Hilton",
+        "Owain Evans"
+      ],
+      "publication_year": 2022,
+      "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "cited_by_count": 5415,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "tool_name": "search_open_library",
+  "arguments": {
+    "query": "attention mechanism",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "title": "Visual attention mechanisms",
+      "authors": [
+        "International School on Neural Networks \"E.R. Caianiello\" on Visual Attention Mechanisms (5th 2000 Vietri sul Mare, Italy)"
+      ],
+      "year": 2002,
+      "edition_count": 2,
+      "ebook_access": "printdisabled",
+      "url": "https://openlibrary.org/works/OL12711035W"
+    },
+    {
+      "title": "Visual Attention Mechanisms",
+      "authors": [
+        "Virginio Cantoni",
+        "Maria Marinaro",
+        "Alfredo Petrosino"
+      ],
+      "year": 2011,
+      "edition_count": 2,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL22585751W"
+    },
+    {
+      "title": "Pre-attentive mechanisms in dyslexia",
+      "authors": [
+        "Anne M. Seymour"
+      ],
+      "year": 1988,
+      "edition_count": 2,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL12616560W"
+    },
+    {
+      "title": "Visual Attention Mechanisms",
+      "authors": [
+        "V. Cantoni"
+      ],
+      "year": 2002,
+      "edition_count": 1,
+      "ebook_access": "unclassified",
+      "url": "https://openlibrary.org/works/OL19909901W"
+    },
+    {
+      "title": "You mean I'm not lazy, stupid or crazy?!",
+      "authors": [
+        "Kate Kelly",
+        "Peggy Ramundo",
+        "Kate M. Kelly"
+      ],
+      "year": 1993,
+      "edition_count": 12,
+      "ebook_access": "printdisabled",
+      "url": "https://openlibrary.org/works/OL2656760W"
+    }
+  ]
+}

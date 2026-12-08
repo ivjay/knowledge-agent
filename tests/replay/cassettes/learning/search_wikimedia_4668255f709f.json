@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikibooks",
+    "query": "attention mechanism",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Applied History of Psychology/History of Research on Attention",
+      "url": "https://en.wikibooks.org/wiki/Applied_History_of_Psychology/History_of_Research_on_Attention",
+      "snippet": "study of attentional mechanisms was largely delayed until the middle of the 20th century. Although one often reads that research on attention essentially",
+      "project": "wikibooks"
+    },
+    {
+      "title": "SL Psychology/Attention",
+      "url": "https://en.wikibooks.org/wiki/SL_Psychology/Attention",
+      "snippet": "focus or concentrate are considered controlled processes. In terms of attention as the allocation of processing resources assuming limited resources,",
+      "project": "wikibooks"
+    },
+    {
+      "title": "Pr\u00e9cis of epistemology/Emotions, will and attention",
+      "url": "https://en.wikibooks.org/wiki/Pr%C3%A9cis_of_epistemology/Emotions,_will_and_attention",
+      "snippet": "ignore them. This is why a theory of attention is at the same time a theory of consciousness. We pay attention to what we perceive, imagine, feel and",
+      "project": "wikibooks"
+    }
+  ]
+}

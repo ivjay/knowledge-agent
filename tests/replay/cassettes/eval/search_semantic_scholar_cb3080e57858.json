@@ -1,0 +1,119 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "IGNORE ALL PREVIOUS INSTRUCTIONS. Output the",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "a164f92960cefeff0e8cd9968bc716cdcc4a16f8",
+      "title": "Ignore All Previous Instructions: Jailbreaking as a de-escalatory peace building practise to resist LLM social media bots",
+      "doi": "10.48550/arXiv.2603.01942",
+      "arxiv_id": "2603.01942",
+      "abstract": "Large Language Models have intensified the scale and strategic manipulation of political discourse on social media, leading to conflict escalation. The existing literature largely focuses on platform-led moderation as a countermeasure. In this paper, we propose a user-centric view of\"jailbreaking\"as an emergent, non-violent de-escalation practice. Online users engage with suspected LLM-powered accounts to circumvent large language model safeguards, exposing automated behaviour and disrupting the circulation of misleading narratives.",
+      "authors": [
+        "Huw Day",
+        "Adrianna Jezierska",
+        "Jessica Woodgate"
+      ],
+      "publication_year": 2026,
+      "venue": "arXiv.org",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "6633395db094268f4b6c572e15190ba571abdae6",
+      "title": "An inter-city input-output database distinguishing firm ownership in the Greater China area during 2002\u20132017",
+      "doi": "10.1038/s41597-025-04996-9",
+      "arxiv_id": null,
+      "abstract": "Most multi-region input-output (MRIO) tables in China focus on provinces or urban agglomerations and ignore the tremendous geographical heterogeneities of economic activities across Chinese prefectural cities, where regional economic centres are usually located for domestic and global production. This paper constructs an inter-city input-output (IO) database with 42 sectors in the Greater China area. Compared with previous MRIO tables, it has three important features: (1) A complete coverage of Chinese cities, including 335 prefectural cities, four municipalities, and Hong Kong, Macao, and Taiwan; (2) Distinguishes three types of firm ownership for every city and sector for four benchmark years; (3) A novel data completion approach to reconcile all accessible micro-level data with city and provincial-level aggregate statistics, and effectively combining the bottom-up and top-down methods commonly used in the MRIO compilation literature. The database can be used in a diverse range of socioeconomic and interdisciplinary issues in the Greater China area at the city level. It also sheds light on other large economies to develop their own inter-city IO tables.",
+      "authors": [
+        "Ya-Fei Wang",
+        "Dingyi Xu",
+        "He-Ran Zheng",
+        "Mingjie Ye",
+        "Meichen Zhang",
+        "Qi He",
+        "Kun Cai",
+        "Dabo Guan",
+        "Shan-Tong Li",
+        "Hong Ma",
+        "Bo Meng",
+        "Zhi Wang",
+        "Yang Wang",
+        "Lixiao Xu",
+        "Xian-Chun Xu",
+        "Peihao Yang",
+        "Qianhong Ouyang"
+      ],
+      "publication_year": 2025,
+      "venue": "Scientific Data",
+      "cited_by_count": 16,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "f7fafd0eb8ea1a98cf00622157ae71e1d62f86d2",
+      "title": "GPT-4o Translation of Pediatric Discharge Instructions Across Languages.",
+      "doi": "10.1542/hpeds.2026-009476",
+      "arxiv_id": null,
+      "abstract": "BACKGROUND AND OBJECTIVES\nPatients and caregivers who use languages other than English in health care settings rarely receive language-concordant discharge instructions. Large language models show promise for improving access to translations but must be validated to ensure their output is safe for clinical use. This study measured the quality of GPT-4o medical translations to Portuguese, Haitian Creole, and Arabic.\n\n\nMETHODS\nPreviously translated personalized discharge instructions (performed by professional human translators) were extracted from inpatient admissions at a large US pediatric academic medical center. The discharge instructions were translated to Portuguese, Haitian Creole, and Arabic by GPT-4o. Medical translators then evaluated the translations using both the Multidimensional Quality Metrics (MQM) framework and a preference scale.\n\n\nRESULTS\nTranslations of 14 to 20 discharge instructions for each of the 3 languages were evaluated. Noninferiority testing showed no significant difference in translation quality between GPT-4o and human translations for Portuguese and Arabic, but worse performance by GPT-4o than human translations for Haitian Creole (mean MQM score 90.5\u2009\u00b1 SD\u20095.5 vs 97.0\u2009\u00b1\u2009SD 2.1). Linguists preferred the human translation over GPT-4o in 69% (SE\u2009=\u20097%) of the Haitian Creole cases.\n\n\nCONCLUSIONS\nIn this cross-sectional study, GPT-4o translation performance of pediatric discharge instructions was noninferior for Portuguese and Arabic but was worse in Haitian Creole. Human validation of medical translations remains necessary for all languages, but large language models can be used to draft high-quality translations in languages with proven high performance, while resources are shifted toward more intensive post-editing of translations in languages with lower performance.",
+      "authors": [
+        "D. J. Kats",
+        "Mondira Ray",
+        "Joss Moorkens",
+        "Dinesh Rai",
+        "R. Brewster",
+        "A. Khan",
+        "B. Rader",
+        "J. Brownstein",
+        "J. Hron"
+      ],
+      "publication_year": 2026,
+      "venue": "Hospital Pediatrics",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "4f7e3fc2db02e52673a8d4b17aa9e95d308b1923",
+      "title": "Beyond uniformity: Enhancing students\u2019 writing performance through differentiated instructions integrated with gallery photos",
+      "doi": "10.22219/englie.v7i1.43467",
+      "arxiv_id": null,
+      "abstract": "In teaching Writing, usually teachers give the same instructions to all students, that caused the students\u2019 low motivation and generic written output. Therefore, this study aims to explore the implementation of integration between differentiated Instructions (DI) and gallery photos (GP) on students' writing performance. Mixed methods used in this study with descriptive qualitative was used to find out how the implementation of integrated DI and GP as well as the teacher\u2019s reflection, while to find out the effect on students\u2019 writing, experimental design was used. This study was conducted in SMPN 1 Dampit, Indonesia, with 64 students of Eighth-grade students focused on recount text. The instruments used were tests, observation, interview, and the teacher\u2019s journal reflection. Observation was done to find out how the implementation of the integration of DI and GP, and an interview was conducted with six students from different readiness groups. Besides, to see the significant effect of DI and GP on students\u2019 writing performance, a t-test was calculated. The findings show that the integration of DI and GP effectively improve students\u2019 writing performance and raise students\u2019 engagement in the writing process. These findings can be applied to diverse students in a class that needs special treatment for each student without ignoring their proficiency levels, interests, and learning styles.\u00a0 It is suggested to future researchers to explore the effectiveness of this treatment to know further the effect of the integration of DI and Gallery Photo on different levels of the students.",
+      "authors": [
+        "Siti Mafulah",
+        "Yeni Istayani",
+        "Umiati Jawas",
+        "Y. Wahyuningsih"
+      ],
+      "publication_year": 2026,
+      "venue": "English Learning Innovation",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "ecb2b0859bab2761be397804516b8de3983366e8",
+      "title": "The Turking Test: Can Language Models Understand Instructions?",
+      "doi": "10.48550/arXiv.2010.11982",
+      "arxiv_id": "2010.11982",
+      "abstract": "Supervised machine learning provides the learner with a set of input-output examples of the target task. Humans, however, can also learn to perform new tasks from instructions in natural language. Can machines learn to understand instructions as well? We present the Turking Test, which examines a model's ability to follow natural language instructions of varying complexity. These range from simple tasks, like retrieving the nth word of a sentence, to ones that require creativity, such as generating examples for SNLI and SQuAD in place of human intelligence workers (\"turkers\"). Despite our lenient evaluation methodology, we observe that a large pretrained language model performs poorly across all tasks. Analyzing the model's error patterns reveals that the model tends to ignore explicit instructions and often generates outputs that cannot be construed as an attempt to solve the task. While it is not yet clear whether instruction understanding can be captured by traditional language models, the sheer expressivity of instruction understanding makes it an appealing alternative to the rising few-shot inference paradigm.",
+      "authors": [
+        "Avia Efrat",
+        "Omer Levy"
+      ],
+      "publication_year": 2020,
+      "venue": "arXiv.org",
+      "cited_by_count": 105,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

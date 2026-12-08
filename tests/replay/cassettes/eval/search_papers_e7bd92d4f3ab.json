@@ -1,0 +1,98 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What are generative adversarial networks?",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3173716082",
+      "title": "What are GANs?: Introducing Generative Adversarial Networks to Middle School Students",
+      "doi": "10.1609/aaai.v35i17.17821",
+      "abstract": "Applications of Generative Machine Learning techniques such as Generative Adversarial Networks (GANs) are used to generate new instances of images, music, text, and videos. While GANs have now become commonplace on social media, a part of children\u2019s lives, and have considerable ethical implications, existing K-12 AI education curricula do not include generative AI. We present a new module, \u201cWhat are GANs?\u201d, that teaches middle school students how GANs work and how they can create media using GANs. We developed an online, team-based game to simulate how GANs work. Students also interacted with up to four web tools that apply GANs to generate media. This module was piloted with 72 middle school students in a series of online workshops. We provide insight into student usage, understanding, and attitudes towards this lesson. Finally, we give suggestions for integrating this lesson into AI education curricula.",
+      "authors": [
+        "Safinah Ali",
+        "Daniella DiPaola",
+        "Cynthia Breazeal"
+      ],
+      "publication_year": 2021,
+      "source": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "cited_by_count": 67,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3185261712",
+      "title": "Generative adversarial networks in ophthalmology: what are these and how can they be used?",
+      "doi": "10.1097/icu.0000000000000794",
+      "abstract": "PURPOSE OF REVIEW: The development of deep learning (DL) systems requires a large amount of data, which may be limited by costs, protection of patient information and low prevalence of some conditions. Recent developments in artificial intelligence techniques have provided an innovative alternative to this challenge via the synthesis of biomedical images within a DL framework known as generative adversarial networks (GANs). This paper aims to introduce how GANs can be deployed for image synthesis in ophthalmology and to discuss the potential applications of GANs-produced images. RECENT FINDINGS: Image synthesis is the most relevant function of GANs to the medical field, and it has been widely used for generating 'new' medical images of various modalities. In ophthalmology, GANs have mainly been utilized for augmenting classification and predictive tasks, by synthesizing fundus images and optical coherence tomography images with and without pathologies such as age-related macular degeneration and diabetic retinopathy. Despite their ability to generate high-resolution images, the development of GANs remains data intensive, and there is a lack of consensus on how best to evaluate the outputs produced by GANs. SUMMARY: Although the problem of artificial biomedical data generation is of great interest, image synthesis by GANs represents an innovation with yet unclear relevance for ophthalmology.",
+      "authors": [
+        "Zhaoran Wang",
+        "Gilbert Lim",
+        "Wei Yan Ng",
+        "Pearse Andrew Keane",
+        "J. Peter Campbell",
+        "Gavin Siew Wei Tan",
+        "Leopold F. Schmetterer",
+        "Tien Yin Wong",
+        "Yong Liu",
+        "Daniel Shu Wei Ting"
+      ],
+      "publication_year": 2021,
+      "source": "Current Opinion in Ophthalmology",
+      "cited_by_count": 32,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2795499088",
+      "title": "Generative Adversarial Networks (GANs): What it can generate and What it cannot?",
+      "doi": "10.48550/arxiv.1804.00140",
+      "abstract": "In recent years, Generative Adversarial Networks (GANs) have received significant attention from the research community. With a straightforward implementation and outstanding results, GANs have been used for numerous applications. Despite the success, GANs lack a proper theoretical explanation. These models suffer from issues like mode collapse, non-convergence, and instability during training. To address these issues, researchers have proposed theoretically rigorous frameworks inspired by varied fields of Game theory, Statistical theory, Dynamical systems, etc. In this paper, we propose to give an appropriate structure to study these contributions systematically. We essentially categorize the papers based on the issues they raise and the kind of novelty they introduce to address them. Besides, we provide insight into how each of the discussed articles solves the concerned problems. We compare and contrast different results and put forth a summary of theoretical contributions about GANs with focus on image/visual applications. We expect this summary paper to give a bird's eye view to a person wishing to understand the theoretical progress in GANs so far.",
+      "authors": [
+        "P Manisha",
+        "Sujit Gujar"
+      ],
+      "publication_year": 2018,
+      "source": "arXiv",
+      "cited_by_count": 24,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4212996136",
+      "title": "What can Colors and Shapes Tell about Generative Adversarial Networks?",
+      "doi": "10.5151/sigradi2021-134",
+      "abstract": "The study aims to understand the how's and what's of creating an architectural dataset for generative adversarial nets through the evaluation of the effects of colors and shapes in image datasets on generative adversarial nets. Throughout the paper, six generative adversarial network training sessions are conducted on DCGAN and context-encoder algorithms with three different datasets having different complexities for colors and shapes. Firstly the color and shape complexities are analyzed for datasets. For color complexity, heuristic analyze is applied and for shape complexity, gray level occurrence matrix entropy which gives the textural complexity is utilized. In the end, the complexities and the training results are evaluated. Results show that color complexity has an important role for generative adversarial networks to generate colors correctly. Regularity in shape complexity /gray level co-occurrence matrix entropy distribution facilitates the algorithm training and shape generating processes.",
+      "authors": [
+        "Can Uzun"
+      ],
+      "publication_year": 2021,
+      "source": null,
+      "cited_by_count": 0,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4298289240",
+      "title": "Generative Adversarial Networks",
+      "doi": "10.48550/arxiv.1406.2661",
+      "abstract": "We propose a new framework for estimating generative models via an adversarial process, in which we simultaneously train two models: a generative model G that captures the data distribution, and a discriminative model D that estimates the probability that a sample came from the training data rather than G. The training procedure for G is to maximize the probability of D making a mistake. This framework corresponds to a minimax two-player game. In the space of arbitrary functions G and D, a unique solution exists, with G recovering the training data distribution and D equal to 1/2 everywhere. In the case where G and D are defined by multilayer perceptrons, the entire system can be trained with backpropagation. There is no need for any Markov chains or unrolled approximate inference networks during either training or generation of samples. Experiments demonstrate the potential of the framework through qualitative and quantitative evaluation of the generated samples.",
+      "authors": [
+        "Ian Goodfellow",
+        "Jean Pouget-Abadie",
+        "Mehdi Mirza",
+        "Bing Xu",
+        "David Warde-Farley",
+        "Sherjil Ozair",
+        "Aaron C. Courville",
+        "Yoshua Bengio"
+      ],
+      "publication_year": 2014,
+      "source": "neural information processing systems",
+      "cited_by_count": 9868,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

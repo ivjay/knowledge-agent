@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "style",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Style",
+      "abstract": "Style, or styles may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Style&oldid=1388528566",
+      "revision": "1388528566",
+      "source": "wikipedia",
+      "word_count": 884,
+      "timestamp": "2026-11-28T16:47:52Z"
+    },
+    {
+      "title": "Doggy style",
+      "abstract": "Doggy style is a sex position in which one participant bends over, crouches on all fours, or lies on their abdomen, for sexual intercourse, other forms of sexual penetration or other sexual activity. Doggy style is a form of rear-entry position, others being the spooning position in which the receiving partner lies on their side or the reverse cowgirl sex position. Non-penetrative sex in this position may also be regarded as doggy style.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Doggy_style&oldid=1374372627",
+      "revision": "1374372627",
+      "source": "wikipedia",
+      "word_count": 1095,
+      "timestamp": "2026-09-11T16:58:28Z"
+    },
+    {
+      "title": "Old Style and New Style dates",
+      "abstract": "Old Style (O.S.) and New Style (N.S.) indicate dating systems before and after a calendar change, respectively. Usually, they refer to the change from the Julian calendar to the Gregorian calendar as enacted in various European countries between 1582 and 1923. Consequently, the same day can have two dates, one for each calendar used to record it. Before as well as after the legal change, writers used the dual dating convention, to specify a given day by giving its date according to both styles of dating.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Old_Style_and_New_Style_dates&oldid=1388639828",
+      "revision": "1388639828",
+      "source": "wikipedia",
+      "word_count": 3237,
+      "timestamp": "2026-11-29T04:10:18Z"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What are generative adversarial networks?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Generative Adversarial Networks for Omics Data: An Overview and Future Directions for Livestock Applications.",
+      "doi": "10.1002/age.70226",
+      "abstract": "Generative adversarial networks (GANs) are artificial intelligence models designed to generate novel data that is indistinguishable from real data. Originally developed to generate images to complement existing datasets and create more diverse samples, GAN-based data can enhance downstream analysis for machine learning and deep learning applications. GAN-based approaches are also versatile and suitable for augmenting omics data, improving downstream analyses such as genotype prediction, biomarker detection, and protein de novo design. In addition, GANs can preserve and reconstruct genomic regions under selective pressure, increase sample sizes from underrepresented groups, and mitigate class imbalance effects in genomic analyses, transcriptomics, and single-cell omics. Recent work also demonstrates that GAN-generated data can support privacy-preserving data sharing and the design of novel biological sequences and proteins. This literature review presents the foundational concepts of GANs, explores diverse applications across omics fields, and highlights novel opportunities for applying GAN approaches in livestock genomics.",
+      "authors": [
+        "Vargas EC",
+        "Bresolin T."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42946016",
+      "url": "https://europepmc.org/article/MED/42946016"
+    },
+    {
+      "title": "Hi-cGAN: Prediction of Hi-C interaction matrices with conditional generative adversarial networks",
+      "doi": "10.64898/2026.08.30.748103",
+      "abstract": "<h4>Background</h4>  The three-dimensional organization of the genome is a fundamental aspect of its function and regulation. High-throughput chromosome conformation capture techniques, such as Hi-C, have revolutionized our understanding of spatial genome organization. However, 3C-based methods are resource-intensive and technically demanding. This has driven the development of computational approaches for predicting Hi-C interaction matrices. Hi-cGAN, a novel approach based on conditional generative adversarial networks, offers a computational alternative to extensive wet-lab work by predicting Hi-C interaction matrices. This computational approach contributes to a broader exploration and understanding of genome architecture. <h4>Findings</h4>  The network pairs a convolutional generator with a convolutional discriminator, evaluated across bin sizes, inputs and cell types. It predicts a whole genome as a cool file at bin sizes from 2 to 25 kb, where Akita, C.Origami and Epiphany emit fixed windows of 1 Mb, 2 Mb and 990 kb. With the input chosen on a validation chromosome, agreement approaches Epiphany\u2019s and stays below the sequence-based C.Origami and Akita: over Akita\u2019s 411 held-out windows the mean correlation is 0.238 against 0.506. Boundary and loop calls agree less closely, placing the maps at the domain scale. <h4>Conclusions</h4>  Chromatin factor occupancy determines a substantial part of contact structure, and two tracks capture most of it. The most informative track depends on the resolution: CTCF and the cohesin subunits at 5 to 10 kb, active histone marks at 25 kb. Transfer to an unseen cell type costs about 0.12 SCC, and which method leads depends on the measure. <h4>Key points</h4>  Hi-cGAN predicts Hi-C interaction matrices with a conditional generative adversarial network from chromatin factor occupancy alone, without DNA sequence. The same architecture learns raw contact counts, genomic-distance z-scores and observed/ expected normalized data. On held-out data Hi-cGAN reaches matrix-level agreement slightly below Epiphany\u2019s, when the input configuration is chosen on a validation chromosome rather than the chromosomes scored, and well below C.Origami\u2019s and Akita\u2019s, which read DNA sequence. Which method is better depends on the measure used, and boundary and loop recovery does not follow the matrix-level scores. A ridge regression on the same single track reaches 0.691 against Hi-cGAN\u2019s 0.715 on HiCRep, while its predicted matrix shows stripes but no domains, so that measure alone does not establish what the network contributes. Bin sizes of 2 to 25 kb are evaluated and freely configurable, whole chromosomes are predicted, and the result is written as a cool file, whereas the sequence-based methods emit a single fixed window.",
+      "authors": [
+        "Krauth R",
+        "Kumar A",
+        "Wolff J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "A Survey of Knowledge-Augmented Text-Conditioned Generative Models for Histopathology Image Synthesis",
+      "doi": "10.21203/rs.3.rs-11746705/v1",
+      "abstract": "<title>Abstract</title>  <p>Synthetic histopathology images are increasingly used to offset scarce annotated data, skewed class distributions, and restrictions on sharing patient material. Realistic appearance, however, is a weak guarantee: a generated patch can look convincing yet show tissue architecture that no pathologist would accept, or fail to match the diagnosis it was meant to depict. The problem is sharpest for rare tumor subtypes, where both images and matching text descriptions are scarce. This review examines how generative models for histopathology are conditioned, and what external knowledge could add to that conditioning. We searched PubMed, OpenAlex, arXiv, and medRxiv for studies published from January 2014 to October 2026, added citation searching, screened 5,294 records, and included 274 studies; the search is reported according to PRISMA 2020. Text alone conditioned generation in only 17 of the 241 studies that generate images, and usually the text was a class name or a template rather than a description of the tissue. We compare generative adversarial networks, variational autoencoders, and diffusion models, and review pathology vision\u2013language models, image\u2013text datasets, and text-guided diffusion. Three difficulties recur: specialized diagnostic vocabulary, incomplete captions, and a mismatch between the scale of reports and of generated images. We then examine ontologies, knowledge graphs, and retrieval-augmented generation as sources of grounding, propose a design space for where such knowledge can enter a diffusion pipeline, and summarize datasets and evaluation practice. Knowledge-enhanced pretraining has improved pathology representations; whether it improves synthesis remains largely untested.</p>",
+      "authors": [
+        "Alaadin M",
+        "Elsayed AS",
+        "Nazmy T."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

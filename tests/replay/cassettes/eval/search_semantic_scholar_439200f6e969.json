@@ -1,0 +1,108 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What will be the dominant programming",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "0df4ac93af2c1f58282b6277338293622a435be3",
+      "title": "It's About Time: The Temporal and Modal Dynamics of Copilot Usage",
+      "doi": null,
+      "arxiv_id": "2512.11879",
+      "abstract": "We analyze 37.5 million deidentified conversations with Microsoft's Copilot between January and September 2025. Unlike prior analyses of AI usage, we focus not just on what people do with AI, but on how and when they do it. We find that how people use AI depends fundamentally on context and device type. On mobile, health is the dominant topic, which is consistent across every hour and every month we observed - with users seeking not just information but also advice. On desktop, the pattern is strikingly different: work and technology dominate during business hours, with\"Work and Career\"overtaking\"Technology\"as the top topic precisely between 8 a.m. and 5 p.m. These differences extend to temporal rhythms: programming queries spike on weekdays while gaming rises on weekends, philosophical questions climb during late-night hours, and relationship conversations surge on Valentine's Day. These patterns suggest that users have rapidly integrated AI into the full texture of their lives, as a work aid at their desks and a companion on their phones.",
+      "authors": [
+        "Beatriz Costa-Gomes",
+        "Sophia Chen",
+        "Connie Hsueh",
+        "Deborah Morgan",
+        "P. Schoenegger",
+        "Yash N. Shah",
+        "S. Way",
+        "Yu-Ci Zhu",
+        "Timoth\u00e9 Adeline",
+        "M. Bhaskar",
+        "M. Suleyman",
+        "Seth E. Spielman"
+      ],
+      "publication_year": 2025,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "7f628a3d6bd807be0938453b0293c032513736cb",
+      "title": "Designing a Progressive Model of Cohort-Based Programming",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Willie D. Ashford"
+      ],
+      "publication_year": 2013,
+      "venue": "",
+      "cited_by_count": 1,
+      "publication_types": []
+    },
+    {
+      "s2_id": "572b095388e1c10d39a01530ed9659610a1bea1b",
+      "title": "Proceedings of the 2011 ACM annual international conference on Special interest group on the ada programming language",
+      "doi": "10.1145/2070337",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Ricky E. Sward",
+        "M. Feldman",
+        "Dan Eilers",
+        "J. Rosen",
+        "F. Singhoff",
+        "J. Delange",
+        "M. Gardinier",
+        "K. Nyberg",
+        "Jeff Boleng"
+      ],
+      "publication_year": 2011,
+      "venue": "",
+      "cited_by_count": 1,
+      "publication_types": [
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "736cfbcf0dbb57ae4dcc03d874139847800eeb67",
+      "title": "Mixed mode matrix multiplication",
+      "doi": "10.1109/CLUSTR.2002.1137747",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Meng-Shiou Wu",
+        "S. Aluru",
+        "R. Kendall"
+      ],
+      "publication_year": 2002,
+      "venue": "Proceedings IEEE International Conference on Cluster Computing",
+      "cited_by_count": 11,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "03e83b57cc469b7bf82e70134f0b5888d6794a65",
+      "title": "Proceedings of the 2004 Annual ACM SIGAda International Conference on Ada: The Engineering of Correct and Reliable Software for Real-Time & Distributed Systems using Ada and Related Technologies 2004, Atlanta, GA, USA, November 14-14, 2004",
+      "doi": "10.1145/1032297",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "J. McCormick",
+        "Ricky E. Sward"
+      ],
+      "publication_year": 2004,
+      "venue": "SIGAda Conference",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Review"
+      ]
+    }
+  ]
+}

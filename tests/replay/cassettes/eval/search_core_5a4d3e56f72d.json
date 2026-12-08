@@ -1,0 +1,45 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What is attention?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "What is cultural history?",
+      "doi": null,
+      "abstract": "\"What is Cultural History? has established itself as an essential guide to what cultural historians do and how they do it. Now fully updated in its third edition, leading historian Peter Burke offers afresh his accessible guide to the past, present and future of cultural history across the globe\"..",
+      "authors": [
+        "Burke, Peter 1937-"
+      ],
+      "publication_year": 2019,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "What is Luxury?",
+      "doi": null,
+      "abstract": "The exhibition \u2018What is Luxury?\u2019 at the Victoria and Albert Museum  interrogated general ideas about luxury, its production and future by scrutinizing the relationship of luxury to change, context and conventions. It included objects which demonstrated extraordinary investment in time and skill on the part of their makers as well as projects which investigated social, material and economic networks in order to stimulate alternative thinking about luxury\u2019s future. \n\nAgainst general expectation, the exhibition was not focused on luxury consumption. Instead, inquiry seemed valuable in reflecting on motifs and motivations of luxury production to highlight the investment on side of the maker and enable speculations about possible futures. Such speculations reflected on current definitions of luxury and empowered thinking about relationships, provoked consequential developments and suggested alternatives. The curatorial approach was based on an understanding that meanings of luxury change according to its contexts. \n\nThe exhibition took the question as title serious but instead of providing a definition of luxury, the exhibition offered a terminology as structuring principle to highlight aspects and encourage individual interpretations of luxury. \n\nThe exhibition was divided into four consecutive sections: Creating Luxury, A Space for Time, A Future for Luxury, and What is Your Luxury? It started with the premise that luxury production implies and represents an investment in time and the application of skills. The next section asked whether luxury is fundamentally connected to time and space when luxury is defined by experiences of time spent and its availability. The important relationship between luxury and value was examined through projects that critically examined issues like access, privacy and memory. The final section highlighted the importance of individual freedom, aspiration and dream for any decision about luxury",
+      "authors": [
+        "Wierzba, Leanna",
+        "Scholze, Jana",
+        "Crafts Council",
+        "Victoria and Albert Museum"
+      ],
+      "publication_year": 2015,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "What is News and Who Decides?",
+      "doi": null,
+      "abstract": "Recitation for the lecture: What is News and Who Decides? Includes assignments and the activity: You Be the Editor, where students are asked to act as an editor of a campus paper, SB World, and decide on front page stories for the paper.What is News and Who Decides? --Lecture 5.pptx\nWhat is News and Who Decides? Notes, script, lecture --InstructorNotesLecture 5.pdf\nLecture Summary - What IS news and who decides? -- Lecturer Summary. 5.What is news.pdf\nYou Be the Editor -Template -- SB WoThe work(s) contained within this record have been analyzed and cataloged by members of the University Libraries' Resource Management Division.Center for News Literacy",
+      "authors": [
+        "Stony Brook University. School of Journalism. Center for News Literacy."
+      ],
+      "publication_year": 2010,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

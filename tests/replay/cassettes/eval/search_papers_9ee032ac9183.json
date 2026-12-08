@@ -1,0 +1,91 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is R-CNN and how does",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3035651653",
+      "title": "Visual Commonsense R-CNN",
+      "doi": "10.1109/cvpr42600.2020.01077",
+      "abstract": "We present a novel unsupervised feature representation learning method, Visual Commonsense Region-based Convolutional Neural Network (VC R-CNN), to serve as an improved visual region encoder for high-level tasks such as captioning and VQA. Given a set of detected object regions in an image (e.g., using Faster R-CNN), like any other unsupervised feature learning methods (e.g., word2vec), the proxy training objective of VC R-CNN is to predict the contextual objects of a region. However, they are fundamentally different: the prediction of VC R-CNN is by using causal intervention: P(Y|do(X)), while others are by using the conventional likelihood: P(Y|X). This is also the core reason why VC R-CNN can learn \u201csense-making\u201d knowledge like chair can be sat - while not just \u201ccommon\u201d co-occurrences such as chair is likely to exist if table is observed. We extensively apply VC R-CNN features in prevailing models of three popular tasks: Image Captioning, VQA, and VCR, and observe consistent performance boosts across them, achieving many new state-of-the-arts.",
+      "authors": [
+        "Tan Wang",
+        "Jianqiang Huang",
+        "Hanwang Zhang",
+        "Qianru Sun"
+      ],
+      "publication_year": 2020,
+      "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "cited_by_count": 365,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2497039038",
+      "title": "Is Faster R-CNN Doing Well for Pedestrian Detection?",
+      "doi": "10.1007/978-3-319-46475-6_28",
+      "abstract": null,
+      "authors": [
+        "Liliang Zhang",
+        "Liang Lin",
+        "Xiaodan Liang",
+        "Kaiming He"
+      ],
+      "publication_year": 2016,
+      "source": "Lecture notes in computer science",
+      "cited_by_count": 947,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2951548327",
+      "title": "Fast R-CNN",
+      "doi": "10.48550/arxiv.1504.08083",
+      "abstract": "This paper proposes a Fast Region-based Convolutional Network method (Fast R-CNN) for object detection. Fast R-CNN builds on previous work to efficiently classify object proposals using deep convolutional networks. Compared to previous work, Fast R-CNN employs several innovations to improve training and testing speed while also increasing detection accuracy. Fast R-CNN trains the very deep VGG16 network 9x faster than R-CNN, is 213x faster at test-time, and achieves a higher mAP on PASCAL VOC 2012. Compared to SPPnet, Fast R-CNN trains VGG16 3x faster, tests 10x faster, and is more accurate. Fast R-CNN is implemented in Python and C++ (using Caffe) and is available under the open-source MIT License at https://github.com/rbgirshick/fast-rcnn.",
+      "authors": [
+        "Ross Girshick"
+      ],
+      "publication_year": 2015,
+      "source": "arXiv",
+      "cited_by_count": 6409,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2883363148",
+      "title": "Occlusion-Aware R-CNN: Detecting Pedestrians in a Crowd",
+      "doi": "10.1007/978-3-030-01219-9_39",
+      "abstract": null,
+      "authors": [
+        "Shifeng Zhang",
+        "Longyin Wen",
+        "Xiao Bian",
+        "Zhen Lei",
+        "Stan Ziqing Li"
+      ],
+      "publication_year": 2018,
+      "source": "Lecture notes in computer science",
+      "cited_by_count": 530,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2783119789",
+      "title": "ME R-CNN: Multi-Expert R-CNN for Object Detection",
+      "doi": "10.1109/tip.2019.2938879",
+      "abstract": "We introduce Multi-Expert Region-based Convolutional Neural Network (ME R-CNN) which is equipped with multiple experts (ME) where each expert is learned to process a certain type of regions of interest (RoIs). This architecture better captures the appearance variations of the RoIs caused by different shapes, poses, and viewing angles. In order to direct each RoI to the appropriate expert, we devise a novel \"learnable\" network, which we call, expert assignment network (EAN). EAN automatically learns the optimal RoI-expert relationship even without any supervision of expert assignment. As the major components of ME R-CNN, ME and EAN, are mutually affecting each other while tied to a shared network, neither an alternating nor a naive end-to-end optimization is likely to fail. To address this problem, we introduce a practical training strategy which is tailored to optimize ME, EAN, and the shared network in an end-to-end fashion. We show that both of the architectures provide considerable performance increase over the baselines on PASCAL VOC 07, 12, and MS COCO datasets.",
+      "authors": [
+        "Hyungtae Lee",
+        "Sungmin Eum",
+        "Heesung Kwon"
+      ],
+      "publication_year": 2019,
+      "source": "IEEE Transactions on Image Processing",
+      "cited_by_count": 103,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

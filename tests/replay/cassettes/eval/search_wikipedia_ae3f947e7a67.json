@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "main",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Main",
+      "abstract": "Main may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Main&oldid=1352645946",
+      "revision": "1352645946",
+      "source": "wikipedia",
+      "word_count": 382,
+      "timestamp": "2026-05-05T12:46:19Z"
+    },
+    {
+      "title": "Main Page",
+      "abstract": "First Sea Lord. She was the first battleship of her era to have a uniform main battery, and the first capital ship to be powered by steam turbines. Her",
+      "url": "https://en.wikipedia.org/w/index.php?title=Main_Page&oldid=1383522990",
+      "revision": "1383522990",
+      "source": "wikipedia",
+      "word_count": 956,
+      "timestamp": "2026-11-03T03:47:46Z"
+    },
+    {
+      "title": "Main Ladega",
+      "abstract": "Main Ladega is a 2024 Hindi-language sport drama film written by Akash Pratap Singh and directed by Gaurav Rana. The film was produced by Akshay Bhagwanji and Pinakin Bhakta under the banner of Kathakaar Films. The film features Akash Pratap Singh, Vallari Viraj, Gandharv Dewan, Ashwath Bhatt, and Jyoti Gauba as lead characters.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Main_Ladega&oldid=1368120952",
+      "revision": "1368120952",
+      "source": "wikipedia",
+      "word_count": 326,
+      "timestamp": "2026-08-07T03:40:20Z"
+    }
+  ]
+}

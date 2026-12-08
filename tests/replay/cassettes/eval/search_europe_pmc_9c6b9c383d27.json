@@ -1,0 +1,59 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do different regularization techniques compare:",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "MooneyMaker: A Python package to create ambiguous two-tone images.",
+      "doi": "10.1167/jov.26.10.8",
+      "abstract": "Mooney images are high-contrast, two-tone visual stimuli, created by thresholding photographic images. They allow researchers to separate image content from image understanding, making them valuable for studying visual perception. An ideal Mooney image for this purpose achieves a specific balance: it initially appears unrecognizable but becomes fully interpretable to the observer after seeing the original template. Researchers traditionally created these stimuli manually using subjective criteria, which is labor intensive and can introduce inconsistencies across studies. Automated generation techniques now offer an alternative to this manual approach. Here, we present MooneyMaker, an open-source Python package that automates the generation of ambiguous Mooney images using several complementary approaches. Users can choose between various generation techniques that range from approaches based on image statistics to deep learning models. These models strategically alter edge information to increase initial ambiguity. The package lets users create two-tone images with multiple methods and directly compare the results visually. In an experiment, we validate MooneyMaker by generating Mooney images using different techniques and assess their recognizability for human observers before and after disambiguating them by presenting the template images. Our results reveal that techniques with lower initial recognizability are associated with higher post-template recognition (i.e., a larger disambiguation effect). To help vision scientists build effective databases of Mooney stimuli, we provide practical guidelines for technique selection. By standardizing the generation process, MooneyMaker supports more consistent and reproducible visual perception research.",
+      "authors": [
+        "Reining LC",
+        "Matthies T",
+        "Haussner L",
+        "Turon R",
+        "Wallis TSA."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42852994",
+      "url": "https://europepmc.org/article/MED/42852994"
+    },
+    {
+      "title": "MSAR: multi-stage adversarial representation learning for robust financial entity-level sentiment analysis.",
+      "doi": "10.3389/frai.2026.1888120",
+      "abstract": "Financial entity-level sentiment analysis aims to identify sentiment polarity toward specific financial entities in financial texts. This task is challenging because a single sentence may contain multiple entities with opposite sentiment orientations, while financial sentiment is often conveyed through domain-specific and implicit cues, increasing the risk of entity confusion. To address these challenges, we propose MSAR, a Multi-Stage Adversarial Representation Learning framework built on a FinBERT-CRF backbone. At the textual level, a Model-Sensitive Metric generates adversarial examples by jointly considering model sensitivity, semantic consistency, and linguistic fluency. At the representation level, Adaptive Adversarial Regularization dynamically adjusts the regularization strength according to gradient sensitivity and output-distribution variation. By integrating discrete textual perturbation with continuous representation regularization, MSAR enhances robust entity-level sentiment prediction. Experiments on FinEntity and SentFin show that MSAR outperforms representative baselines. Ablation, sensitivity, and low-resource experiments further confirm the effectiveness and robustness of the proposed components. These findings demonstrate that jointly optimizing textual and representation-level robustness improves financial entity-level sentiment analysis, particularly under low-resource conditions.",
+      "authors": [
+        "Wan X",
+        "Zhao J",
+        "Liang Z",
+        "Shen A",
+        "Chen W",
+        "Xiao A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42798454",
+      "url": "https://europepmc.org/article/MED/42798454"
+    },
+    {
+      "title": "Algebraic evaluation of optimization in tumors classification with numerical assessments via a flask-react web interface.",
+      "doi": "10.3389/fdgth.2026.1767120",
+      "abstract": "This study addresses the practical problem of building reliable and interpretable tools to support the early detection of breast and prostate cancers. We investigate how the choice of numerical optimization method affects the training of logistic regression (LR) models for binary cancer classification. In particular, we focus on five widely used algorithms:gradient descent (GD), Newton-Raphson (NR), conjugate gradient (CG), Broyden-Fletcher-Goldfarb-Shanno (BFGS) and limited-memory BFGS (L-BFGS). We further consider ridge (L2) regularization as a standard mechanism to improve numerical stability, control coefficient magnitude, and enhance generalization reliability across datasets. Through algebraic analysis and numerical experiments on two public datasets for breast and prostate cancer, we compare these methods in terms of convergence behavior, computational efficiency, and classification performance. Our results highlight clear trade-offs between runtime, number of iterations, and predictive quality, which are directly relevant when integrating LR into real-world digital health systems. Guided by these insights and by standard practice in the literature, we implement a conventional regularized LR model in a Flask-React web application dedicated to cancer detection. In this platform, the Flask backend manages data processing, model training, and inference, while the React frontend offers an interactive interface for healthcare professionals. Clinicians can enter patient-level features and immediately visualize probabilistic predictions and class labels, illustrating how interpretable statistical models, coupled with appropriate optimization strategies, can be deployed in a web-based decision-support tool for breast and prostate cancer screening.",
+      "authors": [
+        "Houssa N",
+        "Abdelalim S",
+        "Elmouki I."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42434374",
+      "url": "https://europepmc.org/article/MED/42434374"
+    }
+  ]
+}

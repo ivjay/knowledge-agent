@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "forests",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Forest",
+      "abstract": "A forest is an ecosystem characterized by a dense community of trees. Hundreds of definitions of forest are used throughout the world, incorporating factors such as tree density, tree height, land use, legal standing, and ecological function. The United Nations' Food and Agriculture Organization (FAO) defines a forest as, \"Land spanning more than 0.5 hectares with trees higher than 5 meters and a canopy cover of more than 10 percent, or trees able to reach these thresholds in situ. It does not include land that is predominantly under agricultural or urban use.\" Using this definition, Global Forest Resources Assessment 2025 found that forests covered 4.14\u00a0billion hectares, or approximately 31 percent of the world's land area in 2025.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Forest&oldid=1389264965",
+      "revision": "1389264965",
+      "source": "wikipedia",
+      "word_count": 8839,
+      "timestamp": "2026-12-02T19:04:04Z"
+    },
+    {
+      "title": "Hyrcanian forests",
+      "abstract": "The Hyrcanian forests are a zone of lush lowland and montane forests covering about 55,000 square kilometres (21,000\u00a0mi2) near the shores of the Caspian Sea in Iran and Azerbaijan. The forest is named after the ancient region of Hyrcania. The World Wide Fund for Nature refers to the ecoregion as the Caspian Hyrcanian mixed forests. Since 5 July 2019, the Hyrcanian Forests have been designated a UNESCO World Heritage Site. In September 2023, the heritage site expanded to incorporate portions of the forest located in Azerbaijan.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hyrcanian_forests&oldid=1372555630",
+      "revision": "1372555630",
+      "source": "wikipedia",
+      "word_count": 1912,
+      "timestamp": "2026-09-01T06:15:25Z"
+    },
+    {
+      "title": "Taiga",
+      "abstract": "Taiga or tayga, also known as boreal forest or snow forest, is a biome characterized by coniferous forests consisting mostly of pines, spruces, and larches.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Taiga&oldid=1389761379",
+      "revision": "1389761379",
+      "source": "wikipedia",
+      "word_count": 9528,
+      "timestamp": "2026-12-05T14:19:23Z"
+    }
+  ]
+}

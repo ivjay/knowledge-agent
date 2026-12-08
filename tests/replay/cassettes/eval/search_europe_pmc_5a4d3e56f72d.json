@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is attention?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "What is attention for? A theory of attention as control over information sampling",
+      "doi": "10.31234/osf.io/q2nry_v1",
+      "abstract": "<p>Goal-directed attention shapes what we perceive, learn, and ultimately how we act in the world. Yet, despite its central role in cognition, what attention fundamentally is remains debated, with dominant accounts treating it either as a filter over sensory processing or tightly linked to goal-directed action. Here, we propose a unified account in which goal-directed attention is understood as control over how information is sampled within the framework of active inference. In this perspective, goal-directed attention does not simply modulate sensory processing, nor can it be equated to, or seen as the covert shadow of goal-directed action. Rather, attention governs information seeking, determining what is brought into evidence, and thereby what the organism perceives, learns from, and uses to guide action. Mechanistically, we propose that alternative ways of weighting information are themselves evaluated as candidate courses of action, and selected according to their expected informativeness and usefulness. A conceptualization of goal-directed attention as control over information sampling renders attention inherently inferential, prospective, and agentic, as the organism must evaluate alternative epistemic futures on the basis of what would come to be known if information were sampled in one way rather than another. It also explains attention's sensitivity to salience, prior experience, value, and context, because which way of sampling information is selected is jointly shaped by both what is informative and what matters to the organism. More generally, our review shows that our account can parsimoniously explain a wide range of attentional phenomena, and that influences traditionally attributed to distinct sources of control, such as goals, salience, and selection history, can be understood as different constraints on a single inferential process through which organisms determine how information should be acquired in the service of adaptive behaviour. We discuss this proposal in relation to influential perception- and action-based theories of attention, and explore its implications for understanding the relationship between covert and overt attention, attentional agency, habit formation, and attentional dysfunction. More broadly, we argue that progress in understanding attention requires moving beyond describing the factors that influence attentional selection toward a mechanistic account of how organisms determine what to know next.</p>",
+      "authors": [
+        "Slagter HA",
+        "Parr T."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Erratum: What Predicts Attention-Deficit/Hyperactivity Disorder Literacy in Primary Schoolteachers?",
+      "doi": "10.4103/npmj.npmj_429_26",
+      "abstract": null,
+      "authors": [],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42616987",
+      "url": "https://europepmc.org/article/MED/42616987"
+    },
+    {
+      "title": "What Predicts Attention-Deficit/Hyperactivity Disorder Literacy in Primary Schoolteachers?",
+      "doi": "10.4103/npmj.npmj_213_25",
+      "abstract": "<h4>Background</h4>Attention-Deficit/Hyperactivity Disorder (ADHD) is a common neurodevelopmental condition affecting children's learning and behaviour. Teachers play a pivotal role in early identification, yet little is known about factors predicting their ADHD literacy in India.<h4>Aims</h4>This study was conducted to evaluate the Mental Health Literacy (MHL) of primary schoolteachers regarding ADHD and to identify the predictors of MHL among teachers.<h4>Methods</h4>A cross-sectional, quantitative study was conducted among 303 primary schoolteachers. The study period was from December 2023 to June 2024. The study was conducted in Varkala and Attingal educational subdistricts of Thiruvananthapuram district. There are a total of 110 schools in both Attingal and Varkala subdistrict. A stratified cluster sampling technique was used to recruit the participants. Data were collected using a semi-structured validated questionnaire. Furthermore, the Knowledge of Attention Deficit Disorder Scale (KADDSs) was used. Descriptive and inferential statistics were used to assess knowledge and compare across socio-demographic characteristics. Binomial logistic regression was used to identify the predictors of MHL.<h4>Results</h4>The majority of participants (56.8%) were in the age group of 35-50 years, with 94.4% being female. Most teachers (38%) had more than 10 years of teaching experience. The study found that 98.7% of teachers had a low level of knowledge related to ADHD. The mean knowledge scores showed significant association with socio-demographic characteristics such as marital status ( P = 0.01), status of work ( P = 0.004), type of school ( P < 0.001), teaching hours per week ( P = 0.005), medium of instruction ( P = 0.03) and average class strength ( P < 0.001). The school area and average class strength were significant predictors influencing the MHL of teachers (adjusted odds ratio [AOR]: 3.40, 95% confidence interval [CI]: 1.22-9.44; AOR = 2.38, 95% CI: 1.37-4.15, respectively).<h4>Conclusion</h4>Findings show that most teachers have low ADHD knowledge, influenced by socio-demographic factors, with school area and class strength significantly predicting MHL. This highlights the need for targeted training to improve teachers' ability to support students with ADHD.",
+      "authors": [
+        "Jome JJ",
+        "Prabhu V",
+        "Sekaran VC",
+        "Lakshmi RV."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42390514",
+      "url": "https://europepmc.org/article/MED/42390514"
+    }
+  ]
+}

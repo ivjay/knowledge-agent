@@ -1,0 +1,108 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What optimizers are most commonly used",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "0679950558d72791f16031dd08c39367d8dd47b8",
+      "title": "Shampoo: Preconditioned Stochastic Tensor Optimization",
+      "doi": "10.48550/arXiv.1802.09568",
+      "arxiv_id": "1802.09568",
+      "abstract": "Preconditioned gradient methods are among the most general and powerful tools in optimization. However, preconditioning requires storing and manipulating prohibitively large matrices. We describe and analyze a new structure-aware preconditioning algorithm, called Shampoo, for stochastic optimization over tensor spaces. Shampoo maintains a set of preconditioning matrices, each of which operates on a single dimension, contracting over the remaining dimensions. We establish convergence guarantees in the stochastic convex setting, the proof of which builds upon matrix trace inequalities. Our experiments with state-of-the-art deep learning models show that Shampoo is capable of converging considerably faster than commonly used optimizers. Although it involves a more complex update rule, Shampoo's runtime per step is comparable to that of simple gradient methods such as SGD, AdaGrad, and Adam.",
+      "authors": [
+        "Vineet Gupta",
+        "T. Koren",
+        "Y. Singer"
+      ],
+      "publication_year": 2018,
+      "venue": "International Conference on Machine Learning",
+      "cited_by_count": 638,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "19b58331d294b7cfab4fe6675b6baa35082a20b9",
+      "title": "FlowOpt Policy: Learning to Optimize Actions with Flows",
+      "doi": null,
+      "arxiv_id": "2611.40804",
+      "abstract": "Model-based planning requires repeatedly solving complex non-convex optimization problems over action sequences. Sampling-based optimizers are most commonly used, yet their handcrafted updates cannot exploit structure shared across planning instances. From a complementary perspective, expressive generative policies produce action sequences directly without optimizing them over the planning horizon using a predictive model. We bridge these two paradigms by introducing FlowOpt Policy, which casts the optimization of action sequences as a learned transport problem. Rather than reweighting candidates and resampling from a proposal, or generating actions directly, a learned flow iteratively transports the candidate population based on its rollout evaluations. Our framework is theoretically grounded in a splitting of the Wasserstein gradient flow of a free energy over action populations. The resulting proximal step defines flow-matching targets using candidates obtained by a higher-budget optimizer from the populations FlowOpt Policy encounters, enabling self-supervised training without demonstration data. The same formulation also motivates attention over the population, allowing each candidate's update to depend on the others'locations and rollout costs. We further show that classical methods such as MPPI and CEM emerge as special cases of this mechanism. Across physics-based and learned world-model tasks, FlowOpt Policy outperforms both handcrafted and learned sampling-based planners, and generalizes better than state-conditioned generative policies to unseen objectives, as it learns how to optimize rather than what to output.",
+      "authors": [
+        "Augustinos D. Saravanos",
+        "Oswin So",
+        "Chu-Chu Fan"
+      ],
+      "publication_year": 2026,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "2ef84190c8813c8d0dc3ab050e79da3e271e9c3d",
+      "title": "Pharmacokinetics of the most commonly used antihypertensive drugs throughout pregnancy methyldopa, labetalol, and nifedipine: a systematic review",
+      "doi": "10.1007/s00228-022-03382-3",
+      "arxiv_id": null,
+      "abstract": "Antihypertensive drugs are among the most prescribed drugs during pregnancy. Methyldopa, labetalol, and nifedipine have been perceived safe to use during pregnancy and are therefore recommended in international guidelines for treatment of hypertension. In this review, we provide a complete overview of what is known on the pharmacokinetics (PK) of the antihypertensive drugs methyldopa, labetalol, and nifedipine throughout pregnancy. A systematic search was performed to retrieve studies on the PK of methyldopa, labetalol, and nifedipine used throughout pregnancy. The search was restricted to English and original studies. The systematic search was conducted on July 27, 2021, in Embase, Medline Ovid, Web of Science, Cochrane Library, and Google Scholar. Keywords were methyldopa, labetalol, nifedipine, pharmacokinetics, pregnancy, and placenta. A total of 1459 unique references were identified of which title and abstract were screened. Based on this screening, 67 full-text papers were assessed, to retain 30 PK studies of which 2 described methyldopa, 12 labetalol, and 16 nifedipine. No fetal accumulation is found for any of the antihypertensive drugs studied. We conclude that despite decades of prescribing methyldopa, labetalol, and nifedipine throughout pregnancy, descriptions of their PK during pregnancy are hampered by a large heterogeneity in the low number of available studies. Aiming for evidence-based and personalized dosing of antihypertensive medication in the future, further studies on the relationship of both PK and pharmacodynamics (including the optimal blood pressure targeting) during pregnancy and pregnancy-related pathology are urgently needed to prevent undertreatment, overtreatment, and side effects.",
+      "authors": [
+        "D. VandeVusse",
+        "P. Mian",
+        "S. Schoenmakers",
+        "R. Flint",
+        "W. Visser",
+        "K. Allegaert",
+        "J. Versmissen"
+      ],
+      "publication_year": 2022,
+      "venue": "European Journal of Clinical Pharmacology",
+      "cited_by_count": 38,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "b9b99ad004e4e9421de6f90e738e0d2e5ecb981f",
+      "title": "Investigating the influence of the most commonly used external variables of TAM on students' Perceived Ease of Use (PEOU) and Perceived Usefulness (PU) of e-portfolios",
+      "doi": "10.1016/j.chb.2016.05.014",
+      "arxiv_id": null,
+      "abstract": "Engagement with e-portfolios has been shown to improve students' learning. However, what influences students to accept e-portfolios is a question that needs careful study. The purpose of this study is to investigate the influence of Self-Efficacy, Subjective Norm, Enjoyment, Computer Anxiety and Experience on students' Perceived Ease of Use (PEOU) and Perceived Usefulness (PU) of an e-portfolio system and their Behavioural Intention (BI) to use the system for learning. To do this, the study tested and used the General Extended Technology Acceptance Model for E-Learning (GETAMEL) in the context of e-portfolios. Valid data were collected from 242 UK undergraduate students who had been introduced to e-portfolios. The data set was analysed using SPSS software. Results showed that the best predictor of student's Perceived Ease of Use of the e-portfolio is Experience, followed by Enjoyment, Self-Efficacy and Subjective Norm. The best predictor of student's Perceived Usefulness of the e-portfolio is Perceived Ease of Use followed by Enjoyment. Both Perceived Ease of Use and Perceived Usefulness predict student's Behavioural Intention to Use the e-portfolio. The findings improve understanding regarding acceptance of e-portfolio systems and this work is therefore of particular interest to researchers, developers and practitioners of e-portfolios. We validated and used the GETAMEL to examine students' e-portfolio adoption.Four variables affected Perceived Ease of Use (PEOU) of the e-portfolio.The four variables are Experience, Enjoyment, Self-Efficacy and Subjective Norm.PEOU and Enjoyment affected Perceived Usefulness (PU) of the e-portfolio.Both PEOU and PU affected students' intention to use the e-portfolio.",
+      "authors": [
+        "Fazil Abdullah",
+        "Rupert Ward",
+        "Ejaz Ahmed"
+      ],
+      "publication_year": 2016,
+      "venue": "Computers in Human Behavior",
+      "cited_by_count": 705,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "d1a68f77d1cb5f5a925b45dd80f645294b5826ba",
+      "title": "Intraoperative imaging in the neurosurgery operating theatre: A review of the most commonly used techniques for brain tumour surgery.",
+      "doi": "10.1016/j.neucir.2019.08.007",
+      "arxiv_id": null,
+      "abstract": "INTRODUCTION\nNew intraoperative imaging techniques, which aim to improve tumour resection, have been implemented in recent years in brain tumour surgery, although they lead to an increase in resources. In order to carry out an update on this topic, this manuscript has been drafted by a group from the Sociedad Espa\u00f1ola de Neurocirug\u00eda (Spanish Society of Neurosurgery).\n\n\nMATERIAL AND METHODS\nExperts in the use of each one of the most-used intraoperative techniques in brain tumour surgery were presented with a description of the technique and a brief review of the literature. Indications for use, their advantages and disadvantages based on clinical experience and on what is published in the literature will be described.\n\n\nRESULTS\nThe most robust intraoperative imaging technique appears to be low- and high-field magnetic resonance imaging, but this is the technique which results in the greatest expenditure. Intraoperative ultrasound navigation is portable and less expensive, but it provides poorer differentiation of high-grade tumours and is observer-dependent. The most-used fluorescence techniques are 5-aminolevulinic acid for high-grade gliomas and fluorescein, useful in lesions which rupture the blood-brain barrier. Last of all, intraoperative CT is more versatile in the neurosurgery operating theatre, but it has fewer indications in neuro-oncology surgery.\n\n\nCONCLUSIONS\nIntraoperative imaging techniques are used with increasingly greater frequency in brain tumour surgery, and the neurosurgeon should assess their possible use depending on their resources and the needs of each patient.",
+      "authors": [
+        "S. Tejada-Sol\u00eds",
+        "C. de Quintana-Schmidt",
+        "J. G. Gonz\u00e1lez S\u00e1nchez",
+        "I. Fern\u00e1ndez-Portales",
+        "M. del Alamo-De Pedro",
+        "V. Rodr\u00edguez Berrocal",
+        "R. D\u00edez-Valle"
+      ],
+      "publication_year": 2019,
+      "venue": "Neurocirug\u00eda",
+      "cited_by_count": 22,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    }
+  ]
+}

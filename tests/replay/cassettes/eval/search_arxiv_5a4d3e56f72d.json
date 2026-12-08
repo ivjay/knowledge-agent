@@ -1,0 +1,86 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What is attention?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1805.06617v1",
+      "title": "What is \"fundamental\"?",
+      "doi": null,
+      "abstract": "Our collective views regarding the question \"what is fundamental?\" are continually evolving. These ontological shifts in what we regard as fundamental are largely driven by theoretical advances (\"what can we calculate?\"), and experimental advances (\"what can we measure?\"). Rarely (in my view) is epistemology the fundamental driver; more commonly epistemology reacts (after a few decades) to what is going on in the theoretical and experimental zeitgeist.",
+      "authors": [
+        "Matt Visser"
+      ],
+      "publication_year": 2018,
+      "url": "http://arxiv.org/abs/1805.06617v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2504.17803v1",
+      "title": "Proceedings to the 27th Workshop \"What Comes Beyond the Standard Models\" Bled, July 8-17, 2024",
+      "doi": "10.51746/9789612974848",
+      "abstract": "The series of meetings ``What comes beyond the Standard Models'' started in 1998 with the idea of organizing a workshop where participants would spend most of the time in discussions, confronting different approaches and ideas.   The idea was successful and has developed into an annual workshop, which is taking place every year since 1998. Very open-minded and fruitful discussions have become the trademark of our workshops, producing several published works.   We discussed a lot of concepts which could help to understand our universe from the level of the second quantized elementary fermion and boson fields up to the level of the born of our universe.",
+      "authors": [
+        "R. Bernabei",
+        "P. Belli",
+        "A. Bussolotti",
+        "V. Caracciolo",
+        "R. Cerulli",
+        "A. Leoncini",
+        "V. Merlo",
+        "F. Montecchia",
+        "F. Cappella",
+        "A. d'Angelo",
+        "A. Incicchitti",
+        "A. Mattei",
+        "C. J. Dai",
+        "X. H. Ma",
+        "X. D. Sheng",
+        "Z. P. Ye",
+        "V. A. Beylin",
+        "M. Yu. Khlopov",
+        "D. O. Sopin",
+        "T. E. Bikbaev",
+        "M. Yu. Khlopov",
+        "A. G. Mayorov",
+        "Stanley Brodsky",
+        "Daniele Fargion",
+        "A. M. Kharakashyan",
+        "A. Kleppe",
+        "M. A. Krasnov",
+        "O. Trivedi",
+        "Norma Susana Mankoc Borstnik",
+        "Holger Bech Nielsen",
+        "Euich Miztani",
+        "Keiichi Nagayo",
+        "Konstantin Stepanyantz",
+        "Elia Dmitrieff",
+        "Albino Hern\u00e1ndez-Galeana"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2504.17803v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2510.09791v3",
+      "title": "PRAXA: A Grammar for What-If Analysis",
+      "doi": null,
+      "abstract": "What-if analysis is widely used to explore hypothetical scenarios and evaluate alternative pathways to desired results. However, current approaches are fragmented: systems implement what-if capabilities under diverse terminologies with different analytic techniques. Such fragmentation limits expressiveness, impedes flexible composition and reuse of workflows, and hinders tighter integration with AI. We present PRAXA, a compositional grammar of what-if analysis derived from recurring patterns across 141 publications in visual analytics and HCI venues. PRAXA formulates three primitives: (1) data, defining variables under analysis, (2) model, specifying predictive mechanisms, and (3) interaction operations-pairs of user actions and system responses that execute analyses. We encode PRAXA into a declarative specification language, PSL. To evaluate PRAXA, we first show expressiveness by reconstructing representative workflows from prior work as structured compositions, exposing the predominant focus on single-step rather than multi-step reasoning. Second, we demonstrate composability by revealing that capabilities described under distinct terminologies share the same grammatical structure with different parameterizations, and that new multi-step workflows emerge through composition. Third, we illustrate PSL as an intermediate representation for translating natural-language what-if queries into executable interactive interfaces, enabling inspection, validation, and more transparent AI integration. By unifying diverse what-if approaches as a grammar, PRAXA provides a foundation for analyzing, composing, and supporting workflows in next-generation what-if systems.",
+      "authors": [
+        "Sneha Gathani",
+        "Kevin Li",
+        "Raghav Thind",
+        "Sirui Zeng",
+        "Matthew Xu",
+        "Peter J. Haas",
+        "Cagatay Demiralp",
+        "Zhicheng Liu"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2510.09791v3",
+      "cited_by_count": 0
+    }
+  ]
+}

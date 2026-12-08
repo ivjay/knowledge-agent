@@ -1,0 +1,1821 @@
+{
+ "_note": "Rows of live eval run eval-20261207-162801-f52d07 (q01, q02, q31): each run's plan, retrieve step record (ranked hits with index scores) and stored passages (text cut to 600 characters). Source text is data.",
+ "runs": [
+  {
+   "run_id": "1d7e776933b9",
+   "eval_run_id": "eval-20261207-162801-f52d07",
+   "question_id": "q01",
+   "question": "How does the transformer attention mechanism work?",
+   "gold": {
+    "expected_title": "Attention Is All You Need",
+    "expected_doi": "10.48550/arXiv.1706.03762"
+   },
+   "live_recall_at_10": 0.0,
+   "plan": {
+    "concepts": [
+     {
+      "term": "tokenization",
+      "sub_question": "What is tokenization and how is text split into tokens?"
+     },
+     {
+      "term": "embeddings",
+      "sub_question": "How are tokens represented as vectors (embeddings)?"
+     },
+     {
+      "term": "transformer",
+      "sub_question": "What is the transformer architecture?"
+     },
+     {
+      "term": "scaled dot-product attention",
+      "sub_question": "How do queries, keys, and values produce attention weights?"
+     },
+     {
+      "term": "multi-head attention",
+      "sub_question": "What is multi-head attention and why use multiple heads?"
+     },
+     {
+      "term": "transformer attention mechanism",
+      "sub_question": "How does the transformer attention mechanism work?"
+     }
+    ],
+    "background_terms": [
+     "Transformer (deep learning architecture)",
+     "Attention (machine learning)",
+     "Word embedding"
+    ]
+   },
+   "search_terms": [
+    "Attention is all you need transformer self-attention",
+    "scaled dot-product attention multi-head attention mechanism",
+    "survey of transformer self-attention mechanisms",
+    "neural machine translation attention alignment"
+   ],
+   "background_terms": [
+    "Transformer (deep learning architecture)",
+    "Attention (machine learning)",
+    "Word embedding"
+   ],
+   "top_k": 12,
+   "ranked": [
+    {
+     "id": "df5d6370e5dd",
+     "rank": 1,
+     "rrf_score": 0.03252247488101534,
+     "vector_rank": 2,
+     "vector_score": 0.5641595721244812,
+     "bm25_rank": 1,
+     "bm25_score": 14.204302384003189,
+     "kept": true
+    },
+    {
+     "id": "cfb4d798daec",
+     "rank": 2,
+     "rrf_score": 0.03128054740957967,
+     "vector_rank": 6,
+     "vector_score": 0.5153814554214478,
+     "bm25_rank": 2,
+     "bm25_score": 12.25610988959885,
+     "kept": true
+    },
+    {
+     "id": "be6cc2940185",
+     "rank": 3,
+     "rrf_score": 0.03125763125763126,
+     "vector_rank": 5,
+     "vector_score": 0.5160727500915527,
+     "bm25_rank": 3,
+     "bm25_score": 12.088958957058443,
+     "kept": true
+    },
+    {
+     "id": "dea7d3564143",
+     "rank": 4,
+     "rrf_score": 0.03028233151183971,
+     "vector_rank": 1,
+     "vector_score": 0.6263078451156616,
+     "bm25_rank": 12,
+     "bm25_score": 10.364401427087817,
+     "kept": true
+    },
+    {
+     "id": "af2e39a28b9b",
+     "rank": 5,
+     "rrf_score": 0.029418126757516764,
+     "vector_rank": 9,
+     "vector_score": 0.4830457270145416,
+     "bm25_rank": 7,
+     "bm25_score": 11.167354067172939,
+     "kept": true
+    },
+    {
+     "id": "a3681b629564",
+     "rank": 6,
+     "rrf_score": 0.028991596638655463,
+     "vector_rank": 8,
+     "vector_score": 0.48871690034866333,
+     "bm25_rank": 10,
+     "bm25_score": 10.758828752569626,
+     "kept": true
+    },
+    {
+     "id": "324f514f96ac",
+     "rank": 7,
+     "rrf_score": 0.028371628371628373,
+     "vector_rank": 17,
+     "vector_score": 0.3771052956581116,
+     "bm25_rank": 5,
+     "bm25_score": 11.989279972939851,
+     "kept": true
+    },
+    {
+     "id": "3fc2f09b760e",
+     "rank": 8,
+     "rrf_score": 0.028283227848101264,
+     "vector_rank": 19,
+     "vector_score": 0.36711323261260986,
+     "bm25_rank": 4,
+     "bm25_score": 12.03778838731995,
+     "kept": true
+    },
+    {
+     "id": "4fefdc273636",
+     "rank": 9,
+     "rrf_score": 0.02782608695652174,
+     "vector_rank": 15,
+     "vector_score": 0.40694695711135864,
+     "bm25_rank": 9,
+     "bm25_score": 10.79544210148309,
+     "kept": true
+    },
+    {
+     "id": "5fa0215ba11f",
+     "rank": 10,
+     "rrf_score": 0.027777777777777776,
+     "vector_rank": 3,
+     "vector_score": 0.5612819194793701,
+     "bm25_rank": 24,
+     "bm25_score": 9.4003664218155,
+     "kept": true
+    },
+    {
+     "id": "dc81746e654e",
+     "rank": 11,
+     "rrf_score": 0.027252906976744186,
+     "vector_rank": 4,
+     "vector_score": 0.5495867729187012,
+     "bm25_rank": 26,
+     "bm25_score": 9.274368683013149,
+     "kept": true
+    },
+    {
+     "id": "b0442f7043ff",
+     "rank": 12,
+     "rrf_score": 0.02690100430416069,
+     "vector_rank": 22,
+     "vector_score": 0.33904165029525757,
+     "bm25_rank": 8,
+     "bm25_score": 11.08285030285445,
+     "kept": true
+    },
+    {
+     "id": "db676affb62b",
+     "rank": 13,
+     "rrf_score": 0.02684684684684685,
+     "vector_rank": 14,
+     "vector_score": 0.42589813470840454,
+     "bm25_rank": 15,
+     "bm25_score": 10.095301876577828,
+     "kept": false
+    },
+    {
+     "id": "02a24b5644a3",
+     "rank": 14,
+     "rrf_score": 0.0266900790166813,
+     "vector_rank": 7,
+     "vector_score": 0.5137525200843811,
+     "bm25_rank": 25,
+     "bm25_score": 9.298564610328597,
+     "kept": false
+    },
+    {
+     "id": "0332c720b8a3",
+     "rank": 15,
+     "rrf_score": 0.0261986301369863,
+     "vector_rank": 13,
+     "vector_score": 0.4335174858570099,
+     "bm25_rank": 20,
+     "bm25_score": 9.768231493814147,
+     "kept": false
+    }
+   ],
+   "unranked_ids": [
+    "42b115a348a1",
+    "aa9b05cd3779",
+    "c6cefe05b2ab",
+    "2d08819eba69",
+    "a646b1d97791",
+    "9291e0d3ac03",
+    "293f20d8a8de",
+    "7c72ec1bab0a",
+    "25ac5ba6ace8",
+    "30750480bdef",
+    "bf95277b2e0a",
+    "abaaf84e18ee",
+    "585a11a7438d",
+    "15d6df65ec4d",
+    "e0564376b98e",
+    "3ab61e272adb",
+    "5bda49ee30d1"
+   ],
+   "textless_dropped": [
+    "d3a7a3406928",
+    "b1c4178937ab",
+    "1c3b29d8a866",
+    "87c5c4862b86"
+   ],
+   "relevance_dropped": [],
+   "passages": [
+    {
+     "id": "42b115a348a1",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Attention is all you need for Videos: Self-attention based Video Summarization using Universal Transformers",
+     "doi": "10.48550/arxiv.1906.02792",
+     "url": "https://doi.org/10.48550/arxiv.1906.02792",
+     "year": 2019,
+     "cited_by_count": 24,
+     "text": "Video Captioning and Summarization have become very popular in the recent years due to advancements in Sequence Modelling, with the resurgence of Long-Short Term Memory networks (LSTMs) and introduction of Gated Recurrent Units (GRUs). Existing architectures extract spatio-temporal features using CNNs and utilize either GRUs or LSTMs to model dependencies with soft attention layers. These attention layers do help in attending to the most prominent features and improve upon the recurrent units, however, these models suffer from the inherent drawbacks of the recurrent units themselves. The intro"
+    },
+    {
+     "id": "d3a7a3406928",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Is Attention All You Need?",
+     "doi": "10.1007/978-3-031-84300-6_13",
+     "url": "https://doi.org/10.1007/978-3-031-84300-6_13",
+     "year": 2025,
+     "cited_by_count": 60,
+     "text": ""
+    },
+    {
+     "id": "aa9b05cd3779",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Attention Is All You Need",
+     "doi": "10.48550/arxiv.1706.03762",
+     "url": "https://doi.org/10.48550/arxiv.1706.03762",
+     "year": 2017,
+     "cited_by_count": 130611,
+     "text": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the W"
+    },
+    {
+     "id": "c6cefe05b2ab",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Attention Is All You Need In Speech Separation",
+     "doi": "10.1109/icassp39728.2021.9413901",
+     "url": "https://doi.org/10.1109/icassp39728.2021.9413901",
+     "year": 2021,
+     "cited_by_count": 1065,
+     "text": "Recurrent Neural Networks (RNNs) have long been the dominant architecture in sequence-to-sequence learning. RNNs, however, are inherently sequential models that do not allow parallelization of their computations. Transformers are emerging as a natural alternative to standard RNNs, replacing recurrent computations with a multi-head attention mechanism. In this paper, we propose the SepFormer, a novel RNN-free Transformer-based neural network for speech separation. The Sep-Former learns short and long-term dependencies with a multi-scale approach that employs transformers. The proposed model ach"
+    },
+    {
+     "id": "2d08819eba69",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Cross-Attention is All You Need: Adapting Pretrained Transformers for Machine Translation",
+     "doi": "10.18653/v1/2021.emnlp-main.132",
+     "url": "https://doi.org/10.18653/v1/2021.emnlp-main.132",
+     "year": 2021,
+     "cited_by_count": 270,
+     "text": "We study the power of cross-attention in the Transformer architecture within the context of transfer learning for machine translation, and extend the findings of studies into cross-attention when training from scratch. We conduct a series of experiments through fine-tuning a translation model on data where either the source or target language has changed. These experiments reveal that fine-tuning only the cross-attention parameters is nearly as effective as fine-tuning all parameters (i.e., the entire translation model). We provide insights into why this is the case and observe that limiting f"
+    },
+    {
+     "id": "b1c4178937ab",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Log-Based Anomaly Detection with Multi-Head Scaled Dot-Product Attention Mechanism",
+     "doi": "10.1007/978-3-030-86472-9_31",
+     "url": "https://doi.org/10.1007/978-3-030-86472-9_31",
+     "year": 2021,
+     "cited_by_count": 25,
+     "text": ""
+    },
+    {
+     "id": "af2e39a28b9b",
+     "source": "openalex",
+     "tier": 1,
+     "title": "MoH: Multi-Head Attention as Mixture-of-Head Attention",
+     "doi": "10.48550/arxiv.2410.11842",
+     "url": "https://doi.org/10.48550/arxiv.2410.11842",
+     "year": 2025,
+     "cited_by_count": 112,
+     "text": "In this work, we upgrade the multi-head attention mechanism, the core of the Transformer model, to improve efficiency while maintaining or surpassing the previous accuracy level. We show that multi-head attention can be expressed in the summation form. Drawing on the insight that not all attention heads hold equal significance, we propose Mixture-of-Head attention (MoH), a new architecture that treats attention heads as experts in the Mixture-of-Experts (MoE) mechanism. MoH has two significant advantages: First, MoH enables each token to select the appropriate attention heads, enhancing infere"
+    },
+    {
+     "id": "db676affb62b",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Attention over Heads: A Multi-Hop Attention for Neural Machine Translation",
+     "doi": "10.18653/v1/p19-2030",
+     "url": "https://doi.org/10.18653/v1/p19-2030",
+     "year": 2019,
+     "cited_by_count": 17,
+     "text": "In this paper, we propose a multi-hop attention for the Transformer. It refines the attention for an output symbol by integrating that of each head, and consists of two hops. The first hop attention is the scaled dot-product attention which is the same attention mechanism used in the original Transformer. The second hop attention is a combination of multi-layer perceptron (MLP) attention and head gate, which efficiently increases the complexity of the model by adding dependencies between heads. We demonstrate that the translation accuracy of the proposed multi-hop attention outperforms the bas"
+    },
+    {
+     "id": "324f514f96ac",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Multi-Head Attention: Collaborate Instead of Concatenate",
+     "doi": "10.48550/arxiv.2006.16362",
+     "url": "https://doi.org/10.48550/arxiv.2006.16362",
+     "year": 2020,
+     "cited_by_count": 321,
+     "text": "Attention layers are widely used in natural language processing (NLP) and are beginning to influence computer vision architectures. Training very large transformer models allowed significant improvement in both fields, but once trained, these networks show symptoms of over-parameterization. For instance, it is known that many attention heads can be pruned without impacting accuracy. This work aims to enhance current understanding on how multiple heads interact. Motivated by the observation that attention heads learn redundant key/query projections, we propose a collaborative multi-head attenti"
+    },
+    {
+     "id": "a646b1d97791",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Spatial-Temporal Multi-Head Attention Networks for Traffic Flow Forecasting",
+     "doi": "10.1145/3487075.3487102",
+     "url": "https://doi.org/10.1145/3487075.3487102",
+     "year": 2021,
+     "cited_by_count": 5,
+     "text": "Traffic flow forecasting plays an important role in the intelligent traffic system, which is the basis for traffic control and traffic management. However, due to the complex spatial-temporal dependence, traffic flow forecasting has always been a difficulty in the field of intelligent traffic. In order to select a suitable spatial-temporal forecasting method and solve the problem that recurrent neural architecture is not conducive to parallel computing, we construct a spatial-temporal forecasting model by using multi-head attention models. Use graph attention networks with multi-head attention"
+    },
+    {
+     "id": "1c3b29d8a866",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Transformers for Low-Resource African Languages Transformer Architectures and the Self-Attention Mechanism for Low-Resource African Languages: A Survey of Approaches, Benchmarks, and Open Challenges",
+     "doi": "10.13140/rg.2.2.30607.65441",
+     "url": "https://doi.org/10.13140/rg.2.2.30607.65441",
+     "year": 2026,
+     "cited_by_count": 0,
+     "text": ""
+    },
+    {
+     "id": "df5d6370e5dd",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Attention Mechanism, Transformers, BERT, and GPT: Tutorial and Survey",
+     "doi": null,
+     "url": null,
+     "year": 2020,
+     "cited_by_count": 134,
+     "text": "This is a tutorial and survey paper on the attention mechanism, transformers, BERT, and GPT. We first explain attention mechanism, sequence-to-sequence model without and with attention, self-attention, and attention in different areas such as natural language processing and computer vision. Then, we explain transformers which do not use any recurrence. We explain all the parts of encoder and decoder in the transformer, including positional encoding, multihead self-attention and cross-attention, and masked multihead attention. Thereafter, we introduce the Bidirectional Encoder Representations f"
+    },
+    {
+     "id": "87c5c4862b86",
+     "source": "openalex",
+     "tier": 1,
+     "title": "A survey of the vision transformers and their CNN-transformer based variants",
+     "doi": "10.1007/s10462-023-10595-0",
+     "url": "https://doi.org/10.1007/s10462-023-10595-0",
+     "year": 2023,
+     "cited_by_count": 614,
+     "text": ""
+    },
+    {
+     "id": "0332c720b8a3",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Transformers in Remote Sensing: A Survey",
+     "doi": "10.3390/rs15071860",
+     "url": "https://doi.org/10.3390/rs15071860",
+     "year": 2023,
+     "cited_by_count": 556,
+     "text": "Deep learning-based algorithms have seen a massive popularity in different areas of remote sensing image analysis over the past decade. Recently, transformer-based architectures, originally introduced in natural language processing, have pervaded computer vision field where the self-attention mechanism has been utilized as a replacement to the popular convolution operator for capturing long-range dependencies. Inspired by recent advances in computer vision, the remote sensing community has also witnessed an increased exploration of vision transformers for a diverse set of tasks. Although a num"
+    },
+    {
+     "id": "3fc2f09b760e",
+     "source": "openalex",
+     "tier": 1,
+     "title": "On The Alignment Problem In Multi-Head Attention-Based Neural Machine Translation",
+     "doi": "10.18653/v1/w18-6318",
+     "url": "https://doi.org/10.18653/v1/w18-6318",
+     "year": 2018,
+     "cited_by_count": 80,
+     "text": "This work investigates the alignment problem in state-of-the-art multi-head attention models based on the transformer architecture. We demonstrate that alignment extraction in transformer models can be improved by augmenting an additional alignment head to the multi-head source-to-target attention component. This is used to compute sharper attention weights. We describe how to use the alignment head to achieve competitive performance. To study the effect of adding the alignment head, we simulate a dictionary-guided translation task, where the user wants to guide translation using pre-defined d"
+    },
+    {
+     "id": "9291e0d3ac03",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Align-to-Distill: Trainable Attention Alignment for Knowledge Distillation in Neural Machine Translation",
+     "doi": "10.63317/496bh35o3ybj",
+     "url": "https://doi.org/10.63317/496bh35o3ybj",
+     "year": 2024,
+     "cited_by_count": 20,
+     "text": "The advent of scalable deep models and large datasets has improved the performance of Neural Machine Translation (NMT). Knowledge Distillation (KD) enhances efficiency by transferring knowledge from a teacher model to a more compact student model. However, KD approaches to Transformer architecture often rely on heuristics, particularly when deciding which teacher layers to distill from. In this paper, we introduce the \"Align-to-Distill\" (A2D) strategy, designed to address the feature mapping problem by adaptively aligning student attention heads with their teacher counterparts during training."
+    },
+    {
+     "id": "b0442f7043ff",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Generating Alignments Using Target Foresight in Attention-Based Neural Machine Translation",
+     "doi": "10.1515/pralin-2017-0006",
+     "url": "https://doi.org/10.1515/pralin-2017-0006",
+     "year": 2017,
+     "cited_by_count": 36,
+     "text": "Neural machine translation (NMT) has shown large improvements in recent years. The currently most successful approach in this area relies on the attention mechanism, which is often interpreted as an alignment, even though it is computed without explicit knowledge of the target word. This limitation is the most likely reason that the quality of attention-based alignments is inferior to the quality of traditional alignment methods. Guided alignment training has shown that alignments are still capable of improving translation quality. In this work, we propose an extension of the attention-based N"
+    },
+    {
+     "id": "293f20d8a8de",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Named Entity Correction in Neural Machine Translation Using the Attention Alignment Map",
+     "doi": "10.3390/app11157026",
+     "url": "https://doi.org/10.3390/app11157026",
+     "year": 2021,
+     "cited_by_count": 8,
+     "text": "Neural machine translation (NMT) methods based on various artificial neural network models have shown remarkable performance in diverse tasks and have become mainstream for machine translation currently. Despite the recent successes of NMT applications, a predefined vocabulary is still required, meaning that it cannot cope with out-of-vocabulary (OOV) or rarely occurring words. In this paper, we propose a postprocessing method for correcting machine translation outputs using a named entity recognition (NER) model to overcome the problem of OOV words in NMT tasks. We use attention alignment map"
+    },
+    {
+     "id": "7c72ec1bab0a",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Advancing Explainability in Neural Machine Translation: Analytical Metrics for Attention and Alignment Consistency",
+     "doi": "10.48550/arxiv.2412.18669",
+     "url": "https://doi.org/10.48550/arxiv.2412.18669",
+     "year": 2024,
+     "cited_by_count": 3,
+     "text": "Neural Machine Translation (NMT) models have shown remarkable performance but remain largely opaque in their decision making processes. The interpretability of these models, especially their internal attention mechanisms, is critical for building trust and verifying that these systems behave as intended. In this work, we introduce a systematic framework to quantitatively evaluate the explainability of an NMT model attention patterns by comparing them against statistical alignments and correlating them with standard machine translation quality metrics. We present a set of metrics attention entr"
+    },
+    {
+     "id": "4fefdc273636",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "Attention Guided CAM: Visual Explanations of Vision Transformer Guided by Self-Attention",
+     "doi": null,
+     "url": "http://arxiv.org/abs/2402.04563v1",
+     "year": 2024,
+     "cited_by_count": 0,
+     "text": "Vision Transformer(ViT) is one of the most widely used models in the computer vision field with its great performance on various tasks. In order to fully utilize the ViT-based architecture in various applications, proper visualization methods with a decent localization performance are necessary, but these methods employed in CNN-based models are still not available in ViT due to its unique structure. In this work, we propose an attention-guided visualization method applied to ViT that provides a high-level semantic explanation for its decision. Our method selectively aggregates the gradients d"
+    },
+    {
+     "id": "25ac5ba6ace8",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "Primal-Attention: Self-attention through Asymmetric Kernel SVD in Primal Representation",
+     "doi": null,
+     "url": "http://arxiv.org/abs/2305.19798v2",
+     "year": 2023,
+     "cited_by_count": 0,
+     "text": "Recently, a new line of works has emerged to understand and improve self-attention in Transformers by treating it as a kernel machine. However, existing works apply the methods for symmetric kernels to the asymmetric self-attention, resulting in a nontrivial gap between the analytical understanding and numerical implementation. In this paper, we provide a new perspective to represent and optimize self-attention through asymmetric Kernel Singular Value Decomposition (KSVD), which is also motivated by the low-rank property of self-attention normally observed in deep layers. Through asymmetric KS"
+    },
+    {
+     "id": "be6cc2940185",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "Self-Attention as Distributional Projection: A Unified Interpretation of Transformer Architecture",
+     "doi": null,
+     "url": "http://arxiv.org/abs/2511.13780v1",
+     "year": 2025,
+     "cited_by_count": 0,
+     "text": "This paper presents a mathematical interpretation of self-attention by connecting it to distributional semantics principles. We show that self-attention emerges from projecting corpus-level co-occurrence statistics into sequence context. Starting from the co-occurrence matrix underlying GloVe embeddings, we demonstrate how the projection naturally captures contextual influence, with the query-key-value mechanism arising as the natural asymmetric extension for modeling directional relationships. Positional encodings and multi-head attention then follow as structured refinements of this same pro"
+    },
+    {
+     "id": "30750480bdef",
+     "source": "europe_pmc",
+     "tier": 1,
+     "title": "Deep learning optimisation for cardiology: Neural Architecture Search-driven arrhythmia classification with electrocardiograms.",
+     "doi": "10.1371/journal.pone.0362129",
+     "url": "https://europepmc.org/article/MED/42993770",
+     "year": 2026,
+     "cited_by_count": 0,
+     "text": "Cardiovascular disease is the leading cause of death worldwide. Sudden cardiac death (SCD) accounts for roughly 50% of all cardiac deaths. The electrocardiogram (ECG) is widely used for diagnosing cardiac disease. However, the complexity of interpretation limits the ECG's efficacy. Modern deep learning methods can assist clinicians in diagnosis. We applied Neural Architecture Search (NAS) to identify optimal deep learning architectures for classifying cardiac arrhythmias with ECGs. We applied the Differentiable Architecture Search strategy to an AutoFormer search and trained, validated, and te"
+    },
+    {
+     "id": "a3681b629564",
+     "source": "europe_pmc",
+     "tier": 1,
+     "title": "One Vector Is All You Need for O(1) Self-Attention: The Ocean State",
+     "doi": "10.21203/rs.3.rs-10916252/v1",
+     "url": "https://doi.org/10.21203/rs.3.rs-10916252/v1",
+     "year": 2026,
+     "cited_by_count": 0,
+     "text": "<title>Abstract</title>  <p>The O(N²) cost of self-attention is structural: N tokens require O(N²) computation and an O(N) cache that grows with context. This work eliminates the cost: attention is computed between the current token and a single persistent vector—the ocean state, the previous hidden state—so each step costs O(1) in computation and memory. Only two repositionings to a standard Transformer: the ocean state, and BPTT for the backward pass. The ocean state outperforms the standard Transformer, with a stable training gain without exception, and at 10 million steps of context it sho"
+    },
+    {
+     "id": "bf95277b2e0a",
+     "source": "europe_pmc",
+     "tier": 1,
+     "title": "Understanding the Inner Workings of Large Language Models in Medicine.",
+     "doi": "10.12688/f1000research.178855.4",
+     "url": "https://europepmc.org/article/MED/43021783",
+     "year": 2026,
+     "cited_by_count": 1,
+     "text": "<h4>Background</h4>Large language models (LLMs) are increasingly influencing medical practice, education, and research. Their responsible integration into healthcare requires expertise in medical, ethical, practical, and theoretical domains.<h4>Methods</h4>We prompted GPT-o1 to generate examples illustrating how understanding transformer architecture can facilitate output interpretation. Key topics were extracted from its responses, and illustrative cases were identified and cross-checked against the peer-reviewed literature using Consensus.app, an AI-assisted literature-search tool.<h4>Result"
+    },
+    {
+     "id": "abaaf84e18ee",
+     "source": "core",
+     "tier": 1,
+     "title": "The N1-suppression effect for self-initiated sounds is independent of attention",
+     "doi": "10.1186/1471-2202-14-2",
+     "url": "https://core.ac.uk/download/18871722.pdf",
+     "year": 2013,
+     "cited_by_count": 0,
+     "text": "Abstract Background If we initiate a sound by our own motor behavior, the N1 component of the auditory event-related brain potential (ERP) that the sound elicits is attenuated compared to the N1 elicited by the same sound when it is initiated externally. It has been suggested that this N1 suppression results from an internal predictive mechanism that is in the service of discriminating the sensory consequences of one’s own actions from other sensory input. As the N1-suppression effect is becoming a popular approach to investigate predictive processing in cognitive and social neuroscience, it i"
+    },
+    {
+     "id": "585a11a7438d",
+     "source": "core",
+     "tier": 1,
+     "title": "Attention is All You Need Reproducibility Project",
+     "doi": "10.17605/osf.io/ewkn3",
+     "url": "https://doi.org/10.17605/osf.io/ewkn3",
+     "year": 2020,
+     "cited_by_count": 0,
+     "text": "This is a project to reproduce the results of the publication Attention is All You Need by Vaswani et. al"
+    },
+    {
+     "id": "15d6df65ec4d",
+     "source": "core",
+     "tier": 1,
+     "title": "Is game immersion just another form of selective attention? An empirical investigation of real world dissociation in computer game immersion",
+     "doi": null,
+     "url": "https://core.ac.uk/download/1688753.pdf",
+     "year": 2010,
+     "cited_by_count": 0,
+     "text": "When your daughter is playing video-games and you call her to dinner but she fails to respond, do you\n\nassume she heard you and ignored you? Everyday descriptions of game immersion suggest that the real\n\nworld dissociation experienced by gamers could be an extreme form of selective attention. If this were the\n\ncase, this would mean that your daughter really did not hear you call, due to the complexity of the game\n\nenvironment and a lack of available cognitive resources.\n\nThis thesis describes a grounded theory that suggests that immersion is a result of self-motivated\n\nattention which is enhan"
+    },
+    {
+     "id": "02a24b5644a3",
+     "source": "library",
+     "tier": 1,
+     "title": "Dive into Deep Learning - index.html",
+     "doi": null,
+     "url": "https://d2l.ai/chapter_introduction/index.html",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "2 Attention Scoring and Masking 10.3 Self-Attention and Multiple Heads 10.4 Positional Information 10.5 The Cost of Attention 10.6 Windowed and Linear Attention 10.7 Attention Circuits 10.8 Further Reading 11 Transformers 11.1 The Transformer Block 11.2 Decoder-Only Language Models (GPT) 11.3 The KV Cache and Cache Reduction 11.4 Encoders, Decoders, and Cross-Attention 11.5 Vision Transformer (ViT) 11.6"
+    },
+    {
+     "id": "dc81746e654e",
+     "source": "library",
+     "tier": 1,
+     "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+     "doi": null,
+     "url": "https://cs229.stanford.edu/main_notes.pdf",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "autoregressive Transformer, the ﬁnal output at position t, that is fθ(x0,...,xt) deﬁned in Section 17.2, shouldn’t depend on any xj with j > t. As we will see in later part where we combine attention with 210 MLP into a Transformer, the autoregressive property corresponds to the requirement for the attention module that the output vector at position t should not depend on any input vector at position j >t. This is achieved by modifying the deﬁnition of the attention by introducing an attention"
+    },
+    {
+     "id": "5fa0215ba11f",
+     "source": "library",
+     "tier": 1,
+     "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+     "doi": null,
+     "url": "https://cs229.stanford.edu/main_notes.pdf",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "s that are 211 𝑥! 𝑥\" 𝑥# 𝑒$! 𝑒$\" 𝑒$#… attention MLP MLP MLP… attention MLP MLP MLP…… attention MLP MLP MLP… LN LN LN… LN LN LN… attention LN LN LN… MLP MLP MLP… LN LN LN… Transformer PreNorm Transformer Block PostNorm Transformer Block Figure 17.3: The structure of Transformers and Transformer blocks. denoted by att1h1,··· , att1hnh. In practice, people choose nh and dh satisfy- ing nh·dh = d. Recall that the outputs of these single-head attention modules are att1h1(h1,...,hT ),··· , att1hnh(h1,."
+    },
+    {
+     "id": "e0564376b98e",
+     "source": "library",
+     "tier": 1,
+     "title": "Dive into Deep Learning - why-conv.html",
+     "doi": null,
+     "url": "https://d2l.ai/chapter_convolutional-neural-networks/why-conv.html",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "ding 10 Attention 10.1 Queries, Keys, and Values 10.2 Attention Scoring and Masking 10.3 Self-Attention and Multiple Heads 10.4 Positional Information 10.5 The Cost of Attention 10.6 Windowed and Linear Attention 10.7 Attention Circuits 10.8 Further Reading 11 Transformers 11.1 The Transformer Block 11.2 Decoder-Only Language Models (GPT) 11.3 The KV Cache and Cache Reduction 11.4 Encoders, Decoders"
+    },
+    {
+     "id": "cfb4d798daec",
+     "source": "library",
+     "tier": 1,
+     "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+     "doi": null,
+     "url": "https://cs229.stanford.edu/main_notes.pdf",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "d-query attention. We will then describe how multi-head self-attention and MLPs are connected as building blocks inside a Transformer. As the input to the language model is a sequence of tokens, the model needs to gather information from all the previous tokens to predict the next token. This is not easily achievable in the standard feedforward neural net- works, as the input dimension will be changing with T . The self-attention mechanism introduced in this section is the core design today for"
+    },
+    {
+     "id": "dea7d3564143",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Transformer (deep learning)",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Transformer_(deep_learning)&oldid=1389788457",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-at"
+    },
+    {
+     "id": "3ab61e272adb",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Attention (machine learning)",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Attention_(machine_learning)&oldid=1389575947",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "In machine learning, attention is a method that determines the importance of, or \"attends to\", each component in a sequence relative to the other components in that sequence. In natural language processing, importance is represented by weights assigned to each word in a sentence. More generally, attention encodes vectors called token embeddings across a fixed-width sequence that can range from tens to millions of tokens in size."
+    },
+    {
+     "id": "5bda49ee30d1",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Word embedding",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1389766042",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "In natural language processing, a word embedding is a representation of a word. The embedding is used in text analysis. Typically, the representation is a real-valued vector that encodes the meaning of the word in such a way that the words that are closer in the vector space are expected to be similar in meaning. Word embeddings can be obtained using language modeling and feature learning techniques, where words or phrases from the vocabulary are mapped to vectors of real numbers."
+    }
+   ]
+  },
+  {
+   "run_id": "3e1e6d7d1531",
+   "eval_run_id": "eval-20261207-162801-f52d07",
+   "question_id": "q02",
+   "question": "What is the backpropagation algorithm?",
+   "gold": {
+    "expected_title": "Learning representations by back-propagating errors",
+    "expected_doi": "10.1038/323533a0"
+   },
+   "live_recall_at_10": 0.0,
+   "plan": {
+    "concepts": [
+     {
+      "term": "artificial neural network",
+      "sub_question": "What is an artificial neural network and how is it organized into layers of weighted connections?"
+     },
+     {
+      "term": "loss function",
+      "sub_question": "What is a loss function and how does it measure a network's prediction error?"
+     },
+     {
+      "term": "gradient descent",
+      "sub_question": "How does gradient descent use derivatives of the loss to update model parameters?"
+     },
+     {
+      "term": "chain rule",
+      "sub_question": "How does the chain rule of calculus compute derivatives of composed functions?"
+     },
+     {
+      "term": "backpropagation",
+      "sub_question": "What is the backpropagation algorithm?"
+     }
+    ],
+    "background_terms": [
+     "Backpropagation",
+     "Gradient descent",
+     "Artificial neural network"
+    ]
+   },
+   "search_terms": [
+    "backpropagation learning representations by back-propagating errors",
+    "backpropagation algorithm gradient computation multilayer neural networks",
+    "reverse-mode automatic differentiation neural network training"
+   ],
+   "background_terms": [
+    "Backpropagation",
+    "Gradient descent",
+    "Artificial neural network"
+   ],
+   "top_k": 12,
+   "ranked": [
+    {
+     "id": "eb5d96a8deb0",
+     "rank": 1,
+     "rrf_score": 0.03225806451612903,
+     "vector_rank": 2,
+     "vector_score": 0.6735544204711914,
+     "bm25_rank": 2,
+     "bm25_score": 6.6585764752842875,
+     "kept": true
+    },
+    {
+     "id": "bcc2794e438c",
+     "rank": 2,
+     "rrf_score": 0.03131881575727918,
+     "vector_rank": 7,
+     "vector_score": 0.5478218793869019,
+     "bm25_rank": 1,
+     "bm25_score": 6.860119056466528,
+     "kept": true
+    },
+    {
+     "id": "deda640111a7",
+     "rank": 3,
+     "rrf_score": 0.030158730158730156,
+     "vector_rank": 10,
+     "vector_score": 0.506464421749115,
+     "bm25_rank": 3,
+     "bm25_score": 6.409226343314014,
+     "kept": true
+    },
+    {
+     "id": "a670e15dd4b5",
+     "rank": 4,
+     "rrf_score": 0.029726775956284153,
+     "vector_rank": 1,
+     "vector_score": 0.8131835460662842,
+     "bm25_rank": 15,
+     "bm25_score": 5.017299780198611,
+     "kept": true
+    },
+    {
+     "id": "35140e811328",
+     "rank": 5,
+     "rrf_score": 0.029709507042253523,
+     "vector_rank": 11,
+     "vector_score": 0.4949307441711426,
+     "bm25_rank": 4,
+     "bm25_score": 6.397047564099097,
+     "kept": true
+    },
+    {
+     "id": "8225af60315f",
+     "rank": 6,
+     "rrf_score": 0.02946912242686891,
+     "vector_rank": 5,
+     "vector_score": 0.5752167701721191,
+     "bm25_rank": 11,
+     "bm25_score": 5.399531047511516,
+     "kept": true
+    },
+    {
+     "id": "374db4d70a4f",
+     "rank": 7,
+     "rrf_score": 0.029437229437229435,
+     "vector_rank": 6,
+     "vector_score": 0.5533410310745239,
+     "bm25_rank": 10,
+     "bm25_score": 5.4286225596311315,
+     "kept": true
+    },
+    {
+     "id": "f8ef8c07ce92",
+     "rank": 8,
+     "rrf_score": 0.029138513513513514,
+     "vector_rank": 4,
+     "vector_score": 0.5962215662002563,
+     "bm25_rank": 14,
+     "bm25_score": 5.342703968534122,
+     "kept": true
+    },
+    {
+     "id": "93cca5c5f6e9",
+     "rank": 9,
+     "rrf_score": 0.029083245521601686,
+     "vector_rank": 13,
+     "vector_score": 0.4919765293598175,
+     "bm25_rank": 5,
+     "bm25_score": 6.352967305119824,
+     "kept": true
+    },
+    {
+     "id": "0b0146ecffc9",
+     "rank": 10,
+     "rrf_score": 0.028594771241830064,
+     "vector_rank": 8,
+     "vector_score": 0.5370304584503174,
+     "bm25_rank": 12,
+     "bm25_score": 5.35888542025739,
+     "kept": true
+    },
+    {
+     "id": "e6a7c0bef33b",
+     "rank": 11,
+     "rrf_score": 0.028006267136701922,
+     "vector_rank": 14,
+     "vector_score": 0.49162721633911133,
+     "bm25_rank": 9,
+     "bm25_score": 5.643458016323985,
+     "kept": true
+    },
+    {
+     "id": "d7ca486cd343",
+     "rank": 12,
+     "rrf_score": 0.02719970792259949,
+     "vector_rank": 23,
+     "vector_score": 0.37782666087150574,
+     "bm25_rank": 6,
+     "bm25_score": 6.1837769016311634,
+     "kept": true
+    },
+    {
+     "id": "193c8b91d664",
+     "rank": 13,
+     "rrf_score": 0.027051561365286855,
+     "vector_rank": 21,
+     "vector_score": 0.38378801941871643,
+     "bm25_rank": 8,
+     "bm25_score": 5.722684677176323,
+     "kept": false
+    },
+    {
+     "id": "ac72315da48a",
+     "rank": 14,
+     "rrf_score": 0.027031963470319637,
+     "vector_rank": 15,
+     "vector_score": 0.47598469257354736,
+     "bm25_rank": 13,
+     "bm25_score": 5.34828271591787,
+     "kept": false
+    },
+    {
+     "id": "5c91989c6435",
+     "rank": 15,
+     "rrf_score": 0.026830135039090264,
+     "vector_rank": 24,
+     "vector_score": 0.3449387550354004,
+     "bm25_rank": 7,
+     "bm25_score": 5.786734122859125,
+     "kept": false
+    }
+   ],
+   "unranked_ids": [
+    "57ce213b7b6a",
+    "082d651e7654",
+    "42d6d38a2d82",
+    "1cfedc778950",
+    "6cb85cacb026",
+    "7208f8f2711d",
+    "d02f9da5187f",
+    "ed8564247a8e",
+    "2760d53cfba3",
+    "0e5dc022f2b5",
+    "eeef68f9fd2a",
+    "8427f624b7d1",
+    "26026d69a821",
+    "453f7ded4b46"
+   ],
+   "textless_dropped": [
+    "ae240e7ce7ea",
+    "b59a587932aa",
+    "399a3e4adcad",
+    "44a8890a6069",
+    "5203aa75dedc"
+   ],
+   "relevance_dropped": [],
+   "passages": [
+    {
+     "id": "ae240e7ce7ea",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Learning Representations by Crystallized Back-Propagating Errors",
+     "doi": "10.1007/978-3-031-42505-9_8",
+     "url": "https://doi.org/10.1007/978-3-031-42505-9_8",
+     "year": 2023,
+     "cited_by_count": 17,
+     "text": ""
+    },
+    {
+     "id": "35140e811328",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Random synaptic feedback weights support error backpropagation for deep learning",
+     "doi": "10.1038/ncomms13276",
+     "url": "https://doi.org/10.1038/ncomms13276",
+     "year": 2016,
+     "cited_by_count": 1232,
+     "text": "The brain processes information through multiple layers of neurons. This deep architecture is representationally powerful, but complicates learning because it is difficult to identify the responsible neurons when a mistake is made. In machine learning, the backpropagation algorithm assigns blame by multiplying error signals with all the synaptic weights on each neuron's axon and further downstream. However, this involves a precise, symmetric backward connectivity pattern, which is thought to be impossible in the brain. Here we demonstrate that this strong architectural constraint is not requir"
+    },
+    {
+     "id": "e6a7c0bef33b",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Learning representations by forward-propagating errors",
+     "doi": "10.48550/arxiv.2308.09728",
+     "url": "https://doi.org/10.48550/arxiv.2308.09728",
+     "year": 2023,
+     "cited_by_count": 5,
+     "text": "Back-propagation (BP) is widely used learning algorithm for neural network optimization. However, BP requires enormous computation cost and is too slow to train in central processing unit (CPU). Therefore current neural network optimizaiton is performed in graphical processing unit (GPU) with compute unified device architecture (CUDA) programming. In this paper, we propose a light, fast learning algorithm on CPU that is fast as CUDA acceleration on GPU. This algorithm is based on forward-propagating method, using concept of dual number in algebraic geometry."
+    },
+    {
+     "id": "b59a587932aa",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Backpropagation and the brain",
+     "doi": "10.1038/s41583-020-0277-3",
+     "url": "https://doi.org/10.1038/s41583-020-0277-3",
+     "year": 2020,
+     "cited_by_count": 1444,
+     "text": ""
+    },
+    {
+     "id": "399a3e4adcad",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Error-backpropagation in temporally encoded networks of spiking neurons",
+     "doi": "10.1016/s0925-2312(01)00658-0",
+     "url": "https://doi.org/10.1016/s0925-2312(01)00658-0",
+     "year": 2002,
+     "cited_by_count": 1232,
+     "text": ""
+    },
+    {
+     "id": "eb5d96a8deb0",
+     "source": "openalex",
+     "tier": 1,
+     "title": "A Mathematical Analysis of the Backpropagation Algorithm in Artificial Neural Networks",
+     "doi": "10.4236/ajcm.2026.163009",
+     "url": "https://doi.org/10.4236/ajcm.2026.163009",
+     "year": 2026,
+     "cited_by_count": 0,
+     "text": "Any new mathematical concept in Machine Learning can often times prove difficult until it is approached in an algorithmic format, enabling manual step-by-step computations to be possible. This type of computation-based approach from first principles can greatly enhance our understanding of the subject. Backpropagation is very basic to Machine Learning; however, it may not be easy to fully comprehend how it functions. This article provides a detailed, step-by-step pedagogical exposition of the backpropagation algorithm for multilayer perceptrons (MLPs). Starting from first principles, we derive"
+    },
+    {
+     "id": "193c8b91d664",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Deep physical neural networks trained with backpropagation",
+     "doi": "10.1038/s41586-021-04223-6",
+     "url": "https://doi.org/10.1038/s41586-021-04223-6",
+     "year": 2022,
+     "cited_by_count": 1026,
+     "text": "Deep-learning models have become pervasive tools in science and engineering. However, their energy requirements now increasingly limit their scalability1. Deep-learning accelerators2-9 aim to perform deep learning energy-efficiently, usually targeting the inference phase and often by exploiting physical substrates beyond conventional electronics. Approaches so far10-22 have been unable to apply the backpropagation algorithm to train unconventional novel hardware in situ. The advantages of backpropagation have made it the de facto training method for large-scale neural networks, so this deficie"
+    },
+    {
+     "id": "bcc2794e438c",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Quadratic optimization method for multilayer neural networks with local error-backpropagation",
+     "doi": "10.1080/002077299291985",
+     "url": "https://doi.org/10.1080/002077299291985",
+     "year": 1999,
+     "cited_by_count": 4,
+     "text": "A fast new local error-backpropagation (LBP) algorithm is presented for the training of multilayer neural networks. This algorithm is based on the definition of a new local mean-squared error function. If the local desired outputs have been estimated, the multilayer neural networks can be decomposed into a set of adaptive linear elements (Adaline) that can be trained by quadratic optimization methods. Among a lot of quadratic optimization methods, the conjugate gradient (CG) method is one of the most famous methods that can find the global optimal solution of quadratic problems within finite s"
+    },
+    {
+     "id": "d7ca486cd343",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Supervised Learning in Multilayer Spiking Neural Networks With Spike Temporal Error Backpropagation",
+     "doi": "10.1109/tnnls.2022.3164930",
+     "url": "https://doi.org/10.1109/tnnls.2022.3164930",
+     "year": 2022,
+     "cited_by_count": 54,
+     "text": "The brain-inspired spiking neural networks (SNNs) hold the advantages of lower power consumption and powerful computing capability. However, the lack of effective learning algorithms has obstructed the theoretical advance and applications of SNNs. The majority of the existing learning algorithms for SNNs are based on the synaptic weight adjustment. However, neuroscience findings confirm that synaptic delays can also be modulated to play an important role in the learning process. Here, we propose a gradient descent-based learning algorithm for synaptic delays to enhance the sequential learning "
+    },
+    {
+     "id": "deda640111a7",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Expectation Backpropagation: Parameter-Free Training of Multilayer Neural Networks with Continuous or Discrete Weights",
+     "doi": null,
+     "url": null,
+     "year": 2014,
+     "cited_by_count": 238,
+     "text": "Multilayer Neural Networks (MNNs) are commonly trained using gradient descent-based methods, such as BackPropagation (BP). Inference in probabilistic graphical models is often done using variational Bayes methods, such as Expectation Propagation (EP). We show how an EP based approach can also be used to train deterministic MNNs. Specifically, we approximate the posterior of the weights given the data using a “mean-field” factorized distribution, in an online setting. Using online EP and the central limit theorem we find an analytical approximation to the Bayes update of this posterior, as well"
+    },
+    {
+     "id": "57ce213b7b6a",
+     "source": "openalex",
+     "tier": 1,
+     "title": "DrMAD: Distilling Reverse-Mode Automatic Differentiation for Optimizing Hyperparameters of Deep Neural Networks",
+     "doi": "10.48550/arxiv.1601.00917",
+     "url": "https://doi.org/10.48550/arxiv.1601.00917",
+     "year": 2016,
+     "cited_by_count": 29,
+     "text": "The performance of deep neural networks is well-known to be sensitive to the setting of their hyperparameters. Recent advances in reverse-mode automatic differentiation allow for optimizing hyperparameters with gradients. The standard way of computing these gradients involves a forward and backward pass of computations. However, the backward pass usually needs to consume unaffordable memory to store all the intermediate variables to exactly reverse the forward training procedure. In this work we propose a simple but effective method, DrMAD, to distill the knowledge of the forward pass into a s"
+    },
+    {
+     "id": "082d651e7654",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Fully forward mode training for optical neural networks",
+     "doi": "10.1038/s41586-024-07687-4",
+     "url": "https://doi.org/10.1038/s41586-024-07687-4",
+     "year": 2024,
+     "cited_by_count": 262,
+     "text": "Optical computing promises to improve the speed and energy efficiency of machine learning applications1-6. However, current approaches to efficiently train these models are limited by in silico emulation on digital computers. Here we develop a method called fully forward mode (FFM) learning, which implements the compute-intensive training process on the physical system. The majority of the machine learning operations are thus efficiently conducted in parallel on site, alleviating numerical modelling constraints. In free-space and integrated photonics, we experimentally demonstrate optical syst"
+    },
+    {
+     "id": "42d6d38a2d82",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Reverse-Mode Automatic Differentiation of Compiled Programs",
+     "doi": "10.48550/arxiv.2212.13760",
+     "url": "https://doi.org/10.48550/arxiv.2212.13760",
+     "year": 2022,
+     "cited_by_count": 10,
+     "text": "Tools for algorithmic differentiation (AD) provide accurate derivatives of computer-implemented functions for use in, e. g., optimization and machine learning (ML). However, they often require the source code of the function to be available in a restricted set of programming languages. As a step towards making AD accessible for code bases with cross-language or closed-source components, we recently presented the forward-mode AD tool Derivgrind. It inserts forward-mode AD logic into the machine code of a compiled program using the Valgrind dynamic binary instrumentation framework. This work ext"
+    },
+    {
+     "id": "1cfedc778950",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Automatic Differentiation from Scratch: How PyTorch Computes Gradients in Physics-Informed Neural Networks",
+     "doi": "10.48550/arxiv.2607.13042",
+     "url": "https://doi.org/10.48550/arxiv.2607.13042",
+     "year": 2026,
+     "cited_by_count": 1,
+     "text": "This paper traces, with explicit numerical values, how PyTorch's automatic differentiation (AD) engine computes gradients for Physics-Informed Neural Network (PINN) training -- a setting that requires two levels of differentiation: computing the physics derivative $\\hat{y}'(t)=d\\hat{y}/dt$ through the network, and computing parameter gradients $\\nabla_θL$ of a loss that itself depends on $\\hat{y}'(t)$. Using a 1-3-3-1 multilayer perceptron and the initial value problem $y'(t)+y(t)=0$, $y(0)=1$, we trace the complete pipeline at every node: the computational graph built during the forward pass,"
+    },
+    {
+     "id": "6cb85cacb026",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Tracing the Chain Rule: Exploring Automatic Differentiation Inside a Code-Generating Database System",
+     "doi": "10.1145/3799682.3840256",
+     "url": "https://doi.org/10.1145/3799682.3840256",
+     "year": 2026,
+     "cited_by_count": 0,
+     "text": "Code-generating database systems improve the runtime for automatic differentiation by eliminating function calls and storing partial derivatives within registers for reuse. This work demonstrates our extension of forward and reverse mode automatic differentiation in LingoDB. In conjunction with implemented matrix operations, the operators compute the derivatives for in-database gradient descent even for simple neural networks based on matrix multiplication. We present dsql, an interactive web interface for writing SQL queries with lambda-based loss functions and for inspecting the generated ML"
+    },
+    {
+     "id": "44a8890a6069",
+     "source": "semantic_scholar",
+     "tier": 1,
+     "title": "Learning representations by back-propagating errors",
+     "doi": "10.1038/323533a0",
+     "url": "https://doi.org/10.1038/323533a0",
+     "year": 1986,
+     "cited_by_count": 33837,
+     "text": ""
+    },
+    {
+     "id": "5203aa75dedc",
+     "source": "semantic_scholar",
+     "tier": 1,
+     "title": "Learning internal representations by back-propagating errors",
+     "doi": null,
+     "url": null,
+     "year": 1986,
+     "cited_by_count": 563,
+     "text": ""
+    },
+    {
+     "id": "7208f8f2711d",
+     "source": "semantic_scholar",
+     "tier": 1,
+     "title": "A variational framework for local learning with probabilistic latent representations",
+     "doi": "10.14428/esann/2025.es2025-123",
+     "url": "https://doi.org/10.14428/esann/2025.es2025-123",
+     "year": 2025,
+     "cited_by_count": 1,
+     "text": "We propose a new method for distributed learning by dividing a deep neural network into blocks and introducing a feedback network that propagates information from the targets backward to provide auxiliary local losses. Forward and backward propagation can operate in parallel and with different sets of weights, addressing the problems of locking and weight transport. Our approach derives from a statistical interpretation of training that treats output activations of network blocks as parameters of probability distributions. The resulting learning framework uses these parameters to evaluate the "
+    },
+    {
+     "id": "d02f9da5187f",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "Transformation Properties of Learned Visual Representations",
+     "doi": null,
+     "url": "http://arxiv.org/abs/1412.7659v3",
+     "year": 2014,
+     "cited_by_count": 0,
+     "text": "When a three-dimensional object moves relative to an observer, a change occurs on the observer's image plane and in the visual representation computed by a learned model. Starting with the idea that a good visual representation is one that transforms linearly under scene motions, we show, using the theory of group representations, that any such representation is equivalent to a combination of the elementary irreducible representations. We derive a striking relationship between irreducibility and the statistical dependency structure of the representation, by showing that under restricted condit"
+    },
+    {
+     "id": "ed8564247a8e",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "AtomSurf : Surface Representation for Learning on Protein Structures",
+     "doi": null,
+     "url": "http://arxiv.org/abs/2309.16519v4",
+     "year": 2023,
+     "cited_by_count": 0,
+     "text": "While there has been significant progress in evaluating and comparing different representations for learning on protein data, the role of surface-based learning approaches remains not well-understood. In particular, there is a lack of direct and fair benchmark comparison between the best available surface-based learning methods against alternative representations such as graphs. Moreover, the few existing surface-based approaches either use surface information in isolation or, at best, perform global pooling between surface and graph-based architectures.   In this work, we fill this gap by fir"
+    },
+    {
+     "id": "2760d53cfba3",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "Large Brain Model for Learning Generic Representations with Tremendous EEG Data in BCI",
+     "doi": null,
+     "url": "http://arxiv.org/abs/2405.18765v1",
+     "year": 2024,
+     "cited_by_count": 0,
+     "text": "The current electroencephalogram (EEG) based deep learning models are typically designed for specific datasets and applications in brain-computer interaction (BCI), limiting the scale of the models and thus diminishing their perceptual capabilities and generalizability. Recently, Large Language Models (LLMs) have achieved unprecedented success in text processing, prompting us to explore the capabilities of Large EEG Models (LEMs). We hope that LEMs can break through the limitations of different task types of EEG datasets, and obtain universal perceptual capabilities of EEG signals through unsu"
+    },
+    {
+     "id": "0e5dc022f2b5",
+     "source": "europe_pmc",
+     "tier": 1,
+     "title": "Local processors: Active dendrites and artificial intelligence.",
+     "doi": "10.1016/j.crneur.2026.100169",
+     "url": "https://europepmc.org/article/MED/42959299",
+     "year": 2026,
+     "cited_by_count": 0,
+     "text": "Neuroscience and artificial intelligence have been closely connected for over a century, with each field influencing the other. Modern artificial intelligence systems rely almost exclusively on the point-neuron model, where inputs are linearly summed and passed through a global activation function. Although highly successful, this architecture differs substantially from neural computation that occurs in the brain, and current leading models require massive infrastructure consuming megawatts of power, which contrasts to the brain's remarkable efficiency. One underexplored source of biologically"
+    },
+    {
+     "id": "eeef68f9fd2a",
+     "source": "europe_pmc",
+     "tier": 1,
+     "title": "Dendritic structure enables powerful plasticity.",
+     "doi": "10.1016/j.crneur.2026.100170",
+     "url": "https://europepmc.org/article/MED/43032648",
+     "year": 2026,
+     "cited_by_count": 0,
+     "text": "Over the past decades, it has become increasingly clear that the complex morphology of cortical neurons is more than just a quirk of evolution, and that dendritic compartments serve as computational elements in their own right, rather than just providing connections between nerve cell bodies. While most computational studies discuss the enhanced representational capabilities of multi-compartment models as compared to point neurons, we focus here on the implications of neuronal morphology for synaptic plasticity. We argue that the ability of single neurons to simultaneously encode multiple piec"
+    },
+    {
+     "id": "8427f624b7d1",
+     "source": "europe_pmc",
+     "tier": 1,
+     "title": "AsymLoc: Asymmetric Point Supervision for Cross-Dataset Zero-Shot 3D Anomaly Localization.",
+     "doi": "10.3390/s26227109",
+     "url": "https://europepmc.org/article/MED/43092586",
+     "year": 2026,
+     "cited_by_count": 0,
+     "text": "Cross-dataset zero-shot 3D anomaly localization aims to identify defective regions in previously unseen object categories without accessing target-domain data during training. Although multi-view vision-language approaches provide transferable semantic representations, their point-level anomaly responses may remain insufficiently discriminative, and improving point-level localization does not necessarily improve instance-level discrimination. We propose AsymLoc, an asymmetric point supervision framework built upon multi-view projection with prompted Contrastive Language-Image Pre-training (MVP"
+    },
+    {
+     "id": "5c91989c6435",
+     "source": "core",
+     "tier": 1,
+     "title": "Applying Rprop Neural Network for the Prediction of the Mobile Station Location",
+     "doi": "10.3390/s110404207",
+     "url": "https://core.ac.uk/download/8653080.pdf",
+     "year": 2011,
+     "cited_by_count": 0,
+     "text": "Wireless location is the function used to determine the mobile station (MS) location in a wireless cellular communications system. When it is very hard for the surrounding base stations (BSs) to detect a MS or the measurements contain large errors in non-line-of-sight (NLOS) environments, then one need to integrate all available heterogeneous measurements to increase the location accuracy. In this paper we propose a novel algorithm that combines both time of arrival (TOA) and angle of arrival (AOA) measurements to estimate the MS in NLOS environments. The proposed algorithm utilizes the inters"
+    },
+    {
+     "id": "26026d69a821",
+     "source": "core",
+     "tier": 1,
+     "title": "Bio-Inspired Microsystem for Robust Genetic Assay Recognition",
+     "doi": "10.1155/2008/259174",
+     "url": "https://core.ac.uk/download/8090575.pdf",
+     "year": 2008,
+     "cited_by_count": 0,
+     "text": "Not available for public API users."
+    },
+    {
+     "id": "0b0146ecffc9",
+     "source": "library",
+     "tier": 1,
+     "title": "MIT 6.S191 Introduction to Deep Learning - PT_Part1_Intro.ipynb",
+     "doi": null,
+     "url": "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab1/PT_Part1_Intro.ipynb",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "implement network training with backpropagation.\n\n## 1.4 Automatic Differentiation in PyTorch\n\nIn PyTorch, [`torch.autograd`](https://pytorch.org/docs/stable/autograd.html) is used for [automatic differentiation](https://en.wikipedia.org/wiki/Automatic_differentiation), which is critical for training deep learning models with [backpropagation](https://en.wikipedia.org/wiki/Backpropagation).\n\nWe will use the PyTorch [`.backward()`](https://pytorch.org/docs/stable/generated/torch.Tensor.backward.h"
+    },
+    {
+     "id": "8225af60315f",
+     "source": "library",
+     "tier": 1,
+     "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+     "doi": null,
+     "url": "https://cs229.stanford.edu/main_notes.pdf",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "d with the following steps. 1. Deﬁne a neural network parametrization hθ(x), which we will introduce in Section 7.2, and 2. write the backpropagation algorithm to compute the gradient of the loss function J(j)(θ) eﬃciently, which will be covered in Section 7.4, and 3. run SGD or mini-batch SGD (or other gradient-based optimizers) with the loss function J(θ). 84 7.2 Neural networks Neural networks refer to a broad type of non-linear models/parametrizations ¯hθ(x) that involve combinations of matr"
+    },
+    {
+     "id": "f8ef8c07ce92",
+     "source": "library",
+     "tier": 1,
+     "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+     "doi": null,
+     "url": "https://cs229.stanford.edu/main_notes.pdf",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "ral network introduced in the Section 7.2, but also many other types of neural networks that uses more advance modules. We remark that auto-diﬀerentiation or backpropagation is already imple- mented in all the deep learning packages such as tensorﬂow and pytorch, and thus in practice, in most of cases a researcher does not need to write their backpropagation algorithms. However, understanding it is very helpful for gaining insights into the working of deep learning. A useful corollary of the the"
+    },
+    {
+     "id": "93cca5c5f6e9",
+     "source": "library",
+     "tier": 1,
+     "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+     "doi": null,
+     "url": "https://cs229.stanford.edu/main_notes.pdf",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "One is the choice of the heuristics used to select the next αi, αj to update; the other is how to update b as the SMO algorithm is run. Part II Deep learning 79 Chapter 7 Deep learning We now begin our study of deep learning. In this set of notes, we give an overview of neural networks, discuss vectorization and discuss training neural networks with backpropagation. 7.1 Supervised learning with non-linear mod- els In the supervised learning setting (predicting y from the input x), suppose our m"
+    },
+    {
+     "id": "374db4d70a4f",
+     "source": "library",
+     "tier": 1,
+     "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+     "doi": null,
+     "url": "https://cs229.stanford.edu/main_notes.pdf",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "a ﬁxed operation such as the nonlinear activations. We will discuss more on the granularity of the modularization, but so far we assume all the modules Mi’s are simple enough. We introduce the intermediate variables for the computation in (7.64). Let u[0] = x u[1] = M1(u[0]) u[2] = M2(u[1]) ... J = u[k] = Mk(u[k−1]) . (F) Backpropagation consists of two passes, the forward pass and backward pass. In the forward pass, the algorithm simply computes u[1],...,u[k] from i = 1,...,k, sequentially usin"
+    },
+    {
+     "id": "a670e15dd4b5",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Backpropagation",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Backpropagation&oldid=1386722640",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "In machine learning, backpropagation is a gradient computation method commonly used for training a neural network in computing parameter updates."
+    },
+    {
+     "id": "ac72315da48a",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Gradient descent",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Gradient_descent&oldid=1389932011",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "Gradient descent is a method for unconstrained mathematical optimization. It is a first-order iterative algorithm for minimizing a differentiable multivariate function."
+    },
+    {
+     "id": "453f7ded4b46",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Neural network (machine learning)",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1388980599",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "In machine learning, a neural network (NN) or artificial neural network (ANN) is a computational model inspired by the structure and functions of biological neural networks."
+    }
+   ]
+  },
+  {
+   "run_id": "eb3f65a2bc74",
+   "eval_run_id": "eval-20261207-162801-f52d07",
+   "question_id": "q31",
+   "question": "How do transformers and CNNs compare for image classification accuracy and efficiency?",
+   "gold": {},
+   "live_recall_at_10": null,
+   "plan": {
+    "concepts": [
+     {
+      "term": "image classification",
+      "sub_question": "What is image classification and how is accuracy measured (e.g., ImageNet top-1)?"
+     },
+     {
+      "term": "convolutional neural network",
+      "sub_question": "How do CNNs process images using convolutions, and what inductive biases do they have?"
+     },
+     {
+      "term": "self-attention",
+      "sub_question": "What is self-attention and how does it model relationships between inputs?"
+     },
+     {
+      "term": "vision transformer",
+      "sub_question": "How does the Vision Transformer (ViT) apply transformers to images using patch embeddings?"
+     },
+     {
+      "term": "data and compute scaling",
+      "sub_question": "How do dataset size, parameter count, FLOPs and throughput affect the performance of CNNs versus ViTs?"
+     },
+     {
+      "term": "transformer vs CNN comparison",
+      "sub_question": "How do transformers and CNNs compare for image classification accuracy and efficiency?"
+     }
+    ],
+    "background_terms": [
+     "Vision transformer",
+     "Convolutional neural network",
+     "Transformer (deep learning architecture)"
+    ]
+   },
+   "search_terms": [
+    "vision transformer versus convolutional neural network image classification accuracy efficiency",
+    "An image is worth 16x16 words transformers for image recognition at scale",
+    "ConvNeXt ConvNet for the 2020s comparison with Swin Transformer",
+    "data-efficient image transformers DeiT ImageNet benchmark FLOPs throughput"
+   ],
+   "background_terms": [
+    "Vision transformer",
+    "Convolutional neural network",
+    "Transformer (deep learning architecture)"
+   ],
+   "top_k": 12,
+   "ranked": [
+    {
+     "id": "2fe9735dd116",
+     "rank": 1,
+     "rrf_score": 0.031754032258064516,
+     "vector_rank": 2,
+     "vector_score": 0.61525559425354,
+     "bm25_rank": 4,
+     "bm25_score": 19.580225100848004,
+     "kept": true
+    },
+    {
+     "id": "8adfcb0c4ae0",
+     "rank": 2,
+     "rrf_score": 0.03028233151183971,
+     "vector_rank": 1,
+     "vector_score": 0.6521869897842407,
+     "bm25_rank": 12,
+     "bm25_score": 17.195727755307374,
+     "kept": true
+    },
+    {
+     "id": "697c2e09c687",
+     "rank": 3,
+     "rrf_score": 0.030090497737556562,
+     "vector_rank": 8,
+     "vector_score": 0.511322021484375,
+     "bm25_rank": 5,
+     "bm25_score": 19.523765041648986,
+     "kept": true
+    },
+    {
+     "id": "5d9b79a755ea",
+     "rank": 4,
+     "rrf_score": 0.029437229437229435,
+     "vector_rank": 6,
+     "vector_score": 0.5383238196372986,
+     "bm25_rank": 10,
+     "bm25_score": 17.485393757888865,
+     "kept": true
+    },
+    {
+     "id": "313fa1e17a88",
+     "rank": 5,
+     "rrf_score": 0.029418126757516764,
+     "vector_rank": 9,
+     "vector_score": 0.5100901126861572,
+     "bm25_rank": 7,
+     "bm25_score": 18.16723711200971,
+     "kept": true
+    },
+    {
+     "id": "a3f5ab510978",
+     "rank": 6,
+     "rrf_score": 0.029386529386529386,
+     "vector_rank": 14,
+     "vector_score": 0.488308310508728,
+     "bm25_rank": 3,
+     "bm25_score": 19.962640579688532,
+     "kept": true
+    },
+    {
+     "id": "ae7929ed3b2a",
+     "rank": 7,
+     "rrf_score": 0.029206349206349208,
+     "vector_rank": 3,
+     "vector_score": 0.5972341299057007,
+     "bm25_rank": 15,
+     "bm25_score": 16.656347862163695,
+     "kept": true
+    },
+    {
+     "id": "aff1b6f8c757",
+     "rank": 8,
+     "rrf_score": 0.028991596638655463,
+     "vector_rank": 10,
+     "vector_score": 0.5064436197280884,
+     "bm25_rank": 8,
+     "bm25_score": 18.14281414275622,
+     "kept": true
+    },
+    {
+     "id": "a8f5fac7d9aa",
+     "rank": 9,
+     "rrf_score": 0.02889344262295082,
+     "vector_rank": 20,
+     "vector_score": 0.440402626991272,
+     "bm25_rank": 1,
+     "bm25_score": 20.73645213719033,
+     "kept": true
+    },
+    {
+     "id": "636f736d4520",
+     "rank": 10,
+     "rrf_score": 0.028782894736842105,
+     "vector_rank": 4,
+     "vector_score": 0.5516942143440247,
+     "bm25_rank": 16,
+     "bm25_score": 16.48705783876043,
+     "kept": true
+    },
+    {
+     "id": "62e1b654a4f0",
+     "rank": 11,
+     "rrf_score": 0.028474711270410194,
+     "vector_rank": 21,
+     "vector_score": 0.4265758991241455,
+     "bm25_rank": 2,
+     "bm25_score": 20.296217842412663,
+     "kept": true
+    },
+    {
+     "id": "6cebdb148136",
+     "rank": 12,
+     "rrf_score": 0.028371628371628373,
+     "vector_rank": 5,
+     "vector_score": 0.5507944822311401,
+     "bm25_rank": 17,
+     "bm25_score": 16.446604156541824,
+     "kept": true
+    },
+    {
+     "id": "ec1d46c009b0",
+     "rank": 13,
+     "rrf_score": 0.028309409888357256,
+     "vector_rank": 16,
+     "vector_score": 0.4825480282306671,
+     "bm25_rank": 6,
+     "bm25_score": 19.348829971532055,
+     "kept": false
+    },
+    {
+     "id": "8ad17f9df079",
+     "rank": 14,
+     "rrf_score": 0.027583600982429624,
+     "vector_rank": 7,
+     "vector_score": 0.5367586612701416,
+     "bm25_rank": 19,
+     "bm25_score": 15.875056263793835,
+     "kept": false
+    },
+    {
+     "id": "f9b1e8f32269",
+     "rank": 15,
+     "rrf_score": 0.027212143650499815,
+     "vector_rank": 13,
+     "vector_score": 0.4966477155685425,
+     "bm25_rank": 14,
+     "bm25_score": 16.681764784846447,
+     "kept": false
+    }
+   ],
+   "unranked_ids": [
+    "4538783cdef2",
+    "5c96836c5b19",
+    "4b25cad1fd1c",
+    "630eb0181c06",
+    "da172febe2e4",
+    "3838229eb434",
+    "e78534685bd3",
+    "013319c149ad",
+    "88eb94b64ba9",
+    "f834b383ecbb",
+    "aadd26a84a3d",
+    "110bde5610ab",
+    "4c507fb136b9",
+    "b4f4a3f1c5f8"
+   ],
+   "textless_dropped": [
+    "c8741d34c881",
+    "c36fd07a329a",
+    "b0b5ccb377bd"
+   ],
+   "relevance_dropped": [],
+   "passages": [
+    {
+     "id": "ae7929ed3b2a",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Comparing Vision Transformers and Convolutional Neural Networks for Image Classification: A Literature Review",
+     "doi": "10.3390/app13095521",
+     "url": "https://doi.org/10.3390/app13095521",
+     "year": 2023,
+     "cited_by_count": 796,
+     "text": "Transformers are models that implement a mechanism of self-attention, individually weighting the importance of each part of the input data. Their use in image classification tasks is still somewhat limited since researchers have so far chosen Convolutional Neural Networks for image classification and transformers were more targeted to Natural Language Processing (NLP) tasks. Therefore, this paper presents a literature review that shows the differences between Vision Transformers (ViT) and Convolutional Neural Networks. The state of the art that used the two architectures for image classificati"
+    },
+    {
+     "id": "697c2e09c687",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Comparative evaluation of vision transformers and convolutional networks for breast ultrasound image classification",
+     "doi": "10.37349/emed.2026.1001382",
+     "url": "https://doi.org/10.37349/emed.2026.1001382",
+     "year": 2026,
+     "cited_by_count": 11,
+     "text": "Aim: Interobserver variability continues to limit the consistency of breast ultrasound interpretation. This study compares two Vision Transformer (ViT) models and two Convolutional Neural Network (CNN) models for automated three-class breast ultrasound classification, with a specific focus on the tradeoff between predictive performance and computational efficiency. Methods: Swin Transformer Base and DeiT Base were evaluated alongside InceptionV3 and MobileNetV3 Large using the public Breast Ultrasound Images (BUSI) dataset, which contains 780 images labeled as benign, malignant, and normal. A "
+    },
+    {
+     "id": "4538783cdef2",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Convolutional neural networks and vision transformers for Plankton Classification",
+     "doi": "10.1016/j.ecoinf.2025.103272",
+     "url": "https://doi.org/10.1016/j.ecoinf.2025.103272",
+     "year": 2025,
+     "cited_by_count": 13,
+     "text": "In this paper, we present a study on plankton classification for automated underwater ecosystems monitoring . The study considers the creation of ensembles combining different Convolutional Neural Network (CNN) models and transformer architectures to understand whether different optimization algorithms can result in more robust and efficient classification across various plankton datasets. Tests involved different variants of the Adam optimizer and multiple learning rate variation strategies applied to several CNN architectures, building an ensemble of classifiers. Such ensembles were tested t"
+    },
+    {
+     "id": "c8741d34c881",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Exploring the synergies of hybrid convolutional neural network and Vision Transformer architectures for computer vision: A survey",
+     "doi": "10.1016/j.engappai.2025.110057",
+     "url": "https://doi.org/10.1016/j.engappai.2025.110057",
+     "year": 2025,
+     "cited_by_count": 149,
+     "text": ""
+    },
+    {
+     "id": "2fe9735dd116",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Exploring Vision Transformers and Convolution Neural Networks for the Thermal Image Classification of Volcanic Activity",
+     "doi": "10.3390/app15052604",
+     "url": "https://doi.org/10.3390/app15052604",
+     "year": 2025,
+     "cited_by_count": 8,
+     "text": "This paper addresses the classification of images depicting the eruptive activity of Mount Etna that were captured by a network of ground-based thermal cameras. This study aimed to evaluate the performance of Vision Transformers (ViTs), such as the Swin Transformer, compared with Convolutional Neural Networks (CNNs), including AlexNet and ShuffleNet. A dataset of 3000 images, evenly distributed across six classes, was utilized for training and testing. The results indicate that for this specific application, the performance advantage of Vision Transformers over CNNs was marginal, likely due to"
+    },
+    {
+     "id": "636f736d4520",
+     "source": "openalex",
+     "tier": 1,
+     "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+     "doi": "10.48550/arxiv.2010.11929",
+     "url": "https://doi.org/10.48550/arxiv.2010.11929",
+     "year": 2020,
+     "cited_by_count": 73067,
+     "text": "While the Transformer architecture has become the de-facto standard for natural language processing tasks, its applications to computer vision remain limited. In vision, attention is either applied in conjunction with convolutional networks, or used to replace certain components of convolutional networks while keeping their overall structure in place. We show that this reliance on CNNs is not necessary and a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks. When pre-trained on large amounts of data and transferred to multiple m"
+    },
+    {
+     "id": "f9b1e8f32269",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Not All Images are Worth 16x16 Words: Dynamic Transformers for Efficient Image Recognition",
+     "doi": "10.48550/arxiv.2105.15075",
+     "url": "https://doi.org/10.48550/arxiv.2105.15075",
+     "year": 2021,
+     "cited_by_count": 330,
+     "text": "Vision Transformers (ViT) have achieved remarkable success in large-scale image recognition. They split every 2D image into a fixed number of patches, each of which is treated as a token. Generally, representing an image with more tokens would lead to higher prediction accuracy, while it also results in drastically increased computational cost. To achieve a decent trade-off between accuracy and speed, the number of tokens is empirically set to 16x16 or 14x14. In this paper, we argue that every image has its own characteristics, and ideally the token number should be conditioned on each individ"
+    },
+    {
+     "id": "5c96836c5b19",
+     "source": "openalex",
+     "tier": 1,
+     "title": "An Image is Worth 16x16 Words, What is a Video Worth?",
+     "doi": "10.48550/arxiv.2103.13915",
+     "url": "https://doi.org/10.48550/arxiv.2103.13915",
+     "year": 2021,
+     "cited_by_count": 165,
+     "text": "Leading methods in the domain of action recognition try to distill information from both the spatial and temporal dimensions of an input video. Methods that reach State of the Art (SotA) accuracy, usually make use of 3D convolution layers as a way to abstract the temporal information from video frames. The use of such convolutions requires sampling short clips from the input video, where each clip is a collection of closely sampled frames. Since each short clip covers a small fraction of an input video, multiple clips are sampled at inference in order to cover the whole temporal length of the "
+    },
+    {
+     "id": "4b25cad1fd1c",
+     "source": "openalex",
+     "tier": 1,
+     "title": "An Image is Worth More Than 16x16 Patches: Exploring Transformers on Individual Pixels",
+     "doi": "10.48550/arxiv.2406.09415",
+     "url": "https://doi.org/10.48550/arxiv.2406.09415",
+     "year": 2025,
+     "cited_by_count": 80,
+     "text": "This work does not introduce a new method. Instead, we present an interesting finding that questions the necessity of the inductive bias of locality in modern computer vision architectures. Concretely, we find that vanilla Transformers can operate by directly treating each individual pixel as a token and achieve highly performant results. This is substantially different from the popular design in Vision Transformer, which maintains the inductive bias from ConvNets towards local neighborhoods (e.g. by treating each 16x16 patch as a token). We showcase the effectiveness of pixels-as-tokens acros"
+    },
+    {
+     "id": "5d9b79a755ea",
+     "source": "openalex",
+     "tier": 1,
+     "title": "A ConvNet for the 2020s",
+     "doi": "10.1109/cvpr52688.2022.01167",
+     "url": "https://doi.org/10.1109/cvpr52688.2022.01167",
+     "year": 2022,
+     "cited_by_count": 14958,
+     "text": "The “Roaring 20s” of visual recognition began with the introduction of Vision Transformers (ViTs), which quickly superseded ConvNets as the state-of-the-art image classification model. A vanilla ViT, on the other hand, faces difficulties when applied to general computer vision tasks such as object detection and semantic segmentation. It is the hierarchical Transformers (e.g., Swin Transformers) that reintroduced several ConvNet priors, making Transformers practically viable as a generic vision backbone and demonstrating remarkable performance on a wide variety of vision tasks. However, the eff"
+    },
+    {
+     "id": "630eb0181c06",
+     "source": "openalex",
+     "tier": 1,
+     "title": "ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders",
+     "doi": "10.1109/cvpr52729.2023.01548",
+     "url": "https://doi.org/10.1109/cvpr52729.2023.01548",
+     "year": 2023,
+     "cited_by_count": 3255,
+     "text": "Driven by improved architectures and better representation learning frameworks, the field of visual recognition has enjoyed rapid modernization and performance boost in the early 2020s. For example, modern ConvNets, represented by ConvNeXt [33], have demonstrated strong performance in various scenarios. While these models were originally designed for supervised learning with ImageNet labels, they can also potentially benefit from self-supervised learning techniques such as masked autoencoders (MAE) [14]. However, we found that simply combining these two approaches leads to subpar performance. "
+    },
+    {
+     "id": "da172febe2e4",
+     "source": "openalex",
+     "tier": 1,
+     "title": "ConvNeXt-ST-AFF: A Novel Skin Disease Classification Model Based on Fusion of ConvNeXt and Swin Transformer",
+     "doi": "10.1109/access.2023.3324042",
+     "url": "https://doi.org/10.1109/access.2023.3324042",
+     "year": 2023,
+     "cited_by_count": 63,
+     "text": "Automatic classification of dermatological images is an important technology that assists doctors in achieving faster and more accurate classification of skin diseases. Recently, convolutional neural networks (CNNs) and Transformer networks have been employed in learning respectively the local and global features of lesion images. However, existing works mainly focus on utilizing a single neural network for feature extraction, which limits the model classification performance. In order to tackle this problem, a novel fusion model, named ConvNeXt-ST-AFF, is proposed in this paper, by combining "
+    },
+    {
+     "id": "3838229eb434",
+     "source": "openalex",
+     "tier": 1,
+     "title": "A Hybrid Learnable Fusion of ConvNeXt and Swin Transformer for Optimized Image Classification",
+     "doi": "10.3390/iot6020030",
+     "url": "https://doi.org/10.3390/iot6020030",
+     "year": 2025,
+     "cited_by_count": 32,
+     "text": "Medical image classification often relies on CNNs to capture local details (e.g., lesions, nodules) or on transformers to model long-range dependencies. However, each paradigm alone is limited in addressing both fine-grained structures and broader anatomical context. We propose ConvTransGFusion, a hybrid model that fuses ConvNeXt (for refined convolutional features) and Swin Transformer (for hierarchical global attention) using a learnable dual-attention gating mechanism. By aligning spatial dimensions, scaling each branch adaptively, and applying both channel and spatial attention, the propos"
+    },
+    {
+     "id": "c36fd07a329a",
+     "source": "openalex",
+     "tier": 1,
+     "title": "MedNeXt: Transformer-Driven Scaling of ConvNets for Medical Image Segmentation",
+     "doi": "10.1007/978-3-031-43901-8_39",
+     "url": "https://doi.org/10.1007/978-3-031-43901-8_39",
+     "year": 2023,
+     "cited_by_count": 799,
+     "text": ""
+    },
+    {
+     "id": "e78534685bd3",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Training data-efficient image transformers & distillation through attention",
+     "doi": "10.48550/arxiv.2012.12877",
+     "url": "https://doi.org/10.48550/arxiv.2012.12877",
+     "year": 2020,
+     "cited_by_count": 6020,
+     "text": "Recently, neural networks purely based on attention were shown to address image understanding tasks such as image classification. However, these visual transformers are pre-trained with hundreds of millions of images using an expensive infrastructure, thereby limiting their adoption. In this work, we produce a competitive convolution-free transformer by training on Imagenet only. We train them on a single computer in less than 3 days. Our reference vision transformer (86M parameters) achieves top-1 accuracy of 83.1% (single-crop evaluation) on ImageNet with no external data. More importantly, "
+    },
+    {
+     "id": "8adfcb0c4ae0",
+     "source": "openalex",
+     "tier": 1,
+     "title": "Going deeper with Image Transformers",
+     "doi": "10.1109/iccv48922.2021.00010",
+     "url": "https://doi.org/10.1109/iccv48922.2021.00010",
+     "year": 2021,
+     "cited_by_count": 2014,
+     "text": "Transformers have been recently adapted for large scale image classification, achieving high scores shaking up the long supremacy of convolutional neural networks. However the optimization of vision transformers has been little studied so far. In this work, we build and optimize deeper transformer networks for image classification. In particular, we investigate the interplay of architecture and optimization of such dedicated transformers. We make two architecture changes that significantly improve the accuracy of deep transformers. This leads us to produce models whose performance does not sat"
+    },
+    {
+     "id": "b0b5ccb377bd",
+     "source": "openalex",
+     "tier": 1,
+     "title": "DeiT III: Revenge of the ViT",
+     "doi": "10.1007/978-3-031-20053-3_30",
+     "url": "https://doi.org/10.1007/978-3-031-20053-3_30",
+     "year": 2022,
+     "cited_by_count": 798,
+     "text": ""
+    },
+    {
+     "id": "8ad17f9df079",
+     "source": "openalex",
+     "tier": 1,
+     "title": "A Survey on Efficient Vision Transformers: Algorithms, Techniques, and Performance Benchmarking",
+     "doi": "10.1109/tpami.2024.3392941",
+     "url": "https://doi.org/10.1109/tpami.2024.3392941",
+     "year": 2024,
+     "cited_by_count": 277,
+     "text": "Vision Transformer (ViT) architectures are becoming increasingly popular and widely employed to tackle computer vision applications. Their main feature is the capacity to extract global information through the self-attention mechanism, outperforming earlier convolutional neural networks. However, ViT deployment and performance have grown steadily with their size, number of trainable parameters, and operations. Furthermore, self-attention's computational and memory cost quadratically increases with the image resolution. Generally speaking, it is challenging to employ these architectures in real"
+    },
+    {
+     "id": "62e1b654a4f0",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "Testing the Efficient Network TRaining (ENTR) Hypothesis: initially reducing training image size makes Convolutional Neural Network training for image recognition tasks more efficient",
+     "doi": null,
+     "url": "http://arxiv.org/abs/1807.11583v1",
+     "year": 2018,
+     "cited_by_count": 0,
+     "text": "Convolutional Neural Networks (CNN) for image recognition tasks are seeing rapid advances in the available architectures and how networks are trained based on large computational infrastructure and standard datasets with millions of images. In contrast, performance and time constraints for example, of small devices and free cloud GPUs necessitate efficient network training (i.e., highest accuracy in the shortest inference time possible), often on small datasets. Here, we hypothesize that initially decreasing image size during training makes the training process more efficient, because pre-shap"
+    },
+    {
+     "id": "013319c149ad",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "Towards Clinical Practice: Design and Implementation of Convolutional Neural Network-Based Assistive Diagnosis System for COVID-19 Case Detection from Chest X-Ray Images",
+     "doi": null,
+     "url": "http://arxiv.org/abs/2203.10596v1",
+     "year": 2022,
+     "cited_by_count": 0,
+     "text": "One of the critical tools for early detection and subsequent evaluation of the incidence of lung diseases is chest radiography. This study presents a real-world implementation of a convolutional neural network (CNN) based Carebot Covid app to detect COVID-19 from chest X-ray (CXR) images. Our proposed model takes the form of a simple and intuitive application. Used CNN can be deployed as a STOW-RS prediction endpoint for direct implementation into DICOM viewers. The results of this study show that the deep learning model based on DenseNet and ResNet architecture can detect SARS-CoV-2 from CXR "
+    },
+    {
+     "id": "88eb94b64ba9",
+     "source": "arxiv",
+     "tier": 3,
+     "title": "Demonstration of Vector Flow Imaging using Convolutional Neural Networks",
+     "doi": null,
+     "url": "http://arxiv.org/abs/1903.06254v1",
+     "year": 2019,
+     "cited_by_count": 0,
+     "text": "Synthetic Aperture Vector Flow Imaging (SA-VFI) can visualize complex cardiac and vascular blood flow patterns at high temporal resolution with a large field of view. Convolutional neural networks (CNNs) are commonly used in image and video recognition and classification. However, most recently presented CNNs also allow for making per-pixel predictions as needed in optical flow velocimetry. To our knowledge we demonstrate here for the first time a CNN architecture to produce 2D full flow field predictions from high frame rate SA ultrasound images using supervised learning. The CNN was initiall"
+    },
+    {
+     "id": "f834b383ecbb",
+     "source": "core",
+     "tier": 1,
+     "title": "Few-Shot Image Classification Algorithm of Graph Neural Network Based on Swin Transformer",
+     "doi": "10.3788/lop231596",
+     "url": "https://doi.org/10.3788/lop231596",
+     "year": 2024,
+     "cited_by_count": 0,
+     "text": "In fewshot image classification tasks, capturing remote semantic information in feature extraction modules based on convolutional neural network and single measure of edgefeature similarity are challenging. Therefore, in this study, we present a fewshot image classification method utilizing a graph neural network based on Swin Transformer. First, the Swin Transformer is used to extract image features, which are utilized as node features in the graph neural network. Next, the edgefeature similarity measurement module is improved by adding additional metrics, thus forming a dualmeasurement modul"
+    },
+    {
+     "id": "aff1b6f8c757",
+     "source": "core",
+     "tier": 1,
+     "title": "Enhanced image-based malware classification using transformer-based convolutional neural networks (CNNs)",
+     "doi": "10.3390/electronics13204081",
+     "url": "https://core.ac.uk/download/621386934.pdf",
+     "year": 2024,
+     "cited_by_count": 0,
+     "text": "As malware samples grow in complexity and employ advanced evasion techniques, traditional detection methods are insufficient for accurately classifying large volumes of sophisticated malware variants. To address this issue, image-based malware classification techniques leveraging machine learning algorithms have been developed as a more optimal solution to this challenge. However, accurately classifying content distribution-based features with unique pixel intensities from grayscale images remains a challenge. This paper proposes an enhanced image-based malware classification system using conv"
+    },
+    {
+     "id": "313fa1e17a88",
+     "source": "core",
+     "tier": 1,
+     "title": "CAEVT: Convolutional Autoencoder Meets Lightweight Vision Transformer for Hyperspectral Image Classification",
+     "doi": "10.3390/s22103902",
+     "url": "https://doi.org/10.3390/s22103902",
+     "year": 2022,
+     "cited_by_count": 0,
+     "text": "Convolutional neural networks (CNNs) have been prominent in most hyperspectral image (HSI) processing applications due to their advantages in extracting local information. Despite their success, the locality of the convolutional layers within CNNs results in heavyweight models and time-consuming defects. In this study, inspired by the excellent performance of transformers that are used for long-range representation learning in computer vision tasks, we built a lightweight vision transformer for HSI classification that can extract local and global information simultaneously, thereby facilitatin"
+    },
+    {
+     "id": "ec1d46c009b0",
+     "source": "library",
+     "tier": 1,
+     "title": "MIT 6.S191 Introduction to Deep Learning - PT_Part1_MNIST.ipynb",
+     "doi": null,
+     "url": "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab2/PT_Part1_MNIST.ipynb",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "re=plt)\n\n### Evaluate the CNN Model\n\nNow that we've trained the model, let's evaluate it on the test dataset.\n\n'''TODO: Evaluate the CNN model!'''\ntest_loss, test_acc = evaluate('''TODO''')\n\nprint('Test accuracy:', test_acc)\n\nWhat is the highest accuracy you're able to achieve using the CNN model, and how does the accuracy of the CNN model compare to the accuracy of the simple fully connected network? What optimizers and learning rates seem to be optimal for training the CNN model?\n\nFeel free to"
+    },
+    {
+     "id": "a8f5fac7d9aa",
+     "source": "library",
+     "tier": 1,
+     "title": "MIT 6.S191 Introduction to Deep Learning - PT_Part1_MNIST.ipynb",
+     "doi": null,
+     "url": "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab2/PT_Part1_MNIST.ipynb",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "be wondering how we can do better...\n\n![Deeper...](https://i.kym-cdn.com/photos/images/newsfeed/000/534/153/f87.jpg)\n\n## 1.3 Convolutional Neural Network (CNN) for handwritten digit classification\n\nAs we saw in lecture, convolutional neural networks (CNNs) are particularly well-suited for a variety of tasks in computer vision, and have achieved near-perfect accuracies on the MNIST dataset. We will now build a CNN composed of two convolutional layers and pooling layers, followed by two fully conn"
+    },
+    {
+     "id": "a3f5ab510978",
+     "source": "library",
+     "tier": 1,
+     "title": "Practical Deep Learning for Coders - lesson4.html",
+     "doi": null,
+     "url": "https://course.fast.ai/Lessons/Summaries/lesson4.html",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "and Transformers really differ much on what to predict? How much different are the 3 steps between ULMFiT and Transformers? What a model knows What can lower and higher layers of parameters/weights learn? 11:08 What we do to those layers of weights for transfer learning? 13:20 Zeiler and Fergus paper NLP beginner on Kaggle competition Using a Kaggle competition to introduce NLP for beginners, isn’t it amazing! Why we should take Kaggle competition more seriously? 15:06 What real world tasks can"
+    },
+    {
+     "id": "aadd26a84a3d",
+     "source": "library",
+     "tier": 1,
+     "title": "MIT 6.S191 Introduction to Deep Learning - PT_Part1_MNIST.ipynb",
+     "doi": null,
+     "url": "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab2/PT_Part1_MNIST.ipynb",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "sion\nIn this part of the lab, you had the chance to play with different MNIST classifiers with different architectures (fully-connected layers only, CNN), and experiment with how different hyperparameters affect accuracy (learning rate, etc.). The next part of the lab explores another application of CNNs, facial detection, and some drawbacks of AI systems in real world applications, like issues of bias."
+    },
+    {
+     "id": "6cebdb148136",
+     "source": "library",
+     "tier": 1,
+     "title": "MIT 6.S191 Introduction to Deep Learning - PT_Part1_MNIST.ipynb",
+     "doi": null,
+     "url": "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab2/PT_Part1_MNIST.ipynb",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "le, we'll define and take a look at the *accuracy*, the fraction of the images that are correctly classified.\n\nWe'll start out by using a stochastic gradient descent (SGD) optimizer initialized with a learning rate of 0.1. Since we are performing a categorical classification task, we'll want to use the [cross entropy loss](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html).\n\nYou'll want to experiment with both the choice of optimizer and learning rate and evaluate how thes"
+    },
+    {
+     "id": "110bde5610ab",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Vision transformer",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Vision_transformer&oldid=1385988714",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "A vision transformer (ViT) is a transformer designed for computer vision. A ViT decomposes an input image into a series of patches, serializes each patch into a vector, and maps it to a smaller dimension with a single matrix multiplication. These vector embeddings are then processed by a transformer encoder as if they were token embeddings."
+    },
+    {
+     "id": "4c507fb136b9",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Convolutional neural network",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Convolutional_neural_network&oldid=1385764536",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "A convolutional neural network (CNN) is a type of feedforward neural network that learns features via filter optimization. This type of deep learning network has been applied to process and make predictions from many different types of data including text, images and audio. CNNs are the de-facto standard in deep learning-based approaches to computer vision and image processing, and have only recently been replaced—in some cases—by newer architectures such as the transformer."
+    },
+    {
+     "id": "b4f4a3f1c5f8",
+     "source": "wikipedia",
+     "tier": 0,
+     "title": "Transformer (deep learning)",
+     "doi": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Transformer_(deep_learning)&oldid=1389788457",
+     "year": null,
+     "cited_by_count": 0,
+     "text": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-at"
+    }
+   ]
+  }
+ ]
+}

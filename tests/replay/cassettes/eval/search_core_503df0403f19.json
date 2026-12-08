@@ -1,0 +1,44 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How do variational autoencoders generate new",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Auto-Encoding Variational Bayes",
+      "doi": null,
+      "abstract": "openIn this thesis, we focused on recent developments in variational inference. We saw how these methods can be married with ideas from deep learning to give life to the example of variational autoencoders (VAEs), models that learn how to generate new realistic-looking data. Along the way, we provided parallels with other statistical methods.In this thesis, we focused on recent developments in variational inference. We saw how these methods can be married with ideas from deep learning to give life to the example of variational autoencoders (VAEs), models that learn how to generate new realistic-looking data. Along the way, we provided parallels with other statistical methods",
+      "authors": [
+        "BRUNO, MATTIA"
+      ],
+      "publication_year": 2022,
+      "download_url": "https://core.ac.uk/download/570909523.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Models released for How do Variational Autoencoders Learn? Insights from Representational Similarity",
+      "doi": "10.22024/unikent/01.01.428",
+      "abstract": "This repository contains the 300 VAE models saved at different epochs for \"How do Variational Autoencoders Learn? Insights from Representational Similarity\"",
+      "authors": [
+        "Bonheme, L.",
+        "Grzes, M."
+      ],
+      "publication_year": 2022,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Similarity scores released for How do Variational Autoencoders Learn? Insights from Representational Similarity",
+      "doi": "10.22024/unikent/01.01.444",
+      "abstract": "This repository contains more than 45 million of similarity scores used in \"How do Variational Autoencoders Learn? Insights from Representational Similarity\"",
+      "authors": [
+        "Bonheme, L.",
+        "Grzes, M."
+      ],
+      "publication_year": 2022,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

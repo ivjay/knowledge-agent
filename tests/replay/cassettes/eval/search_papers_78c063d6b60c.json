@@ -1,0 +1,87 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How does dropout work?",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W190957932",
+      "title": "Assuring a Virtual Second Chance: In an Effort to Stem High School Dropout Rates, Some Districts Are Turning to Blended Credit Recovery Models That Combine Online Learning with In-Person Support. but How Do They Work?",
+      "doi": null,
+      "abstract": null,
+      "authors": [
+        "Lisa Plummer"
+      ],
+      "publication_year": 2012,
+      "source": "T.H.E. Journal Technological Horizons in Education",
+      "cited_by_count": 6,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4292787311",
+      "title": "Does Federated Dropout actually work?",
+      "doi": "10.1109/cvprw56347.2022.00382",
+      "abstract": "Model sizes are limited in Federated Learning due to network bandwidth and on-device memory constraints. The success of increasing model sizes in other machine learning domains motivates the development of methods for training large-scale models in Federated Learning. To this end, [3] draws inspiration from dropout and proposes Federated Dropout: an algorithm where clients train randomly selected subsets of a larger server model. Despite the promising empirical results and the many other works that build on it [1],[8],[13], we argue in this paper that the metrics used to measure the performance of Federated Dropout and its variants are misleading. We propose and perform new experiments which suggest that Federated Dropout is actually detrimental to scaling efforts. We show how a simple ensembling technique outperforms Federated Dropout and other baselines. We perform ablations that suggest that the best performing variations of Federated Dropout approximate ensembling. The simplicity of ensembling allows for easy, practical implementations. Furthermore, ensembling naturally leverages the parallelizable nature of Federated Learning\u2014 recall that it is easy to train several models independently because there are a lot of clients and server-compute is not the bottleneck. Ensembling\u2019s strong performance against our baselines suggests that Federated Learning models may be more easily scaled than previously thought with more sophisticated ensembling strategies e.g., via boosting.",
+      "authors": [
+        "Gary Cheng",
+        "Zachary Charles",
+        "Zachary Garrett",
+        "Keith Rush"
+      ],
+      "publication_year": 2022,
+      "source": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+      "cited_by_count": 35,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2752013927",
+      "title": "Concrete Dropout",
+      "doi": "10.48550/arxiv.1705.07832",
+      "abstract": "Dropout is used as a practical tool to obtain uncertainty estimates in large vision models and reinforcement learning (RL) tasks. But to obtain well-calibrated uncertainty estimates, a grid-search over the dropout probabilities is necessary - a prohibitive operation with large models, and an impossible one with RL. We propose a new dropout variant which gives improved performance and better calibrated uncertainties. Relying on recent developments in Bayesian deep learning, we use a continuous relaxation of dropout's discrete masks. Together with a principled optimisation objective, this allows for automatic tuning of the dropout probability in large models, and as a result faster experimentation cycles. In RL this allows the agent to adapt its uncertainty dynamically as more data is observed. We analyse the proposed variant extensively on a range of tasks, and give insights into common practice in the field where larger dropout probabilities are often used in deeper model layers.",
+      "authors": [
+        "Yarin Gal",
+        "Jiri Hron",
+        "A Kendall"
+      ],
+      "publication_year": 2017,
+      "source": "neural information processing systems",
+      "cited_by_count": 331,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2164370980",
+      "title": "The dropout learning algorithm",
+      "doi": "10.1016/j.artint.2014.02.004",
+      "abstract": "Dropout is a recently introduced algorithm for training neural network by randomly dropping units during training to prevent their co-adaptation. A mathematical analysis of some of the static and dynamic properties of dropout is provided using Bernoulli gating variables, general enough to accommodate dropout on units or connections, and with variable rates. The framework allows a complete analysis of the ensemble averaging properties of dropout in linear networks, which is useful to understand the non-linear case. The ensemble averaging properties of dropout in non-linear logistic networks result from three fundamental equations: (1) the approximation of the expectations of logistic functions by normalized geometric means, for which bounds and estimates are derived; (2) the algebraic equality between normalized geometric means of logistic functions with the logistic of the means, which mathematically characterizes logistic functions; and (3) the linearity of the means with respect to sums, as well as products of independent variables. The results are also extended to other classes of transfer functions, including rectified linear functions. Approximation errors tend to cancel each other and do not accumulate. Dropout can also be connected to stochastic neurons and used to predict firing rates, and to backpropagation by viewing the backward propagation as ensemble averaging in a dropout linear network. Moreover, the convergence properties of dropout can be understood in terms of stochastic gradient descent. Finally, for the regularization properties of dropout, the expectation of the dropout gradient is the gradient of the corresponding approximation ensemble, regularized by an adaptive weight decay term with a propensity for self-consistent variance minimization and sparse representations.",
+      "authors": [
+        "Pierre Baldi",
+        "Peter Sadowski"
+      ],
+      "publication_year": 2014,
+      "source": "Artificial Intelligence",
+      "cited_by_count": 420,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4309002117",
+      "title": "Factors Influencing the Chance of Dropout or Being at Risk of Dropout in Higher Education",
+      "doi": "10.3390/educsci12110804",
+      "abstract": "The purpose of this paper is to establish what sociodemographic and institutional factors cause students to drop out, become uncertain about their intentions to obtain a degree, or confidently advance towards the fulfilment of their ambitions. Our analysis is based on the combined databases of large-sample questionnaire surveys carried out among former students who dropped out from higher education institutions in an eastern region of Hungary as well as those carried out among current students. In addition to bivariate methods, we conduct multinomial logistic regression analysis to explore how students\u2019 gender, social background, the funding of their training, willingness to do paid work alongside their studies, and relationships with academic staff and fellow students affect the chance of dropout, the risk of dropout, and persistence. In contrast to previous studies, which have mostly identified those at risk of dropping out of higher education and have primarily focused on the deficiencies of institutional integration, our novel results show that the actual dropout rate is at least as influenced by students\u2019 unfavourable social background as it is by institutional factors.",
+      "authors": [
+        "Gabriella Pusztai",
+        "Hajnalka F\u00e9nyes",
+        "Kl\u00e1ra Kov\u00e1cs"
+      ],
+      "publication_year": 2022,
+      "source": "Education Sciences",
+      "cited_by_count": 66,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

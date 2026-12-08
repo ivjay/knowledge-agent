@@ -1,0 +1,87 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What are word embeddings and how",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3159574466",
+      "title": "Word Embeddings: What Works, What Doesn\u2019t, and How to Tell the Difference for Applied Research",
+      "doi": "10.1086/715162",
+      "abstract": "Word embeddings are becoming popular for political science research, yet we know little about their properties and performance. To help scholars seeking to use these techniques, we explore the effects of key parameter choices\u2014including context window length, embedding vector dimensions, and pretrained versus locally fit variants\u2014on the efficiency and quality of inferences possible with these models. Reassuringly we show that results are generally robust to such choices for political corpora of various sizes and in various languages. Beyond reporting extensive technical findings, we provide a novel crowdsourced \u201cTuring test\u201d\u2013style method for examining the relative performance of any two models that produce substantive, text-based outputs. Our results are encouraging: popular, easily available pretrained embeddings perform at a level close to\u2014or surpassing\u2014both human coders and more complicated locally fit models. For completeness, we provide best practice advice for cases where local fitting is required.",
+      "authors": [
+        "Pedro L. Rodr\u00edguez",
+        "Arthur Spirling"
+      ],
+      "publication_year": 2021,
+      "source": "The Journal of Politics",
+      "cited_by_count": 326,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4293581639",
+      "title": "Beyond word embeddings: A survey",
+      "doi": "10.1016/j.inffus.2022.08.024",
+      "abstract": null,
+      "authors": [
+        "Francesca Incitti",
+        "Federico Urli",
+        "Lauro Snidaro"
+      ],
+      "publication_year": 2022,
+      "source": "Information Fusion",
+      "cited_by_count": 102,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2903795157",
+      "title": "What are the Biases in My Word Embedding?",
+      "doi": "10.1145/3306618.3314270",
+      "abstract": "This paper presents an algorithm for enumerating biases in word embeddings. The algorithm exposes a large number of offensive associations related to sensitive features such as race and gender on publicly available embeddings, including a supposedly \"debiased\" embedding. These biases are concerning in light of the widespread use of word embeddings. The associations are identified by geometric patterns in word embeddings that run parallel between people's names and common lower-case tokens. The algorithm is highly unsupervised: it does not even require the sensitive features to be pre-specified. This is desirable because: (a) many forms of discrimination?such as racial discrimination-are linked to social constructs that may vary depending on the context, rather than to categories with fixed definitions; and (b) it makes it easier to identify biases against intersectional groups, which depend on combinations of sensitive features. The inputs to our algorithm are a list of target tokens, e.g. names, and a word embedding. It outputs a number of Word Embedding Association Tests (WEATs) that capture various biases present in the data. We illustrate the utility of our approach on publicly available word embeddings and lists of names, and evaluate its output using crowdsourcing. We also show how removing names may not remove potential proxy bias.",
+      "authors": [
+        "Nathaniel Swinger",
+        "Maria De\u2010Arteaga",
+        "Neil Thomas Heffernan",
+        "Mark D.M. Leiserson",
+        "Adam Tauman Kalai"
+      ],
+      "publication_year": 2019,
+      "source": "Proceedings of the AAAI/ACM Conference on AI Ethics and Society",
+      "cited_by_count": 106,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2264869955",
+      "title": "What\u2019s in an Embedding? Analyzing Word Embeddings through Multilingual Evaluation",
+      "doi": "10.18653/v1/d15-1246",
+      "abstract": "In the last two years, there has been a surge of word embedding algorithms and research on them. However, evaluation has mostly been carried out on a narrow set of tasks, mainly word similarity/relatedness and word relation similarity and on a single language, namely English. We propose an approach to evaluate embeddings on a variety of languages that also yields insights into the structure of the embedding space by investigating how well word embeddings cluster along different syntactic features. We show that all embedding approaches behave similarly in this task, with dependency-based embeddings performing best. This effect is even more pronounced when generating low dimensional embeddings.",
+      "authors": [
+        "Arne K\u00f6hn"
+      ],
+      "publication_year": 2015,
+      "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "cited_by_count": 108,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2251771443",
+      "title": "Dependency-Based Word Embeddings",
+      "doi": "10.3115/v1/p14-2050",
+      "abstract": "While continuous word embeddings are gaining popularity, current models are based solely on linear contexts. In this work, we generalize the skip-gram model with negative sampling introduced by Mikolov et al. to include arbitrary contexts. In particular, we perform experiments with dependency-based contexts, and show that they produce markedly different embeddings. The dependencybased embeddings are less topical and exhibit more functional similarity than the original skip-gram embeddings.",
+      "authors": [
+        "Omer Levy",
+        "Yoav Goldberg"
+      ],
+      "publication_year": 2014,
+      "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "cited_by_count": 1514,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

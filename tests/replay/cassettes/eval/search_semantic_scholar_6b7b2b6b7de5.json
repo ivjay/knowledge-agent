@@ -1,0 +1,88 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is the melting point of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "6621111f035d2f2f9fc005c856578539ea70d765",
+      "title": "On the geometry whose element is the 3-point of a plane",
+      "doi": "10.1090/S0002-9947-1904-1500685-7",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "IS The 3-POINT",
+        "OF A Plane"
+      ],
+      "publication_year": 1904,
+      "venue": "",
+      "cited_by_count": 1,
+      "publication_types": []
+    },
+    {
+      "s2_id": "1ce025380428ba0b896a1d3aed6a8d5231a610bd",
+      "title": "Principles OF Development OF Jizzak Literary Environment",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Turopova is the daughter of Parizod Shavkat"
+      ],
+      "publication_year": 2026,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "47492b2430dfda8d04847fca1bb659b101762923",
+      "title": "Experimental constraints on mantle sulfide melting up to 8 GPa",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "The Material Molten Through However",
+        "But Is One Of The More Refractory Convecting Upper Mantle"
+      ],
+      "publication_year": null,
+      "venue": "",
+      "cited_by_count": 1,
+      "publication_types": []
+    },
+    {
+      "s2_id": "54e4b0500384773617b7c236192725376c15100f",
+      "title": "The growing concept of green dialysis: how to heal our sick dialysis wards?",
+      "doi": "10.1007/s40620-023-01629-5",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "G. Piccoli",
+        "O. B. O. T. E. S. O. P. Nephrology"
+      ],
+      "publication_year": 2023,
+      "venue": "JN. Journal of Nephrology (Milano. 1992)",
+      "cited_by_count": 8,
+      "publication_types": [
+        "Editorial",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "de6dac34d11950f6319a8c6f927f83d0fe0d3851",
+      "title": "Laplacian and bond critical point properties of the electron density distributions of sul\ufb01de bonds: A comparison with oxide bonds*",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "concentration inter-nuclear",
+        "Vscc Of The Sulfide Of The M.-S. Bonds",
+        "anion is highly polarized coalescing with the VSCCs",
+        "extended into the more electronegative"
+      ],
+      "publication_year": null,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "complete",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Completeness",
+      "abstract": "Complete may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Completeness&oldid=1317156297",
+      "revision": "1317156297",
+      "source": "wikipedia",
+      "word_count": 528,
+      "timestamp": "2025-10-16T17:22:33Z"
+    },
+    {
+      "title": "Complete variety",
+      "abstract": "In mathematics, in particular in algebraic geometry, a complete algebraic variety is an algebraic variety X, such that for any variety Y the projection morphism",
+      "url": "https://en.wikipedia.org/w/index.php?title=Complete_variety&oldid=1379689404",
+      "revision": "1379689404",
+      "source": "wikipedia",
+      "word_count": 469,
+      "timestamp": "2026-10-11T10:06:42Z"
+    },
+    {
+      "title": "A Complete Unknown",
+      "abstract": "A Complete Unknown is a 2024 American biographical film about the early career of American singer-songwriter Bob Dylan, directed by James Mangold, written by Mangold and Jay Cocks, and loosely based on the 2015 book Dylan Goes Electric! by Elijah Wald. A Complete Unknown examines the period of 1961\u20131965, beginning with Dylan's start as an American folk singer, and ending with his controversial use of electric instruments at the 1965 Newport Folk Festival. Dylan is portrayed by Timoth\u00e9e Chalamet, who also produced the film. Edward Norton, Elle Fanning, Monica Barbaro, Boyd Holbrook, Dan Fogler, Norbert Leo Butz, Eriko Hatsune, Big Bill Morganfield, Will Harrison, and Scoot McNairy appear in supporting roles.",
+      "url": "https://en.wikipedia.org/w/index.php?title=A_Complete_Unknown&oldid=1389833320",
+      "revision": "1389833320",
+      "source": "wikipedia",
+      "word_count": 7124,
+      "timestamp": "2026-12-05T23:59:15Z"
+    }
+  ]
+}

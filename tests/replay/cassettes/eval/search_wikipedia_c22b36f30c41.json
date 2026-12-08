@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "language",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Language",
+      "abstract": "Language is a structured system of communication that consists of grammar and vocabulary. It is the primary means by which humans convey meaning, both in spoken and signed forms, and may also be conveyed through writing. Human language is characterized by its cultural and historical diversity, with significant variations observed between cultures and across time. Human languages possess the properties of productivity and displacement, which enable the creation of an infinite number of sentences, and the ability to refer to objects, events, and ideas that are not immediately present in the discourse. The use of human language relies on social convention and is acquired through learning.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Language&oldid=1389479492",
+      "revision": "1389479492",
+      "source": "wikipedia",
+      "word_count": 16727,
+      "timestamp": "2026-12-03T23:22:33Z"
+    },
+    {
+      "title": "Language (magazine)",
+      "abstract": "L=A=N=G=U=A=G=E was an avant-garde poetry magazine edited by Charles Bernstein and Bruce Andrews that ran thirteen issues from February 1978 to October 1981. Along with This, it is the magazine most often referenced as the breeding ground for the group of writers who became known as the Language poets.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Language_(magazine)&oldid=1387717614",
+      "revision": "1387717614",
+      "source": "wikipedia",
+      "word_count": 220,
+      "timestamp": "2026-11-25T05:35:23Z"
+    },
+    {
+      "title": "Russian language",
+      "abstract": "Russian is an East Slavic language belonging to the Balto-Slavic branch of the Indo-European language family. It is one of the four extant East Slavic languages, and is the native language of the Russian people. Russian was the de facto official language of the former Soviet Union. It has remained an official language of Russia, Belarus, Kazakhstan, and Kyrgyzstan, has constitutional status as the language of inter-ethnic communication in Tajikistan, and is still used as a lingua franca in Ukraine, Moldova, the Caucasus, Central Asia, and to a lesser extent in the Baltic states and Israel.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Russian_language&oldid=1389769639",
+      "revision": "1389769639",
+      "source": "wikipedia",
+      "word_count": 11661,
+      "timestamp": "2026-12-05T15:34:33Z"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does contrastive learning work for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Sensor-Guided Intelligent Strategy Optimization for Robot-Assisted Grasping in Complex Coal Gangue Environments.",
+      "doi": "10.3390/s26227230",
+      "abstract": "Robotic grasping of irregular coal gangue objects is challenging because incomplete geometric observations and execution errors can compromise the reliability of initially predicted grasps. Sensor-based multimodal perception provides essential geometric and physical information for reliable robotic manipulation in complex coal gangue environments. This paper presents a geometric-prior-guided grasp refinement framework that couples bounded residual reinforcement learning with visual-physical representation alignment. GraspNet-generated six-degree-of-freedom grasp candidates provide nominal poses, around which a PPO-based policy predicts local translational and rotational corrections. Cross-modal contrastive learning aligns point-cloud features with the corresponding robot physical states to support residual-action prediction, while a joint policy-learning objective incorporates contrastive and action-regularization terms to discourage excessive corrections. The framework therefore connects geometric grasp initialization, state-conditioned pose refinement, and representation learning within a common optimization process. In the reported MuJoCo simulation, the full model achieves 98.0% grasp success versus 97.5% for Baseline PPO, with the reported convergence measure decreasing from 1200 to 1000 training rounds. In the reported CR5 laboratory evaluation, the full model achieves an 86% grasping success rate, compared with 70% for Baseline PPO, while terminal position deviation decreases from 0.046 m to 0.031 m. These results indicate that geometric-prior-guided residual refinement can improve robotic grasping performance under the evaluated laboratory conditions, particularly in terms of physical grasping success rate and terminal position accuracy.",
+      "authors": [
+        "Wang H",
+        "Wu G",
+        "Yang Q",
+        "Yang J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43092707",
+      "url": "https://europepmc.org/article/MED/43092707"
+    },
+    {
+      "title": "Clinical Readiness of Vital Sign-Based Sepsis Prediction.",
+      "doi": "10.2196/111475",
+      "abstract": null,
+      "authors": [
+        "Li L",
+        "Lei S",
+        "Ngan C."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42954146",
+      "url": "https://europepmc.org/article/MED/42954146"
+    },
+    {
+      "title": "Mitigating regional bias in Vietnamese hate speech detection via contrastive learning with adversarial fairness.",
+      "doi": "10.1371/journal.pone.0363138",
+      "abstract": "Vietnamese hate speech detection (HSD) models can inadvertently latch onto regional dialect cues as spurious shortcuts, producing unfair performance gaps across the country's language varieties. Prior fairness work, however, has largely targeted gender or race in English, and existing Vietnamese HSD resources carry no regional annotation, leaving dialect-driven bias unmeasured. We first construct the Vietnamese Fair Hate Speech Detection dataset (ViFHSD), a dialect-aware corpus of 23,147 comments curated from widely used Vietnamese HSD datasets. Regional labels come from a lexicon of region-specific markers; toxicity labels come from an ensemble large language model (LLM) majority-voting pipeline, validated against native annotators. Building on ViFHSD, we propose Contrastive Learning with Adversarial Fairness (CLAF), which couples a supervised contrastive objective with an adversarial region discriminator and a gradient reversal layer to discourage the predictor from relying on dialect information. Across five pretrained backbones, standard fine-tuning shows large regional disparities, whereas CLAF attains the lowest statistical-parity (\u0394SPD) and equal-opportunity (\u0394EO) gaps on every backbone, outperforming its adversarial-only and contrastive-only ablations, at a modest macro-F1 cost of 0.6 to 3.2 points. On PhoBERT-v2, for instance, \u0394SPD falls from 30.45 to 26.32 and \u0394EO from 14.46 to 8.63 for a macro-F1 change of only -0.63. Probing analysis shows these gains arise at the predictor output rather than by erasing dialect information from the representation. Together, ViFHSD and CLAF move Vietnamese HSD toward more regionally consistent moderation within the studied distribution, while making the residual out-of-distribution trade-offs explicit.",
+      "authors": [
+        "Duong TC",
+        "Le AC",
+        "Le TVQ",
+        "Nguyen NP."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43077447",
+      "url": "https://europepmc.org/article/MED/43077447"
+    }
+  ]
+}

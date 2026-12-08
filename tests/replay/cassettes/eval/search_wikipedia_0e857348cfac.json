@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "ignore",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Ignoring",
+      "abstract": "Ignoring is the present participle of ignore meaning: \"to refuse to pay attention to; disregard\".",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ignoring&oldid=1349377070",
+      "revision": "1349377070",
+      "source": "wikipedia",
+      "word_count": 62,
+      "timestamp": "2026-04-17T01:52:19Z"
+    },
+    {
+      "title": "Ignore Grief",
+      "abstract": "Ignore Grief is the thirteenth studio album by American experimental band Xiu Xiu, released on March 3, 2023, by Polyvinyl. It was written by band leader Jamie Stewart and new member David Kendrick, formerly the drummer of Devo. It was produced by fellow member Angela Seo, and recorded by Stewart at their home studio in Los Angeles, alongside a wide array of guest musicians including Charlie Looker, Ben Chisholm, Ezra Buchla, Patrick Shiroishi and Ian Wellman. The album artwork was designed by Janelle Abad, and depicts a white bat over a black background.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ignore_Grief&oldid=1388770373",
+      "revision": "1388770373",
+      "source": "wikipedia",
+      "word_count": 833,
+      "timestamp": "2026-11-30T00:57:42Z"
+    },
+    {
+      "title": "Ignore all rules",
+      "abstract": "\"Ignore all rules\" (IAR) is a policy of the English Wikipedia, which reads: \"If a rule prevents you from improving or maintaining Wikipedia, ignore it\". The rule, under different language, was proposed by Wikipedia co-founder Larry Sanger to encourage editors to add information without focusing excessively on formatting, though Sanger later criticized the rule's effects on the community.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ignore_all_rules&oldid=1388553163",
+      "revision": "1388553163",
+      "source": "wikipedia",
+      "word_count": 1665,
+      "timestamp": "2026-11-28T19:21:58Z"
+    }
+  ]
+}

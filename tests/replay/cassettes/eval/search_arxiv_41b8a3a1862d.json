@@ -1,0 +1,53 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How do transformers and CNNs compare",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2604.05267v1",
+      "title": "Do Domain-specific Experts exist in MoE-based LLMs?",
+      "doi": null,
+      "abstract": "In the era of Large Language Models (LLMs), the Mixture of Experts (MoE) architecture has emerged as an effective approach for training extremely large models with improved computational efficiency. This success builds upon extensive prior research aimed at enhancing expert specialization in MoE-based LLMs. However, the nature of such specializations and how they can be systematically interpreted remain open research challenges. In this work, we investigate this gap by posing a fundamental question: \\textit{Do domain-specific experts exist in MoE-based LLMs?} To answer the question, we evaluate ten advanced MoE-based LLMs ranging from 3.8B to 120B parameters and provide empirical evidence for the existence of domain-specific experts. Building on this finding, we propose \\textbf{Domain Steering Mixture of Experts (DSMoE)}, a training-free framework that introduces zero additional inference cost and outperforms both well-trained MoE-based LLMs and strong baselines, including Supervised Fine-Tuning (SFT). Experiments on four advanced open-source MoE-based LLMs across both target and non-target domains demonstrate that our method achieves strong performance and robust generalization without increasing inference cost or requiring additional retraining. Our implementation is publicly available at https://github.com/giangdip2410/Domain-specific-Experts.",
+      "authors": [
+        "Giang Do",
+        "Hung Le",
+        "Truyen Tran"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2604.05267v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2308.07110v1",
+      "title": "SCSC: Spatial Cross-scale Convolution Module to Strengthen both CNNs and Transformers",
+      "doi": null,
+      "abstract": "This paper presents a module, Spatial Cross-scale Convolution (SCSC), which is verified to be effective in improving both CNNs and Transformers. Nowadays, CNNs and Transformers have been successful in a variety of tasks. Especially for Transformers, increasing works achieve state-of-the-art performance in the computer vision community. Therefore, researchers start to explore the mechanism of those architectures. Large receptive fields, sparse connections, weight sharing, and dynamic weight have been considered keys to designing effective base models. However, there are still some issues to be addressed: large dense kernels and self-attention are inefficient, and large receptive fields make it hard to capture local features. Inspired by the above analyses and to solve the mentioned problems, in this paper, we design a general module taking in these design keys to enhance both CNNs and Transformers. SCSC introduces an efficient spatial cross-scale encoder and spatial embed module to capture assorted features in one layer. On the face recognition task, FaceResNet with SCSC can improve 2.7% with 68% fewer FLOPs and 79% fewer parameters. On the ImageNet classification task, Swin Transformer with SCSC can achieve even better performance with 22% fewer FLOPs, and ResNet with CSCS can improve 5.3% with similar complexity. Furthermore, a traditional network (e.g., ResNet) embedded with SCSC can match Swin Transformer's performance.",
+      "authors": [
+        "Xijun Wang",
+        "Xiaojie Chu",
+        "Chunrui Han",
+        "Xiangyu Zhang"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2308.07110v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2509.12814v1",
+      "title": "Energy-Efficient Quantized Federated Learning for Resource-constrained IoT devices",
+      "doi": null,
+      "abstract": "Federated Learning (FL) has emerged as a promising paradigm for enabling collaborative machine learning while preserving data privacy, making it particularly suitable for Internet of Things (IoT) environments. However, resource-constrained IoT devices face significant challenges due to limited energy,unreliable communication channels, and the impracticality of assuming infinite blocklength transmission. This paper proposes a federated learning framework for IoT networks that integrates finite blocklength transmission, model quantization, and an error-aware aggregation mechanism to enhance energy efficiency and communication reliability. The framework also optimizes uplink transmission power to balance energy savings and model performance. Simulation results demonstrate that the proposed approach significantly reduces energy consumption by up to 75\\% compared to a standard FL model, while maintaining robust model accuracy, making it a viable solution for FL in real-world IoT scenarios with constrained resources. This work paves the way for efficient and reliable FL implementations in practical IoT deployments. Index Terms: Federated learning, IoT, finite blocklength, quantization, energy efficiency.",
+      "authors": [
+        "Wilfrid Sougrinoma Compaor\u00e9",
+        "Yaya Etiabi",
+        "El Mehdi Amhoud",
+        "Mohamad Assaad"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2509.12814v1",
+      "cited_by_count": 0
+    }
+  ]
+}

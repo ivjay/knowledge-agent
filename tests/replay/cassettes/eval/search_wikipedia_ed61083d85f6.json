@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "remember",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Remember",
+      "abstract": "Remember may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Remember&oldid=1383697666",
+      "revision": "1383697666",
+      "source": "wikipedia",
+      "word_count": 593,
+      "timestamp": "2026-11-04T06:13:01Z"
+    },
+    {
+      "title": "Remember the Titans",
+      "abstract": "Remember the Titans is a 2000 American biographical sports drama film directed by Boaz Yakin and produced by Jerry Bruckheimer. The screenplay by Gregory Allen Howard is loosely based on the true story of coach Herman Boone, portrayed by Denzel Washington, and his attempt to racially integrate the T. C. Williams High School football team in Alexandria, Virginia in 1971. Will Patton portrays Bill Yoast, Boone's assistant coach. Real-life athletes Gerry Bertier and Julius Campbell are portrayed by Ryan Hurst and Wood Harris, respectively.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Remember_the_Titans&oldid=1389860234",
+      "revision": "1389860234",
+      "source": "wikipedia",
+      "word_count": 3811,
+      "timestamp": "2026-12-06T03:31:18Z"
+    },
+    {
+      "title": "Remember Me",
+      "abstract": "Remember Me may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Remember_Me&oldid=1386891750",
+      "revision": "1386891750",
+      "source": "wikipedia",
+      "word_count": 672,
+      "timestamp": "2026-11-21T06:32:18Z"
+    }
+  ]
+}

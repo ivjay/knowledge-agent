@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does LSTM solve the vanishing",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "LSTM-based Multi-Step SOC Forecasting of Battery Energy Storage in Grid Ancillary Services",
+      "doi": "10.36227/techrxiv.15124416.v1",
+      "abstract": "Battery energy storage (BES) participation in the grid ancillary services markets is increasing rapidly in recent years. To facilitate optimal participation, the need for accurate BES state-of-charge (SOC) forecasting is indispensable. In grid ancillary services, the development of SOC forecasting models should deal with uncertainties and corresponding stochastic processes that determine the BES SOC periodically. Several traditional and state-of-the-art machine learning (ML) techniques, ranging from decision-tree to deep learning methods, were used to solve this problem. However, developing a multi-step SOC forecasting model remains a challenge in this subject that is essential for optimal BES economic dispatch and unit commitment. Taking advantage of the Long short-term memory (LSTM) deep learning and its variants techniques which are proven to be a robust method for predicting sequentially dependent data in the time-series domain, this paper proposes LSTM-based multi-step SOC forecasting for BES operating in frequency regulation. Various developed models, i.e., Vanilla-LSTM, Vanilla-Gated Recurrent Units (GRU), Bidirectional-LSTM (Bi-LSTM), and Bi-GRU, are evaluated using real-world datasets. The evaluation results show that the developed models outperform the existing methods in terms of root mean square error (RMSE) and mean absolute error (MAE) evaluation metrics",
+      "authors": [
+        "Ardiansyah Ardiansyah (11241801)",
+        "Yeonghyeon Kim (11241807)",
+        "Deokjai Choi (11241815)"
+      ],
+      "publication_year": 2021,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "LSTM-based Multi-Step SOC Forecasting of Battery Energy Storage in Grid Ancillary Services",
+      "doi": "10.36227/techrxiv.15124416.v1",
+      "abstract": "Battery energy storage (BES) participation in the grid ancillary services markets is increasing rapidly in recent years. To facilitate optimal participation, the need for accurate BES state-of-charge (SOC) forecasting is indispensable. In grid ancillary services, the development of SOC forecasting models should deal with uncertainties and corresponding stochastic processes that determine the BES SOC periodically. Several traditional and state-of-the-art machine learning (ML) techniques, ranging from decision-tree to deep learning methods, were used to solve this problem. However, developing a multi-step SOC forecasting model remains a challenge in this subject that is essential for optimal BES economic dispatch and unit commitment. Taking advantage of the Long short-term memory (LSTM) deep learning and its variants techniques which are proven to be a robust method for predicting sequentially dependent data in the time-series domain, this paper proposes LSTM-based multi-step SOC forecasting for BES operating in frequency regulation. Various developed models, i.e., Vanilla-LSTM, Vanilla-Gated Recurrent Units (GRU), Bidirectional-LSTM (Bi-LSTM), and Bi-GRU, are evaluated using real-world datasets. The evaluation results show that the developed models outperform the existing methods in terms of root mean square error (RMSE) and mean absolute error (MAE) evaluation metrics",
+      "authors": [
+        "Ardiansyah Ardiansyah (11241801)",
+        "Yeonghyeon Kim (11241807)",
+        "Yeonghyeon Kim",
+        "Deokjai Choi (11241815)",
+        "Ardiansyah Ardiansyah",
+        "Deokjai Choi"
+      ],
+      "publication_year": 2021,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "The framework of the proposed model Bi-LSTM-ATT.",
+      "doi": "10.1371/journal.pone.0294460.g002",
+      "abstract": "Note: The Bi-LSTM-ATT classifier consists of an input layer, three Bi-LSTM layers, an attention layer and a fully connected layer. X1, X2, \u22ef, XT represents a sentence has T words, LSTM cells represents basic LSTM cells, which capture past and future information. In the attention layer, the difference between different features can be calculated, by which we can tell the degree of importance and assign corresponding weights to the information.</p",
+      "authors": [
+        "Kunliang Xu (17457896)",
+        "Hongli Niu (11478268)",
+        "Qiaoying Pan (17457893)"
+      ],
+      "publication_year": 2023,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

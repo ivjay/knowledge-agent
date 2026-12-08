@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikibooks",
+    "query": "hash table",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Data Structures/Hash Tables",
+      "url": "https://en.wikibooks.org/wiki/Data_Structures/Hash_Tables",
+      "snippet": "i++) { hash += key[i]; hash += (hash << 10); hash ^= (hash >> 6); } hash += (hash << 3); hash ^= (hash >> 11); hash += (hash << 15); return hash; } The",
+      "project": "wikibooks"
+    },
+    {
+      "title": "A-level Computing/AQA/Paper 1/Fundamentals of data structures/Hash tables and hashing",
+      "url": "https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_data_structures/Hash_tables_and_hashing",
+      "snippet": "Hashing involves applying a hashing algorithm to a data item, known as the hashing key, to create a hash value. Hashing algorithms take a large range",
+      "project": "wikibooks"
+    },
+    {
+      "title": "MIRC Scripting/BeyondBasics/Hash Tables",
+      "url": "https://en.wikibooks.org/wiki/MIRC_Scripting/BeyondBasics/Hash_Tables",
+      "snippet": "Hash Tables Hash tables allow you to efficiently store large amounts of information which can be quickly referenced and retrieved later on. A hash table",
+      "project": "wikibooks"
+    }
+  ]
+}

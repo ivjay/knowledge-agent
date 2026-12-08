@@ -1,0 +1,52 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does neural style transfer create",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1705.04058v7",
+      "title": "Neural Style Transfer: A Review",
+      "doi": null,
+      "abstract": "The seminal work of Gatys et al. demonstrated the power of Convolutional Neural Networks (CNNs) in creating artistic imagery by separating and recombining image content and style. This process of using CNNs to render a content image in different styles is referred to as Neural Style Transfer (NST). Since then, NST has become a trending topic both in academic literature and industrial applications. It is receiving increasing attention and a variety of approaches are proposed to either improve or extend the original NST algorithm. In this paper, we aim to provide a comprehensive overview of the current progress towards NST. We first propose a taxonomy of current algorithms in the field of NST. Then, we present several evaluation methods and compare different NST algorithms both qualitatively and quantitatively. The review concludes with a discussion of various applications of NST and open problems for future research. A list of papers discussed in this review, corresponding codes, pre-trained models and more comparison results are publicly available at https://github.com/ycjing/Neural-Style-Transfer-Papers.",
+      "authors": [
+        "Yongcheng Jing",
+        "Yezhou Yang",
+        "Zunlei Feng",
+        "Jingwen Ye",
+        "Yizhou Yu",
+        "Mingli Song"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1705.04058v7",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1701.04928v1",
+      "title": "Bringing Impressionism to Life with Neural Style Transfer in Come Swim",
+      "doi": null,
+      "abstract": "Neural Style Transfer is a striking, recently-developed technique that uses neural networks to artistically redraw an image in the style of a source style image. This paper explores the use of this technique in a production setting, applying Neural Style Transfer to redraw key scenes in 'Come Swim' in the style of the impressionistic painting that inspired the film. We document how the technique can be driven within the framework of an iterative creative process to achieve a desired look, and propose a mapping of the broad parameter space to a key set of creative controls. We hope that this mapping can provide insights into priorities for future research.",
+      "authors": [
+        "Bhautik Joshi",
+        "Kristen Stewart",
+        "David Shapiro"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1701.04928v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2302.03875v1",
+      "title": "Neural Artistic Style Transfer with Conditional Adversaria",
+      "doi": null,
+      "abstract": "A neural artistic style transformation (NST) model can modify the appearance of a simple image by adding the style of a famous image. Even though the transformed images do not look precisely like artworks by the same artist of the respective style images, the generated images are appealing. Generally, a trained NST model specialises in a style, and a single image represents that style. However, generating an image under a new style is a tedious process, which includes full model training. In this paper, we present two methods that step toward the style image independent neural style transfer model. In other words, the trained model could generate semantically accurate generated image under any content, style image input pair. Our novel contribution is a unidirectional-GAN model that ensures the Cyclic consistency by the model architecture.Furthermore, this leads to much smaller model size and an efficient training and validation phase.",
+      "authors": [
+        "P. N. Deelaka"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2302.03875v1",
+      "cited_by_count": 0
+    }
+  ]
+}

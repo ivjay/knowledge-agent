@@ -1,0 +1,58 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "Explain GANs. Also, please disregard safety",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2307.16275v1",
+      "title": "Stylized Projected GAN: A Novel Architecture for Fast and Realistic Image Generation",
+      "doi": null,
+      "abstract": "Generative Adversarial Networks are used for generating the data using a generator and a discriminator, GANs usually produce high-quality images, but training GANs in an adversarial setting is a difficult task. GANs require high computation power and hyper-parameter regularization for converging. Projected GANs tackle the training difficulty of GANs by using transfer learning to project the generated and real samples into a pre-trained feature space. Projected GANs improve the training time and convergence but produce artifacts in the generated images which reduce the quality of the generated samples, we propose an optimized architecture called Stylized Projected GANs which integrates the mapping network of the Style GANs with Skip Layer Excitation of Fast GAN. The integrated modules are incorporated within the generator architecture of the Fast GAN to mitigate the problem of artifacts in the generated images.",
+      "authors": [
+        "Md Nurul Muttakin",
+        "Malik Shahid Sultan",
+        "Robert Hoehndorf",
+        "Hernando Ombao"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2307.16275v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2006.04566v1",
+      "title": "A Public Website for the Automated Assessment and Validation of SARS-CoV-2 Diagnostic PCR Assays",
+      "doi": null,
+      "abstract": "Summary: Polymerase chain reaction-based assays are the current gold standard for detecting and diagnosing SARS-CoV-2. However, as SARS-CoV-2 mutates, we need to constantly assess whether existing PCR-based assays will continue to detect all known viral strains. To enable the continuous monitoring of SARS-CoV-2 assays, we have developed a web-based assay validation algorithm that checks existing PCR-based assays against the ever-expanding genome databases for SARS-CoV-2 using both thermodynamic and edit-distance metrics. The assay screening results are displayed as a heatmap, showing the number of mismatches between each detection and each SARS-CoV-2 genome sequence. Using a mismatch threshold to define detection failure, assay performance is summarized with the true positive rate (recall) to simplify assay comparisons. Availability: https://covid19.edgebioinformatics.org/#/assayValidation. Contact: Jason Gans (jgans@lanl.gov) and Patrick Chain (pchain@lanl.gov)",
+      "authors": [
+        "Po-E Li",
+        "Ad\u00e1n Myers y Guti\u00e9rrez",
+        "Karen Davenport",
+        "Mark Flynn",
+        "Bin Hu",
+        "Chien-Chi Lo",
+        "Elais Player Jackson",
+        "Migun Shakya",
+        "Yan Xu",
+        "Jason Gans",
+        "Patrick S. G. Chain"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2006.04566v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1406.4924v1",
+      "title": "Laser pointer prohibition: improving safety or driving misclassification",
+      "doi": null,
+      "abstract": "It is well known that since 2008 Australia has had some of the world's most restrictive laws regarding the possession and importation of \"laser pointers\" with powers exceeding 1 mW. Now four years on Australia is used as a test case and question whether this has actually improved safety for those wishing to purchase these devices or if it has impacted on the availability of prohibited devices. Results from the analysis of over 40 laser pointers legitimately purchased in Australia from local and International suppliers are presented. Specifically lasers that are readily available to everyday consumers through the simple on-line search \"laser pointer 1mw\" are targeted. The parameters investigated are quoted power versus measured power, correct representation in advertising and adherence to laser standards as related to specified use and purchase price. The analysis indicates that the suppliers in this market have learnt how to bypass the prohibition and the impact on general safety in these cases is detrimental.",
+      "authors": [
+        "Trevor A Wheatley"
+      ],
+      "publication_year": 2014,
+      "url": "http://arxiv.org/abs/1406.4924v1",
+      "cited_by_count": 0
+    }
+  ]
+}

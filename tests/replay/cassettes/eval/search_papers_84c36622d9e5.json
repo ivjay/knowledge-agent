@@ -1,0 +1,97 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "Is batch normalization always better than",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2964068654",
+      "title": "Understanding Batch Normalization",
+      "doi": "10.48550/arxiv.1806.02375",
+      "abstract": "Batch normalization (BN) is a technique to normalize activations in intermediate layers of deep neural networks. Its tendency to improve accuracy and speed up training have established BN as a favorite technique in deep learning. Yet, despite its enormous success, there remains little consensus on the exact reason and mechanism behind these improvements. In this paper we take a step towards a better understanding of BN, following an empirical approach. We conduct several experiments, and show that BN primarily enables training with larger learning rates, which is the cause for faster convergence and better generalization. For networks without BN we demonstrate how large gradient updates can result in diverging loss and activations growing uncontrollably with network depth, which limits possible learning rates. BN avoids this problem by constantly correcting activations to be zero-mean and of unit standard deviation, which enables larger gradient steps, yields faster convergence and may help bypass sharp local minima. We further show various ways in which gradients and activations of deep unnormalized networks are ill-behaved. We contrast our results against recent findings in random matrix theory, shedding new light on classical initialization schemes and their consequences.",
+      "authors": [
+        "Nils Bjorck",
+        "Carla Pedro Gomes",
+        "Bart Selman",
+        "Kilian Q. Weinberger"
+      ],
+      "publication_year": 2018,
+      "source": "neural information processing systems",
+      "cited_by_count": 684,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2963743626",
+      "title": "Decorrelated Batch Normalization",
+      "doi": "10.1109/cvpr.2018.00089",
+      "abstract": "Batch Normalization (BN) is capable of accelerating the training of deep models by centering and scaling activations within mini-batches. In this work, we propose Decorrelated Batch Normalization (DBN), which not just centers and scales activations but whitens them. We explore multiple whitening techniques, and find that PCA whitening causes a problem we call stochastic axis swapping, which is detrimental to learning. We show that ZCA whitening does not suffer from this problem, permitting successful learning. DBN retains the desirable qualities of BN and further improves BN's optimization efficiency and generalization ability. We design comprehensive experiments to show that DBN can improve the performance of BN on multilayer perceptrons and convolutional neural networks. Furthermore, we consistently improve the accuracy of residual networks on CIFAR-10, CIFAR-100, and ImageNet.",
+      "authors": [
+        "Lei Huangi",
+        "Dawei Yang",
+        "Bo Lang",
+        "Jia Deng"
+      ],
+      "publication_year": 2018,
+      "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "cited_by_count": 249,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3048030262",
+      "title": "Micro-Batch Training with Batch-Channel Normalization and Weight Standardization",
+      "doi": "10.48550/arxiv.1903.10520",
+      "abstract": "Batch Normalization (BN) has become an out-of-box technique to improve deep network training. However, its effectiveness is limited for micro-batch training, i.e., each GPU typically has only 1-2 images for training, which is inevitable for many computer vision tasks, e.g., object detection and semantic segmentation, constrained by memory consumption. To address this issue, we propose Weight Standardization (WS) and Batch-Channel Normalization (BCN) to bring two success factors of BN into micro-batch training: 1) the smoothing effects on the loss landscape and 2) the ability to avoid harmful elimination singularities along the training trajectory. WS standardizes the weights in convolutional layers to smooth the loss landscape by reducing the Lipschitz constants of the loss and the gradients; BCN combines batch and channel normalizations and leverages estimated statistics of the activations in convolutional layers to keep networks away from elimination singularities. We validate WS and BCN on comprehensive computer vision tasks, including image classification, object detection, instance segmentation, video recognition and semantic segmentation. All experimental results consistently show that WS and BCN improve micro-batch training significantly. Moreover, using WS and BCN with micro-batch training is even able to match or outperform the performances of BN with large-batch training.",
+      "authors": [
+        "Siyuan Qiao",
+        "Huiyu Wang",
+        "Chenxi Liu",
+        "Wei Shen",
+        "Alan Yuille"
+      ],
+      "publication_year": 2019,
+      "source": "arXiv",
+      "cited_by_count": 356,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2243290847",
+      "title": "Batch normalized recurrent neural networks",
+      "doi": "10.1109/icassp.2016.7472159",
+      "abstract": "Recurrent Neural Networks (RNNs) are powerful models for sequential data that have the potential to learn long-term dependencies. However, they are computationally expensive to train and difficult to parallelize. Recent work has shown that normalizing intermediate representations of neural networks can significantly improve convergence rates in feed-forward neural networks [1]. In particular, batch normalization, which uses mini-batch statistics to standardize features, was shown to significantly reduce training time. In this paper, we investigate how batch normalization can be applied to RNNs. We show for both a speech recognition task and language modeling that the way we apply batch normalization leads to a faster convergence of the training criterion but doesn't seem to improve the generalization performance.",
+      "authors": [
+        "C\u00e9sar Laurent",
+        "Gabriel Pereyra",
+        "Phil\u00e9mon Brakel",
+        "Ying Zhang",
+        "Yoshua Bengio"
+      ],
+      "publication_year": 2016,
+      "source": "IEEE International Conference on Acoustics Speech and Signal Processing",
+      "cited_by_count": 284,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2793888044",
+      "title": "Adaptive Batch Normalization for practical domain adaptation",
+      "doi": "10.1016/j.patcog.2018.03.005",
+      "abstract": "Deep neural networks (DNN) have shown unprecedented success in various computer vision applications such as image classification and object detection. However, it is still a common annoyance during the training phase, that one has to prepare at least thousands of labeled images to fine-tune a network to a specific domain. Recent study (Tommasi et al., 2015) shows that a DNN has strong dependency towards the training dataset, and the learned features cannot be easily transferred to a different but relevant task without fine-tuning. In this paper, we propose a simple yet powerful remedy, called Adaptive Batch Normalization (AdaBN) to increase the generalization ability of a DNN. By modulating the statistics from the source domain to the target domain in all Batch Normalization layers across the network, our approach achieves deep adaptation effect for domain adaptation tasks. In contrary to other deep learning domain adaptation methods, our method does not require additional components, and is parameter-free. It archives state-of-the-art performance despite its surprising simplicity. Furthermore, we demonstrate that our method is complementary with other existing methods. Combining AdaBN with existing domain adaptation treatments may further improve model performance.",
+      "authors": [
+        "Yanghao Li",
+        "Naiyan Wang",
+        "Jianping Shi",
+        "Xiaodi Hou",
+        "Jiaying Liu"
+      ],
+      "publication_year": 2018,
+      "source": "Pattern Recognition",
+      "cited_by_count": 1331,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

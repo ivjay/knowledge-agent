@@ -1,0 +1,63 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "Who wrote the secret source code",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1701.05681v3",
+      "title": "Git Blame Who?: Stylistic Authorship Attribution of Small, Incomplete Source Code Fragments",
+      "doi": "10.2478/popets-2019-0053",
+      "abstract": "Program authorship attribution has implications for the privacy of programmers who wish to contribute code anonymously. While previous work has shown that complete files that are individually authored can be attributed, we show here for the first time that accounts belonging to open source contributors containing short, incomplete, and typically uncompilable fragments can also be effectively attributed.   We propose a technique for authorship attribution of contributor accounts containing small source code samples, such as those that can be obtained from version control systems or other direct comparison of sequential versions. We show that while application of previous methods to individual small source code samples yields an accuracy of about 73% for 106 programmers as a baseline, by ensembling and averaging the classification probabilities of a sufficiently large set of samples belonging to the same author we achieve 99% accuracy for assigning the set of samples to the correct author. Through these results, we demonstrate that attribution is an important threat to privacy for programmers even in real-world collaborative environments such as GitHub. Additionally, we propose the use of calibration curves to identify samples by unknown and previously unencountered authors in the open world setting. We show that we can also use these calibration curves in the case that we do not have linking information and thus are forced to classify individual samples directly. This is because the calibration curves allow us to identify which samples are more likely to have been correctly attributed. Using such a curve can help an analyst choose a cut-off point which will prevent most misclassifications, at the cost of causing the rejection of some of the more dubious correct attributions.",
+      "authors": [
+        "Edwin Dauber",
+        "Aylin Caliskan",
+        "Richard Harang",
+        "Gregory Shearer",
+        "Michael Weisman",
+        "Frederica Nelson",
+        "Rachel Greenstadt"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1701.05681v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2609.36941v1",
+      "title": "Practical Secrets Extraction against Black-box LLMs",
+      "doi": null,
+      "abstract": "Large language models (LLMs) increasingly power autonomous coding agents such as Codex and Claude Code, yet their training corpora may contain confidential credentials exposed in public repositories or collected from private development artifacts, creating risks of memorization and subsequent leakage. Existing extraction audits, however, largely assume access to model weights or token probabilities. In this work, we present a black-box secret extraction framework for commercial, API-based LLMs under output-only access. It comprises (i) \\emph{Cross-Validated Secret Knowledge Distillation}, which uses semantics-preserving prompt variants, response cross-validation, and provider-specific format filtering to distill secret-relevant behavior into a local white-box proxy; and (ii) \\emph{Proxy-Guided Secret Extraction and Candidate Filtering}, which combines truncated top-$p$ sampling with local token entropy, $N$-gram frequency profiling, and provider-specific structural priors. On controlled API-key benchmarks, our framework improves recovery effectiveness and real-key rates over representative baselines while reducing extraction latency. A responsible real-world evaluation further recovers masked provider-specific credentials from three independently deployed black-box LLM systems spanning OpenAI and Claude Code, showing that memorized secrets can be exposed under output-only access.",
+      "authors": [
+        "Shiqian Zhao",
+        "Siwei Jiang",
+        "Xinfeng Li",
+        "Runyi Hu",
+        "Yandan Zheng",
+        "Congyu Guo",
+        "Tianwei Zhang",
+        "Anh Tuan Luu"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2609.36941v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2211.06213v3",
+      "title": "Pushed by Accident: A Mixed-Methods Study on Strategies of Handling Secret Information in Source Code Repositories",
+      "doi": null,
+      "abstract": "Version control systems for source code, such as Git, are key tools in modern software development. Many developers use services like GitHub or GitLab for collaborative software development. Many software projects include code secrets such as API keys or passwords that need to be managed securely. Previous research and blog posts found that developers struggle with secure code secret management and accidentally leaked code secrets to public Git repositories. Leaking code secrets to the public can have disastrous consequences, such as abusing services and systems or making sensitive user data available to attackers. In a mixed-methods study, we surveyed 109 developers with version control system experience. Additionally, we conducted 14 in-depth semi-structured interviews with developers who experienced secret leakage in the past. 30.3% of our participants encountered code secret leaks in the past. Most of them face several challenges with secret leakage prevention and remediation. Based on our findings, we discuss challenges, such as estimating the risks of leaked secrets, and the needs of developers in remediating and preventing code secret leaks, such as low adoption requirements. We conclude with recommendations for developers and source code platform providers to reduce the risk of secret leakage.",
+      "authors": [
+        "Alexander Krause",
+        "Jan H. Klemmer",
+        "Nicolas Huaman",
+        "Dominik Wermke",
+        "Yasemin Acar",
+        "Sascha Fahl"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2211.06213v3",
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,60 +1,93 @@
-"""Workbench entry point. Run with: streamlit run src/qa_agent/console/app.py"""
+"""Console entry point: the Paper & Ink shell.
+
+Run with: streamlit run src/qa_agent/console/app.py
+
+The shell owns the page registry, the stylesheet, the logo and the Read
+measure. Nothing else sits in the sidebar: the run state lives in
+the state chip on each page's title row (ui.page_header: the kill switch,
+else today's Claude budget).
+
+* Public mode (the default; see console/access.py): st.navigation registers
+  Ask only and hides the menu, so no other page, action or run is
+  reachable, and ``?run=<id>`` opens only runs started in this session.
+* Owner mode (``QA_CONSOLE_OWNER=1`` in .env): all fourteen pages, grouped
+  as DESIGN.md lists them, with the answer review queue count (eval runs
+  left out) in its nav title. ``expanded=True`` lists every page (no "View
+  more" fold); each section header still folds its own pages.
+
+Each module in ``_pages/`` exposes ``render()``; console.nav registers them
+(a lazy runner imports a page only when it is open). runs.bootstrap()
+adopts ``?run=<id>`` as the current run before the page renders, so a link
+opens the same run on every page.
+"""
+
+from __future__ import annotations
+
+import logging
 
 import streamlit as st
 
-st.set_page_config(page_title="QA Agent Workbench", layout="wide")
+from qa_agent.console import access, nav, runs, ui
 
-st.sidebar.title("QA Agent")
-st.sidebar.markdown("---")
+logger = logging.getLogger(__name__)
 
-page = st.sidebar.radio(
-    "Module",
-    ["Demo", "Learn", "Guide", "Observe", "Transform", "RAG", "Prompt",
-     "Evaluations", "Datasets", "Analyze", "Review", "Monitor", "Library", "Test"],
+st.set_page_config(
+    page_title="QA Agent",
+    page_icon=":material/fact_check:",
+    layout="wide",
+    initial_sidebar_state="auto",  # open on desktop, a closed drawer on phones
 )
 
-st.sidebar.markdown("---")
-st.sidebar.caption("QA Agent Workbench")
 
-if page == "Demo":
-    from qa_agent.console._pages.demo import render
-    render()
-elif page == "Learn":
-    from qa_agent.console._pages.learn import render
-    render()
-elif page == "Guide":
-    from qa_agent.console._pages.guide import render
-    render()
-elif page == "Observe":
-    from qa_agent.console._pages.observe import render
-    render()
-elif page == "Transform":
-    from qa_agent.console._pages.transform import render
-    render()
-elif page == "RAG":
-    from qa_agent.console._pages.rag import render
-    render()
-elif page == "Prompt":
-    from qa_agent.console._pages.prompt import render
-    render()
-elif page == "Evaluations":
-    from qa_agent.console._pages.evaluations import render
-    render()
-elif page == "Datasets":
-    from qa_agent.console._pages.datasets import render
-    render()
-elif page == "Analyze":
-    from qa_agent.console._pages.analyze import render
-    render()
-elif page == "Review":
-    from qa_agent.console._pages.review import render
-    render()
-elif page == "Monitor":
-    from qa_agent.console._pages.monitor import render
-    render()
-elif page == "Library":
-    from qa_agent.console._pages.library import render
-    render()
-elif page == "Test":
-    from qa_agent.console._pages.test_page import render
-    render()
+def _review_queue_count() -> int:
+    """Answer review's default Waiting list (eval runs left out):
+    runs.review_queue_count, the same count Answer review and Monitor show."""
+    try:
+        return runs.review_queue_count()
+    except Exception as exc:  # noqa: BLE001 - a broken database must not break the shell
+        logger.warning("Could not count the review queue: %s", exc)
+        return 0
+
+
+def _guard_public_run() -> None:
+    """Public mode: drop a ``?run=`` that this session did not start."""
+    started = st.session_state.get(runs.LAST_STARTED_KEY)
+    if isinstance(started, dict):
+        access.remember_run(started.get("run_id"))
+    access.remember_run(st.session_state.get(runs.PENDING_KEY))
+    requested = st.query_params.get("run")
+    if requested and not access.allow_run(requested):
+        del st.query_params["run"]
+        if st.session_state.get(runs.RUN_KEY) == requested:
+            del st.session_state[runs.RUN_KEY]
+
+
+owner = access.is_owner()
+if owner:
+    # expanded=True: with 14 pages, 1.67 would otherwise fold the menu to ten
+    # entries behind a "View more" link.
+    page = st.navigation(nav.sections({"review": _review_queue_count()}), position="sidebar", expanded=True)
+else:
+    page = st.navigation(nav.public_pages(), position="hidden")
+
+# The default page reports url_path "" (it is served at the root).
+page_key = page.url_path or nav.DEFAULT
+
+ui.inject_css()
+
+sidebar_logo, paper_mark = ui.logo_paths()
+if owner:
+    st.logo(sidebar_logo, size="large", icon_image=paper_mark)
+else:
+    # No sidebar in public mode: the mark sits in the header, on paper.
+    st.logo(paper_mark, size="large", icon_image=paper_mark)
+
+if not owner:
+    _guard_public_run()
+runs.bootstrap()
+
+if page_key in nav.READING:
+    with ui.read_column():
+        page.run()
+else:
+    page.run()

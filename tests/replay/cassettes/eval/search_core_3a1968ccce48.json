@@ -1,0 +1,84 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What is batch normalization and why",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "What is the Effect of Importance Weighting in Deep Learning?",
+      "doi": null,
+      "abstract": "Not available for public API users.",
+      "authors": [
+        "Lipton, Zachary C.",
+        "Byrd, Jonathon"
+      ],
+      "publication_year": 2019,
+      "download_url": "https://core.ac.uk/download/186301142.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Fast optimization methods for machine learning, and game-theoretic models of cultural evolution",
+      "doi": "10.13016/m2kp7tv6h",
+      "abstract": "This thesis has two parts. In the first part, we explore fast stochastic optimization methods for machine learning.\n\nMathematical optimization is a backbone of modern machine learning. Most machine learning problems require optimizing some objective function that measures how well a model matches a data set, with the intention of drawing patterns and making decisions on new unseen data. The success of optimization algorithms in solving these problems is critical to the success of machine learning, and has enabled the research community to explore more complex machine learning problems that require bigger models and larger datasets.\n\nStochastic gradient descent (SGD) has become the standard optimization routine in machine learning, and in particular in deep neural networks, due to its impressive performance across a wide variety of tasks and models. SGD, however, can often be slow for neural networks with many layers and typically requires careful user oversight for setting hyperparameters properly.  While innovations such as batch normalization and skip connections have helped alleviate some of these issues, why such innovations are required eludes full understanding, and it is worthwhile to gain deeper theoretical insights into these problems and to consider more advanced optimization methods specifically tailored towards training large complex models.\n\nIn this part of the thesis, we review and analyze some of the recent progress made in this direction, and develop new optimization algorithms that are provably fast, significantly easier to train, and require less user oversight. Then, we will discuss the theory of quantized networks, which use low-precision weights to compress and accelerate neural networks, and when/why they are trainable. Finally, we discuss some recent results on how the convergence of SGD is affected by the architecture of neural nets, and we show using theoretical analysis that wide networks train faster than narrow nets, and deeper networks train slower than shallow nets - an effect often observed in practice.\n\nIn the second part of the thesis, we study the evolution of cultural norms in human societies using game-theoretic models, drawing from research in cross-cultural psychology. Understanding human behavior and modeling how cultural norms evolve in different human societies is vital for designing policies and avoiding conflicts around the world. In this part, we explore ways to use computational game-theoretic techniques, and in particular evolutionary game-theoretic (EGT) models, to gain insight into why different human societies have different norms and behaviors.\n\nWe first describe an evolutionary game-theoretic model to study how norms change in a society, based on the idea that different strength of norms in societies translate to different game-theoretic interaction structures and incentives. We identify conditions that determine when societies change their existing norms, when they are resistant to such change, and how this depends on the strength of norms in a society.\n\nNext, we extend this study to analyze the evolutionary relationships between the tendency to conform and how quickly a population reacts when conditions make a change in norm desirable. Our analysis identifies conditions when a tipping point is reached in a population, causing norms to change rapidly.\n\nNext we study conditions that affect the existence of group-biased behavior among humans (i.e., favoring others from the same group, and being hostile towards others from different groups). Using an evolutionary game-theoretic model, we show that out-group hostility is dramatically reduced by mobility. Technological and societal advances over the past centuries have greatly increased the degree to which humans change physical locations, and our results show that in highly mobile societies, one's choice of action is more likely to depend on what individual one is interacting with, rather than the group to which the individual belongs",
+      "authors": [
+        "De, Soham"
+      ],
+      "publication_year": 2018,
+      "download_url": "https://core.ac.uk/download/212854977.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Survival-Related Profile, Pathways, and Transcription Factors in Ovarian Cancer",
+      "doi": "10.1371/journal.pmed.1000024",
+      "abstract": "BackgroundOvarian cancer has a poor prognosis due to advanced stage at presentation and either intrinsic or acquired resistance to classic cytotoxic drugs such as platinum and taxoids. Recent large clinical trials with different combinations and sequences of classic cytotoxic drugs indicate that further significant improvement in prognosis by this type of drugs is not to be expected. Currently a large number of drugs, targeting dysregulated molecular pathways in cancer cells have been developed and are introduced in the clinic. A major challenge is to identify those patients who will benefit from drugs targeting these specific dysregulated pathways.The aims of our study were (1) to develop a gene expression profile associated with overall survival in advanced stage serous ovarian cancer, (2) to assess the association of pathways and transcription factors with overall survival, and (3) to validate our identified profile and pathways/transcription factors in an independent set of ovarian cancers.Methods and findingsAccording to a randomized design, profiling of 157 advanced stage serous ovarian cancers was performed in duplicate using approximately 35,000 70-mer oligonucleotide microarrays. A continuous predictor of overall survival was built taking into account well-known issues in microarray analysis, such as multiple testing and overfitting. A functional class scoring analysis was utilized to assess pathways/transcription factors for their association with overall survival. The prognostic value of genes that constitute our overall survival profile was validated on a fully independent, publicly available dataset of 118 well-defined primary serous ovarian cancers. Furthermore, functional class scoring analysis was also performed on this independent dataset to assess the similarities with results from our own dataset. An 86-gene overall survival profile discriminated between patients with unfavorable and favorable prognosis (median survival, 19 versus 41 mo, respectively; permutation p-value of log-rank statistic = 0.015) and maintained its independent prognostic value in multivariate analysis. Genes that composed the overall survival profile were also able to discriminate between the two risk groups in the independent dataset. In our dataset 17/167 pathways and 13/111 transcription factors were associated with overall survival, of which 16 and 12, respectively, were confirmed in the independent dataset.ConclusionsOur study provides new clues to genes, pathways, and transcription factors that contribute to the clinical outcome of serous ovarian cancer and might be exploited in designing new treatment strategies",
+      "authors": [
+        "de Vries, Elisabeth G. E.; id_orcid",
+        "Elisabeth G E de Vries",
+        "Crijns, Anne P G",
+        "Hollema, Harry",
+        "de Jong, Steven",
+        "Gert Jan Meersma",
+        "te Meerman, Gerard J",
+        "Harry Hollema",
+        "Harry G Klip",
+        "Meersma, Gert Jan",
+        "Fehrmann, Rudolf S N",
+        "Anne P G Crijns",
+        "Ate G J van der Zee",
+        "Hofstra, Robert M W",
+        "Steven de Jong",
+        "Klip, Harry G",
+        "Frans Gerbens",
+        "Gerbens, Frans",
+        "Rudolf S N Fehrmann",
+        "Robert M W Hofstra",
+        "de Vries, Elisabeth G. E.",
+        "de Jong, Steven; id_orcid",
+        "van der Zee, Ate G J",
+        "te Meerman, Gerhardus",
+        "Gerard J te  Meerman",
+        "de Jong Steven",
+        "Fehrmann Rudolf S. N",
+        "Klip Harry G",
+        "Crijns Anne P. G",
+        "Hollema Harry",
+        "van der Zee Ate G. J",
+        "Hofstra Robert M. W",
+        "Meersma Gert Jan",
+        "de Vries Elisabeth G. E",
+        "te Meerman Gerard J.",
+        "Gerbens Frans",
+        "Hofstra, Robert M. W",
+        "Fehrmann, Rudolf S. N",
+        "van der Zee, Ate G. J",
+        "Crijns, Anne P. G",
+        "te Meerman, Gerard J.",
+        "de Vries, Elisabeth G. E"
+      ],
+      "publication_year": 2009,
+      "download_url": "https://core.ac.uk/download/8254101.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

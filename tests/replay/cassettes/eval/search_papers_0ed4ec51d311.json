@@ -1,0 +1,79 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is the REINFORCE algorithm for",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2119717200",
+      "title": "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+      "doi": "10.1007/bf00992696",
+      "abstract": null,
+      "authors": [
+        "Ronald J. Williams"
+      ],
+      "publication_year": 1992,
+      "source": "Machine Learning",
+      "cited_by_count": 12797,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4230563027",
+      "title": "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+      "doi": "10.1007/978-1-4615-3618-5_2",
+      "abstract": null,
+      "authors": [
+        "Ronald J. Williams"
+      ],
+      "publication_year": 1992,
+      "source": "Springer eBooks",
+      "cited_by_count": 777,
+      "type": "book-chapter",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4392209362",
+      "title": "The Reinforce Policy Gradient Algorithm Revisited",
+      "doi": "10.1109/icc61519.2023.10442123",
+      "abstract": "We revisit the Reinforce policy gradient algorithm that works with full cost returns obtained over random length episodes. We propose a new Reinforce type algorithm that estimates the policy gradient using a function measurement over a perturbed parameter using a smoothed functional based gradient estimator. We observe that even though we estimate the gradient of the performance objective using sample performance (and not the sample gradient), the algorithm converges to a neighborhood of a local minimum. We further describe the main convergence result.",
+      "authors": [
+        "Shalabh Bhatnagar"
+      ],
+      "publication_year": 2023,
+      "source": "Indian Control Conference",
+      "cited_by_count": 4,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2999490220",
+      "title": "Algorithms of Oppression: How Search Engines Reinforce Racism",
+      "doi": "10.18574/nyu/9781479833641.001.0001",
+      "abstract": "A revealing look at how negative biases against women of color are embedded in search engine results and algorithms Run a Google search for \u201cblack girls\u201d\u2014what will you find? \u201cBig Booty\u201d and other sexually explicit terms are likely to come up as top search terms. But, if you type in \u201cwhite girls,\u201d the results are radically different. The suggested porn sites and un-moderated discussions about \u201cwhy black women are so sassy\u201d or \u201cwhy black women are so angry\u201d presents a disturbing portrait of black womanhood in modern society. In Algorithms of Oppression , Safiya Umoja Noble challenges the idea that search engines like Google offer an equal playing field for all forms of ideas, identities, and activities. Data discrimination is a real social problem; Noble argues that the combination of private interests in promoting certain sites, along with the monopoly status of a relatively small number of Internet search engines, leads to a biased set of search algorithms that privilege whiteness and discriminate against people of color, specifically women of color. Through an analysis of textual and media searches as well as extensive research on paid online advertising, Noble exposes a culture of racism and sexism in the way discoverability is created online. As search engines and their related companies grow in importance\u2014operating as a source for email, a major vehicle for primary and secondary school learning, and beyond\u2014understanding and reversing these disquieting trends and discriminatory practices is of utmost importance. An original, surprising and, at times, disturbing account of bias on the internet, Algorithms of Oppression contributes to our understanding of how racism is created, maintained, and disseminated in the 21st century.",
+      "authors": [
+        "Safiya Noble"
+      ],
+      "publication_year": 2020,
+      "source": "New York University Press eBooks",
+      "cited_by_count": 3782,
+      "type": "book",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3001128645",
+      "title": "Algorithms of oppression: how search engines reinforce racism",
+      "doi": "10.1080/01419870.2019.1635260",
+      "abstract": "Algorithms are everywhere, yet their presence and workings remain obscured. It is only recently that the discriminatory effects of algorithmic (machine learning, artificial intelligence) classification and decision-making are being exposed. Safiya Umoja Noble's Algorithms of Oppression is a ground-breaking book which declares that '...artificial intelligence will become a major human rights issue in the twenty-first century' (p.1). The author's argument -with a critical focus on the ubiquitous Google search enginedemolishes any beliefs that algorithms are benign or neutral in their operations and practices. Noble situates algorithms as integral to the socio-technical (re)production of digital and 'real-world' inequalities. She attests to how algorithms '...reinforce oppressive social relationships and enact new modes of racial profiling' (p.1). After reading this book, the quotidian call \"Just Google it\" will acquire an entirely different meaning. Noble's book can be located in the emergence of a 'critical algorithm studies'.It sits alongside other significant texts such as Weapons of Maths Destruction (O'Neal) and Automating Inequality (Eubanks). What makes Noble's work stand out is an interdisciplinary approach that centres race in studying the effects of commercial search platforms. Across",
+      "authors": [
+        "Sanjay Sharma"
+      ],
+      "publication_year": 2019,
+      "source": "Ethnic and Racial Studies",
+      "cited_by_count": 42,
+      "type": "book-review",
+      "is_retracted": false
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is knowledge distillation in neural",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "d0cf90adb5df647f44d477cb93de20a0dacb34fc",
+      "title": "Cross-domain knowledge distillation for integrated optical neural networks: toward robust and compact learning with pseudo-zero-shot capability.",
+      "doi": "10.1364/oe.570333",
+      "arxiv_id": null,
+      "abstract": "This paper proposes what we believe to be a novel training framework for on-chip optical neural networks (ONNs), termed cross-domain electro-optical knowledge distillation (CDEOKD). Unlike conventional training methods that rely solely on original labeled data, CDEOKD employs a high-performance digital neural network as a teacher model to generate informative soft labels, providing enhanced supervision for the student-ONN. We systematically evaluate this approach on fully connected Mach-Zehnder interferometer (MZI)-based ONNs across various scales. The results demonstrate that for scale-limited ONNs, the recognition accuracy on the Fashion-MNIST dataset is consistently and significantly improved. In particular, for a 10\u2009\u00d7\u200910\u2009\u00d7\u20092 ONN (i.e., with 10 input/output ports and 2 cascaded layers based on the Clements architecture), our method achieves a 27.36% increase in accuracy compared to traditional categorical cross-entropy training. Furthermore, the proposed framework exhibits strong robustness against phase deviations and MZI losses, and maintains stable performance even under low-precision (4-bit) weight quantization, highlighting its suitability for practical photonic hardware deployment. Additionally, the framework enables pseudo-zero-shot learning capabilities in integrated ONNs, further expanding their potential for real-world applications.",
+      "authors": [
+        "Zong-Yu Lu",
+        "Jun Sun",
+        "Lei-Lei Wang",
+        "Xingfa Wang",
+        "Yu-Qiong Chen",
+        "Jia-Yu Huang",
+        "Jing Zhang",
+        "Buwen Cheng",
+        "Jian-Guo Liu",
+        "Jin-Ye Li"
+      ],
+      "publication_year": 2025,
+      "venue": "Optics Express",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "30db65f12bc5adeca0df13e1f74a97f35f957bde",
+      "title": "Compressing Deep Graph Neural Networks via Adversarial Knowledge Distillation",
+      "doi": "10.1145/3534678.3539315",
+      "arxiv_id": "2205.11678",
+      "abstract": "Deep graph neural networks (GNNs) have been shown to be expressive for modeling graph-structured data. Nevertheless, the overstacked architecture of deep graph models makes it difficult to deploy and rapidly test on mobile or embedded systems. To compress over-stacked GNNs, knowledge distillation via a teacher-student architecture turns out to be an effective technique, where the key step is to measure the discrepancy between teacher and student networks with predefined distance functions. However, using the same distance for graphs of various structures may be unfit, and the optimal distance formulation is hard to determine. To tackle these problems, we propose a novel Adversarial Knowledge Distillation framework for graph models named GraphAKD, which adversarially trains a discriminator and a generator to adaptively detect and decrease the discrepancy. Specifically, noticing that the well-captured inter-node and inter-class correlations favor the success of deep GNNs, we propose to criticize the inherited knowledge from node-level and class-level views with a trainable discriminator. The discriminator distinguishes between teacher knowledge and what the student inherits, while the student GNN works as a generator and aims to fool the discriminator. Experiments on nodelevel and graph-level classification benchmarks demonstrate that GraphAKD improves the student performance by a large margin. The results imply that GraphAKD can precisely transfer knowledge from a complicated teacher GNN to a compact student GNN.",
+      "authors": [
+        "Huarui He",
+        "Jie Wang",
+        "Zhanqiu Zhang",
+        "Feng Wu"
+      ],
+      "publication_year": 2022,
+      "venue": "Knowledge Discovery and Data Mining",
+      "cited_by_count": 66,
+      "publication_types": [
+        "JournalArticle",
+        "Book",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "b3281ba232d3d1e5c35da97295a4dfba85e50ab7",
+      "title": "What is Lost in Knowledge Distillation?",
+      "doi": "10.48550/arXiv.2311.04142",
+      "arxiv_id": "2311.04142",
+      "abstract": "Deep neural networks (DNNs) have improved NLP tasks significantly, but training and maintaining such networks could be costly. Model compression techniques, such as, knowledge distillation (KD), have been proposed to address the issue; however, the compression process could be lossy. Motivated by this, our work investigates how a distilled student model differs from its teacher, if the distillation process causes any information losses, and if the loss follows a specific pattern. Our experiments aim to shed light on the type of tasks might be less or more sensitive to KD by reporting data points on the contribution of different factors, such as the number of layers or attention heads. Results such as ours could be utilized when determining effective and efficient configurations to achieve optimal information transfers between larger (teacher) and smaller (student) models.",
+      "authors": [
+        "Manas Ranjan Mohanty",
+        "Tanya G. Roosta",
+        "Peyman Passban"
+      ],
+      "publication_year": 2023,
+      "venue": "arXiv.org",
+      "cited_by_count": 2,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "0648a22c8f65fbe5767650c5e779d9b2888515ea",
+      "title": "Extracting Low-/High- Frequency Knowledge from Graph Neural Networks and Injecting it into MLPs: An Effective GNN-to-MLP Distillation Framework",
+      "doi": "10.48550/arXiv.2305.10758",
+      "arxiv_id": "2305.10758",
+      "abstract": "Recent years have witnessed the great success of Graph Neural Networks (GNNs) in handling graph-related tasks. However, MLPs remain the primary workhorse for practical industrial applications due to their desirable inference efficiency and scalability. To reduce their gaps, one can directly distill knowledge from a well-designed teacher GNN to a student MLP, which is termed as GNN-to-MLP distillation. However, the process of distillation usually entails a loss of information, and ``which knowledge patterns of GNNs are more likely to be left and distilled into MLPs?\" becomes an important question. In this paper, we first factorize the knowledge learned by GNNs into low- and high-frequency components in the spectral domain and then derive their correspondence in the spatial domain. Furthermore, we identified a potential information drowning problem for existing GNN-to-MLP distillation, i.e., the high-frequency knowledge of the pre-trained GNNs may be overwhelmed by the low-frequency knowledge during distillation; we have described in detail what it represents, how it arises, what impact it has, and how to deal with it. In this paper, we propose an efficient Full-Frequency GNN-to-MLP (FF-G2M) distillation framework, which extracts both low-frequency and high-frequency knowledge from GNNs and injects it into MLPs. Extensive experiments show that FF-G2M improves over the vanilla MLPs by 12.6% and outperforms its corresponding teacher GNNs by 2.6% averaged over six graph datasets and three common GNN architectures.",
+      "authors": [
+        "Li-Rong Wu",
+        "Haitao Lin",
+        "Yufei Huang",
+        "Tian-Yu Fan",
+        "S. Li"
+      ],
+      "publication_year": 2023,
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "cited_by_count": 66,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "a3deac1770cf78578ca08f81b5181449d864fff2",
+      "title": "Knowledge Distillation on Graphs: A Survey",
+      "doi": "10.1145/3711121",
+      "arxiv_id": "2302.00219",
+      "abstract": "Graph Neural Networks (GNNs) have received significant attention for demonstrating their capability to handle graph data. However, they are difficult to be deployed in resource-limited devices because of model sizes and scalability constraints imposed by the multi-hop data dependency. In addition, real-world graphs usually possess complex structural information and features. Therefore, to improve the applicability of GNNs and fully encode the complicated topological information, Knowledge Distillation on Graphs (KDG) has been introduced to build a smaller but effective model, leading to model compression and performance improvement. Recently, KDG has achieved considerable progress, with many studies proposed. In this survey, we systematically review these works. Specifically, we first introduce the challenges and bases of KDG, then categorize and summarize the existing work of KDG by answering the following three questions: (1) what to distillate, (2) who to whom, and (3) how to distillate. We offer in-depth comparisons and elucidate the strengths and weaknesses of each design. Finally, we share our thoughts on future research directions.",
+      "authors": [
+        "Yijun Tian",
+        "Shichao Pei",
+        "Xiang-Liang Zhang",
+        "Chu-Xu Zhang",
+        "N. Chawla"
+      ],
+      "publication_year": 2023,
+      "venue": "ACM Computing Surveys",
+      "cited_by_count": 122,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    }
+  ]
+}

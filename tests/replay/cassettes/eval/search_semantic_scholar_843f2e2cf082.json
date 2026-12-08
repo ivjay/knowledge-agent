@@ -1,0 +1,96 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What are the exact thoughts of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "4c4e448d89582e5e65861047de696b29088ff640",
+      "title": "Thoughts from the president's address",
+      "doi": "10.1007/s10353-011-0027-x",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "R. R\u00f3ka",
+        "President of the Austrian Society of Surgery 20102011"
+      ],
+      "publication_year": 2011,
+      "venue": "European surgery",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "f7203b07e19ba7eda6dd99c3dd8accc7dcf108ed",
+      "title": "\u201cAMP v. Myriad\u201d",
+      "doi": "10.1007/s40319-013-0107-5",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Decision of the Supreme Court 13 June 2013 \u2013 Case No. 12-398"
+      ],
+      "publication_year": 2013,
+      "venue": "IIC - International Review of Intellectual Property and Competition Law",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "54e4b0500384773617b7c236192725376c15100f",
+      "title": "The growing concept of green dialysis: how to heal our sick dialysis wards?",
+      "doi": "10.1007/s40620-023-01629-5",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "G. Piccoli",
+        "O. B. O. T. E. S. O. P. Nephrology"
+      ],
+      "publication_year": 2023,
+      "venue": "JN. Journal of Nephrology (Milano. 1992)",
+      "cited_by_count": 8,
+      "publication_types": [
+        "Editorial",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "49187d63a98b5989282d17114da6002c0fa858e7",
+      "title": "Sarcopenic osteoarthritis: a new entity in geriatric medicine?",
+      "doi": "10.1007/s41999-018-0034-6",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "N. Veronese",
+        "L. Punzi",
+        "C. Sieber",
+        "J. Bauer",
+        "J. Reginster",
+        "S. Maggi",
+        "O. B. O. T. H. Society"
+      ],
+      "publication_year": 2018,
+      "venue": "European Geriatric Medicine",
+      "cited_by_count": 26,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "ff9e28deb984a3593b5cf2ed00d61caa881d0a0d",
+      "title": "National Institutes of Health State-of-the-Science Conference Statement: Multivitamin/Mineral Supplements and Chronic Disease Prevention",
+      "doi": "10.7326/0003-4819-145-5-200609050-00136",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Nih State-of-the-Science Panel"
+      ],
+      "publication_year": 2006,
+      "venue": "Annals of Internal Medicine",
+      "cited_by_count": 173,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    }
+  ]
+}

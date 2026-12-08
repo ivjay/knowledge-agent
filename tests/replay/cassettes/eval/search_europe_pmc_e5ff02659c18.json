@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is the complete theory of",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "What Can Still Be Said About Quantum Ontology? The Non-Individuals View.",
+      "doi": "10.3390/e28111280",
+      "abstract": "Several experiments have suggested that the complete indistinguishability of quantum systems is a real phenomenon. Experiments such as the HOM effect, the existence of BECs, the path identity cases, and many others are physical realities of today. Physicists 'explain' these phenomena using different models, such as Bohmian mechanics, relational quantum mechanics or the QBism approach. Most of these models are constructed within a standard mathematical framework, meaning standard mathematics, where all things can, even if only in principle, be distinguished from one another, so complete indistinguishability can only be mimicked. These approaches may work for physical purposes but are debatable regarding logical and metaphysical questions. If we accept that such questions are at least part of the philosophical aspect of quantum physics, then we are authorised to analyse them and try to offer an alternative. Looking for an alternative, we consider Alain Aspect's and Anton Zeilinger's views about quantum realism, opting for Aspect's acceptance of some kind of reality behind the wave-function, while Zeilinger suggests that everything comes from information. In our opinion, the opposite is the case: it is information that comes from the existence of things. The aim of this paper is to justify why we think that despite the rebuttal of locality and Einstein's realism, there is still an underlying reality remaining there (in Aspect's sense), but formed by entities that fail to obey the standard theory of identity, forming a quantum ontology of non-individuals.",
+      "authors": [
+        "Krause D."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43088680",
+      "url": "https://europepmc.org/article/MED/43088680"
+    },
+    {
+      "title": "The Influence of \"Background Theories\": Karl S. Lashley's Epistemology.",
+      "doi": "10.1002/jhbs.70080",
+      "abstract": "In this article, my aim is to explore the little-known epistemology of Karl S. Lashley in the context of the discussions and dynamics between Gestalt psychology and Behaviorism. I will demonstrate how Lashley's position shifted between behaviorism (John B. Watson) and Gestalt and holistic psychology (Wolfgang K\u00f6hler, Kurt Goldstein), both in his collaborations and his theories. The article argues that, Lashley did not seek to reconcile behaviorism and Gestalt psychology. Instead, he rejected the need for a unified psychological theory.",
+      "authors": [
+        "Liggieri K."
+      ],
+      "publication_year": 2027,
+      "source": "",
+      "cited_by_count": 1,
+      "pmid": "43018163",
+      "url": "https://europepmc.org/article/MED/43018163"
+    },
+    {
+      "title": "Development of an Internet Platform-Based Hospital-Community-Home Continuous Palliative Care Program for Chinese Older Adults with Advanced Cancer: A Multiphase Development Study.",
+      "doi": "10.2147/cia.s647680",
+      "abstract": "<h4>Purpose</h4>Guided by Meleis's Transition Theory, this study constructs a WeChat Mini Program-based continuous palliative care program covering hospitals, communities and homes tailored to older adults with advanced cancer in China, so as to provide empirical evidence for improving end-of-life care quality and optimizing the supply model of hospice care services in China.<h4>Methods</h4>A multiphase development study design was adopted. Stage I conducted semi-structured interviews with 15 community healthcare workers, 18 older advanced cancer patients and 18 family caregivers to extract core service demands. Stage II carried out systematic literature reviews to supplement and optimize indicator items. Stage III implemented two rounds of Delphi expert correspondence consultation with 20 multidisciplinary experts to screen, revise and finalize the indicator system. Stage IV completed prototype design, development and usability optimization of a dual-terminal WeChat Mini Program including patient-family terminal and healthcare worker terminal.<h4>Results</h4>Qualitative interviews identified five themes of patients and caregivers and four themes of community medical staff. After preliminary screening and quality evaluation, a total of 18 qualified interventional literatures were included in the systematic review; relevant research findings supplemented modules such as graded early warning and health monitoring, revised multiple tertiary indicators and standardized item expressions to enrich the initial indicator pool. After two rounds of expert consultation, the final indicator system contained 2 first-level, 10 second-level and 43 third-level indicators. Experts showed high enthusiasm and authority, and Kendall's W reached statistical significance. The prototype of the WeChat Mini Program was constructed to theoretically support cross-terminal data sharing, real-time symptom monitoring, graded early warning and inter-agency referral functions.<h4>Conclusion</h4>This study scientifically constructed a standardized digital continuous palliative care program under the guidance of Meleis's Transition Theory. The developed WeChat Mini Program prototype establishes a technological foundation designed to break the time and space limits of traditional palliative care, offering a potential digital tool for integrated hospital-community-home care.",
+      "authors": [
+        "Wang L",
+        "Feng J",
+        "Zhang Y",
+        "Luan N."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43048548",
+      "url": "https://europepmc.org/article/MED/43048548"
+    }
+  ]
+}

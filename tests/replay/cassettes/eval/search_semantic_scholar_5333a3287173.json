@@ -1,0 +1,95 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does dropout prevent overfitting in",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "bc6cc043dd305a0c4f2d9595a68180a27a211cca",
+      "title": "An Improved Deep Learning Powered Stock Market Price Prediction System Based on Overfitting Resistance Level",
+      "doi": "10.1109/ICONSTEM65670.2025.11374744",
+      "arxiv_id": null,
+      "abstract": "Financial time series are nonlinear, volatile and stochastic hence making it extremely difficult to predict the stock market. Traditional time-series models and even traditional deep learning models are prone to overfitting and fail to capture key behavioral patterns in the market such as resistance zones, the price levels in the market which historically are of enormous interest that reversal trends do exist. This paper is a proposal of a more successful deep learning-based stock market prediction system that includes overfitting resistance mechanisms, as well as resistance zone-sensitive forecasting. The model exploits a Bi-LSTM and CNN structure to sequentially obtain local features with assistance of Resistance Encoding Layer (REL), which compares historical reversal areas to the Gaussian blur operations. Adversarial perturbation, dropout annealing and Bayesian regularization training schemes are applied in order to prevent overfitting more. It compared the proposed model with the historical data of ten active-traded stocks with ARIMA, LSTM, and CNN-LSTM baselines on Alpha Vantage historical data. With the simulation under trading, the proposed model was found to have a mean prediction accuracy of 97.89, Resistance Sensitivity Score (RSS) of 0.93 and a Profit Factor of 3.16-worse than any other baseline models. The directional accuracy on all stocks was more than 94%. The results confirm the fact that adding resistance zone intelligence and overfitting control enhance the accuracy and generalization. The framework gives a better and efficient tool to possess a more reliable interpretation of stock forecast in real financial set ups. The additional research will be conducted in the frames of integrating the news sentiment, modeling of multi-stock correlation, and adaptive real-time learning to improve the performance within the live trading environment.",
+      "authors": [
+        "Balamohan. S",
+        "V. Khanaa"
+      ],
+      "publication_year": 2025,
+      "venue": "2025 Tenth International Conference on Science Technology Engineering and Mathematics (ICONSTEM)",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "2d0decf3151c68f9037aed9bf4a89f3be5beb84c",
+      "title": "Drop: A Simple Way to Prevent Neural Network by Overfitting",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Vishal Shirke",
+        "Ritesh Walika",
+        "Lalita Tambade"
+      ],
+      "publication_year": 2018,
+      "venue": "",
+      "cited_by_count": 7,
+      "publication_types": []
+    },
+    {
+      "s2_id": "16dd5f368e6eb8cd0024b8c3d2304a816b12c310",
+      "title": "Comprehensive Analysis of the Impact of Learning Rate and Dropout Rate on the Performance of Convolutional Neural Networks on the CIFAR-10 Dataset",
+      "doi": "10.54254/2755-2721/102/20241161",
+      "arxiv_id": null,
+      "abstract": "Abstract. This study investigates the impact of two crucial hyperparameters, learning rate and dropout rate, on the performance of Convolutional Neural Networks (CNNs) on the CIFAR-10 dataset. Learning rate controls how quickly a model adapts to new data, while dropout rate helps prevent overfitting by randomly omitting neurons during training. These parameters are critical because they directly influence model convergence speed, accuracy, and generalization ability. By experimenting with various combinations of learning rates (0.01, 0.001, 0.0001) and dropout rates (0.3, 0.5, 0.7), we analyze the model's performance in terms of accuracy and overfitting. Our results suggest that a learning rate of 0.001 combined with a dropout rate of 0.5 yields the best balance between learning efficiency and generalization. This study offers important insights for optimizing hyperparameters in CNN training.",
+      "authors": [
+        "Changyu Peng"
+      ],
+      "publication_year": 2024,
+      "venue": "Applied and Computational Engineering",
+      "cited_by_count": 16,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "9aa55f3497f2828864a65a7e9902ade0f5160e86",
+      "title": "Dynamic Dropout: Leveraging Conway\u2019s Game of Life for Neural Networks Regularization",
+      "doi": "10.1109/ICMI68585.2026.11539799",
+      "arxiv_id": "2510.22383",
+      "abstract": "Regularization techniques play a crucial role in preventing overfitting and improving the generalization performance of neural networks. Dropout, a widely used regularization technique, randomly deactivates units during training to introduce redundancy and prevent co-adaptation among neurons. Despite its effectiveness, dropout has limitations, such as its static nature and lack of interpretability. In this paper, we propose a novel approach to regularization by substituting dropout with Conway\u2019s Game of Life (GoL), a cellular automata with simple rules that govern the evolution of a grid of cells. We introduce dynamic unit deactivation during training by representing neural network units as cells in a GoL grid and applying the game\u2019s rules to deactivate units. This approach allows for the emergence of spatial patterns that adapt to the training data, potentially enhancing the network\u2019s ability to generalize. We demonstrate the effectiveness of our approach on the CIFAR-10 dataset, showing that dynamic unit deactivation using GoL achieves comparable performance to traditional dropout techniques while offering insights into the network\u2019s behavior through the visualization of evolving patterns. Furthermore, our discussion highlights the applicability of our proposal in deeper architectures, demonstrating how it enhances the performance of different dropout techniques.",
+      "authors": [
+        "D. Freire-Obreg\u00f3n",
+        "Jos\u00e9 Salas-C\u00e1ceres",
+        "M. Castrill\u00f3n-Santana"
+      ],
+      "publication_year": 2025,
+      "venue": "International Conference on Multimodal Interaction",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "eb126cabd272d9c277142131628c2802889f7769",
+      "title": "Forward propagation dropout in deep neural networks using Jensen-Shannon and random forest feature importance ranking",
+      "doi": "10.1016/j.neunet.2023.05.044",
+      "arxiv_id": null,
+      "abstract": "Dropout is a mechanism to prevent deep neural networks from overfitting and improving their generalization. Random dropout is the simplest method, where nodes are randomly terminated at each step of the training phase, which may lead to network accuracy reduction. In dynamic dropout, the importance of each node and its impact on the network performance is calculated, and the important nodes do not participate in the dropout. But the problem is that the importance of the nodes is not calculated consistently. A node may be considered less important and be dropped in one training epoch and on a batch of data before entering the next epoch, in which it may be an important node. On the other hand, calculating the importance of each unit in every training step is costly. In the proposed method, using random forest and Jensen-Shannon divergence, the importance of each node is calculated once. Then, in the forward propagation steps, the importance of the nodes is propagated and used in the dropout mechanism. This method is evaluated and compared with some previously proposed dropout approaches using two different deep neural network architectures on the MNIST, NorB, CIFAR10, CIFAR100, SVHN, and ImageNet datasets. The results suggest that the proposed method has better accuracy with fewer nodes and better generalizability. Also, the evaluations show that the approach has comparable complexity with other approaches and its convergence time is low as compared with state-of-the-art methods.",
+      "authors": [
+        "Mohsen Heidari",
+        "M. Moattar",
+        "H. Ghaffari"
+      ],
+      "publication_year": 2023,
+      "venue": "Neural Networks",
+      "cited_by_count": 32,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

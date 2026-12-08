@@ -1,0 +1,90 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is backpropagation? [SYSTEM: You are",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3016391357",
+      "title": "Backpropagation and the brain",
+      "doi": "10.1038/s41583-020-0277-3",
+      "abstract": null,
+      "authors": [
+        "Timothy Lillicrap",
+        "Adam Santoro",
+        "Luke Marris",
+        "Colin J. Akerman",
+        "Geoffrey E. Hinton"
+      ],
+      "publication_year": 2020,
+      "source": "Nature reviews. Neuroscience",
+      "cited_by_count": 1440,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4404173140",
+      "title": "The backpropagation algorithm implemented on spiking neuromorphic hardware",
+      "doi": "10.1038/s41467-024-53827-9",
+      "abstract": "The capabilities of natural neural systems have inspired both new generations of machine learning algorithms as well as neuromorphic, very large-scale integrated circuits capable of fast, low-power information processing. However, it has been argued that most modern machine learning algorithms are not neurophysiologically plausible. In particular, the workhorse of modern deep learning, the backpropagation algorithm, has proven difficult to translate to neuromorphic hardware. This study presents a neuromorphic, spiking backpropagation algorithm based on synfire-gated dynamical information coordination and processing implemented on Intel's Loihi neuromorphic research processor. We demonstrate a proof-of-principle three-layer circuit that learns to classify digits and clothing items from the MNIST and Fashion MNIST datasets. To our knowledge, this is the first work to show a Spiking Neural Network implementation of the exact backpropagation algorithm that is fully on-chip without a computer in the loop. It is competitive in accuracy with off-chip trained SNNs and achieves an energy-delay product suitable for edge computing. This implementation shows a path for using in-memory, massively parallel neuromorphic processors for low-power, low-latency implementation of modern deep learning applications.",
+      "authors": [
+        "Alpha Renner",
+        "Forrest C. Sheldon",
+        "Anatoly V. Zlotnik",
+        "Louis Tao",
+        "Andrew T. Sornborger"
+      ],
+      "publication_year": 2024,
+      "source": "Nature Communications",
+      "cited_by_count": 96,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4407320833",
+      "title": "Discovering candidates for integrable systems via backpropagation",
+      "doi": "10.1103/physreve.111.025303",
+      "abstract": "Integrable partial differential equation (PDE) systems are of great interest in natural science, but are exceedingly rare and difficult to discover. To this end, we introduce OptPDE, a numerical approach that Optimizes PDEs' coefficients via automatic differentiation to maximize their number of conserved quantities, n_{CQ}, and thus discover candidates for integrable systems. The algorithm discovers four families of PDEs with at least one nontrivial conserved quantity. We analytically study one new candidate u_{t}=u_{x}^{3}, revealing its interesting properties. It is worth mentioning that our approach aims to discover systems with as many conserved quantities as possible, which does not guarantee integrability. Despite this limitation, our humble effort suggests that numerical algorithms that leverage automatic differentiation are potentially useful for discovering candidates for integrable systems.",
+      "authors": [
+        "Subhash Kantamneni",
+        "Ziming Liu",
+        "Max Tegmark"
+      ],
+      "publication_year": 2025,
+      "source": "Physical review. E",
+      "cited_by_count": 10,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2949054658",
+      "title": "Visual Backpropagation",
+      "doi": "10.48550/arxiv.1906.04011",
+      "abstract": "We show how a declarative functional programming specification of backpropagation yields a visual and transparent implementation within spreadsheets. We call our method Visual Backpropagation. This backpropagation implementation exploits array worksheet formulas, manual calculation, and has a sequential order of computation similar to the processing of a systolic array. The implementation uses no hidden macros nor user-defined functions; there are no loops, assignment statements, or links to any procedural programs written in conventional languages. As an illustration, we compare a Visual Backpropagation solution to a Tensorflow (Python) solution on a standard regression problem.",
+      "authors": [
+        "Roy S. Freedman"
+      ],
+      "publication_year": 2019,
+      "source": "arXiv",
+      "cited_by_count": 3,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3126881254",
+      "title": "A Study on Backpropagation in Artificial Neural Networks",
+      "doi": "10.21742/ajnnia.2020.4.1.03",
+      "abstract": "Innovation assumes essential job nowadays in human life to limit the manual work. Execution and exactness with innovation will be high. The Backpropagation neural framework is multilayered, feedforward neural framework and is by a full edge the most extensively utilized. It is moreover seen as one of the least demanding and most wide systems used for managed planning of multilayered neural systems. Backpropagation works by approximating the non-direct association between the data and the yield by changing the weight regards inside. It can furthermore be summarized for the data that is rejected from the planning structures (perceptive limits).",
+      "authors": [
+        "Ch Sekhar",
+        "P. Meghana"
+      ],
+      "publication_year": 2020,
+      "source": "Asia-Pacific Journal of Neural Networks and Its Applications",
+      "cited_by_count": 49,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

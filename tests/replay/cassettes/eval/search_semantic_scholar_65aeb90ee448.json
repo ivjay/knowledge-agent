@@ -1,0 +1,90 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How many angels can dance on",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "ac8529be18629a1fee4083b796eb8a757a21f6de",
+      "title": "How Many Angels Can Dance on the Head of a Pin?",
+      "doi": "10.1007/s10508-025-03165-8",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "C. Moser"
+      ],
+      "publication_year": 2025,
+      "venue": "Archives of Sexual Behavior",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "648472e4f79e0f76cd5f36ffcdcc0101b34bd6d8",
+      "title": "Cord Hemangioma Versus Angiomyxoma: How Many Angels Can Dance on the Head of a Pin?",
+      "doi": "10.1177/10935266241297330",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "James R. Wright"
+      ],
+      "publication_year": 2024,
+      "venue": "Pediatric and Developmental Pathology",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle",
+        "LettersAndComments"
+      ]
+    },
+    {
+      "s2_id": "4d2b17d8ab9d49afe0be73e177db5571e12c6820",
+      "title": "Auxin distribution and plant pattern formation: how many angels can dance on the point of PIN?",
+      "doi": "10.1016/J.CELL.2005.06.005",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "O. Leyser"
+      ],
+      "publication_year": 2005,
+      "venue": "Cell",
+      "cited_by_count": 142,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "2ea633fd281d7dabbe052772fa733b6f7a9d91a1",
+      "title": "How many angels can dance on the head of a pin? Understanding \u2018alien\u2019 thought",
+      "doi": "10.1007/s00146-021-01252-7",
+      "arxiv_id": null,
+      "abstract": "Initially coined by Weizenbaum in 1976, \u2018alien' thought refers to the radical difference with which \u2018thinking machines\u2019 approach the process of thinking. The contemporary paradox of over-determination and indeterminacy\u2014caused largely by algorithmic decision-making in the civic realm\u2014makes these differences both more entangled and more difficult to navigate. In this essay, I trace over-determination to Leibniz and Turing\u2019s axiomatic procedures and to instrumental rationality, and I trace indeterminacy to the mid-twentieth century co-development of computers and neurosciences to advance the following proposition: understanding alien thought requires understanding incomputability, temporal swarming, and inscriptive-significational errance. Understanding these phenomena in turn requires understanding thinking by doing, distributed thinking, and ontological indeterminacy. All are present in machinic operations as well as in the twentieth century experimental artistic practices of artists such as Duchamp, Cage, and Xu. These practices rely on indeterminate procedures and function as diagrammatic machines. A diagrammatic machine is neither abstract nor particular; neither an idea that is determining in the supreme instance, nor an infrastructure that is determining in the last instance, but rather instantiates a real yet to come (Deleuze and Guattari in A thousand plateaus: capitalism and schizophrenia: Trans. Massumi B, University of Minnesota Press, Minneapolis, 1987). In this essay, indeterminate artistic practices are used as an entry into alien thought and its correlates\u2014infinity and complexity\u2014by way of aesthetic analogy.",
+      "authors": [
+        "Natasha Lushetich"
+      ],
+      "publication_year": 2021,
+      "venue": "Ai & Society",
+      "cited_by_count": 3,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "ed952f8e6cc41dcdcb7c4ccce6ec8f72b4007e01",
+      "title": "How Many Angels Can Dance on the Point of a Needle? Transcendental Theology Meets Modal Metaphysics",
+      "doi": "10.1093/MIND/FZR004",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "J. Hawthorne",
+        "G. Uzquiano"
+      ],
+      "publication_year": 2011,
+      "venue": "",
+      "cited_by_count": 46,
+      "publication_types": []
+    }
+  ]
+}

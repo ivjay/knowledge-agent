@@ -1,0 +1,98 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does sequence-to-sequence learning work for",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "f1738835aa2ffb9f37b8b3d623c3df01fdbdc941",
+      "title": "Dopaminergic D2 receptor modulation of striatal cholinergic interneurons contributes to sequence learning",
+      "doi": "10.1101/2023.08.28.554807",
+      "arxiv_id": null,
+      "abstract": "Learning action sequences is necessary for normal daily activities. Medium spiny neurons (MSNs) in the dorsal striatum (dStr) encode action sequences through changes in firing at the start and/or stop of action sequences or sustained changes in firing throughout the sequence. Acetylcholine (ACh), released from cholinergic interneurons (ChIs), regulates striatal function by modulating MSN and interneuron excitability, dopamine and glutamate release, and synaptic plasticity. Cholinergic neurons in dStr pause their tonic firing during the performance of learned action sequences. Activation of dopamine type-2 receptors (D2Rs) on ChIs is one mechanism of ChI pausing. In this study we show that deleting D2Rs from ChIs by crossing D2-floxed with ChAT-Cre mice (D2Flox-ChATCre), which inhibits dopamine-mediated ChI pausing and leads to deficits in an operant action sequence task and lower breakpoints in a progressive ratio task. These data suggest that D2Flox-ChATCre mice have reduced motivation to work for sucrose reward, but show no generalized motor skill deficits. D2Flox-ChATCre mice perform similarly to controls in a simple reversal learning task, indicating normal behavioral flexibility, a cognitive function associated with ChIs. In vivo electrophysiological recordings show that D2Flox-ChatCre mice have deficits in sequence encoding, with fewer dStr MSNs encoding entire action sequences compared to controls. Thus, ChI D2R deletion appears to impair a neural substrate of action chunking. Virally replacing D2Rs in dStr ChIs in adult mice improves action sequence learning, but not the lower breakpoints, further suggesting that D2Rs on ChIs in the dStr are critical for sequence learning, but not for driving the motivational aspects of the task. Significance statement The role of striatal projection neurons in encoding action sequences has been extensively studied, and cholinergic interneurons play a central role in striatal physiology, but we do not yet understand how cholinergic interneurons contribute to action sequencing. Using a combination of mouse genetics, behavior, and in vivo electrophysiology this work shows that genetic deletion of D2 receptors from striatal cholinergic interneurons disrupts the learning, performance, and encoding of action sequences, without changing general locomotion or motor skill learning. Virally replacing D2 receptors specifically in dorsal striatal cholinergic interneurons is sufficient to rescue the sequence behavior. Our observations may be useful in understanding and treating movement disorders in which dopamine and acetylcholine are imbalanced.",
+      "authors": [
+        "J. H. Chancey",
+        "C. Kellendonk",
+        "J. Javitch",
+        "D. Lovinger"
+      ],
+      "publication_year": 2023,
+      "venue": "bioRxiv",
+      "cited_by_count": 6,
+      "publication_types": []
+    },
+    {
+      "s2_id": "6ba12d9ea277a48c3458c2582bebd1da3321f32f",
+      "title": "Does sequence clustering confound AlphaFold2?",
+      "doi": "10.1101/2024.07.29.605333",
+      "arxiv_id": null,
+      "abstract": "Predicting multiple conformational states of proteins represents a significant open challenge in structural biology. Increasingly many methods have been reported for perturbing and sampling AlphaFold2 (AF2) [1] to achieve multiple conformational states. However, if multiple methods achieve similar results, that does not in itself invalidate any method, nor does it answer why these methods work. Interpreting why deep learning models give the results they do is a critically important endeavor for future model development and appropriate usage. To help the field continue to try to answer these questions, this work addresses misunderstandings and inaccurate conclusions in refs. [2-6]. Deep learning methods development moves quickly, and by no means did we think that the implementation of AF-Cluster in [7] would be the final word on how to sample multiple conformations. However, Porter et al.\u2019s primary critique, that AF-Cluster does not use local evolutionary couplings in its MSA clusters, is incorrect. We report here further analysis that underscores our original finding that local evolutionary couplings do indeed play an important role in AF-Cluster predictions, and refute all false claims made against [7].",
+      "authors": [
+        "Hannah K. Wayment-Steele",
+        "S. Ovchinnikov",
+        "Lucy J. Colwell",
+        "D. Kern"
+      ],
+      "publication_year": 2025,
+      "venue": "bioRxiv",
+      "cited_by_count": 3,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "b2ac9a71a84641dc50abb0b2c359c0872229c426",
+      "title": "Sequence learning attenuates cortical responses in both frontal and perceptual cortices in early infancy",
+      "doi": "10.1101/2021.11.10.468062",
+      "arxiv_id": null,
+      "abstract": "Prior work has found that the frontal lobe is involved in higher-order sequential and statistical learning in young infants. Separate lines of work have found evidence of modulation of posterior sensory cortices during and after learning tasks. How do these processes relate? Here, we build evidence the infant frontal lobe was modulated during sequential learning and ask whether posterior perceptual cortices show corresponding modulation. First, replicating and extending past work, we found evidence of frontal lobe involvement in this task. Second, consistent with our hypotheses, we found that there is a corresponding attenuation of neural responses in the posterior perceptual cortices (temporal and occipital) to predictable compared to unpredictable audiovisual sequences. This study provides convergent evidence that the frontal lobe is crucial for higher-level learning in young infants but that it likely works as part of a large, distributed network of regions to modulate infant neural responses during learning. Overall, this work challenges the view that the infant brain is not dynamic and disconnected, lacking in long-range neural connections. Instead, this paper reveals patterns of a highly dynamic and interconnected infant brain that change rapidly as a result of new, learnable experiences.",
+      "authors": [
+        "S. Jaffe-Dax",
+        "Anna M. Herbolzheimer",
+        "Vikranth R. Bejjanki",
+        "Lauren L. Emberson"
+      ],
+      "publication_year": 2021,
+      "venue": "bioRxiv",
+      "cited_by_count": 2,
+      "publication_types": []
+    },
+    {
+      "s2_id": "57abb669ce07da7ecb890f6358e1b9762804d1dc",
+      "title": "Structured Sequence Learning: Animal Abilities, Cognitive Operations, and Language Evolution",
+      "doi": "10.1111/tops.12444",
+      "arxiv_id": null,
+      "abstract": "Abstract Human language is a salient example of a neurocognitive system that is specialized to process complex dependencies between sensory events distributed in time, yet how this system evolved and specialized remains unclear. Artificial Grammar Learning (AGL) studies have generated a wealth of insights into how human adults and infants process different types of sequencing dependencies of varying complexity. The AGL paradigm has also been adopted to examine the sequence processing abilities of nonhuman animals. We critically evaluate this growing literature in species ranging from mammals (primates and rats) to birds (pigeons, songbirds, and parrots) considering also cross\u2010species comparisons. The findings are contrasted with seminal studies in human infants that motivated the work in nonhuman animals. This synopsis identifies advances in knowledge and where uncertainty remains regarding the various strategies that nonhuman animals can adopt for processing sequencing dependencies. The paucity of evidence in the few species studied to date and the need for follow\u2010up experiments indicate that we do not yet understand the limits of animal sequence processing capacities and thereby the evolutionary pattern. This vibrant, yet still budding, field of research carries substantial promise for advancing knowledge on animal abilities, cognitive substrates, and language evolution.",
+      "authors": [
+        "C. Petkov",
+        "C. ten Cate"
+      ],
+      "publication_year": 2019,
+      "venue": "Topics in Cognitive Science",
+      "cited_by_count": 123,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "892b54fc52137393eaececc923b14c9eb7e35f2e",
+      "title": "Problem-based structure for a teaching-learning sequence to overcome students\u2019 difficulties when learning about atomic spectra",
+      "doi": "10.1103/physrevphyseducres.15.020138",
+      "arxiv_id": null,
+      "abstract": "entities, and to interpret and predict experimental results [5,11\u201314]. Several studies have revealed persistent learning difficulties regarding spectra and energy quantization in introductory quantum physics courses. Sinarcas and Solbes [15] found that high school students had difficulties answering the question \u201cHow does the Bohr model explain discontinuous spectra?\u201d, since more than 50% of the students did not give any answer. Didis and Wang [16] interviewed 9 pacosavall@gmail.com Published by the American Physical Society under the terms of the Creative Commons Attribution 4.0 International license. Further distribution of this work must maintain attribution to the author(s) and the published article\u2019s title, journal citation, and DOI. PHYSICAL REVIEW PHYSICS EDUCATION RESEARCH 15, 020138 (2019) 2469-9896=19=15(2)=020138(17) 020138-1 Published by the American Physical Society university students who had taken a course in modern physics, focusing on quantization of radiation and energy and angular momentum quantization in the atom. They found that only 2 students had learned a scientifically correct model, while the remaining 7 students had difficulties related to the key idea that every transition is produced by the interaction between a single photon and a single atomic electron. By analyzing other phenomena related to energy quantization in atoms and radiation (not atomic spectra), Didis, Eryilmaz, and Erko\u00e7 [17] stated that, after following a whole course in modern physics, only 10% of the university students acquired a scientifically correct model. Likewise, research on the photoelectric effect had detected learning difficulties regarding energy quantization in radiation and in moving beyond the wave model [18]. In a previous paper [19], we established the key concepts (KC) that any quantum model of emission and absorption of electromagnetic radiation should consider in order to explain gas spectra in quantum physics introductory courses (see Table I). Moreover, we identified the main difficulties that high school students, university physics students, and high school teachers had regarding this issue. Specifically, we observed the following: \u2022 Students have difficulties with energy quantization in the atom (difficulties with KC1). They consider that an atom can have any amount of energy. This difficulty was also detected by Didis, Eryilmaz, and Erko\u00e7 [17]. We also found that some students and teachers identified the base state with the energy level of 0 eV. This difficulty has also been detected by Ivanjek et al. [20]. \u2022 Regarding the energy quantization in radiation (related to KC2), some students consider that a photon can be partially absorbed (difficulties with KC2.1). Some teachers and students attribute greater intensity to radiation that is made up of higher energy photons, regardless of the number of photons (difficulties with KC2.3). \u2022 The interaction between atoms and radiation (related to KC3) leads to a higher percentage of incorrect answers and a greater diversity of difficulties. As Zollman et al. [3] and Ivanjek et al. [20] did, we detected that some students and teachers consider that emission and absorption of radiation can take place without an atom transition between two stationary states (difficulties with KC3.1). Likewise, some students and teachers relate the emitted radiation energy to only one of the states among which the atomic transition takes place (difficulties with KC3.1). Another difficulty denote that transitions from higher to lower energy stationary states take place directly to the base state (difficulties with KC3.2). This difficulty has also been detected by Ivanjek et al. [20]. In addition, we found a difficulty among both teachers and students that is not strictly connected with quantum physics: they do not apply the principle of energy conservation to the interaction between atoms and radiation, so that the energy transition in the atom may not coincide with the energy of the emitted or absorbed photon. Finally, it was detected that a significant proportion of the teachers\u2019 group wrongly state that atoms absorb more than one photon and make successive transitions to higher energy states up until they ionize (difficulties with KC3.4). It should be emphasized that, although these KCs refer to the emission and absorption of radiation and they can be considered to be typical of quantum physics introductory TABLE I. Key concepts that should be considered in any quantum model of emission and absorption of electromagnetic radiation to explain the gas spectra [19]. KC1 (atomic model). Energy is quantized in atoms. KC1.1. Atoms can only be found in stationary states, characterized by discrete energy values, in which they do not emit energy. Any energy change entails the transition of the atom from one stationary state to another. KC2 (light model). Energy is quantized in radiation. KC2.1 Radiation is composed of photons, understood as indivisible quanta. KC2.2 Each photon\u2019s energy is proportional to the radiation frequency. KC2.3 The radiation intensity is proportional to the number and energy of photons that form it. KC3 (emission and absorption model). Every transition is produced by the interaction between a single photon and a single atomic electron. KC3.1 The frequency of the radiation emitted or absorbed by an atom is proportional to the energy difference between the states from and to which the transition takes place. KC3.2 Transitions to lower energy states are random, both in relation to the final state and in relation to the moment they take place. KC3.3 The spectral lines\u2019 intensity is proportional to the number of atomic transitions per unit of time giving rise to them. KC3.4 For a group of atoms at the lower energy level, the absorption of a photon produces transitions from that state to an excited state. Transitions from an excited state to another higher energy state are possible but highly improbable. FRANCISCO SAVALL-ALEMANY et al. PHYS. REV. PHYS. EDUC. RES. 15, 020138 (2019)",
+      "authors": [
+        "Francisco Savall-Alemany",
+        "J. Guisasola",
+        "S. Rosa-Cintas",
+        "J. Torregrosa"
+      ],
+      "publication_year": 2019,
+      "venue": "Physical Review Physics Education Research",
+      "cited_by_count": 16,
+      "publication_types": [
+        "Review"
+      ]
+    }
+  ]
+}

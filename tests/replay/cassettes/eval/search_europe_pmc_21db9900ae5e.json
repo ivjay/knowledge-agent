@@ -1,0 +1,53 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Who will win the 2030 Nobel",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "From lipids and inflammation to artificial intelligence-driven therapeutics: the 93rd European atherosclerosis society (EAS) congress 2025 in focus.",
+      "doi": "10.1093/cvr/cvaf110",
+      "abstract": null,
+      "authors": [
+        "Gurgone D",
+        "Kroon J",
+        "Antoniades C."
+      ],
+      "publication_year": 2025,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "40607618",
+      "url": "https://europepmc.org/article/MED/40607618"
+    },
+    {
+      "title": "Human Papilloma Virus Vaccines and Vaccination.",
+      "doi": "10.5152/turkarchpediatr.2024.03024",
+      "abstract": null,
+      "authors": [
+        "Kara SS."
+      ],
+      "publication_year": 2024,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "39140149",
+      "url": "https://europepmc.org/article/MED/39140149"
+    },
+    {
+      "title": "Medicinal Chemistry: A Key Driver in Achieving the Global Sustainable Development Goals.",
+      "doi": "10.1021/acs.jmedchem.4c03016",
+      "abstract": "In 2015, the United Nations officially launched the Sustainable Development Goals (SDGs) as \"the blueprint to achieve a better and more sustainable future for all. They address the global challenges we face, including those related to poverty, inequality, climate change, environmental degradation, peace and justice. The 17 Goals are all interconnected, in order to leave no one behind, it is important that we achieve them all by 2030\". Here, we have embedded medicinal chemistry as a key player to achieve SDGs. We firmly believe that medicinal chemistry can and must contribute to a sustainable future and a better world with an improved quality of life for all. We have taken a critical look at each of the SDGs, dividing them into Priority and Foundational, and analyzed how medicinal chemistry has an impact on each of them. Although much has been done, we are determined to make progress in this area.",
+      "authors": [
+        "Martinengo B",
+        "Diamanti E",
+        "Uliassi E",
+        "Bolognesi ML."
+      ],
+      "publication_year": 2025,
+      "source": "",
+      "cited_by_count": 9,
+      "pmid": "40112026",
+      "url": "https://europepmc.org/article/MED/40112026"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "laws",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Law",
+      "abstract": "Law is a set of rules that are created and enforced by governmental or societal institutions to regulate behavior, with its precise definition a matter of longstanding debate. It has been variously described as a science and as the art of justice. State-enforced laws can be made by a legislature, resulting in statutes; by the executive through decrees and regulations; or by judges' decisions, which form precedent in common law jurisdictions. An autocrat may exercise those functions within their realm. The creation of laws themselves may be influenced by a constitution, written or tacit, and the rights encoded therein. The law shapes politics, economics, history, and society in various ways and also serves as a mediator of relations between people.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Law&oldid=1389754599",
+      "revision": "1389754599",
+      "source": "wikipedia",
+      "word_count": 15681,
+      "timestamp": "2026-12-05T12:57:04Z"
+    },
+    {
+      "title": "Law (disambiguation)",
+      "abstract": "Law is a system of rules that regulate behavior.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Law_(disambiguation)&oldid=1389025949",
+      "revision": "1389025949",
+      "source": "wikipedia",
+      "word_count": 734,
+      "timestamp": "2026-12-01T10:46:35Z"
+    },
+    {
+      "title": "AN/SEQ-3 Laser Weapon System",
+      "abstract": "The AN/SEQ-3 Laser Weapon System or XN-1 LaWS is a laser weapon developed by the United States Navy. The weapon was installed on USS\u00a0Ponce for field testing in 2014. In December 2014, the United States Navy reported that the LaWS system worked perfectly against low-end asymmetric threats, and that the commander of Ponce was authorized to use the system as a defensive weapon. Due to various operational problems, LaWS was never put into mass production; it was replaced by the High Energy Laser with Integrated Optical-dazzler and Surveillance.",
+      "url": "https://en.wikipedia.org/w/index.php?title=AN%2FSEQ-3_Laser_Weapon_System&oldid=1383600409",
+      "revision": "1383600409",
+      "source": "wikipedia",
+      "word_count": 1932,
+      "timestamp": "2026-11-03T16:44:02Z"
+    }
+  ]
+}

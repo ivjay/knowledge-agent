@@ -1,0 +1,83 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What will be the dominant programming",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2763424358",
+      "title": "Challenging Dominant Narratives: What Honors Programs Can Learn in the High School Classroom",
+      "doi": null,
+      "abstract": null,
+      "authors": [
+        "William Palomo"
+      ],
+      "publication_year": 2014,
+      "source": "2014 Annual Conference",
+      "cited_by_count": 0,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4410112357",
+      "title": "What Is Programming?",
+      "doi": "10.1145/3713068",
+      "abstract": "... and what is programming in the age of artificial intelligence?",
+      "authors": [
+        "Sebastian Mateos Nicolajsen",
+        "Claus Brabrand"
+      ],
+      "publication_year": 2025,
+      "source": "Communications of the ACM",
+      "cited_by_count": 6,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2772227551",
+      "title": "What are the dominant cytokines in early rheumatoid arthritis?",
+      "doi": "10.1097/bor.0000000000000470",
+      "abstract": "PURPOSE OF REVIEW: Rheumatoid arthritis is a systemic disease of evolving immune dysregulation that culminates in joint destruction and disability. The principle by which pro-inflammatory cytokines may be therapeutically targeted to abrogate disease is well established, but has yet to translate into reliable cures for patients. Emerging insights into cytokine-mediated pathobiology during rheumatoid arthritis development are reviewed, and their implications for future treatment strategies considered. RECENT FINDINGS: Accumulating data highlight cytokine perturbations before the clinical onset of rheumatoid arthritis. Some of these have now been linked to the arthritogenic activation of autoantibodies and associated pain and bone destruction in affected joints. These observations suggest cytokines may trigger the transition from systemic immunity to arthritis. Cytokine exposure could furthermore 'prime' synovial stromal cells to perpetuate a dominant pro-inflammatory environment. By facilitating cross-talk between infiltrating immune cells and even sustaining ectopic lymphoid structure development in some cases, cytokine interplay ultimately underpins the failure of arthritis to resolve. SUMMARY: Successful therapeutic stratification will depend upon an increasingly sophisticated appreciation of how dominant players amongst cytokine networks vary across time and anatomical space during incipient rheumatoid arthritis. The prize of sustained remission for all patients justifies the considerable effort required to achieve this understanding.",
+      "authors": [
+        "Laura A. Ridgley",
+        "Amy E. Anderson",
+        "Arthur G. Pratt"
+      ],
+      "publication_year": 2017,
+      "source": "Current Opinion in Rheumatology",
+      "cited_by_count": 195,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2147485260",
+      "title": "Effective Reading Programs for Spanish-Dominant English Language Learners (ELLs) in the Elementary Grades: A Synthesis of Research",
+      "doi": "10.3102/0034654312465472",
+      "abstract": "This review synthesizes research on English reading outcomes of all types of programs for Spanish-dominant English language learners (ELLs) in elementary schools. It is divided into two major sections. One focuses on studies of language of instruction and one on reading approaches for ELLs holding constant language of instruction. A total of 13 qualifying studies met the inclusion criteria for language of instruction. Though the overall findings indicate a positive effect (effect size = .21) in favor of bilingual education, the largest and longest term evaluations, including the only multiyear randomized evaluation of transitional bilingual education, did not find any differences in outcomes by the end of elementary school for children who were either taught in Spanish and transitioned to English or taught only in English. The review also identified whole-school and whole-class interventions with good evidence of effectiveness for ELLs, including Success for All, cooperative learning, Direct Instruction, and ELLA. Programs that use phonetic small group or one-to-one tutoring have also shown positive effects for struggling ELL readers. What is in common across the most promising interventions is their use of extensive professional development, coaching, and cooperative learning. The findings support a conclusion increasingly being made by researchers and policymakers concerned with optimal outcomes for ELLs and other language minority students: Quality of instruction is more important than language of instruction.",
+      "authors": [
+        "Alan Cheung",
+        "Robert E. Slavin"
+      ],
+      "publication_year": 2012,
+      "source": "Review of Educational Research",
+      "cited_by_count": 214,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2037817677",
+      "title": "What is engineering studies for? Dominant practices and scalable scholarship",
+      "doi": "10.1080/19378620902786499",
+      "abstract": "In this article for scholars in engineering studies, I draw on the work of Antonio Gramsci to highlight scaling up as a scholarly practice and make a case that engineering studies highlight attention to what I call scalable scholarship. Scale is the moving boundary between ideas and realities, meaning and reference, the ideal and the real. Highlighting scaling up involves inquiring into what is taking place when scholars not only conduct research on engineers and engineering but also design and teach courses for engineering students, serve on official panels and advisory committees, offer presentations to engineering audiences, and help build a new discipline focused on engineering education. An invitation to deliver a keynote address to the World Congress of Chemical Engineering became a challenge to venture beyond research for STS audiences and pedagogical supplements in the curricular margins to begin contesting the dominant epistemological contents of engineering practices by integrating practices of critical self-analysis in the core of engineering curricula. In undertaking the \u2018Glasgow project\u2019, I came to recognize how research practices open and close pathways for critical participation. I also learned the importance of listening to ongoing struggles, following complexity with dense simplicity, engaging diverse audiences, and accepting the necessity and implications of localizing practices. Scalable scholarship avoids the comforts of resolute pessimism, but it risks the dangers of co-optation.",
+      "authors": [
+        "Gary Lee Downey"
+      ],
+      "publication_year": 2009,
+      "source": "Engineering Studies",
+      "cited_by_count": 126,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

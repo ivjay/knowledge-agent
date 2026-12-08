@@ -1,0 +1,63 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do transformers and CNNs compare",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Deep Learning and Explainable Artificial Intelligence for Infrared-Thermography-Based CMT-Status Classification in Dairy Cows: A Comparative Evaluation in Egyptian Farms.",
+      "doi": "10.3390/vetsci13101031",
+      "abstract": "Early and accurate identification of mastitis-associated inflammation is critical to increasing animal comfort, reducing financial losses, and enhancing milk quality. Although infrared thermography (IRT) has emerged as a viable non-invasive screening technique, the relative efficacy of convolutional neural networks (CNNs) and Vision Transformers (ViTs) for automated CMT-status classification from thermal udder pictures is still unknown. This work carefully analyzed seven ImageNet-pretrained deep learning architectures using 976 thermal udder images (708 healthy and 268 mastitic images) from 488 Holstein cows (354 healthy cows, 708 images; 134 mastitic cows, 268 images), including two Vision Transformer models (ViT-B/16 and Swin-Tiny) and five CNN models (ResNet-50, DenseNet-121, EfficientNet-B0, MobileNetV2, Inception-V3). Before training, pictures were preprocessed using contrast-limited adaptive histogram equalization (CLAHE), scaled to 224 \u00d7 224 pixels, and divided using cow-oriented grouping intended to reduce animal-level data leakage (this grouping could not be independently verified against a ground-truth cow roster; see Limitations). Each model was developed from start to finish and evaluated using an independent hold-out test set and five-fold animal-level cross-validation. DenseNet-121 had the greatest results on the hold-out test set, with an accuracy of 82.2%, an AUC of 0.922, a sensitivity of 90.0%, and a specificity of 79.2%. Additionally, it achieved the highest cross-validation performance (mean AUC = 0.914 \u00b1 0.019). According to statistical analysis, DenseNet-121 was statistically indistinguishable from Inception-V3 under both tests and from ResNet-50 under the more conservative corrected resampled <i>t</i>-test, but significantly outperformed EfficientNet-B0, MobileNetV2, and both Vision Transformers (<i>p</i> < 0.05), while all CNN models outperformed both Vision Transformer models (<i>p</i> < 0.05). Explainable artificial intelligence (XAI) investigation utilizing Grad-CAM corroborated the biological plausibility of the learnt plausibility characteristics by showing that heat patterns in the udder region had a significant impact on model predictions. Grad-CAM analysis showed that heat patterns in the udder region partly drove model predictions, though attention was occasionally influenced by background regions. The best-performing model was tested without retraining on an independent external cohort of 85 cows from a different farm. Although external performance decreased (accuracy = 60.0%; Cohen's <i>\u03ba</i> = 0.199), consistent with the expected effects of domain shift, the somatic cell count was significantly higher in CMT-positive cows (<i>p</i> < 0.001; AUC = 0.783), supporting the biological significance of the identified thermal abnormalities. Fine-tuned CNNs, led by DenseNet-121, delivered accurate and reproducible thermal CMT-status classification under internal cross-validation, but transportability to an independent farm was limited (external accuracy = 0.600, <i>\u03ba</i> = 0.199), indicating that domain adaptation and multi-farm validation are needed before broader deployment. These findings provide strong support for the application of CNN-based deep learning in IRT-assisted CMT-status screening while highlighting the necessity for larger multicenter datasets to further evaluate transformer-based approaches. aptation and multi-farm validation are needed before broader deployment. These findings provide strong support for the application of CNN-based deep learning in IRT-assisted mastitis screening while highlighting the necessity for larger multicenter datasets to further evaluate transformer-based approaches.",
+      "authors": [
+        "Elmaria AT",
+        "Badr E",
+        "Sallam SMA",
+        "Attia MFA",
+        "Swedian S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42944128",
+      "url": "https://europepmc.org/article/MED/42944128"
+    },
+    {
+      "title": "MPMNet: multi-information perception-enhanced Mamba UNet for surface defect detection.",
+      "doi": "10.3389/frai.2026.1991892",
+      "abstract": "<h4>Introduction</h4>Convolutional neural networks (CNNs) and Transformers have significantly advanced defect detection, improving accuracy across diverse industrial scenarios. However, CNNs struggle to model long-range dependencies, while Transformers often require substantial computational resources for dense, pixel-level defect-detection tasks. To address these challenges, we propose the Multi-Information Perception-Enhanced Mamba UNet (MPMNet).<h4>Methods</h4>MPMNet uses Visual State Space (VSS) blocks as core components in both the encoder and decoder. To further refine feature representations, the Residual Attention (RA) module suppresses redundant or irrelevant information through combined channel and spatial attention mechanisms. In addition, the Split Context Interaction (SCI) module processes low-level features with dilated convolutions to enhance detail extraction, while the Semantic-Aware Interaction (SI) module optimizes location cues in high-level features using attention mechanisms. Finally, cross-level connections during decoding mitigate information dilution.<h4>Results</h4>Experiments on four public defect datasets demonstrate that the proposed MPMNet achieves competitive results.<h4>Discussion</h4>These designs collectively enable precise and efficient defect detection by enhancing multi-information perception, refining feature representations, and mitigating information dilution during decoding.",
+      "authors": [
+        "Chen D",
+        "Liu T",
+        "Xu Z",
+        "Tao C."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43135561",
+      "url": "https://europepmc.org/article/MED/43135561"
+    },
+    {
+      "title": "An explainable deep learning framework for classification of eczema and scabies using a multiregional dermatological image dataset.",
+      "doi": "10.3389/fmed.2026.1910115",
+      "abstract": "<h4>Background</h4>Eczema and scabies are frequently misdiagnosed due to overlapping clinical and visual features, a challenge amplified in resource-limited settings with limited access to dermatologists. Accurate differentiation is essential, as treatment strategies differ significantly. We evaluated a deep learning framework for differentiating eczema and scabies using images aggregated from multiple regional dermatology datasets.<h4>Materials and methods</h4>A dermatologist-annotated dataset was curated from three geographically distinct sources: DermNet (Western population), PASSION MICCAI 2024 (African population), and DermaCon-IN (Indian population), comprising 2,555 training images and a single holdout validation set of 269 images. This holdout validation set was used for both model checkpoint selection and final performance reporting; no independent test set, held out from model selection, was created. Five state-of-the-art deep learning architectures, namely, ResNet-50, ConvNeXt-Tiny, EfficientNet-B0, Vision Transformer (ViT-B/16), and Data-Efficient Image Transformer (DeiT), were fine-tuned for binary classification. In training, data augmentation was used to increase image variability and avoid overfitting. Model performance was evaluated using accuracy, precision, recall, F1-score, and validation loss. Each architecture was trained in a single run without repeated seeds, confidence intervals, or formal statistical significance testing; consequently, this study was not designed or powered for statistical inference between architectures, and all comparative results should be interpreted as descriptive. Grad-CAM++ was used to interpret model decision-making.<h4>Results</h4>In this single-run, descriptive comparison using a shared protocol, the five configurations achieved accuracies between 92.94% and 96.65%, with ResNet-50 achieving an accuracy and weighted F1-score of 96.65%. Because these values were obtained on the same holdout validation set used for checkpoint selection, they are optimistically biased and do not constitute independent estimates of generalization performance.<h4>Conclusion</h4>In the current experimental setup, all five evaluated architectures showed good descriptive performance in differentiating eczema from scabies on the compiled multisource set, as a preliminary single-run observation under a shared protocol. The results, however, need to be externally validated and the evaluation conducted with stratification of skin tones before a generalization of the results can be made to other clinical populations. Incorporating explainable AI ensures clinical interpretability, enhancing trust in automated diagnostic tools. Future work should expand dataset diversity, include prospective clinical validation, and explore advanced explainability techniques to improve practical applicability.",
+      "authors": [
+        "Ahmed M",
+        "Aabidin ZU",
+        "Khan SS",
+        "Junaid M",
+        "Khan R",
+        "Yousaf M",
+        "Khan J",
+        "Hussain D",
+        "Hyeon Gu Y."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43121397",
+      "url": "https://europepmc.org/article/MED/43121397"
+    }
+  ]
+}

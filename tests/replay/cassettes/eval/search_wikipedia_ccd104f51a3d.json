@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "pre-training",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Generative pre-trained transformer",
+      "abstract": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generative_pre-trained_transformer&oldid=1388896214",
+      "revision": "1388896214",
+      "source": "wikipedia",
+      "word_count": 3748,
+      "timestamp": "2026-11-30T19:36:44Z"
+    },
+    {
+      "title": "Contrastive language\u2013image pre-training",
+      "abstract": "Contrastive language\u2013image pre-training (CLIP) is a technique for training a pair of neural network models, one for image understanding and one for text understanding, using a contrastive objective. \nThis method has enabled broad applications across multiple domains, including cross-modal retrieval, text-to-image generation, and aesthetic ranking.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Contrastive_language%E2%80%93image_pre-training&oldid=1388594913",
+      "revision": "1388594913",
+      "source": "wikipedia",
+      "word_count": 3006,
+      "timestamp": "2026-11-28T23:38:00Z"
+    },
+    {
+      "title": "Supervised learning",
+      "abstract": "In machine learning, supervised learning (SL) is a type of machine learning paradigm where an algorithm learns to map input data to a specific output based on example input-output pairs. This process involves training a statistical model using labeled data, meaning each piece of input data is provided with the correct output. The term \"supervised\" refers to the role of a teacher or supervisor who provides this training data, guiding the algorithm towards correct predictions. For instance, if you want a model to identify cats in images, supervised learning would involve feeding it many images of cats (inputs) that are explicitly labeled \"cat\" (outputs).",
+      "url": "https://en.wikipedia.org/w/index.php?title=Supervised_learning&oldid=1384517798",
+      "revision": "1384517798",
+      "source": "wikipedia",
+      "word_count": 2804,
+      "timestamp": "2026-11-08T17:04:54Z"
+    }
+  ]
+}

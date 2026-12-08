@@ -1,0 +1,102 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How do different reinforcement learning algorithms",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W1914583973",
+      "title": "Evolutionary Algorithms for Reinforcement Learning",
+      "doi": "10.1613/jair.613",
+      "abstract": "There are two distinct approaches to solving reinforcement learning problems, namely, searching in value function space and searching in policy space. Temporal difference methods and evolutionary algorithms are well-known examples of these approaches. Kaelbling, Littman and Moore recently provided an informative survey of temporal difference methods. This article focuses on the application of evolutionary algorithms to the reinforcement learning problem, emphasizing alternative policy representations, credit assignment methods, and problem-specific genetic operators. Strengths and weaknesses of the evolutionary approach to reinforcement learning are presented, along with a survey of representative applications.",
+      "authors": [
+        "David E. Moriarty",
+        "A. C. Schultz",
+        "John J. Grefenstette"
+      ],
+      "publication_year": 1999,
+      "source": "Journal of Artificial Intelligence Research",
+      "cited_by_count": 399,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3209247505",
+      "title": "Reinforcement Learning Algorithms: An Overview and Classification",
+      "doi": "10.1109/ccece53047.2021.9569056",
+      "abstract": "The desire to make applications and machines more intelligent and the aspiration to enable their operation without human interaction have been driving innovations in neural networks, deep learning, and other machine learning techniques. Although reinforcement learning has been primarily used in video games, recent advancements and the development of diverse and powerful reinforcement algorithms have enabled the reinforcement learning community to move from playing video games to solving complex real-life problems in autonomous systems such as self-driving cars, delivery drones, and automated robotics. Understanding the environment of an application and the algorithms' limitations plays a vital role in selecting the appropriate reinforcement learning algorithm that successfully solves the problem on hand in an efficient manner. Consequently, in this study, we identify three main environment types and classify reinforcement learning algorithms according to those environment types. Moreover, within each category, we identify relationships between algorithms. The overview of each algorithm provides insight into the algorithms' foundations and reviews similarities and differences among algorithms. This study provides a perspective on the field and helps practitioners and researchers to select the appropriate algorithm for their use case.",
+      "authors": [
+        "Fadi AlMahamid",
+        "Katarina Grolinger"
+      ],
+      "publication_year": 2021,
+      "source": "Conference proceedings - Canadian Conference on Electrical and Computer Engineering",
+      "cited_by_count": 204,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3105264029",
+      "title": "Discovering Reinforcement Learning Algorithms",
+      "doi": "10.48550/arxiv.2007.08794",
+      "abstract": "Reinforcement learning (RL) algorithms update an agent's parameters according to one of several possible rules, discovered manually through years of research. Automating the discovery of update rules from data could lead to more efficient algorithms, or algorithms that are better adapted to specific environments. Although there have been prior attempts at addressing this significant scientific challenge, it remains an open question whether it is feasible to discover alternatives to fundamental concepts of RL such as value functions and temporal-difference learning. This paper introduces a new meta-learning approach that discovers an entire update rule which includes both 'what to predict' (e.g. value functions) and 'how to learn from it' (e.g. bootstrapping) by interacting with a set of environments. The output of this method is an RL algorithm that we call Learned Policy Gradient (LPG). Empirical results show that our method discovers its own alternative to the concept of value functions. Furthermore it discovers a bootstrapping mechanism to maintain and use its predictions. Surprisingly, when trained solely on toy environments, LPG generalises effectively to complex Atari games and achieves non-trivial performance. This shows the potential to discover general RL algorithms from data.",
+      "authors": [
+        "Junhyuk Oh",
+        "Matteo Hessel",
+        "Wojciech Marian Czarnecki",
+        "Zhongwen Xu",
+        "Hado P. van Hasselt",
+        "Satinder Pal Singh",
+        "David Silver"
+      ],
+      "publication_year": 2020,
+      "source": "neural information processing systems",
+      "cited_by_count": 187,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1556824961",
+      "title": "Learning Options in Reinforcement Learning",
+      "doi": "10.1007/3-540-45622-8_16",
+      "abstract": null,
+      "authors": [
+        "Martin Stolle",
+        "Doina Precup"
+      ],
+      "publication_year": 2002,
+      "source": "Lecture notes in computer science",
+      "cited_by_count": 405,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4307413493",
+      "title": "In-context Reinforcement Learning with Algorithm Distillation",
+      "doi": "10.48550/arxiv.2210.14215",
+      "abstract": "We propose Algorithm Distillation (AD), a method for distilling reinforcement learning (RL) algorithms into neural networks by modeling their training histories with a causal sequence model. Algorithm Distillation treats learning to reinforcement learn as an across-episode sequential prediction problem. A dataset of learning histories is generated by a source RL algorithm, and then a causal transformer is trained by autoregressively predicting actions given their preceding learning histories as context. Unlike sequential policy prediction architectures that distill post-learning or expert sequences, AD is able to improve its policy entirely in-context without updating its network parameters. We demonstrate that AD can reinforcement learn in-context in a variety of environments with sparse rewards, combinatorial task structure, and pixel-based observations, and find that AD learns a more data-efficient RL algorithm than the one that generated the source data.",
+      "authors": [
+        "Laskin, Michael",
+        "Wang, Luyu",
+        "Junhyuk Oh",
+        "Emilio Parisotto",
+        "Stephen Spencer",
+        "Richie Steigerwald",
+        "DJ Strouse",
+        "Steven Hansen",
+        "Angelos Filos",
+        "Ethan Brooks",
+        "Maxime Gazeau",
+        "Himanshu Sahni",
+        "Satinder Pal Singh",
+        "Volodymyr Mnih"
+      ],
+      "publication_year": 2023,
+      "source": "International Conference on Learning Representations",
+      "cited_by_count": 287,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

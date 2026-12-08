@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How do variational autoencoders generate new",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2602.22239v1",
+      "title": "VAE-MS: An Asymmetric Variational Autoencoder for Mutational Signature Extraction",
+      "doi": null,
+      "abstract": "Mutational signature analysis has emerged as a powerful method for uncovering the underlying biological processes driving cancer development. However, the signature extraction process, typically performed using non-negative matrix factorization (NMF), often lacks reliability and clinical applicability. To address these limitations, several solutions have been introduced, including the use of neural networks to achieve more accurate estimates and probabilistic methods to better capture natural variation in the data. In this work, we introduce a Variational Autoencoder for Mutational Signatures (VAE-MS), a novel model that leverages both an asymmetric architecture and probabilistic methods for the extraction of mutational signatures. VAE-MS is compared to with three state-of-the-art models for mutational signature extraction: SigProfilerExtractor, the NMF-based gold standard; MUSE-XAE, an autoencoder that employs an asymmetric design without probabilistic components; and SigneR, a Bayesian NMF model, to illustrate the strength in combining a nonlinear extraction with a probabilistic model. In the ability to reconstruct input data and generalize to unseen data, models with probabilistic components (VAE-MS, SigneR) dramatically outperformed models without (SigProfilerExtractor, MUSE-XAE). The NMF-baed models (SigneR, SigProfilerExtractor) had the most accurate reconstructions in simulated data, while VAE-MS reconstructed more accurately on real cancer data. Upon evaluating the ability to extract signatures consistently, no model exhibited a clear advantage over the others. Software for VAE-MS is available at https://github.com/CLINDA-AAU/VAE-MS.",
+      "authors": [
+        "Ida Egendal",
+        "Rasmus Froberg Br\u00f8ndum",
+        "Dan J Woodcock",
+        "Christopher Yau",
+        "Martin B\u00f8gsted"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2602.22239v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1903.07303v1",
+      "title": "M$^2$VAE - Derivation of a Multi-Modal Variational Autoencoder Objective from the Marginal Joint Log-Likelihood",
+      "doi": null,
+      "abstract": "This work gives an in-depth derivation of the trainable evidence lower bound obtained from the marginal joint log-Likelihood with the goal of training a Multi-Modal Variational Autoencoder (M$^2$VAE).",
+      "authors": [
+        "Timo Korthals"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1903.07303v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2604.11744v1",
+      "title": "KL Divergence Between Gaussians: A Step-by-Step Derivation for the Variational Autoencoder Objective",
+      "doi": null,
+      "abstract": "Kullback-Leibler (KL) divergence is a fundamental concept in information theory that quantifies the discrepancy between two probability distributions. In the context of Variational Autoencoders (VAEs), it serves as a central regularization term, imposing structure on the latent space and thereby enabling the model to exhibit generative capabilities. In this work, we present a detailed derivation of the closed-form expression for the KL divergence between Gaussian distributions, a case of particular importance in practical VAE implementations. Starting from the general definition for continuous random variables, we derive the expression for the univariate case and extend it to the multivariate setting under the assumption of diagonal covariance. Finally, we discuss the interpretation of each term in the resulting expression and its impact on the training dynamics of the model.",
+      "authors": [
+        "Andr\u00e9s Mu\u00f1oz",
+        "Rodrigo Ramele"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2604.11744v1",
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "Are CNNs obsolete for computer vision",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1909.10225v1",
+      "title": "WiCV 2019: The Sixth Women In Computer Vision Workshop",
+      "doi": null,
+      "abstract": "In this paper we present the Women in Computer Vision Workshop - WiCV 2019, organized in conjunction with CVPR 2019. This event is meant for increasing the visibility and inclusion of women researchers in the computer vision field. Computer vision and machine learning have made incredible progress over the past years, but the number of female researchers is still low both in academia and in industry. WiCV is organized especially for the following reason: to raise visibility of female researchers, to increase collaborations between them, and to provide mentorship to female junior researchers in the field. In this paper, we present a report of trends over the past years, along with a summary of statistics regarding presenters, attendees, and sponsorship for the current workshop.",
+      "authors": [
+        "Irene Amerini",
+        "Elena Balashova",
+        "Sayna Ebrahimi",
+        "Kathryn Leonard",
+        "Arsha Nagrani",
+        "Amaia Salvador"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1909.10225v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2205.04675v2",
+      "title": "Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination",
+      "doi": "10.1007/s11263-022-01715-4",
+      "abstract": "Insects are the most important global pollinator of crops and play a key role in maintaining the sustainability of natural ecosystems. Insect pollination monitoring and management are therefore essential for improving crop production and food security. Computer vision facilitated pollinator monitoring can intensify data collection over what is feasible using manual approaches. The new data it generates may provide a detailed understanding of insect distributions and facilitate fine-grained analysis sufficient to predict their pollination efficacy and underpin precision pollination. Current computer vision facilitated insect tracking in complex outdoor environments is restricted in spatial coverage and often constrained to a single insect species. This limits its relevance to agriculture. Therefore, in this article we introduce a novel system to facilitate markerless data capture for insect counting, insect motion tracking, behaviour analysis and pollination prediction across large agricultural areas. Our system is comprised of edge computing multi-point video recording, offline automated multispecies insect counting, tracking and behavioural analysis. We implement and test our system on a commercial berry farm to demonstrate its capabilities. Our system successfully tracked four insect varieties, at nine monitoring stations within polytunnels, obtaining an F-score above 0.8 for each variety. The system enabled calculation of key metrics to assess the relative pollination impact of each insect variety. With this technological advancement, detailed, ongoing data collection for precision pollination becomes achievable. This is important to inform growers and apiarists managing crop pollination, as it allows data-driven decisions to be made to improve food production and food security.",
+      "authors": [
+        "Malika Nisal Ratnayake",
+        "Don Chathurika Amarathunga",
+        "Asaduz Zaman",
+        "Adrian G. Dyer",
+        "Alan Dorin"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2205.04675v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2010.01177v4",
+      "title": "Global Adaptive Filtering Layer for Computer Vision",
+      "doi": "10.1016/j.cviu.2022.103519",
+      "abstract": "We devise a universal adaptive neural layer to \"learn\" optimal frequency filter for each image together with the weights of the base neural network that performs some computer vision task. The proposed approach takes the source image in the spatial domain, automatically selects the best frequencies from the frequency domain, and transmits the inverse-transform image to the main neural network. Remarkably, such a simple add-on layer dramatically improves the performance of the main network regardless of its design. We observe that the light networks gain a noticeable boost in the performance metrics; whereas, the training of the heavy ones converges faster when our adaptive layer is allowed to \"learn\" alongside the main architecture. We validate the idea in four classical computer vision tasks: classification, segmentation, denoising, and erasing, considering popular natural and medical data benchmarks.",
+      "authors": [
+        "Viktor Shipitsin",
+        "Iaroslav Bespalov",
+        "Dmitry V. Dylov"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2010.01177v4",
+      "cited_by_count": 0
+    }
+  ]
+}

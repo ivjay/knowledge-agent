@@ -1,0 +1,120 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How have natural language pre-training methods",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "f7f198db80cbc6151991283b4cb47574a9dfec9c",
+      "title": "Efficient Vision-Language pre-training via domain-specific learning for human activities",
+      "doi": "10.18653/v1/2024.emnlp-main.454",
+      "arxiv_id": null,
+      "abstract": "Current Vision-Language (VL) models owe their success to large-scale pre-training on web-collected data, which in turn requires high-capacity architectures and large compute resources for training. We posit that when the downstream tasks are known in advance, which is in practice common, the pretraining process can be aligned to the downstream domain, leading to more efficient and accurate models, while shortening the pretraining step. To this end, we introduce a domain-aligned pretraining strategy that, without additional data collection, improves the accuracy on a domain of interest, herein, that of human activities, while largely preserving the generalist knowledge. At the core of our approach stands a new LLM-based method that, provided with a simple set of concept seeds, produces a concept hierarchy with high coverage of the target domain.The concept hierarchy is used to filter a large-scale web-crawled dataset and, then, enhance the resulting instances with targeted synthetic labels. We study in depth how to train such approaches and their resulting behavior. We further show generalization to video-based data by introducing a fast adaptation approach for transitioning from a static (image) model to a dynamic one (i.e. with temporal modeling). On the domain of interest, our approach significantly outperforms models trained on up to 60\\times more samples and between 10-100\\times shorter training schedules for image retrieval, video retrieval and action recognition. Code will be released.",
+      "authors": [
+        "Adrian Bulat",
+        "Yassine Ouali",
+        "R. Guerrero",
+        "Brais Mart\u00ednez",
+        "G. Tzimiropoulos"
+      ],
+      "publication_year": 2024,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 3,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "4aa9f132121c085441cb2bbb16f507d3a0f6327c",
+      "title": "RaP: Redundancy-aware Video-language Pre-training for Text-Video Retrieval",
+      "doi": "10.48550/arXiv.2210.06881",
+      "arxiv_id": "2210.06881",
+      "abstract": "Video language pre-training methods have mainly adopted sparse sampling techniques to alleviate the temporal redundancy of videos. Though effective, sparse sampling still suffers inter-modal redundancy: visual redundancy and textual redundancy. Compared with highly generalized text, sparsely sampled frames usually contain text-independent portions, called visual redundancy. Sparse sampling is also likely to miss important frames corresponding to some text portions, resulting in textual redundancy. Inter-modal redundancy leads to a mismatch of video and text information, hindering the model from better learning the shared semantics across modalities. To alleviate it, we propose Redundancy-aware Video-language Pre-training. We design a redundancy measurement of video patches and text tokens by calculating the cross-modal minimum dis-similarity. Then, we penalize the highredundant video patches and text tokens through a proposed redundancy-aware contrastive learning. We evaluate our method on four benchmark datasets, MSRVTT, MSVD, DiDeMo, and LSMDC, achieving a significant improvement over the previous stateof-the-art results. Our code are available at https://github.com/caskcsg/VLP/tree/main/RaP.",
+      "authors": [
+        "Xing Wu",
+        "Chao-Chen Gao",
+        "Zijia Lin",
+        "Zhong-Yuan Wang",
+        "Ji-Zhong Han",
+        "S. Hu"
+      ],
+      "publication_year": 2022,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 11,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "1367823f7eae056c56357989cdc397bc19cd4104",
+      "title": "Rethinking Denoised Auto-Encoding in Language Pre-Training",
+      "doi": "10.18653/v1/2021.emnlp-main.232",
+      "arxiv_id": null,
+      "abstract": "Pre-trained self-supervised models such as BERT have achieved striking success in learning sequence representations, especially for natural language processing. These models typically corrupt the given sequences with certain types of noise, such as masking, shuffling, or substitution, and then try to recover the original input. However, such pre-training approaches are prone to learning representations that are covariant with the noise, leading to the discrepancy between the pre-training and fine-tuning stage. To remedy this, we present ContrAstive Pre-Training (CAPT) to learn noise invariant sequence representations. The proposed CAPT encourages the consistency between representations of the original sequence and its corrupted version via unsupervised instance-wise training signals. In this way, it not only alleviates the pretrain-finetune discrepancy induced by the noise of pre-training, but also aids the pre-trained model in better capturing global semantics of the input via more effective sentence-level supervision. Different from most prior work that focuses on a particular modality, comprehensive empirical evidence on 11 natural language understanding and cross-modal tasks illustrates that CAPT is applicable for both language and vision-language tasks, and obtains surprisingly consistent improvement, including 0.6% absolute gain on GLUE benchmarks and 0.8% absolute increment on NLVR2.",
+      "authors": [
+        "Fuli Luo",
+        "Pengcheng Yang",
+        "Shicheng Li",
+        "Xuancheng Ren",
+        "Xu Sun",
+        "Song-Fang Huang",
+        "Fei Huang"
+      ],
+      "publication_year": 2021,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 9,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "76d688dac9817f2f401e136d1e831c0ec9f9b9f5",
+      "title": "Revisiting and Advancing Chinese Natural Language Understanding with Accelerated Heterogeneous Knowledge Pre-training",
+      "doi": "10.48550/arXiv.2210.05287",
+      "arxiv_id": "2210.05287",
+      "abstract": "Recently, knowledge-enhanced pre-trained language models (KEPLMs) improve context-aware representations via learning from structured relations in knowledge graphs, and/or linguistic knowledge from syntactic or dependency analysis. Unlike English, there is a lack of high-performing open-source Chinese KEPLMs in the natural language processing (NLP) community to support various language understanding applications. In this paper, we revisit and advance the development of Chinese natural language understanding with a series of novel Chinese KEPLMs released in various parameter sizes, namely CKBERT (Chinese knowledge-enhanced BERT).Specifically, both relational and linguistic knowledge is effectively injected into CKBERT based on two novel pre-training tasks, i.e., linguistic-aware masked language modeling and contrastive multi-hop relation modeling. Based on the above two pre-training paradigms and our in-house implemented TorchAccelerator, we have pre-trained base (110M), large (345M) and huge (1.3B) versions of CKBERT efficiently on GPU clusters. Experiments demonstrate that CKBERT outperforms strong baselines for Chinese over various benchmark NLP tasks and in terms of different model sizes.",
+      "authors": [
+        "Tao-Lin Zhang",
+        "Jun-Wei Dong",
+        "J. Wang",
+        "Chengyu Wang",
+        "Ang Wang",
+        "Yinghui Liu",
+        "Jun Huang",
+        "Yong Li",
+        "Xiao-Feng He"
+      ],
+      "publication_year": 2022,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 10,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "364621e7e864d3399ee90a7b2a058474e698e6de",
+      "title": "Task-adaptive Pre-training and Self-training are Complementary for Natural Language Understanding",
+      "doi": "10.48550/arXiv.2109.06466",
+      "arxiv_id": "2109.06466",
+      "abstract": "Task-adaptive pre-training (TAPT) and Self-training (ST) have emerged as the major semi-supervised approaches to improve natural language understanding (NLU) tasks with massive amount of unlabeled data. However, it's unclear whether they learn similar representations or they can be effectively combined. In this paper, we show that TAPT and ST can be complementary with simple TFS protocol by following TAPT ->Finetuning ->Self-training (TFS) process. Experimental results show that TFS protocol can effectively utilize unlabeled data to achieve strong combined gains consistently across six datasets covering sentiment classification, paraphrase identification, natural language inference, named entity recognition and dialogue slot classification. We investigate various semi-supervised settings and consistently show that gains from TAPT and ST can be strongly additive by following TFS procedure. We hope that TFS could serve as an important semi-supervised baseline for future NLP studies.",
+      "authors": [
+        "Shiyang Li",
+        "Semih Yavuz",
+        "Wen-Hu Chen",
+        "Xi-Feng Yan"
+      ],
+      "publication_year": 2021,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 12,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    }
+  ]
+}

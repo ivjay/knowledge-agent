@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "approaches",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Approach",
+      "abstract": "Approach may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Approach&oldid=1227927929",
+      "revision": "1227927929",
+      "source": "wikipedia",
+      "word_count": 102,
+      "timestamp": "2024-06-08T15:05:13Z"
+    },
+    {
+      "title": "Western Approaches",
+      "abstract": "The Western Approaches is an approximately rectangular area of the Atlantic Ocean lying immediately to the west of Ireland and parts of Great Britain. Its north and south boundaries are defined by the corresponding extremities of Britain. The coast of the mainland forms the eastern side and the western boundary is the 30 degree meridian, which passes through Iceland. The area is particularly important to the United Kingdom, because many of its larger shipping ports lie within it.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Western_Approaches&oldid=1362519734",
+      "revision": "1362519734",
+      "source": "wikipedia",
+      "word_count": 212,
+      "timestamp": "2026-07-04T14:18:41Z"
+    },
+    {
+      "title": "Southwest Approaches",
+      "abstract": "\nThe Southwest Approaches is the name given to the offshore waters to the southwest of Great Britain and Ireland. The area includes the Celtic Sea, the Bristol Channel and sea areas off southwest Ireland. The area is bordered on the north by the St. George's Channel, on the southeast by the English Channel, and on the west by the Atlantic Ocean.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Southwest_Approaches&oldid=1333564423",
+      "revision": "1333564423",
+      "source": "wikipedia",
+      "word_count": 93,
+      "timestamp": "2026-01-18T14:47:01Z"
+    }
+  ]
+}

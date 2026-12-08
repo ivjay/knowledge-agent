@@ -1,0 +1,89 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How do random forests work as",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2008667922",
+      "title": "Search for the smallest random forest",
+      "doi": "10.4310/sii.2009.v2.n3.a11",
+      "abstract": "Random forests have emerged as one of the most commonly used nonparametric statistical methods in many scientific areas, particularly in analysis of high throughput genomic data. A general practice in using random forests is to generate a sufficiently large number of trees, although it is subjective as to how large is sufficient. Furthermore, random forests are viewed as \"black-box\" because of its sheer size. In this work, we address a fundamental issue in the use of random forests: how large does a random forest have to be? To this end, we propose a specific method to find a sub-forest (e.g., in a single digit number of trees) that can achieve the prediction accuracy of a large random forest (in the order of thousands of trees). We tested it on extensive simulation studies and a real study on prognosis of breast cancer. The results show that such sub-forests usually exist and most of them are very small, suggesting they are actually the \"representatives\" of the whole random forests. We conclude that the sub-forests are indeed the core of a random forest. Thus it is not necessary to use the whole forest for satisfying prediction performance. Also, by reducing the size of a random forest to a manageable size, the random forest is no longer a black-box.",
+      "authors": [
+        "Minghui Wang",
+        "Heping Zhang"
+      ],
+      "publication_year": 2009,
+      "source": "Statistics and Its Interface",
+      "cited_by_count": 135,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2104471998",
+      "title": "An Empirical Study of Learning from Imbalanced Data Using Random Forest",
+      "doi": "10.1109/ictai.2007.46",
+      "abstract": "This paper discusses a comprehensive suite of experiments that analyze the performance of the random forest (RF) learner implemented in Weka. RF is a relatively new learner, and to the best of our knowledge, only preliminary experimentation on the construction of random forest classifiers in the context of imbalanced data has been reported in previous work. Therefore, the contribution of this study is to provide an extensive empirical evaluation of RF learners built from imbalanced data. What should be the recommended default number of trees in the ensemble? What should the recommended value be for the number of attributes? How does the RF learner perform on imbalanced data when compared with other commonly-used learners? We address these and other related issues in this work.",
+      "authors": [
+        "Taghi M. Khoshgoftaar",
+        "Moiz Golawala",
+        "Jason Van Hulse"
+      ],
+      "publication_year": 2007,
+      "source": "IEEE International Conference on Tools with Artificial Intelligence (ICTAI)",
+      "cited_by_count": 451,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2162387923",
+      "title": "Consistency of random forests",
+      "doi": "10.1214/15-aos1321",
+      "abstract": "Random forests are a learning algorithm proposed by Breiman [ Mach. Learn. 45 (2001) 5\u201332] that combines several randomized decision trees and aggregates their predictions by averaging. Despite its wide usage and outstanding practical performance, little is known about the mathematical properties of the procedure. This disparity between theory and practice originates in the difficulty to simultaneously analyze both the randomization process and the highly data-dependent tree structure. In the present paper, we take a step forward in forest exploration by proving a consistency result for Breiman\u2019s [ Mach. Learn. 45 (2001) 5\u201332] original algorithm in the context of additive regression models. Our analysis also sheds an interesting light on how random forests can nicely adapt to sparsity.",
+      "authors": [
+        "Erwan Scornet",
+        "G\u00e9rard Biau",
+        "Jean\u2010Philippe Vert"
+      ],
+      "publication_year": 2015,
+      "source": "The Annals of Statistics",
+      "cited_by_count": 892,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2159187228",
+      "title": "Mondrian Forests: Efficient Online Random Forests",
+      "doi": "10.48550/arxiv.1406.2673",
+      "abstract": "Ensembles of randomized decision trees, usually referred to as random forests, are widely used for classification and regression tasks in machine learning and statistics. Random forests achieve competitive predictive performance and are computationally efficient to train and test, making them excellent candidates for real-world prediction tasks. The most popular random forest variants (such as Breiman's random forest and extremely randomized trees) operate on batches of training data. Online methods are now in greater demand. Existing online random forests, however, require more training data than their batch counterpart to achieve comparable predictive performance. In this work, we use Mondrian processes (Roy and Teh, 2009) to construct ensembles of random decision trees we call Mondrian forests. Mondrian forests can be grown in an incremental/online fashion and remarkably, the distribution of online Mondrian forests is the same as that of batch Mondrian forests. Mondrian forests achieve competitive predictive performance comparable with existing online random forests and periodically re-trained batch random forests, while being more than an order of magnitude faster, thus representing a better computation vs accuracy tradeoff.",
+      "authors": [
+        "Balaji Lakshminarayanan",
+        "Daniel M. Roy",
+        "Yee Whye Teh"
+      ],
+      "publication_year": 2014,
+      "source": "neural information processing systems",
+      "cited_by_count": 248,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2768587275",
+      "title": "How well does random forest analysis model deforestation and forest fragmentation in the Brazilian Atlantic forest?",
+      "doi": "10.1007/s10651-017-0389-8",
+      "abstract": "We assessed the value of applying random forest analysis (RF) to relating metrics of deforestation (DF) and forest fragmentation (FF) to socioeconomic (SE) and biogeophysical (BGP) factors, in the Brazilian Atlantic Forest of Minas Gerais, Brazil. A vegetation-monitoring project provided land cover maps, from which we derived DF and FF metrics. An ecologic-economical zoning project provided more than 300 SE and BGP factors. We used RF to identify relationships between these sets of variables and compared its performance in this task to that of a more traditional multiple linear regression approach. We found that RF modelled relatively-well variance in all metrics used (the rate of deforestation, the amount of forest and the density and isolation of forest patches), presenting a better performance when compared to the classical approach. RF also identified geographical location and topographic factors as being most closely associated with patterns of DF and FF metrics. Both analyses found factors associated with economic productivity, social institutions, accessibility and exploration to have little relationship with forest metrics. RF was better at explaining variations in rates of deforestation, remaining forest and patch patterns, than the multiple linear regression approach. We conclude that RF provides a promising methodology for elucidating the relationships between land use and cover changes and potential drivers.",
+      "authors": [
+        "Lisiane Zanella",
+        "Andrew M. Folkard",
+        "George Alan Blackburn",
+        "Lu\u00eds Marcelo Tavares de Carvalho"
+      ],
+      "publication_year": 2017,
+      "source": "Environmental and Ecological Statistics",
+      "cited_by_count": 33,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

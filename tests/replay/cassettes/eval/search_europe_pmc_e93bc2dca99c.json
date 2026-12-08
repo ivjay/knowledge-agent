@@ -1,0 +1,61 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Is pre-training always necessary for good",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Peri-procedural code status discussions before bronchoscopy: a cross-sectional survey of German and Swiss pulmonologists.",
+      "doi": "10.5826/mrm.2026.1098",
+      "abstract": "<h4>Introduction</h4>In-hospital cardiac arrest is associated with poor outcomes, yet peri-procedural code status discussions before bronchoscopy may be inconsistent, particularly in patients with elevated procedural risk.<h4>Methods</h4>We conducted an anonymous online survey of a convenience sample of hospital-based pulmonologists in Germany and Switzerland between April and July 2025. The survey assessed routine practices and attitudes regarding peri-procedural code status discussions, risk stratification, and management of patients with pre-existing No-CPR status. Owing to distribution through multiple channels and secondary forwarding, a precise response rate could not be calculated.<h4>Results</h4>A total of 148 pulmonologists participated (mean age 47.8 years; 94.6% board-certified). Discussions regarding CPR preferences were conducted almost always or most of the time before high-risk bronchoscopies by 67.6% of respondents, but were rarely or almost never performed before low-risk procedures by 72.0%. Respondents more frequently reported procedural risk than patient-related factors as a trigger for these discussions. Peri-procedural No-CPR status was considered controversial by 44.9%, and responsibility for these discussions varied among respondents. Only 25% reported formal institutional training.<h4>Conclusions</h4>Substantial variability exists in peri-procedural code status practices before bronchoscopy. Clearer responsibilities and structured guidance are needed to better align care with patient preferences.",
+      "authors": [
+        "G\u00f6ssi F",
+        "Arpagaus A",
+        "Bissmann B",
+        "Zumbrunn SK",
+        "Girard T",
+        "Hetzel J",
+        "Jahn K",
+        "Hostettler KE",
+        "Hunziker S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42690214",
+      "url": "https://europepmc.org/article/MED/42690214"
+    },
+    {
+      "title": "Exploring the suboptimal use of home-based kidney replacement therapies through the lens of structural injustice.",
+      "doi": "10.1093/ckj/sfag361",
+      "abstract": null,
+      "authors": [
+        "Van Biesen W",
+        "Sterckx S",
+        "Clause AL",
+        "Davies S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42935736",
+      "url": "https://europepmc.org/article/MED/42935736"
+    },
+    {
+      "title": "Nurses' Perceptions on the Use of Mechanical Restraint in Mental Health Facilities: A Narrative Review.",
+      "doi": "10.1111/inm.70405",
+      "abstract": "Mechanical restraint remains a complex practice in some mental health care, requiring nurses to balance safety with ethical and therapeutic considerations. Mechanical restraint refers to the use of devices to restrict a person's movement or ability to freely move parts or all of their body. Previous reviews have reported nurses' negative feelings and ethical conflicts regarding restraint, alongside perceptions of its necessity when less restrictive alternatives were perceived as unavailable. However, a focused qualitative synthesis specifically exploring mechanical restraint can complement this evidence by providing a more in-depth understanding of nurses' perceptions of this practice. This narrative review aimed to explore nurses' perceptions of mechanical restraint in mental health facilities. Four databases were searched for qualitative studies published between 2014 and 2024 (chosen to capture the most current state of knowledge), which identified 950 records, and after screening 13 were included in this review. The findings highlighted that nurses viewed mechanical restraint as necessary to prevent immediate physical harm to patients or staff. They also reported that mechanical restraint could have both a physical and emotional impact on staff and patients, related to concerns about patient well-being, ethical and professional conflict, and reduced trust and increased distance between patients and nurses. Workload, the availability of sufficient and qualified nursing staff, and access to training in restraint prevention and safe restraint practices were factors that influenced nurses' views about mechanical restraint. These findings shed light on the impact of mechanical restraint for mental health nurses and can inform organisational approaches that support nurses and promote education in trauma-informed care, recovery-oriented practice and restraint-reduction strategies including, Safewards model and the 6-Core Strategies.",
+      "authors": [
+        "Alharbi OA",
+        "Ellis K",
+        "Hinchliff S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43094180",
+      "url": "https://europepmc.org/article/MED/43094180"
+    }
+  ]
+}

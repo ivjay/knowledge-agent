@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "batch",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Batch",
+      "abstract": "Batch may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Batch&oldid=1315486503",
+      "revision": "1315486503",
+      "source": "wikipedia",
+      "word_count": 395,
+      "timestamp": "2025-10-06T23:14:54Z"
+    },
+    {
+      "title": "Star Wars: The Bad Batch",
+      "abstract": "Star Wars: The Bad Batch is an American animated television series created by Dave Filoni for the streaming service Disney+. It is part of the Star Wars franchise and a spin-off from Star Wars: The Clone Wars, set in the aftermath of the Clone Wars and following the events of Order 66. The Bad Batch follows Clone Force 99, a unique squad of clone troopers with genetic mutations who resist Order 66 and go on the run in the early days of the Galactic Empire. They are joined by Omega, a young female clone.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Star_Wars:_The_Bad_Batch&oldid=1386220585",
+      "revision": "1386220585",
+      "source": "wikipedia",
+      "word_count": 9826,
+      "timestamp": "2026-11-17T09:15:14Z"
+    },
+    {
+      "title": "Batch processing",
+      "abstract": "In computing, batch processing is the running of a software job in an automated and unattended way. A user schedules a job to run and then waits for a processing system to run it. Typically, a job is scheduled to run at a configured time of day or when an event occurs or when computer resources are available.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Batch_processing&oldid=1388436323",
+      "revision": "1388436323",
+      "source": "wikipedia",
+      "word_count": 1939,
+      "timestamp": "2026-11-28T05:13:20Z"
+    }
+  ]
+}

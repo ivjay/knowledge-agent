@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "most",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Most",
+      "abstract": "Most or M\u00f6st may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Most&oldid=1372890454",
+      "revision": "1372890454",
+      "source": "wikipedia",
+      "word_count": 248,
+      "timestamp": "2026-09-02T20:41:34Z"
+    },
+    {
+      "title": "MOST",
+      "abstract": "MOST may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=MOST&oldid=1340572695",
+      "revision": "1340572695",
+      "source": "wikipedia",
+      "word_count": 187,
+      "timestamp": "2026-02-26T12:25:18Z"
+    },
+    {
+      "title": "The Most Reverend",
+      "abstract": "The Most Reverend is an honorific style given to certain Christian clergy and ministers. It is a variant of the more common style \"The Reverend\".",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Most_Reverend&oldid=1320686743",
+      "revision": "1320686743",
+      "source": "wikipedia",
+      "word_count": 521,
+      "timestamp": "2025-11-06T04:40:13Z"
+    }
+  ]
+}

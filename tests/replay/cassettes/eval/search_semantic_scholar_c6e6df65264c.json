@@ -1,0 +1,100 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do variational autoencoders generate new",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "9b329a1cdfcc914844344b7c580dd0c462f04660",
+      "title": "Using Variational Autoencoders to Generate 4D Synthetic Flight Tracks for Collision Risk Safety Analysis",
+      "doi": "10.1109/DASC62030.2024.10749485",
+      "arxiv_id": null,
+      "abstract": "Approval of new airspace procedures and/or technologies requires the evaluation of the probability of air-to-air collisions against a Target Level of Safety (e.g. 10E-9) using Collision Risk Models (CRM). These models require a large number of flight track data that represents the proposed procedure. Historic, simulated, and/or synthetic flight tracks can be used. Historic flight tracks do not represent the new proposed procedure. Simulated flight tracks can represent the new procedure but are prohibitive to generate with sufficient sample size. A previous paper by these authors demonstrated using an AI/ML algorithm, known as Variational Autoencoder (VAE), to increase the sample size of flight tracks for CRM. The previous paper was limited to 3D trajectories. This paper extends that work to 4D trajectories. To demonstrate the methodology, a case study for the arrival tracks for the ONDRE 1 arrival to Runway 26R at Atlanta was conducted. The training dataset included 2,356 historic flight tracks. A single \u201cseed\u201d track, representing a nominal trajectory from the proposed procedure, was used to generate 2,356 synthetic flight tracks in a matter of minutes. By appropriately tuning the VAE coefficients, the generated synthetic tracks were assessed using metrics: Along Track Distance (ATD), Average Cross Track Distance (ACTD), vertical, lateral, and velocity dispersions at 9nm and 6nm from the Runway. Whereas the means for these metrics matched the historic tracks, the synthetic tracks did not exhibit sufficient variability. The implications of these results and future work, such as an approach using multiple \u201cseed tracks\u201d to achieve the desired variability are discussed.",
+      "authors": [
+        "Shahab Aref",
+        "J. Shortle",
+        "L. Sherry"
+      ],
+      "publication_year": 2024,
+      "venue": "Symposium on Dependable Autonomic and Secure Computing",
+      "cited_by_count": 4,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "8a34d0510f79604362299c9db9563e57ca936783",
+      "title": "B-VAE: a new dataset balancing approach using batched Variational AutoEncoders to enhance network intrusion detection",
+      "doi": "10.1007/s11227-023-05171-w",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Po-Jen Chuang",
+        "Pang-Yu Huang"
+      ],
+      "publication_year": 2023,
+      "venue": "Journal of Supercomputing",
+      "cited_by_count": 12,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "c9a8201d373bae3ca5427d7dd35975a130839982",
+      "title": "Advantages of Modeling Photoplethysmography (PPG) Signals using Variational Autoencoders",
+      "doi": "10.1109/EMBC53108.2024.10782502",
+      "arxiv_id": null,
+      "abstract": "Photoplethysmography (PPG) signal analysis is an emerging field of research and has been applied to a variety of tasks like disease detection and blood pressure monitoring, and the signal waveforms, when properly deciphered, continue to expose increasing levels of detail about the physiology of a person. Variational Autoencoders (VAE) is a fundamental deep learning technique that is within the category of generative models in artificial intelligence. The transformative nature of VAEs enable a powerful approach of processing and interpreting PPG signals. In this paper, we propose a VAE model for PPG heart beats, called PPG-VAE (~1.67% MAE), and discuss its advantages and sample applications. We show how this model can help identify localized slope of a PPG Heart Beat (HB) Wave or pulse, remove localized high frequency noise, and generate new signal segments matching existing signal segment morphology. Finally, we conclude by describing how the model can be used for the compression of PPG signal data, as well as how the model\u2019s utility for signal synthesis could be extended to provide granular control over the features of the created signal.",
+      "authors": [
+        "Abhi Jaiantilal",
+        "John Jedziniak",
+        "Trent Yarosevich"
+      ],
+      "publication_year": 2024,
+      "venue": "Annual International Conference of the IEEE Engineering in Medicine and Biology Society",
+      "cited_by_count": 4,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "56e0fc24fe3fb7a30387688993e2765dbf85184f",
+      "title": "Generating Synthetic Flight Tracks for Collision Risk Safety Analysis: Variational Autoencoders with a Single Seed Track",
+      "doi": "10.1109/ICNS60906.2024.10550543",
+      "arxiv_id": null,
+      "abstract": "Collision Risk Models (CRM), used by regulatory authorities to approve new procedures and/or technology, assess the probability of air-to-air collisions against a Target Level of Safety (e.g. 10E-9). A key component of the CRM is a variety of plausible flight tracks. Historic flight tracks can be blended with simulated flight tracks to generate a sample of tracks for analysis, however, even using super-computers, the sample size of flight tracks is not sufficient for a narrow confidence interval for the probability of a collision.This paper describes the results of the application of an AI/ML algorithm known as Variational Autoencoders (VAE) to increase the sample size of flight tracks for CRM. 2,356 flight tracks for the Ondre 1 arrival to Runway 26R at Atlanta airport were used to train a VAE. Next a single \"seed\" track, representing a nominal trajectory, was used to generate 2,356 synthetic flight tracks. By properly adjusting the VAE coefficients, the generated synthetic tracks matched historic tracks with regards to mean Along Track Distance (ATD), Total Cross Track Distance (TCTD), vertical dispersion at 9nm and 6nm from the Runway, and lateral dispersion at 9nm and 6nm from the Runway. However, in all the metrics the variability in the flight tracks was significantly smaller than the variability in the historic tracks. These promising results suggest that an approach using multiple \"seed tracks\" could achieve the desired variability. The implications of these results and future work are discussed.",
+      "authors": [
+        "Shahab Aref",
+        "J. Shortle",
+        "L. Sherry"
+      ],
+      "publication_year": 2024,
+      "venue": "International Conference on Networking and Services",
+      "cited_by_count": 8,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "5276519e92e2bdda0b7b1c39851a9be5a35ffd7b",
+      "title": "Variational Autoencoders for Noise Resistant Traffic Generation in B5G Networks",
+      "doi": "10.1109/MeditCom61057.2024.10621255",
+      "arxiv_id": null,
+      "abstract": "Real-world network traffic data is often a challenge for training deep learning models because of missing values, irregular time intervals, and attacks that can introduce noise or malicious patterns into the data. To overcome this challenge, this paper presents a new technique called Noise Resistant Traffic Generator (NRTG). NRTG incorporates noise reduction methods and constructs a resistant traffic generator capable of processing missing data in realistic scenarios. The proposed NRTG works in two stages. In the first stage, a classifier is used to distinguish between noisy and non-noisy traffic. After filtering the non-noisy traffic, a generator model is used to generate noise-free synthetic traffic samples. For this purpose, a Variational Autoencoder (VAE) is used to generate the synthetic samples and fill in the missing data in the time series. VAEs, as generative models, can capture the underlying data structure and generate plausible missing values. The classification network in NRTG improves the generative model by providing more reliable signals and accelerating convergence. Experimental results highlight the superior robustness and adaptability of NRTG in dynamic and unpredictable network environments.",
+      "authors": [
+        "Saira Bano",
+        "P. Cassar\u00e1",
+        "Lorenzo Valerio"
+      ],
+      "publication_year": 2024,
+      "venue": "International Mediterranean Conference on Communications and Networking",
+      "cited_by_count": 3,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    }
+  ]
+}

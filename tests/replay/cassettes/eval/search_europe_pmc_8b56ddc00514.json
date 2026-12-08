@@ -1,0 +1,60 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does sequence-to-sequence learning work for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Hebbian consolidation during sleep drives the semantization of episodic sequences: a neurocomputational model.",
+      "doi": "10.1007/s11571-026-10590-5",
+      "abstract": "Sleep is widely believed to consolidate and transform newly encoded episodic memories into more stable and generalized representations, yet the underlying neural mechanisms remain debated. Here, we present a biologically grounded neurocomputational model that links hippocampal episodic memory with a cortical sensory-semantic-lexical network to explain how non-rapid eye movement (non-REM) and rapid eye movement (REM) sleep differentially shape memory consolidation. The model integrates a theta-gamma-coded hippocampal sequence memory with a cortical network that encodes semantic features and lexical forms using exclusively Hebbian and anti-Hebbian plasticity rules. During simulated non-REM sleep, hippocampal replay drives Hebbian potentiation of heteroassociative synapses from semantic to sensory cortical layers. This mechanism transforms strictly autobiographical, context-bound episodic sequences into generalized, semantized representations that can be retrieved independently of the hippocampus when multiple object-level cues are present. In contrast, REM sleep simulations-characterized by hippocampal disengagement, cortical theta modulation, and increased noise-produce fragmented and recombined memory patterns, consistent with dream-like associative and creative processes. The model reproduces key empirical findings on sleep-dependent abstraction and generates testable predictions about changes in cortical connectivity and cue-dependent retrieval after sleep. By relying solely on physiologically plausible Hebbian mechanisms and oscillatory dynamics, this framework provides a parsimonious account of how sleep promotes the transformation of episodic sequential experiences into more semantized experiences while preserving hippocampal specificity.",
+      "authors": [
+        "Ursino M",
+        "Valgimigli E",
+        "Pirazzini G."
+      ],
+      "publication_year": 2027,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43108941",
+      "url": "https://europepmc.org/article/MED/43108941"
+    },
+    {
+      "title": "Teacher-Governed AI Support for Clinical Reasoning Education: Deadlock-Centered Socratic Approach Illustrated With Cardiac Amyloidosis.",
+      "doi": "10.2196/106775",
+      "abstract": "<h4>Unlabelled</h4>Clinical reasoning education requires learners to construct, test, and revise clinical interpretations as evidence accumulates. AI makes explanations, diagnostic suggestions, and supporting information readily available. We argue that their educational value depends on how they enter the learning process: learners need opportunities to articulate and examine their own reasoning before receiving corrective support. In this viewpoint, we propose a teacher-governed framework centered on clinical reasoning deadlock: a learner-specific point at which an expressed interpretation or level of confidence ceases to adjust appropriately to the available evidence. The teacher uses this practical instructional heuristic to select a teaching target and guide graded Socratic questioning and staged evidence release. AI supports preparation, evidence organization, source-linked retrieval, and generation of candidate questions or discordances for teacher review. The framework links each intervention to the learner's expressed reasoning: which difficulty warrants attention, what question or evidence can help address it, and when that material should be introduced. Verifiable evidence provenance is required throughout, allowing the teacher to check the sources supporting instructional claims. The learner subsequently explains the revised interpretation and reviews the reasoning process with the teacher. This sequence makes the rationale for teaching decisions explicit and available for discussion and evaluation. Two cardiac amyloidosis cases illustrate persistence with a favored explanation despite unresolved mismatch and excessive loss of confidence after nonconfirmatory evidence. We compare the framework with contemporary AI-supported clinical reasoning approaches and propose an evaluation that separates the contribution of the teaching sequence from the incremental value of AI support. The cases are accompanied by reconstructed teaching interactions; no formal learner outcome data are reported.",
+      "authors": [
+        "Yang X",
+        "Wu H",
+        "Liu Y",
+        "Xie H",
+        "Liu X",
+        "Jin Y",
+        "Tian Z",
+        "Li H."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43117938",
+      "url": "https://europepmc.org/article/MED/43117938"
+    },
+    {
+      "title": "Computation or Weight Adaptation? Rethinking the Role of Plasticity in Learning.",
+      "doi": "10.1111/cogs.70271",
+      "abstract": "The human brain is an adaptive learning system that can generalize to new tasks and unfamiliar environments. The traditional view is that such adaptive behavior requires a structural change of the learning system (e.g., via neural plasticity). In this work, we use artificial neural networks, specifically large language models (LLMs), to challenge this traditional view and suggest that such adaptive behavior can be also achieved solely through computation if the learning system is sufficiently trained. We focus on statistical learning paradigms. These require identifying underlying regularities in seemingly arbitrary word sequences and are primarily considered to require neural plasticity. LLMs can capture arbitrary structures without requiring weight adaptation, even though these structures carry no semantic content and lie far from the natural language distribution on which the models were trained. Our work provides novel insights into the role of plasticity in learning, demonstrating that sufficiently trained learning systems are highly flexible, adapting to new tasks and environments solely through computation, much more than previously acknowledged. Furthermore, our work opens the door for future research to use deep learning models to conjure hypotheses about the brain.",
+      "authors": [
+        "Lior G",
+        "Shalev Y",
+        "Stanovsky G",
+        "Goldstein A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 1,
+      "pmid": "42965894",
+      "url": "https://europepmc.org/article/MED/42965894"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How does contrastive learning work for",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W7133201494",
+      "title": "Contrastive Learning as Goal-Conditioned Reinforcement Learning",
+      "doi": "10.52202/068431-2580",
+      "abstract": "In reinforcement learning (RL), it is easier to solve a task if given a good representation. While deep RL should automatically acquire such good representations, prior work often finds that learning representations in an end-to-end fashion is unstable and instead equip RL algorithms with additional representation learning parts (e.g., auxiliary losses, data augmentation). How can we design RL algorithms that directly acquire good representations? In this paper, instead of adding representation learning parts to an existing RL algorithm, we show (contrastive) representation learning methods can be cast as RL algorithms in their own right. To do this, we build upon prior work and apply contrastive representation learning to action-labeled trajectories, in such a way that the (inner product of) learned representations exactly corresponds to a goal-conditioned value function. We use this idea to reinterpret a prior RL method as performing contrastive learning, and then use the idea to propose a much simpler method that achieves similar performance. Across a range of goal-conditioned RL tasks, we demonstrate that contrastive RL methods achieve higher success rates than prior non-contrastive methods, including in the offline RL setting. We also show that contrastive RL outperforms prior methods on image-based tasks, without using data augmentation or auxiliary objectives.",
+      "authors": [
+        "Benjamin Eysenbach",
+        "Tianjun Zhang",
+        "Sergey Levine",
+        "Russ R. Salakhutdinov"
+      ],
+      "publication_year": 2022,
+      "source": "neural information processing systems",
+      "cited_by_count": 398,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3160314846",
+      "title": "When Does Contrastive Visual Representation Learning Work?",
+      "doi": "10.1109/cvpr52688.2022.01434",
+      "abstract": "Recent self-supervised representation learning techniques have largely closed the gap between supervised and unsupervised learning on ImageNet classification. While the particulars of pretraining on ImageNet are now relatively well understood, the field still lacks widely accepted best practices for replicating this success on other datasets. As a first step in this direction, we study contrastive self-supervised learning on four diverse large-scale datasets. By looking through the lenses of data quantity, data domain, data quality, and task granularity, we provide new insights into the necessary conditions for successful self-supervised learning. Our key findings include observations such as: (i) the benefit of additional pretraining data beyond 500k images is modest, (ii) adding pretraining images from another domain does not lead to more general representations, (iii) corrupted pretraining images have a disparate impact on supervised and self-supervised pretraining, and (iv) contrastive learning lags far behind supervised learning on finegrained visual classification tasks.",
+      "authors": [
+        "Elijah Cole",
+        "Xuan Yang",
+        "Michael J. Wilber",
+        "Oisin Mac Aodha",
+        "Serge Belongie"
+      ],
+      "publication_year": 2022,
+      "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "cited_by_count": 168,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3176047188",
+      "title": "Self-Guided Contrastive Learning for BERT Sentence Representations",
+      "doi": "10.18653/v1/2021.acl-long.197",
+      "abstract": "Although BERT and its variants have reshaped the NLP landscape, it still remains unclear how best to derive sentence embeddings from such pre-trained Transformers. In this work, we propose a contrastive learning method that utilizes self-guidance for improving the quality of BERT sentence representations. Our method fine-tunes BERT in a self-supervised fashion, does not rely on data augmentation, and enables the usual [CLS] token embeddings to function as sentence vectors. Moreover, we redesign the contrastive learning objective (NT-Xent) and apply it to sentence representation learning. We demonstrate with extensive experiments that our approach is more effective than competitive baselines on diverse sentence-related tasks. We also show it is efficient at inference and robust to domain shifts.",
+      "authors": [
+        "Taeuk Kim",
+        "Kang Min Yoo",
+        "Sang\u2010goo Lee"
+      ],
+      "publication_year": 2021,
+      "source": null,
+      "cited_by_count": 256,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3039465721",
+      "title": "Debiased Contrastive Learning",
+      "doi": "10.48550/arxiv.2007.00224",
+      "abstract": "A prominent technique for self-supervised representation learning has been to contrast semantically similar and dissimilar pairs of samples. Without access to labels, dissimilar (negative) points are typically taken to be randomly sampled datapoints, implicitly accepting that these points may, in reality, actually have the same label. Perhaps unsurprisingly, we observe that sampling negative examples from truly different labels improves performance, in a synthetic setting where labels are available. Motivated by this observation, we develop a debiased contrastive objective that corrects for the sampling of same-label datapoints, even without knowledge of the true labels. Empirically, the proposed objective consistently outperforms the state-of-the-art for representation learning in vision, language, and reinforcement learning benchmarks. Theoretically, we establish generalization bounds for the downstream classification task.",
+      "authors": [
+        "Ching-Yao Chuang",
+        "Joshua Robinson",
+        "Yen-Chen Lin",
+        "Antonio B. Torralba",
+        "Stefanie Jegelka"
+      ],
+      "publication_year": 2020,
+      "source": "neural information processing systems",
+      "cited_by_count": 476,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4394842315",
+      "title": "How Does Contrastive Learning Organize Images?",
+      "doi": "10.1109/wacvw60836.2024.00058",
+      "abstract": "Contrastive learning, a dominant self-supervised technique, emphasizes similarity in representations between augmentations of the same input and dissimilarity for different ones. Although low contrastive loss often correlates with high classification accuracy, recent studies challenge this direct relationship, spotlighting the crucial role of inductive biases. We delve into these biases from a clustering viewpoint, noting that contrastive learning creates locally dense clusters, contrasting the globally dense clusters from supervised learning. To capture this discrepancy, we introduce the \u201cRLD (Relative Local Density)\u201d metric. While this cluster property can hinder linear classification accuracy, leveraging a Graph Convolutional Network (GCN) based classifier mitigates this, boosting accuracy and reducing parameter requirements. The code is available here.",
+      "authors": [
+        "Yunzhe Zhang",
+        "Yao Lu",
+        "Qi Xuan"
+      ],
+      "publication_year": 2024,
+      "source": "IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW)",
+      "cited_by_count": 3,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "word",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Word",
+      "abstract": "A word is a basic element of language that carries meaning, can be used on its own, and is uninterruptible. Despite the fact that language speakers often have an intuitive grasp of what a word is, there is no consensus among linguists on its definition and numerous attempts to find specific criteria of the concept remain controversial. Different standards have been proposed, depending on the theoretical background and descriptive context; these do not converge on a single definition. Some specific definitions of the term \"word\" are employed to convey its different meanings at different levels of description, for example based on phonological, grammatical or orthographic basis. Others suggest that the concept is simply a convention used in everyday situations.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Word&oldid=1378709075",
+      "revision": "1378709075",
+      "source": "wikipedia",
+      "word_count": 3748,
+      "timestamp": "2026-10-05T20:19:44Z"
+    },
+    {
+      "title": "Word (disambiguation)",
+      "abstract": "A word is a unit of language.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Word_(disambiguation)&oldid=1351777340",
+      "revision": "1351777340",
+      "source": "wikipedia",
+      "word_count": 495,
+      "timestamp": "2026-04-30T02:18:41Z"
+    },
+    {
+      "title": "The Word",
+      "abstract": "The Word or The Words may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Word&oldid=1380444236",
+      "revision": "1380444236",
+      "source": "wikipedia",
+      "word_count": 311,
+      "timestamp": "2026-10-15T19:14:28Z"
+    }
+  ]
+}

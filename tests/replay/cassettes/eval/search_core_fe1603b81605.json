@@ -1,0 +1,52 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How do convolutional neural networks classify",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Cloud-based video analytics using convolutional neural networks.",
+      "doi": "10.1002/spe.2636",
+      "abstract": "Object classification is a vital part of any video analytics system, which could aid in complex applications such as object monitoring and management. Traditional video analytics systems work on shallow networks and are unable to harness the power of distributed processing for training and inference. We propose a cloud\u2010based video analytics system based on an optimally tuned convolutional neural network to classify objects from video streams. The tuning of convolutional neural network is empowered by in\u2010memory distributed computing. The object classification is performed by comparing the target object with the prestored trained patterns, generating a set of matching scores. The matching scores greater than an empirically determined threshold reveal the classification of the target object. The proposed system proved to be robust to classification errors with an accuracy and precision of 97% and 96%, respectively, and can be used as a general\u2010purpose video analytics system",
+      "authors": [
+        "Anjum, Ashiq",
+        "Yaseen, M.",
+        "Antonopoulos, Nick",
+        "Farid, Mohsen"
+      ],
+      "publication_year": 2018,
+      "download_url": "https://core.ac.uk/download/567997001.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Cloud-based video analytics using convolutional neural networks",
+      "doi": "10.1002/spe.2636",
+      "abstract": "Object classification is a vital part of any video analytics system, which could aid in complex applications such as object monitoring and management. Traditional video analytics systems work on shallow networks and are unable to harness the power of distributed processing for training and inference. We propose a cloud\u2010based video analytics system based on an optimally tuned convolutional neural network to classify objects from video streams. The tuning of convolutional neural network is empowered by in\u2010memory distributed computing. The object classification is performed by comparing the target object with the prestored trained patterns, generating a set of matching scores. The matching scores greater than an empirically determined threshold reveal the classification of the target object. The proposed system proved to be robust to classification errors with an accuracy and precision of 97% and 96%, respectively, and can be used as a general\u2010purpose video analytics system",
+      "authors": [
+        "Anjum, Ashiq",
+        "Antonopoulos, Nick",
+        "Yaseen, Muhammad Usman",
+        "Farid, Mohsen",
+        "Yaseen, M."
+      ],
+      "publication_year": 2018,
+      "download_url": "https://core.ac.uk/download/567997001.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Integrating convolutional neural networks into a sparse distributed representation model based on mammalian cortical learning",
+      "doi": "10.1109/ijcnn.2016.7727332",
+      "abstract": "Biological brains exhibit a remarkable capacity to recognise real-world patterns effectively. Despite major advances in neuroscience over the last few decades, an understanding of the brain's underlying mechanisms for pattern recognition remains unattained. Efforts to replicate such high-level brain functions on the basis of the limited, low-level known details of the brain have naturally led to critical assumptions that make brain-inspired machine learning possible. Convolutional neural networks are an example of such architectures, shown to produce state-of-the-art classification performance on practical applications. The Hierarchical Temporal Memory (HTM) model, on the other hand, performs pattern and sequence recognition on the basis of highly biologically plausible structure and operation. In this work we build on the strengths of convolutional neural networks by integrating them into the HTM framework. An analysis of the common and complementary features between the two models results in the proposal of an innovative, hybrid machine learning architecture. Practical tests on a handwritten digit recognition task reveal a 2% fall in pattern recognition performance, compared to that of the original convolutional neural network design. Nevertheless, key HTM features embedded in the novel architecture enable its potential future enhancement with sequence learning and prediction, an inexistent capability in traditional convolutional neural networks.Daniel E. Padilla and Mark D. McDonnel",
+      "authors": [
+        "Daniel E. Padilla",
+        "McDonnell, M.D.",
+        "Mark D. McDonnell",
+        "Padilla, D.E."
+      ],
+      "publication_year": 2016,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

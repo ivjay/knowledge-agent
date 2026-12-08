@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does dropout work?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Social uncertainty and school disengagement: a theoretical framework of early school leaving in precarious family contexts.",
+      "doi": "10.3389/fsoc.2026.1983635",
+      "abstract": "Romania has had the highest rate of early leaving from education and training in the European Union for several years, with the burden concentrated in rural areas and among Roma young people. Existing explanations attribute early school leaving to poverty, family disadvantage, institutional exclusion or individual disengagement, but they say little about why families with similar resources make different educational choices when their futures are unpredictable. This Hypothesis and Theory article proposes that social uncertainty, defined as the reduced predictability of a household's material circumstances and of the returns to schooling, is analytically distinct from the level of deprivation and from neighbouring concepts such as precarity, vulnerability, risk and exclusion. Using a staged procedure for building conceptual frameworks, we derive a model in which uncertainty affects school engagement through four mechanisms: the contraction of temporal horizons, family stress, the reallocation of children's time to care and work, and the responsiveness of schools. We specify five moderators, including family resilience resources and student agency, set out eight testable propositions with their boundary conditions, and identify the evidence that would contradict them. We distinguish absenteeism, including its voluntary and involuntary forms, from disengagement, dropout and early leaving, separate objective from subjectively experienced uncertainty, restrict the framework to compulsory and upper-secondary schooling, and treat Romanian and Roma experiences as an illustrative case rather than as proof. The framework addresses one pathway to disengagement rather than offering a general theory of early leaving. It is a set of hypotheses for empirical testing, not a demonstrated causal model, and its policy implications are stated as conditional on that testing.",
+      "authors": [
+        "Bara MA",
+        "Bugnariu AI",
+        "Mucea BN",
+        "Isirabahenda G",
+        "Marina VL."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43054002",
+      "url": "https://europepmc.org/article/MED/43054002"
+    },
+    {
+      "title": "Evidential Uncertainty in Blood-Smear Image Classification: Mathematical Limits and Reliability Under Corruption.",
+      "doi": "10.3390/s26216957",
+      "abstract": "Reliable medical-image classification requires assessment of accuracy, calibration, and uncertainty under image degradation. We analyze the unit-prior Evidential Mean Squared Error (EMSE) objective with masked Kullback-Leibler (KL) regularization and evaluate four ResNet-18 classifiers for four-class blood-smear classification. We derive confidence-uncertainty bounds and a Brier-loss lower bound, and we prove that masked KL leaves a target-evidence direction along which the objective approaches an unattained zero infimum. Using five optimization seeds, we compare regularized evidential learning, its no-KL ablation, softmax, and 20-pass Monte Carlo dropout on 3242 external images across 12 corruption conditions. Mean clean accuracy exceeds 0.998 for all methods; softmax has the best mean clean Brier score, expected calibration error (ECE), area under the risk-coverage curve (AURC), and error-detection AUROC. Across corruptions, the no-KL ablation has the highest equal-weighted mean accuracy, while reliability rankings vary by corruption and metric. None of 390 paired comparisons is significant after Holm correction. These findings do not establish a general reliability benefit from masked KL and clarify the distinct roles of predictive confidence and evidential uncertainty.",
+      "authors": [
+        "Hasan U",
+        "Martuza MA",
+        "Alghamdi TG."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43029754",
+      "url": "https://europepmc.org/article/MED/43029754"
+    },
+    {
+      "title": "Revealing the benefit of eye motion for acuity under emulated cone loss.",
+      "doi": "10.7554/elife.111289",
+      "abstract": "Retinal degenerative diseases progressively erode the cone photoreceptor mosaic, reducing the retina's spatial sampling power, yet visual acuity is remarkably resilient to cone loss. Prior work has shown that clinically normal visual acuity (20/25 or better) can persist despite up to 50% of cone cells being lost (Ratnam et al., 2013; Foote et al., 2018). However, studies on individuals with retinal degeneration cannot control for patients' stage of disease progression, creating the need for an experimental paradigm that can mimic these diseases in healthy subjects. The Oz Vision system creates visual percepts through programmable, per-cell stimulation of thousands of cone cells. We reprogram this system to emulate cone loss in healthy eyes by withholding stimulation from a subset of randomly selected cones, rendering them inactive, in a method we term 'cone dropout'. Using this approach, we characterize the visual system's robustness to cone loss, showing that visual acuity declines nonlinearly with increasing cone dropout. Importantly, we uncover the compensatory benefit that eye motion provides under cone-deprived conditions, finding that at the highest level of dropout, a visual system with eye motion has an equivalent acuity to a static dropout condition with nearly twice as many sampling elements. Through analysis of eye motion and stimulation data, we find that this benefit arises from the additional information accumulated by 'surviving' cones as they sample more of the letter through fixational eye motion.",
+      "authors": [
+        "Doyle HK",
+        "Fong J",
+        "Ng R",
+        "Roorda A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 1,
+      "pmid": "42954352",
+      "url": "https://europepmc.org/article/MED/42954352"
+    }
+  ]
+}

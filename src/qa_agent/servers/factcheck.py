@@ -5,7 +5,7 @@ Sources:
 - Wikipedia Reliable Sources: heuristic check for source reliability
 
 Rate limits:
-- Google Fact Check Tools API: requires API key, standard Google API quotas apply
+- Google Fact Check Tools API: requires GOOGLE_CLOUD_API_KEY, standard Google API quotas apply
 - Wikipedia API: no hard limit, be polite (include User-Agent)
 """
 
@@ -35,8 +35,32 @@ WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 
 
 def _factcheck_api_key() -> str:
-    """Return the Google Fact Check Tools API key from environment."""
-    return os.getenv("GOOGLE_FACTCHECK_API_KEY", "")
+    """Return the Google Fact Check Tools API key from the environment.
+
+    ``GOOGLE_CLOUD_API_KEY`` (the name used by .env.example and the plan) is
+    read first; ``GOOGLE_FACTCHECK_API_KEY`` is kept as a fallback alias.
+    """
+    for name in ("GOOGLE_CLOUD_API_KEY", "GOOGLE_FACTCHECK_API_KEY"):
+        value = os.getenv(name, "").strip()
+        if value:
+            return value
+    return ""
+
+
+def _missing_key_error(query: str) -> dict:
+    """Structured error returned by every tool that needs the Google key."""
+    logger.warning("GOOGLE_CLOUD_API_KEY not set; cannot query the Fact Check Tools API")
+    return {
+        "results": [],
+        "total": 0,
+        "query": query,
+        "error_code": "missing_api_key",
+        "error": (
+            "GOOGLE_CLOUD_API_KEY is not set (alias GOOGLE_FACTCHECK_API_KEY also accepted). "
+            "Create a key at https://console.cloud.google.com/apis/credentials, enable the "
+            "Fact Check Tools API, and add it to .env."
+        ),
+    }
 
 
 def _parse_claim(claim: dict) -> dict:
@@ -87,17 +111,7 @@ async def check_claim(query: str, language: str = "en") -> dict:
     """
     api_key = _factcheck_api_key()
     if not api_key:
-        logger.warning("GOOGLE_FACTCHECK_API_KEY not set; cannot search fact-checked claims")
-        return {
-            "results": [],
-            "total": 0,
-            "query": query,
-            "error": (
-                "GOOGLE_FACTCHECK_API_KEY environment variable is not set. "
-                "Get a free API key at https://console.cloud.google.com/apis/credentials "
-                "and enable the Fact Check Tools API."
-            ),
-        }
+        return _missing_key_error(query)
 
     params = {
         "query": query,
@@ -159,17 +173,7 @@ async def search_claimreview(query: str, limit: int = 10) -> dict:
     """
     api_key = _factcheck_api_key()
     if not api_key:
-        logger.warning("GOOGLE_FACTCHECK_API_KEY not set; cannot search ClaimReview data")
-        return {
-            "results": [],
-            "total": 0,
-            "query": query,
-            "error": (
-                "GOOGLE_FACTCHECK_API_KEY environment variable is not set. "
-                "Get a free API key at https://console.cloud.google.com/apis/credentials "
-                "and enable the Fact Check Tools API."
-            ),
-        }
+        return _missing_key_error(query)
 
     limit = min(max(limit, 1), 50)
 

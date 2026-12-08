@@ -1,0 +1,43 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "Explain GANs.",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Eduard Gans Family Collection 1796-1982",
+      "doi": null,
+      "abstract": "The collection contains information about the Gans family as well as materials related to the jurist Eduard Gans and his descendant Edward Gans, a numismatist.Series I: Genealogy of Gans and Lande Families contains family trees, correspondence and other genealogical materials about the Gans and Lande families.Series II: Eduard Gans contains materials by and about Eduard Gans, such as photographs, articles, speeches and obituaries.Series III: Gans Family Correspondence contains genealogical correspondence as well as correspondence concerning foundation of a Jewish publishing firm, (1936-1937) with Leon Algazi, Benno Balan, Paul Emden, Edmond Fleg, Victor Gollencz, Oskar Guttmann, Ernst Hainauer, Emil Hauser, Henri Hinrichsen, Paul Hirsch, Industrie und Handelskammer, Berlin, Gerhart Jacoby, Alfred Kalmus, Paul Kern, S. Kramarsky, Leonid Kreutzer, Maria Lanckoronska, Frederic Lederer, Otto Lilien, Kurt Loewenstein, Darius Milhaud, M. Perlzweig, Franz Roizenstein, Robert Robitschek, Martin Rosenblueth, Richard Schauer, Kurt Singer, Arthur Stern, Bruno Walter, Max Warburg, Karl Wiener, Hans Wolff.The bulk of the collection consists of Series IV: Numismatics and contains Edward Gans' correspondence related to numismatics.The following individuals are mentioned in this collection: Gans, Edward; Gans, Isaac Jacob; Algazi, Leon; Balan, Benno; Emden, Paul; Fleg, Edmond; Gollancz, Victor; Guttmann, Oskar; Hainauer, Ernst; Hauser, Emil; Hinrichson, Henri; Hirsch, Paul; Jacoby, Gerhardt; Kalmus, Alfred; Kern, Paul; Kramarsky, S.; Kreutzer, Leonid; Lanckoronska, Maria; Laube, Heinrich; Lederer, Frederic; Lilien, Otto; Loewenstein, Kurt; Mendelssohn-Bartholdy, Felix; Milhaud, Darius; Perlzweig, rabbi; Roizenstein, Franz; Rosenblueth, Martin; Schaaf, Friedrich; Schauer, Richard; Singer, Kurt; Stern, Arthur; Walter, Bruno; Warburg, Max; Wiener, Karl; Wolff, HansThe following families are mentioned in this collection: Gans family; Lande familyEduard Gans (1798-1839) was a jurist and professor of law in Berlin. Together with Leopold Zunz he founded the Society for Jewish Culture and Science in 1819. He was a disciple of Hegel and converted to Christianity in 1825.Edward Gans was a banker in Germany. After he immigrated to the US he became a dealer of ancient coins and fine arts of various kinds. He donated his coin collection together with an archive containing book publications on seals and similar objects, sets of archaeological magazines, and his correspondence with experts in various fields to the Department of Near Eastern Studies of the University of California at Berkeley.Photographs removed to Photograph Collectiondigitize",
+      "authors": [
+        "Gans, Edward"
+      ],
+      "publication_year": null,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Romana 1.\u00aa y 2.\u00aa con Romana negra ancha, novedad : muy llamativo y propio para reclamos y anuncios",
+      "doi": null,
+      "abstract": "Relaci\u00f3n pegada en el interior de la portada posterior sobre las caracter\u00edsticas y tipolog\u00eda de la letra RomanaSeg\u00fan datos del librero, esta obra fue publicada ca. 1920Cat\u00e1logo plegado con el muestrario de la tipograf\u00eda Romana 1.\u00aa y 2.\u00aa creada por la Fundici\u00f3n Richard Gans, con distintos ejemplos de estas tipograf\u00edas en tinta negra y rojaPortada con orla tipogr\u00e1fica a varias tintas, emblema de la Fundici\u00f3n Gans y tipograf\u00eda en tinta marr\u00f3n y verde en tipo de letra romanaEn p. [1] vi\u00f1eta con escudo de la Fundici\u00f3n con el texto: \"Pidan tipos orlas Gans\" en tinta negra y roj",
+      "authors": [
+        "Richard Gans, S.A"
+      ],
+      "publication_year": 1920,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Philip Gans and Angelica Gans Oral History Interview",
+      "doi": null,
+      "abstract": "This is an oral history interview with Holocaust survivor Philip Gans. Gans was born in the Netherlands in 1928 and lived with his family in Amsterdam until 1942, when his father received a notice of deportation. The family went into hiding and Gans was separated from his parents and siblings for a year. In 1943, when Gans was fifteen, his family was captured by the Nazis and sent to Auschwitz, where most of them died. Gans was a prisoner at Auschwitz for two years, until it was closed in 1945; after that he was moved to several different camps, ending up at Flossenb\u00fcrg, where he stayed until it was liberated in April 1945. Gans describes his experiences in hiding, as a prisoner at Auschwitz and other camps, on the death marches from one camp to another, and after liberation. At the end of the interview, his wife Angelica Gans joins the conversation. They describe how they met and got married in 1978. In 1992 Gans began seeing a psychiatrist to discuss his experiences in the Holocaust; he and Mrs. Gans describe the effect that counseling has had on his emotional state",
+      "authors": [
+        "Gans, Philip",
+        "Gans, Angelica"
+      ],
+      "publication_year": 2009,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

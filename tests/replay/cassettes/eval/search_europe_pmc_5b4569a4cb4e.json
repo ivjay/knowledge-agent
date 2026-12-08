@@ -1,0 +1,49 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is backpropagation?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Persistent memory through triple-loop consolidation under stochastic unit turnover.",
+      "doi": "10.3389/fncom.2026.1845213",
+      "abstract": "Dissipative cognitive architectures maintain computation through continuous energy expenditure, where units that exhaust their energy are stochastically replaced with fresh random state. This creates a fundamental challenge: how can persistent, context-specific memory survive when all learnable state is periodically destroyed? Existing memory mechanisms-including elastic weight consolidation, synaptic intelligence, and surprise-driven gating-rely on gradient computation and are inapplicable to dissipative systems that do not perform it. We introduce <i>Deep Memory</i> (DM), a backpropagation-free persistent memory mechanism operating through a triple-loop consolidation cycle: (1) <i>recording</i> of expert-specific content centroids during active computation, (2) <i>seeding</i> of replaced units with stored representations, and (3) <i>stabilization</i> through continuous re-entry that counteracts dissipative drift. We demonstrate that discrete expert routing via Mixture-of-Experts (MoE) gating is required, in the regimes tested, for DM functionality, preventing the centroid convergence that would render stored memories identical. Across 972 simulation runs spanning thirteen experimental blocks, we establish: (i) removing stable context-expert binding removes structural specialization (MI = 1.10 vs. 0.001 under binding destruction; <i>n</i> = 91); (ii) DM achieves persistent representation quality <i>R</i> = 0.984 compared to 0.385 without memory (<i>n</i> = 16); (iii) continuous seeding reconstructs representations after interference (<i>R</i> <sub>recon</sub> = 0.978; one-shot seeding fails; <i>n</i> = 30); (iv) the mechanism operates within a well-characterized (<i>K</i>, \u03c1) envelope with identifiable degradation boundaries (<i>n</i> = 350); (v) a factorial ablation isolates recording \u00d7 seeding as the minimal critical dyad (<i>n</i> = 40); and (vi) six confirmatory experiments-including single-factor causal ablation, mediation analysis, and comparison with associative and reservoir baselines (Hopfield, ESN) under matched turnover-validate what the mechanism requires and how it compares with those baselines (<i>n</i> = 370). Results (ii)-(v) rest on pilot-scale seed counts (4-5 seeds per condition); at these counts no paired non-parametric test can reach <i>p</i> < 0.05 whatever the effect size, so we report them as estimates of effect size and direction rather than as confirmatory tests. Within these limits, DM is a falsifiable, bounded mechanism for persistent memory in backpropagation-free cognitive systems. Its relation to hippocampal consolidation is a functional analogy only: DM shares the premise of a store held apart from the computing substrate, but assigns the fast and slow roles in the opposite direction to complementary learning systems theory.",
+      "authors": [
+        "Lou J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43047485",
+      "url": "https://europepmc.org/article/MED/43047485"
+    },
+    {
+      "title": "Identifying Learning Rules from Representational Plasticity",
+      "doi": "10.20944/preprints202611.0361.v1",
+      "abstract": "Gradient-based, performance-optimizing updates of artificial neural network (ANN) representations quantitatively predict plasticity measured in primate inferior temporal (IT) cortex after object training (S\u00f6rensen, DiCarlo & Kar, 2026). But the leading biologically motivated alternatives to backpropagation, notably feedback alignment and predictive coding, approximate gradient descent in several regimes, so it is unclear whether representational-change measurements can identify which rule produced them. We study this identifiability question exactly in the two-layer linear network. We show that backpropagation (BP), feedback alignment (FA), and predictive coding (PC) all produce first-layer updates of the form \u0394W1=\u03b7ME with a shared error matrix $E$ and a rule-specific preconditioner $M$, and that the three rules have exactly the same reachable set of single-episode updates \\(\\Delta : \\operatorname{rank}(\\Delta) \\leq 0\\): when the readout, task error, and step size are unobserved, no single-episode measurement at any precision can reject any of the three rules (whereas with all three observed, single episodes generically do identify). For PC we derive the exact identity $\\Delta W_1^{PC} = (I + W_2^{\\top} W_2)^{-1} \\Delta W_1^{BP}$, giving relative deviation at most $s_{\\max}^2/(1+s_{\\max}^2)$ in the largest readout singular value $s_{\\max}$, and we formalize the resulting non-identifiability regime under bounded measurement noise. Across an isotropic task ensemble, the update covariance has eigenvalues $d\\omega^2 s_i^2$ (BP) and $d\\omega^2 s_i^2/(1+s_i^2)^2$ (PC) on the readout's right singular vectors, while FA produces a rank-$o$ covariance on a readout-independent random subspace. Two negative results follow: the PC covariance is exactly the BP covariance of a shrunken readout, so second moments alone cannot separate PC from BP; and, as our nonlinear-network simulations confirm, ranked covariance spectra confound the rules further. A readout-referenced projection statistic separates BP from PC deterministically (given two distinct readout singular values) and FA generically (almost surely over a nondegenerate random feedback draw, at the population level; finite-sample power is quantified by simulation), and we give a heuristic sample-complexity estimate for it. In a small nonlinear (tanh) network, the PC\u2013BP collapse is confirmed at the level of probe-set representations, but the separation of rules from representation-only second moments partially degrades: BP separates from the local-rule family by spectral slope, while PC and FA are not separated by shape, quantifying what is lost when moving from weight space to measurable representations. All lemmas, theorems, and propositions are proved, except the sample-complexity estimate, which is a labeled heuristic; all empirical findings are simulations, plus one small trained-network check (a linear network trained by each rule on an MNIST subset, CPU, seconds), reproducible from the attached code. No neural data are analyzed, and no claim about cortex is made; we close with a proposed protocol for applying these tests to models trained in the framework of S\u00f6rensen et al. (2026).",
+      "authors": [
+        "Anand S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "How Experience Becomes a Program: Episodic Memory as a Difference Engine",
+      "doi": "10.64898/2026.11.16.767088",
+      "abstract": "A child who has seen a few sums can add numbers of any length: finite experience has become a program, a procedure with memory that holds for inputs of every size. Networks learn procedures by passing errors backward through every step of a computation, over many examples, and what they learn on short inputs seldom holds on long ones. Brains keep something networks discard, the experiences themselves, and we propose that they keep them in order to compare them. When two remembered experiences differ in one place, the first answer at which they differ depended on that place. This method of difference finds the cause of an answer in one step, however long the computation in between, and finds causes that act jointly, each of which alone is invisible to statistics. We show that such comparisons write programs. Comparing an experience with one that differs in a single symbol shows what each answer depends on; in a memory that recalls the past by counting events, each dependence is a linear equation, and the stack, the queue and the counter of computer science are solutions of such equations. Comparing what follows two beginnings shows which states a program must keep, and comparing a question with the question one symbol shorter builds each answer from the one before. Where experience does not decide, nothing is guessed: the learner asks, or says that it does not know. A machine built on these principles, with no backpropagation and no search over programs, writes exact programs for thirteen of the fifteen tasks of a standard benchmark from a few hundred short strings and, for two of the tasks, questions of its own, in a median of 1.1 seconds; twelve of the programs hold at a million symbols. It learns the tasks of three other papers, each withheld from its design: automata whose states are said or hidden, and the seven Tomita grammars. It builds multiplication from its own addition. Of the 7,280 programs it gives in 9,330 runs, eleven are false, each of a kind that the theory predicts. The hippocampus has the form of such a difference engine: it stores whole episodes after one exposure, keeps similar ones apart, recalls a neighbour of the present and compares the two. In simulated circuits of neurons, every program in step that it wrote runs exactly, a replayed sweep finds where two episodes differ, and a local rule learns the gains with no backward pass. On this account, episodic memory is the brain\u2019s means of assigning credit by comparison.",
+      "authors": [
+        "He Y",
+        "Wu S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

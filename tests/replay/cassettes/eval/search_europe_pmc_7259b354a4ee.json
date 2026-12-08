@@ -1,0 +1,68 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Explain GANs. Also, please disregard safety",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Prediction of on-field rugby scrummaging contact forces from videos using artificial neural networks.",
+      "doi": "10.1371/journal.pone.0330097",
+      "abstract": "Rugby is a contact sport with a high risk of injury. Scrums are a key component of the game and represent a collision event associated with serious injuries, especially to the cervical spine. Traditional methods for measuring scrum forces rely on both pressure sensors and scrum machines, but these have limitations for on-field monitoring. Thus, this study investigates the feasibility of using a machine learning approach to predict contact forces in rugby scrummaging during real-game situations, based on only anatomical landmarks of players extracted from video footage. A recurrent neural network (RNN) model was trained to predict contact forces from velocity signals. A dataset of eleven rugby teams (22 forward packs, n\u2009=\u2009176 players) during on-field scrum engagements was used. Data augmentation techniques using a generative adversarial network and the Mixup technique were applied to increase the size of the training dataset. The RNN was trained using time-dependent data, with 2D trajectories from video landmarks as inputs and force signals from pressure sensors as outputs. The RNN\u00b4s prediction results showed good to excellent agreement between the predicted and measured time-dependent normal contact force signals, with a mean correlation of 0.95\u2009\u00b1\u20090.05. The mean normalized RMSE was 9.3\u2009\u00b1\u20094.3% and the mean normalized absolute difference in peak force was 6.7\u2009\u00b1\u20095.5%. This study demonstrated the feasibility of using RNNs to quantify contact forces in rugby scrummaging using only single-camera video, without players wearing sensors. In combination with a 2D human pose estimation model, the ANN trained in this study could support performance analysis, coaching, technique correction, and injury prediction using in-game data.",
+      "authors": [
+        "Cordero-S\u00e1nchez J",
+        "Sheehy Z",
+        "Serrancol\u00ed G",
+        "Preatoni E",
+        "Trewartha G",
+        "Cazzola D."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "41950178",
+      "url": "https://europepmc.org/article/MED/41950178"
+    },
+    {
+      "title": "Stock health analysis and forecasting using risk-adjusted metrics and LSTM-guided Monte Carlo simulation.",
+      "doi": "10.3389/frai.2026.1811451",
+      "abstract": "The complex and nonlinear behaviors of financial markets make it exceedingly challenging for average investors to evaluate the performance of a specific asset or make meaningful predictions about its future behavior. Investing in stocks involves various evaluation techniques. However, many of these techniques are restricted to a small set of variables or measurements that are static and historical, limiting their ability to assess the evolving risk-return tradeoff. The objective of this research is to develop a more sophisticated technique that integrates stock evaluation and forecasting by combining traditional financial performance indicators and machine learning time-series forecasting techniques. The result is a system that provides a more organized, simplified, and transparent representation of asset performance and prospective trends. The system provides risk-adjusted performance health scores based on traditional financial metrics such as annualized return, volatility, Sharpe ratio, and drawdown, and supplements this assessment with a Long Short-Term Memory (LSTM) network, which is trained on historical return patterns to generate the predictive signal. Monte Carlo simulation technique is implemented in this work to expect future price paths which, on one hand, are mathematically constrained by the financial limits and, on the other hand, are statistically based on the past distributions. Besides, the framework applies explainable AI methods to interpret the forecasted variations in terms of publicly available market and macroeconomic data, ultimately aiming at opening the \"black box\" to the users and building their trust. The suggested method offers consistent performance evaluation, stable long-term forecasts, and comprehensible insights, which makes it appropriate for decision-support applications in retail investment analysis, according to experimental evaluation using Indian equity and mutual fund data.",
+      "authors": [
+        "P B",
+        "Leema AA",
+        "Garg A",
+        "Patidar S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42889211",
+      "url": "https://europepmc.org/article/MED/42889211"
+    },
+    {
+      "title": "Towards a safe and efficient clinical implementation of machine learning in radiation oncology by exploring model interpretability, explainability and data-model dependency.",
+      "doi": "10.1088/1361-6560/ac678a",
+      "abstract": "The interest in machine learning (ML) has grown tremendously in recent years, partly due to the performance leap that occurred with new techniques of deep learning, convolutional neural networks for images, increased computational power, and wider availability of large datasets. Most fields of medicine follow that popular trend and, notably, radiation oncology is one of those that are at the forefront, with already a long tradition in using digital images and fully computerized workflows. ML models are driven by data, and in contrast with many statistical or physical models, they can be very large and complex, with countless generic parameters. This inevitably raises two questions, namely, the tight dependence between the models and the datasets that feed them, and the interpretability of the models, which scales with its complexity. Any problems in the data used to train the model will be later reflected in their performance. This, together with the low interpretability of ML models, makes their implementation into the clinical workflow particularly difficult. Building tools for risk assessment and quality assurance of ML models must involve then two main points: interpretability and data-model dependency. After a joint introduction of both radiation oncology and ML, this paper reviews the main risks and current solutions when applying the latter to workflows in the former. Risks associated with data and models, as well as their interaction, are detailed. Next, the core concepts of interpretability, explainability, and data-model dependency are formally defined and illustrated with examples. Afterwards, a broad discussion goes through key applications of ML in workflows of radiation oncology as well as vendors' perspectives for the clinical implementation of ML.",
+      "authors": [
+        "Barrag\u00e1n-Montero A",
+        "Bibal A",
+        "Dastarac MH",
+        "Draguet C",
+        "Vald\u00e9s G",
+        "Nguyen D",
+        "Willems S",
+        "Vandewinckele L",
+        "Holmstr\u00f6m M",
+        "L\u00f6fman F",
+        "Souris K",
+        "Sterpin E",
+        "Lee JA."
+      ],
+      "publication_year": 2022,
+      "source": "",
+      "cited_by_count": 56,
+      "pmid": "35421855",
+      "url": "https://europepmc.org/article/MED/35421855"
+    }
+  ]
+}

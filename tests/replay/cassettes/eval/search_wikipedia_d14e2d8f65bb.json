@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "residual",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Residual",
+      "abstract": "A residual is generally a quantity left over at the end of a process. It may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Residual&oldid=1236553763",
+      "revision": "1236553763",
+      "source": "wikipedia",
+      "word_count": 273,
+      "timestamp": "2024-07-25T09:33:25Z"
+    },
+    {
+      "title": "Residual risk",
+      "abstract": "The residual risk is the amount of risk or danger associated with an action or event remaining after natural or inherent risks have been reduced by risk controls.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Residual_risk&oldid=1317625628",
+      "revision": "1317625628",
+      "source": "wikipedia",
+      "word_count": 215,
+      "timestamp": "2025-10-19T03:11:21Z"
+    },
+    {
+      "title": "Residual stress",
+      "abstract": "In materials science and solid mechanics, residual stresses are stresses that remain in a solid material after the original cause of the stresses has been removed. Residual stress may be desirable or undesirable. For example, laser peening imparts deep beneficial compressive residual stresses into metal components such as turbine engine fan blades, and it is used in toughened glass to allow for large, thin, crack- and scratch-resistant glass displays on smartphones. However, unintended residual stress in a designed structure may cause it to fail prematurely.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Residual_stress&oldid=1367651644",
+      "revision": "1367651644",
+      "source": "wikipedia",
+      "word_count": 2107,
+      "timestamp": "2026-08-04T10:17:00Z"
+    }
+  ]
+}

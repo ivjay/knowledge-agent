@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "backpropagation",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Backpropagation",
+      "abstract": "In machine learning, backpropagation is a gradient computation method commonly used for training a neural network in computing parameter updates.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Backpropagation&oldid=1386722640",
+      "revision": "1386722640",
+      "source": "wikipedia",
+      "word_count": 6051,
+      "timestamp": "2026-11-20T04:53:58Z"
+    },
+    {
+      "title": "Neural backpropagation",
+      "abstract": "Neural backpropagation is the phenomenon in which, after the action potential of a neuron creates a voltage spike down the axon, another impulse is generated from the soma and propagates towards the apical portions of the dendritic arbor or dendrites. In addition to active backpropagation of the action potential, there is also passive electrotonic spread. While there is ample evidence to prove the existence of backpropagating action potentials, the function of such action potentials and the extent to which they invade the most distal dendrites remain highly controversial.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Neural_backpropagation&oldid=1374345834",
+      "revision": "1374345834",
+      "source": "wikipedia",
+      "word_count": 2250,
+      "timestamp": "2026-09-11T12:49:55Z"
+    },
+    {
+      "title": "Geoffrey Hinton",
+      "abstract": "Geoffrey Everest Hinton is a British-Canadian computer scientist, cognitive scientist, cognitive psychologist and Nobel Prize laureate known for his work on artificial neural networks, which earned him the title \"the Godfather of AI\".",
+      "url": "https://en.wikipedia.org/w/index.php?title=Geoffrey_Hinton&oldid=1389717820",
+      "revision": "1389717820",
+      "source": "wikipedia",
+      "word_count": 6869,
+      "timestamp": "2026-12-05T06:53:23Z"
+    }
+  ]
+}

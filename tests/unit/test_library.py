@@ -311,8 +311,9 @@ def test_load_manifest_missing_file(tmp_path):
 # ---------------------------------------------------------------------------
 
 def test_ingest_resource_skips_existing(store, index):
-    """If a resource already exists in the store, ingest_resource should skip it and return 0."""
-    from qa_agent.library.ingest import ingest_resource
+    """An already ingested resource (status ingested, chunks > 0) is skipped:
+    nothing is fetched and its chunk count is returned."""
+    from qa_agent.library.ingest import FetchResult, ingest_resource
 
     # Pre-add the resource so it already exists
     store.add_resource(
@@ -322,7 +323,14 @@ def test_ingest_resource_skips_existing(store, index):
         resource_type="book",
         topic="ai_ml",
         licence="CC BY 4.0",
+        status="ingested",
     )
+    store.update_resource_chunk_count("existing-res", 3)
+    fetched: list[str] = []
+
+    def fetcher(url: str) -> FetchResult:
+        fetched.append(url)
+        return FetchResult(text="x", content_type="text/plain", status=200)
 
     resource_dict = {
         "id": "existing-res",
@@ -335,8 +343,9 @@ def test_ingest_resource_skips_existing(store, index):
         "description": "Should be skipped.",
     }
 
-    chunk_count = ingest_resource(resource_dict, store, index)
-    assert chunk_count == 0
+    chunk_count = ingest_resource(resource_dict, store, index, fetcher=fetcher)
+    assert chunk_count == 3
+    assert fetched == []
 
 
 # ---------------------------------------------------------------------------
@@ -358,3 +367,221 @@ def test_manifest_has_10_seed_resources():
             assert r[field] is not None and r[field] != "", (
                 f"Resource {r.get('id', '?')} has empty/None value for '{field}'"
             )
+
+
+def test_manifest_seed_resources_list_content_pages():
+    """Every seed resource names explicit content pages (at most 25), a level
+    and a type, and its prerequisites are other manifest ids."""
+    from qa_agent.library.ingest import MAX_CONTENT_URLS, RESOURCE_TYPES
+
+    manifest_path = Path(__file__).resolve().parents[2] / "library" / "manifest.yaml"
+    resources = load_manifest(manifest_path)
+    ids = {r["id"] for r in resources}
+    for r in resources:
+        assert r["type"] in RESOURCE_TYPES
+        assert 1 <= r["level"] <= 5
+        assert set(r["prerequisites"]) <= ids - {r["id"]}
+        assert 1 <= len(r["content_urls"]) <= MAX_CONTENT_URLS, r["id"]
+        assert all(u.startswith(("http://", "https://")) for u in r["content_urls"])
+
+
+# ---------------------------------------------------------------------------
+# PDF extraction fallback (no network)
+# ---------------------------------------------------------------------------
+
+def test_extract_text_reads_pdf_without_xref_through_fallback():
+    """A PDF that pypdf rejects (no xref/startxref) still yields the text of
+    its Tj/TJ operators, also from a Flate-compressed stream."""
+    import zlib
+
+    from qa_agent.library.ingest import FetchResult, extract_text
+
+    plain = (b"%PDF-1.4\n4 0 obj << /Length 60 >> stream\n"
+             b"BT /F1 12 Tf 72 712 Td (Gradient descent \\(GD\\)) Tj ET\n"
+             b"endstream endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n")
+    text = extract_text(FetchResult(content=plain, content_type="application/pdf", status=200), "https://x/a.pdf")
+    assert text == "Gradient descent (GD)"
+
+    body = zlib.compress(b"BT [(Back)-120(propagation)] TJ ET")
+    packed = b"%PDF-1.4\n4 0 obj << /Filter /FlateDecode >> stream\n" + body + b"\nendstream endobj\n%%EOF\n"
+    assert extract_text(FetchResult(content=packed, content_type="application/pdf", status=200),
+                        "https://x/b.pdf") == "Backpropagation"
+
+
+def test_extract_text_unreadable_pdf_is_empty():
+    from qa_agent.library.ingest import FetchResult, extract_text
+
+    junk = FetchResult(content=b"%PDF-1.4 garbage", content_type="application/pdf", status=200)
+    assert extract_text(junk, "https://x/c.pdf") == ""
+
+
+# ---------------------------------------------------------------------------
+# Licence names written out in full on the licence page (no network)
+# ---------------------------------------------------------------------------
+
+def test_licence_mentioned_matches_spelled_out_software_licences():
+    """A short licence name ("Apache 2.0", "GPL 3.0", "MIT") is confirmed by
+    the long form a LICENSE page uses, and a different licence is not."""
+    from qa_agent.library.ingest import licence_mentioned
+
+    apache_page = "Apache License\nVersion 2.0, January 2004\nhttp://www.apache.org/licenses/"
+    gpl_page = "GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007"
+    assert licence_mentioned("Apache 2.0", apache_page)
+    assert not licence_mentioned("Apache 2.0", gpl_page)
+    assert licence_mentioned("GPL 3.0", gpl_page)
+    assert not licence_mentioned("GPL 3.0", apache_page)
+    assert licence_mentioned("MIT", "The MIT License\nPermission is hereby granted")
+    assert not licence_mentioned("Apache 2.0", "Apache License, Version 1.1")
+    # A free-text licence description is never confirmed by scattered words.
+    assert not licence_mentioned("Free distribution by author", "free shipping by the author of the post")
+
+
+# ---------------------------------------------------------------------------
+# Findings of the live ingest run (2026-12-03), pinned offline
+# ---------------------------------------------------------------------------
+
+class _PageFetcher:
+    """url -> (body, content_type); anything else is a 404. Records calls."""
+
+    def __init__(self, pages: dict):
+        self.pages = pages
+        self.calls: list[str] = []
+
+    def __call__(self, url: str):
+        from qa_agent.library.ingest import FetchResult
+
+        self.calls.append(url)
+        if url not in self.pages:
+            return FetchResult(status=404, error="HTTP 404")
+        body, content_type = self.pages[url]
+        return FetchResult(text=body, content=body.encode(), content_type=content_type, status=200)
+
+
+_TAKEDOWN = "<html><body><h1>Neural Networks and Deep Learning</h1><p>This book has been taken down. " \
+            "A note from the author is here.</p></body></html>"
+_LONG_PAGE = "<html><body><p>" + "Dropout zeroes a random subset of activations during training. " * 20 + "</p></body></html>"
+
+
+def _resource(**overrides) -> dict:
+    base = {
+        "id": "nn-book", "name": "NN Book", "url": "https://example.org/book/", "type": "book",
+        "topic": "deep_learning", "licence": "CC BY-NC 3.0", "licence_url": None, "description": "",
+        "level": 3, "prerequisites": [], "content_urls": ["https://example.org/book/chap1.html"],
+    }
+    base.update(overrides)
+    return base
+
+
+def test_ingest_short_page_is_not_content_and_marks_failed(store, index):
+    """A stub or takedown page (a sentence or two) gives no chunks: the
+    resource is failed with a note, and a later run with real pages ingests it."""
+    from qa_agent.library.ingest import MIN_PAGE_CHARS, ingest_resource
+
+    assert len("This book has been taken down. A note from the author is here.") < MIN_PAGE_CHARS
+    fetcher = _PageFetcher({"https://example.org/book/chap1.html": (_TAKEDOWN, "text/html")})
+    assert ingest_resource(_resource(), store, index, fetcher=fetcher) == 0
+    row = store.get_resource("nn-book")
+    assert row["status"] == "failed" and row["chunk_count"] == 0
+    assert "too short" in row["status_note"]
+    assert store.count_chunks("nn-book") == 0
+
+    fetcher = _PageFetcher({"https://example.org/book/chap1.html": (_LONG_PAGE, "text/html")})
+    assert ingest_resource(_resource(), store, index, fetcher=fetcher) > 0
+    assert store.get_resource("nn-book")["status"] == "ingested"
+
+
+def test_extract_text_reads_notebook_cells():
+    """A Jupyter notebook yields its markdown and code text, not its JSON."""
+    import json
+
+    from qa_agent.library.ingest import FetchResult, extract_text
+
+    nb = {"cells": [
+        {"cell_type": "markdown", "source": ["# Lab 1\n", "A **tensor** is a multi-dimensional array.<img src='x.png'>"]},
+        {"cell_type": "code", "source": "import torch\nx = torch.ones(2)", "outputs": [{"text": "SECRET OUTPUT"}]},
+        {"cell_type": "raw", "source": "ignored raw cell"},
+    ], "metadata": {}, "nbformat": 4}
+    body = json.dumps(nb)
+    for content_type in ("application/json", "text/plain; charset=utf-8"):
+        text = extract_text(FetchResult(text=body, content=body.encode(), content_type=content_type, status=200),
+                            "https://raw.githubusercontent.com/o/r/main/lab1/Part1.ipynb")
+        assert "A **tensor** is a multi-dimensional array." in text
+        assert "x = torch.ones(2)" in text
+        assert "SECRET OUTPUT" not in text and "cell_type" not in text and "<img" not in text
+    broken = FetchResult(text="{not json", content=b"{not json", content_type="text/plain", status=200)
+    assert extract_text(broken, "https://x/y.ipynb") == ""
+
+
+def test_licence_mentioned_matches_spelled_out_creative_commons():
+    """A CC code is confirmed by the spelled-out licence title on the page,
+    and never by a different CC licence that merely contains it."""
+    from qa_agent.library.ingest import licence_mentioned
+
+    nd3 = "Creative Commons Legal Code\n\nAttribution-NonCommercial-NoDerivs 3.0 Unported\n"
+    assert licence_mentioned("CC BY-NC-ND 3.0", nd3)
+    assert not licence_mentioned("CC BY-NC 3.0", nd3)
+    assert not licence_mentioned("CC BY-NC-SA 4.0", nd3)
+    assert licence_mentioned("CC BY-NC 3.0", "licensed under a Creative Commons Attribution-NonCommercial 3.0 Unported License")
+    assert licence_mentioned("CC BY-NC-ND 4.0", "Attribution-NonCommercial-NoDerivatives 4.0 International")
+    assert licence_mentioned("CC BY-SA 4.0", "Attribution-ShareAlike 4.0 International")
+    assert not licence_mentioned("CC BY-SA 4.0", "Attribution-ShareAlike 3.0 Unported")
+    # The short code inside a longer code is not a match either.
+    assert not licence_mentioned("CC BY-NC 3.0", '<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/">x</a>')
+
+
+def test_recheck_licences_fetches_only_licence_pages(store, index, tmp_path):
+    """recheck_licences confirms licences of resources already in the store
+    without refetching their content, and keeps their status."""
+    from qa_agent.library.ingest import ingest_resource, recheck_licences
+
+    res = _resource(licence="CC BY-NC-ND 3.0", licence_url="https://example.org/LICENSE-TEXT")
+    pages = {"https://example.org/book/chap1.html": (_LONG_PAGE, "text/html"),
+             "https://example.org/LICENSE-TEXT": ("Some other licence", "text/plain")}
+    ingest_resource(res, store, index, fetcher=_PageFetcher(pages))
+    before = store.get_resource("nn-book")
+    assert before["status"] == "ingested" and before["licence_confirmed"] == 0
+
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(yaml.safe_dump({"resources": [res, _resource(id="not-in-store")]}))
+    fetcher = _PageFetcher({"https://example.org/LICENSE-TEXT":
+                            ("Attribution-NonCommercial-NoDerivs 3.0 Unported", "text/plain")})
+    result = recheck_licences(manifest, store, fetcher=fetcher)
+    assert result == {"nn-book": True}
+    assert fetcher.calls == ["https://example.org/LICENSE-TEXT"]
+    after = store.get_resource("nn-book")
+    assert after["licence_confirmed"] == 1
+    assert after["status"] == "ingested" and after["chunk_count"] == before["chunk_count"]
+    assert after["status_note"].startswith("licence confirmed on https://example.org/LICENSE-TEXT")
+    assert "NOT confirmed" not in after["status_note"]
+
+
+def test_ingest_error_marks_resource_failed_and_retry_drops_leftover_chunks(store, index, tmp_path):
+    """An exception mid-ingest (index down) leaves the resource "failed" with
+    the error as note, not "pending"; the next run drops the half-written
+    chunks before ingesting again, so nothing is stored twice."""
+    from qa_agent.library.ingest import ingest_all
+
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(yaml.safe_dump({"resources": [_resource()]}), encoding="utf-8")
+    fetcher = _PageFetcher({"https://example.org/book/chap1.html": (_LONG_PAGE, "text/html")})
+
+    class BrokenIndex:
+        def add_passages(self, batch):
+            raise RuntimeError("index unavailable")
+
+        def delete_where(self, where):
+            pass
+
+    summary = ingest_all(manifest, store, BrokenIndex(), fetcher=fetcher)
+    assert summary["status"]["nn-book"] == "error"
+    row = store.get_resource("nn-book")
+    assert row["status"] == "failed"
+    assert "index unavailable" in row["status_note"]
+    leftover = store.count_chunks("nn-book")
+    assert leftover > 0, "the store rows were written before the index failed"
+
+    summary = ingest_all(manifest, store, index, fetcher=fetcher)
+    assert summary["status"]["nn-book"] == "ingested"
+    row = store.get_resource("nn-book")
+    assert row["status"] == "ingested"
+    assert store.count_chunks("nn-book") == row["chunk_count"] == leftover

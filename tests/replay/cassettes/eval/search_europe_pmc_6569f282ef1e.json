@@ -1,0 +1,48 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How many angels can dance on",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "How Many Angels Can Dance on the Head of a Pin?",
+      "doi": "10.1007/s10508-025-03165-8",
+      "abstract": null,
+      "authors": [
+        "Moser C."
+      ],
+      "publication_year": 2025,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "40789796",
+      "url": "https://europepmc.org/article/MED/40789796"
+    },
+    {
+      "title": "Cord Hemangioma Versus Angiomyxoma: How Many Angels Can Dance on the Head of a Pin?",
+      "doi": "10.1177/10935266241297330",
+      "abstract": null,
+      "authors": [
+        "Wright JR."
+      ],
+      "publication_year": 2025,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "39511904",
+      "url": "https://europepmc.org/article/MED/39511904"
+    },
+    {
+      "title": "How Many Angels Can Dance on the Head of a Patch Pipette? Understanding Neuronal Hyperexcitability in Angelman Syndrome.",
+      "doi": "10.1177/1535759720948440",
+      "abstract": null,
+      "authors": [
+        "Stafstrom CE."
+      ],
+      "publication_year": 2020,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "34025247",
+      "url": "https://europepmc.org/article/MED/34025247"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "tool_name": "wikipedia_outline",
+  "arguments": {
+    "query": "dynamic programming",
+    "max_links": 20
+  },
+  "response": {
+    "title": "Dynamic programming",
+    "extract": "Dynamic programming (DP) is both a mathematical optimization method and an algorithmic paradigm. The method was developed by Richard Bellman in the 1950s and has found applications in numerous fields, such as aerospace engineering and economics.",
+    "revision": 1385371281,
+    "url": "https://en.wikipedia.org/w/index.php?title=Dynamic_programming&oldid=1385371281",
+    "links": [
+      {
+        "title": "Mathematical optimization",
+        "extract": "Mathematical optimization (alternatively spelled optimisation) or mathematical programming is the selection of a best element, with regard to some criteria, from some set of available alternatives. It is generally divided into two subfields: discrete optimization and continuous optimization.",
+        "revision": 1388470972,
+        "url": "https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972"
+      },
+      {
+        "title": "Algorithmic paradigm",
+        "extract": "An algorithmic paradigm or algorithm design paradigm is a generic model or framework which underlies the design of a class of algorithms. An algorithmic paradigm is an abstraction higher than the notion of an algorithm, just as an algorithm is an abstraction higher than a computer program.",
+        "revision": 1210574096,
+        "url": "https://en.wikipedia.org/w/index.php?title=Algorithmic_paradigm&oldid=1210574096"
+      },
+      {
+        "title": "Richard Bellman",
+        "extract": "Richard Ernest Bellman (August 26, 1920 \u2013 March 19, 1984) was an American applied mathematician, who introduced dynamic programming in 1953, and made important contributions in other fields of mathematics, such as biomathematics. He founded the leading biomathematical journal Mathematical Biosciences, as well as the Journal of Mathematical Analysis and Applications.",
+        "revision": 1382813757,
+        "url": "https://en.wikipedia.org/w/index.php?title=Richard_Bellman&oldid=1382813757"
+      },
+      {
+        "title": "Aerospace engineering",
+        "extract": "Aerospace engineering is the primary field of engineering concerned with the development of aircraft and spacecraft. It has two major and overlapping branches: aeronautical engineering and astronautical engineering.",
+        "revision": 1389220962,
+        "url": "https://en.wikipedia.org/w/index.php?title=Aerospace_engineering&oldid=1389220962"
+      },
+      {
+        "title": "Economics",
+        "extract": "Economics () is a social science that studies the production, distribution, and consumption of goods and services. Economics focuses on the behaviour and interactions of economic agents and how economies work.",
+        "revision": 1385538437,
+        "url": "https://en.wikipedia.org/w/index.php?title=Economics&oldid=1385538437"
+      },
+      {
+        "title": "Recursion",
+        "extract": "Recursion occurs when the definition of a concept or process depends on a simpler or previous version of itself. Recursion is used in a variety of disciplines ranging from linguistics to logic.",
+        "revision": 1378327061,
+        "url": "https://en.wikipedia.org/w/index.php?title=Recursion&oldid=1378327061"
+      },
+      {
+        "title": "Optimal substructure",
+        "extract": "In computer science, a problem is said to have optimal substructure if an optimal solution can be constructed from optimal solutions of its subproblems. This property is used to determine the usefulness of greedy algorithms for a problem.",
+        "revision": 1285865919,
+        "url": "https://en.wikipedia.org/w/index.php?title=Optimal_substructure&oldid=1285865919"
+      },
+      {
+        "title": "Bellman equation",
+        "extract": "A Bellman equation, named after Richard E. Bellman, is a technique in dynamic programming which breaks an optimization problem into a sequence of simpler subproblems, as Bellman's \"principle of optimality\" prescribes. It is a necessary condition for optimality.",
+        "revision": 1388737431,
+        "url": "https://en.wikipedia.org/w/index.php?title=Bellman_equation&oldid=1388737431"
+      }
+    ]
+  }
+}

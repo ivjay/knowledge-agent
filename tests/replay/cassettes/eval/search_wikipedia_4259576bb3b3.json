@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "embeddings",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Embedding",
+      "abstract": "In mathematics, an embedding is one instance of some mathematical structure contained within another instance, such as a group that is a subgroup.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Embedding&oldid=1389517408",
+      "revision": "1389517408",
+      "source": "wikipedia",
+      "word_count": 2129,
+      "timestamp": "2026-12-04T04:26:59Z"
+    },
+    {
+      "title": "Word embedding",
+      "abstract": "In natural language processing, a word embedding is a representation of a word. The embedding is used in text analysis. Typically, the representation is a real-valued vector that encodes the meaning of the word in such a way that the words that are closer in the vector space are expected to be similar in meaning. Word embeddings can be obtained using language modeling and feature learning techniques, where words or phrases from the vocabulary are mapped to vectors of real numbers.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1389766042",
+      "revision": "1389766042",
+      "source": "wikipedia",
+      "word_count": 3242,
+      "timestamp": "2026-12-05T15:03:43Z"
+    },
+    {
+      "title": "Embedded",
+      "abstract": "Embedded, embedding, imbedded or imbedding may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Embedded&oldid=1383909387",
+      "revision": "1383909387",
+      "source": "wikipedia",
+      "word_count": 328,
+      "timestamp": "2026-11-05T14:41:57Z"
+    }
+  ]
+}

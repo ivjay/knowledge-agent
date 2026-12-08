@@ -1,0 +1,65 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What are word embeddings and how",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Integrating and evaluating neural word embeddings in information retrieval",
+      "doi": "10.1145/2838931.2838936",
+      "abstract": "Recent advances in neural language models have contributed new methods for learning distributed vector representations of words (also called word embeddings). Two such methods are the continuous bag-of-words model and the skipgram model. These methods have been shown to produce embeddings that capture higher order relationships between words that are highly effective in natural language processing tasks involving the use of word similarity and word analogy. Despite these promising results, there has been little analysis of the use of these word embeddings for retrieval.\\ud\n\\ud\nMotivated by these observations, in this paper, we set out to determine how these word embeddings can be used within a retrieval model and what the benefit might be. To this aim, we use neural word embeddings within the well known translation language model for information retrieval. This language model captures implicit semantic relations between the words in queries and those in relevant documents, thus producing more accurate estimations of document relevance.\\ud\n\\ud\nThe word embeddings used to estimate neural language models produce translations that differ from previous translation language model approaches; differences that deliver improvements in retrieval effectiveness. The models are robust to choices made in building word embeddings and, even more so, our results show that embeddings do not even need to be produced from the same corpus being used for retrieval",
+      "authors": [
+        "Bevan Koopman",
+        "Leif Azzopardi",
+        "Bruza, Peter",
+        "Koopman, Bevan",
+        "Guido Zuccon",
+        "Azzopardi, Leif",
+        "Zuccon, Guido",
+        "Peter Bruza"
+      ],
+      "publication_year": 2015,
+      "download_url": "https://core.ac.uk/download/206153496.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Semantic Involvement of Initial and Final Lexical Embeddings during Sense-Making: The Advantage of Starting Late",
+      "doi": "10.3389/fpsyg.2012.00190",
+      "abstract": "During spoken language interpretation, listeners rapidly relate the meaning of each individual word to what has been said before. However, spoken words often contain spurious other words, like day in daisy, or dean in sardine. Do listeners also relate the meaning of such unintended, spurious words to the prior context? We used ERPs to look for transient meaning-based N400 effects in sentences that were completely plausible at the level of words intended by the speaker, but contained an embedded word whose meaning clashed with the context. Although carrier words with an initial embedding (day in daisy) did not elicit an embedding-related N400 effect relative to matched control words without embedding, carrier words with a final embedding (dean in sardine) did elicit such an effect. Together with prior work from our lab and the results of a Shortlist B simulation, our findings suggest that listeners do semantically interpret embedded words, albeit not under all conditions. We explain the latter by assuming that the sense-making system adjusts its hypothesis for how to interpret the external input at every new syllable, in line with recent ideas of active sampling in perception",
+      "authors": [
+        "ILS L&C",
+        "van Berkum, J.J.A.",
+        "Overkoepelend onderzoeksprogramma UiL-OTS",
+        "Petra M. Van Alphen",
+        "Jos J. A. van Berkum",
+        "Van Berkum, J.",
+        "Van Alphen, P.",
+        "Jos J.A. Van Berkum",
+        "van Alphen, P.M.",
+        "LS Communication, Cognition and Emotion",
+        "van Alphen, Petra M.",
+        "van Berkum, Jos J. A."
+      ],
+      "publication_year": 2012,
+      "download_url": "https://core.ac.uk/download/8740501.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Beyond word embeddings: A survey",
+      "doi": "10.1016/j.inffus.2022.08.024",
+      "abstract": "The goal of this paper is to provide an overview of the methods that allow text representations with a focus on embeddings for text of different lengths, specifically on works that go beyond word embeddings. Analyzing pieces of text can be more challenging in comparison to the analysis of single words, because several additional factors come into play. For this reason, representations of longer pieces of text can be obtained with different strategies, leveraging additional information with respect to what is done for single words. A text is defined by its components and how these are combined together, and this should be taken into account when integrating information to obtain a single document embedding. In addition, multimodal approaches are described to show how it is possible to fuse information of different nature (aural, visual and knowledge) in order to obtain enriched representations. The aim of this survey is to help navigate through the existing methods proposed in the literature and understand which strategies are most suitable to specific needs",
+      "authors": [
+        "Urli F.",
+        "Incitti F.",
+        "Snidaro L.",
+        "Incitti, F.",
+        "Urli, F.",
+        "Snidaro, L."
+      ],
+      "publication_year": 2023,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

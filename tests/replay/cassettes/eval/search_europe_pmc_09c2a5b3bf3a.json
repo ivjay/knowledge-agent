@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is R-CNN and how does",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Single-level wavelet preprocessing is downsampling: measurement failures in cross-dataset polyp classification.",
+      "doi": "10.3389/frai.2026.1929384",
+      "abstract": "Models for colorectal polyp classification lose accuracy when applied to images from a different clinical center, and training on the low-frequency approximation subband of a discrete wavelet transform has been proposed as a remedy. We set out to test that hypothesis on Kvasir-SEG and PICCOLO, and report instead that three measurement practices common in this literature do not support the conclusions drawn from them. First, a single-level Haar LL subband is arithmetically identical to grayscale conversion followed by 2\u00d7 decimation, verified to floating-point precision on both random and endoscopic data. At one decomposition level, wavelet decomposition and resolution reduction are not separable hypotheses, and the proposed mechanism is therefore not well-formed as posed. Second, image-level splitting-the standard remedy for patch-level leakage-is insufficient for video-derived datasets. PICCOLO's 3,433 frames derive from 70 physical lesions in 40 examinations; an image-level split leaves 58 of those lesions and 37 of those videos shared between training and test, and in-distribution AUC falls by 0.054 when measured against the partition the dataset authors supply. Third, the intersection-over-union metric used to assess attention localization inverts on high-coverage patches, where a polyp patch is almost entirely polyp: random attention scores 0.59 against 0.24 for trained heads. Measured without the area confound, localization is real but weak and confined to particular heads. We additionally quantify a reproducibility floor. In small models trained from scratch, runs receiving bit-identical inputs diverge by up to 0.177 AUC in the CNN/PICCOLO row through early-stopping checkpoint selection, and in one experimental arm this null control is itself statistically significant, so no claim from that arm is supportable at any <i>p</i>-value. A color-removal benefit observed in this regime (+0.067 AUC, 95% CI [+0.037, +0.097]) does not replicate on ImageNet-pretrained ResNet-18 and DeiT-Tiny backbones, where intervals exclude effects a fifth its size. We recommend reporting a null control alongside every comparison, and show that this identifies arms in which no claim can be supported.",
+      "authors": [
+        "R J",
+        "Tewari D",
+        "Veerapu G",
+        "J S N",
+        "Palanisamy G",
+        "Kohli S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43075073",
+      "url": "https://europepmc.org/article/MED/43075073"
+    },
+    {
+      "title": "Biomedical retrieval-augmented generation for relation classification.",
+      "doi": "10.3389/frma.2026.1919972",
+      "abstract": "The rapid expansion of biomedical literature requires automated methods for accurate and efficient information extraction. This study addresses relation classification: given a pair of annotated biomedical entities in a research article title and abstract, assigning the relation that holds between them from a pre-defined set. We evaluate a retrieval-augmented generation (RAG) framework in which semantically similar annotated examples are retrieved from a training pool and supplied to a large language model as in-context demonstrations. Four open-source LLMs are compared against a supervised DeBERTa+CNN baseline on GutBrainIE, and four further corpora (ChemProt, BioRED, its BioCreative VIII release BC8, and DDI-2013) are used to test whether the findings generalize. We report macro- and micro-averaged precision, recall and F1-score, and the rate of predictions that fall outside the defined relation set. On GutBrainIE, Qwen3:14B with 25 retrieved examples reaches 0.877 macro and 0.866 micro F1, against 0.440 and 0.562 for the supervised baseline, while the smaller Llama-3.1-8B and Gemma3:12B models do not exceed the baseline on macro F1. Macro F1 rises from 0.105 without demonstrations to 0.877 with 25, with the steepest gains over the first ten retrieved examples and subsequent variation smaller than the run-to-run standard deviation. Predictions falling outside the defined relation set drop from 39 at zero shots to at most one between 20 and 35, so retrieval improves output validity as well as accuracy. Across the four further corpora these gains do not generalize uniformly: the best configuration exceeds the supervised baseline on ChemProt, improves macro but not micro F1 on BioRED and BC8, and falls below it on both measures on DDI-2013. Since DDI-2013 is the most balanced corpus in the set and, like ChemProt, is annotated within single sentences, that reversal is not explained by class imbalance or annotation scope, but is consistent with what the relation labels encode: whether they name relationships recoverable from biomedical knowledge, or boundaries set by an annotation guideline.",
+      "authors": [
+        "Jannat",
+        "Dil C",
+        "Arodz T",
+        "McInnes BT."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42871107",
+      "url": "https://europepmc.org/article/MED/42871107"
+    },
+    {
+      "title": "Diagnosing source-nested label confounding in pooled biological data",
+      "doi": null,
+      "abstract": null,
+      "authors": [],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

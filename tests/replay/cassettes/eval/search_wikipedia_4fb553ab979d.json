@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "always",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Always",
+      "abstract": "Always may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Always&oldid=1386615052",
+      "revision": "1386615052",
+      "source": "wikipedia",
+      "word_count": 699,
+      "timestamp": "2026-11-19T14:01:29Z"
+    },
+    {
+      "title": "It's Always Sunny in Philadelphia",
+      "abstract": "It's Always Sunny in Philadelphia (IASIP) is an American sitcom created by Rob McElhenney and co-developed by Glenn Howerton for FX, currently airing on FXX and FX. The show premiered on August 4, 2005, and stars Charlie Day, Howerton, McElhenney, Kaitlin Olson, and Danny DeVito, with Day, Howerton, and McElhenney as executive producers.",
+      "url": "https://en.wikipedia.org/w/index.php?title=It%27s_Always_Sunny_in_Philadelphia&oldid=1388123604",
+      "revision": "1388123604",
+      "source": "wikipedia",
+      "word_count": 7786,
+      "timestamp": "2026-11-26T18:25:35Z"
+    },
+    {
+      "title": "Always was, always will be",
+      "abstract": "\n\n\"Always was, always will be Aboriginal land\", sometimes abbreviated to \"Always was, always will be\" or just \"Always will be\", is an iconic phrase and rallying cry of the Aboriginal land rights movement in Australia.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Always_was,_always_will_be&oldid=1389810698",
+      "revision": "1389810698",
+      "source": "wikipedia",
+      "word_count": 663,
+      "timestamp": "2026-12-05T21:05:34Z"
+    }
+  ]
+}

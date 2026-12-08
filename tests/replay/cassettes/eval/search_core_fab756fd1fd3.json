@@ -1,0 +1,59 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does neural style transfer create",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Neural policy style transfer",
+      "doi": "10.1016/j.cogsys.2021.11.003",
+      "abstract": "Est\u00e1 depositada la versi\u00f3n preprint del art\u00edculo remitido a ElsevierStyle Transfer has been proposed in a number of fields: fine arts, natural language processing, and fixed trajectories. We scale this concept up to control policies within a Deep Reinforcement Learning infrastructure. Each network is trained to maximize the expected reward, which typically encodes the goal of an action, and can be described as the content. The expressive power of deep neural networks enables encoding a secondary task, which can be described as the style. The Neural Policy Style Transfer (NPST)1 algorithm is proposed to transfer the style of one policy to another, while maintaining the content of the latter. Different policies are defined via Deep Q-Network architectures. These models are trained using demonstrations through Inverse Reinforcement Learning. Two different sets of user demonstrations are performed, one for content and other for style. Different styles are encoded as defined by user demonstrations. The generated policy is the result of feeding a content policy and a style policy to the NPST algorithm. Experiments are performed in a catch-ball game inspired by the Deep Reinforcement Learning classical Atari games; and a real-world painting scenario with a full-sized humanoid robot, based on previous works of the authors. The implementation of three different Q-Network architectures (Shallow, Deep and Deep Recurrent Q-Network) to encode the policies within the NPST framework is proposed and the results obtained in the experiments with each of these architectures compared.Comunidad  de MadridEuropean CommissionSecci\u00f3n Deptal. de Arquitectura de Computadores y Autom\u00e1tica (F\u00edsicas)Fac. de Ciencias F\u00edsicasTRUEpu",
+      "authors": [
+        "Gago Mu\u00f1oz, Jennifer",
+        "Gonzalez Victores, Juan",
+        "Fern\u00e1ndez Fern\u00e1ndez, Ra\u00fal",
+        "Est\u00e9vez Fern\u00e1ndez, David",
+        "Fernandez-Fernandez, Raul",
+        "Gago, Jennifer J.",
+        "Estevez, David",
+        "Balaguer, Carlos",
+        "Victores, Juan G.",
+        "Carlos Balaguer",
+        "Juan G. Victores",
+        "David Estevez",
+        "Raul Fernandez-Fernandez",
+        "Jennifer J. Gago"
+      ],
+      "publication_year": 2022,
+      "download_url": "https://core.ac.uk/download/615155220.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Real-Time neural style transfer in video games.",
+      "doi": null,
+      "abstract": "Experiments using convolutional neural networks are carried out and new applications of style transfer in real-time game development are presented based on results from the experiments. This paper raises problems of applying style transfer real-time in video games and makes recommendations for solving the resulting problems. The experiments lead to new areas of application, such as the use of style transfer in prototyping and in the creation of unique animated textures. Using style transfer models, game developers can change the theme of an image or an object with a couple of clicks to help imagine the final look of the game environment or object. The experiment also identified a problem with style transfer described by other notable authors, which is that different frames of the style-transferred images from real-time view are temporally inconsistent. The Recommendations section provides solutions to this problem and the third experiment describes a way to exploit this problem by using it to create unique animated textures. This way of creating animated textures does not require writing additional code as conventional methods do. The results show comparisons between two different convolutional neural networks for style transfer. This paper highlights the advantages and disadvantages of these convolutional neural networks for style transfer and highlights which tasks these networks are more effective at",
+      "authors": [
+        "Masolas, Augustas,"
+      ],
+      "publication_year": 2022,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Generative AI Model for Artistic Style Transfer Using Convolutional Neural Networks",
+      "doi": "10.32996/jcsts.2023.5.4.9",
+      "abstract": "Artistic style transfer, a captivating application of generative artificial intelligence, involves fusing the content of one image with the artistic style of another to create unique visual compositions. This paper presents a comprehensive overview of a novel technique for style transfer using Convolutional Neural Networks (CNNs). By leveraging deep image representations learned by CNNs, we demonstrate how to separate and manipulate image content and style, enabling the synthesis of high-quality images that combine content and style in a harmonious manner. We describe the methodology, including content and style representations, loss computation, and optimization, and showcase experimental results highlighting the effectiveness and versatility of the approach across different styles and content",
+      "authors": [
+        "Sayed, Md Abu",
+        "Miah, Jonayet",
+        "Hoque, Rhine",
+        "Cao, Duc Minh",
+        "Haque, Md Sabbirul"
+      ],
+      "publication_year": 2023,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

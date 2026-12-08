@@ -1,0 +1,46 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does the transformer attention mechanism",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Schematic diagram of the Transformer self-attention mechanism.",
+      "doi": "10.1371/journal.pone.0288935.g011",
+      "abstract": "Schematic diagram of the Transformer self-attention mechanism.</p",
+      "authors": [
+        "Shuhui Gong (16954607)",
+        "Zhiwei Zhang (12077)",
+        "Zhaoyu Liu (3823318)",
+        "Da Chen (585723)"
+      ],
+      "publication_year": 2023,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "The Study of Linear Self-Attention Mechanism in Transformer",
+      "doi": null,
+      "abstract": "Vzhledem k tomu, \u017ee kvadratick\u00e1 slo\u017eitost mechanizmu vn\u00edman\u00ed architektury Transformer zp\u016fsobuje velk\u00e9 n\u00e1klady na zpracov\u00e1n\u00ed dlouh\u00fdch posloupnost\u00ed, c\u00edlem dan\u00e9 pr\u00e1ce je prozkoumat line\u00e1rn\u00ed varianty architektury a implementovat n\u011bkolik nov\u00fdch metod.As the quadratic complexity of an attention mechanism in the Transformer architecture places a high demand on processing long sequences, the goal of this research is to explore possibilities of linear attention in Transformer-like architecture and implement new methods",
+      "authors": [
+        "Uladzislau Yorsh"
+      ],
+      "publication_year": 2022,
+      "download_url": "https://core.ac.uk/download/643419919.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Attention Mechanism, Transformers, BERT, and GPT: Tutorial and Survey",
+      "doi": "10.31219/osf.io/mru2x",
+      "abstract": "This is a tutorial and survey paper on the attention mechanism, transformers, BERT, and GPT. We first explain attention mechanism, sequence-to-sequence model without and with attention, self-attention, and attention in different areas such as natural language processing and computer vision. Then, we explain transformers which do not use any recurrence. We explain all the parts of encoder and decoder in the transformer, including positional encoding, multihead self-attention and cross-attention, and masked multihead attention. Thereafter, we introduce the Bidirectional Encoder Representations from Transformers (BERT) and Generative Pre-trained Transformer (GPT) as the stacks of encoders and decoders of transformer, respectively. We explain their characteristics and how they work",
+      "authors": [
+        "Benyamin Ghojogh",
+        "Ali Ghodsi"
+      ],
+      "publication_year": 2024,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

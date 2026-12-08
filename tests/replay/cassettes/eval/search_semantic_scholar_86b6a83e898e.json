@@ -1,0 +1,133 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is the complete theory of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "58e1fa6d1513dfc922c7bb1e1fd20912fac0ad5e",
+      "title": "CEO personality and ideological corporate political activity: is there a connection?",
+      "doi": "10.1017/bap.2024.27",
+      "arxiv_id": null,
+      "abstract": "\n Scholars have called for additional research into the antecedents to corporate political activity (CPA), including why firms may engage in specific kinds of CPA. In response, in what we believe to be a first-of-its-kind study, we rely on upper echelons theory to explore the relationship between CEO personality and the kind of CPA in which a firm engages. In particular, we argue that certain traits will be related to ideological CPA (iCPA) that is less beneficial to the firm but which will appeal to CEOs with those traits. We also propose that managerial discretion will moderate the relationship between CEO personality and this form of opportunistic CPA. We test our hypotheses using a unique database combined with a variety of archival sources, resulting in a sample of 329 publicly traded firms from the S&P 500 for which we had complete records that engaged in CPA 63,142 times over a ten-year period (2011\u20132020). We find that CEO agreeableness, conscientiousness, and neuroticism will be negatively related to iCPA, while CEO openness will be positively associated with it. We further find that managerial discretion moderates the relationship of CEO extraversion and openness with iCPA, however in opposite directions. Finally, we discuss theoretical and managerial implications and propose directions for future research.",
+      "authors": [
+        "Michael Greiner",
+        "Jaemin Kim",
+        "Scott Julian",
+        "Jennifer Cordon Thor"
+      ],
+      "publication_year": 2024,
+      "venue": "Business and Politics",
+      "cited_by_count": 2,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "7fed921121a9e749657682ea05d5ab5211e7f3c3",
+      "title": "What is Osteopathy?",
+      "doi": "10.1038/140788c0",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "What IS Osteopathy"
+      ],
+      "publication_year": 1937,
+      "venue": "Nature",
+      "cited_by_count": 4,
+      "publication_types": []
+    },
+    {
+      "s2_id": "d26013660cebdc36d496596808808dce3f41a287",
+      "title": "An epidemic model structured by the time since last infection",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Jorge Artturo",
+        "Alfaro Murillo",
+        "Zhi-Lan Feng",
+        "G. Buzzard",
+        "Nung Kwan",
+        "Aaron Yip",
+        "John W. Glasser",
+        "D. Goldberg",
+        "Jorge A. Alfaro-Murillo",
+        "G. Buzzard",
+        "A. Kwan",
+        "A. Galvani",
+        "K. Hadeler",
+        "Wen-Zhang Huang",
+        "M. Iannelli",
+        "K. Kielland",
+        "S. Lenhart",
+        "P. Magal",
+        "A. Mubayi",
+        "F. Milner",
+        "A. Pugliese",
+        "Timothy C. Reluga",
+        "S. Schreiber",
+        "Robert J. Smith",
+        "H. Thieme",
+        "Paul Van Den",
+        "S. Towers",
+        "K. Kellner",
+        "D. Durham",
+        "Th\u1ebf",
+        "Qing Han",
+        "Christina Lorenzo",
+        "K. Vogt-Geisse",
+        "Yi-Qiang Zheng"
+      ],
+      "publication_year": 2013,
+      "venue": "",
+      "cited_by_count": 1,
+      "publication_types": []
+    },
+    {
+      "s2_id": "e16869a15ceb059f017629475582f91c8cd8fb1b",
+      "title": "Dialogues On Axiological Theory",
+      "doi": "10.67945/jfa.v14i.175",
+      "arxiv_id": null,
+      "abstract": "Editorial note: The following dialogue between members of the Robert S. Hartman Institute took place between April 3 and April 20, 2021. In alphabetical order, participants were Steve Byrum, Wayne Carpenter, Darlene Clarke, KT Connor, Rem B. Edwards, Art Ellis, Charlotte Ellis, Doug Lawrence, Mark Moore, and Jay Morris. In what follows, participants and specific recipients will be identified by their first names. All participants received these e-mail communications.",
+      "authors": [
+        "Various members of the Robert S. Hartman Institute"
+      ],
+      "publication_year": 2021,
+      "venue": "Journal of formal axiology, theory and practice",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "e09c9d39c031c3ff013065968c1eee61ae91d9cf",
+      "title": "GP-confirmed complete Achilles tendon rupture using pocket-sized ultrasound: a case report",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "MBChB SJ Davis MBChB SJ Davis MBChB Of Radiology Last Su Sj Davis",
+        "M. A. L. M. A. L. M. O. C. M. T. A Lott",
+        "MD E Besada MD E Besada MD Medicine University the Ca E Besada",
+        "Gearoid Cleary",
+        "Lecturer Lecturer Rheumatology Are Finally Being BSc Pharm Lecturer",
+        "Institute of General Practice Institute of General Practice of General Practice",
+        "Medicine Medicine The This Camp Is Tina Barrett Medicine",
+        "Troms\u00f8 Troms\u00f8 Of Solve The M. Pharm Troms\u00f8",
+        "N-9037 Troms\u00f8",
+        "Institute of Clinical Medicine of Radiology Institute of Cli of Radiology",
+        "PhD University of Troms\u00f8 University of Troms\u00f8 Universi",
+        "University of and the camp is Aisling O\u2019Shea",
+        "Troms\u00f8 Norway Rheumatologist being demolished and by the Norway",
+        "G. Clare",
+        "MBBChir Dtmh MA International Health Polly Nyiri"
+      ],
+      "publication_year": null,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "theory",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Theory",
+      "abstract": "A theory is, in general, a set of propositions or ideas about something, developed in a variety of ways through any sort of reasoning. This includes informal folk psychological theories of why someone behaves the way they do, scientific theories that attempt to explain some phenomenon, philosophical theories, and a range of other uses. Not all theories are equal and they may, for example, be compared in terms of how well they explain a phenomenon and the strength of evidence for and against them.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Theory&oldid=1387524598",
+      "revision": "1387524598",
+      "source": "wikipedia",
+      "word_count": 4514,
+      "timestamp": "2026-11-24T10:12:03Z"
+    },
+    {
+      "title": "Theory-theory",
+      "abstract": "The theory-theory is a scientific theory relating to the human development of understanding about the outside world. This theory asserts that individuals hold a basic or 'na\u00efve' theory of psychology to infer the mental states of others, such as their beliefs, desires or emotions. This information is used to understand the intentions behind that person's actions or predict future behavior. The term 'perspective taking' is sometimes used to describe how one makes inferences about another person's inner state using theoretical knowledge about the other's situation.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Theory-theory&oldid=1363390176",
+      "revision": "1363390176",
+      "source": "wikipedia",
+      "word_count": 1064,
+      "timestamp": "2026-07-09T22:32:32Z"
+    },
+    {
+      "title": "String theory",
+      "abstract": "In physics, string theory is a theoretical framework in which the point-like particles of particle physics are replaced by one-dimensional objects called strings. String theory describes how these strings move through space and interact with each other by vibrations. On distance scales larger than the string scale, a string acts like a particle, with its mass, charge, and other properties determined by the vibrational state of the string. In string theory, one of the many vibrational states of the string corresponds to the graviton, a quantum mechanical particle that carries the gravitational force. Thus, string theory is a theory of quantum gravity.",
+      "url": "https://en.wikipedia.org/w/index.php?title=String_theory&oldid=1384363715",
+      "revision": "1384363715",
+      "source": "wikipedia",
+      "word_count": 16066,
+      "timestamp": "2026-11-07T22:19:27Z"
+    }
+  ]
+}

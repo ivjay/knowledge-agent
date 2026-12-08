@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "solve",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Solve",
+      "abstract": "Solve may refer to:S\u00f6lve, Viking king of Sweden\nSOLVE, an American environmental organization\nSolve \n\"Solve\" (song), by Japanese pop band Dream\nHSwMS S\u00f6lve",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solve&oldid=1153152454",
+      "revision": "1153152454",
+      "source": "wikipedia",
+      "word_count": 72,
+      "timestamp": "2023-05-04T14:27:39Z"
+    },
+    {
+      "title": "SOLVE",
+      "abstract": "SOLVE is an environmental non-profit organization working throughout the U.S. state of Oregon. The group is based in Portland.",
+      "url": "https://en.wikipedia.org/w/index.php?title=SOLVE&oldid=1362995808",
+      "revision": "1362995808",
+      "source": "wikipedia",
+      "word_count": 361,
+      "timestamp": "2026-07-07T13:00:50Z"
+    },
+    {
+      "title": "S\u00f6lve",
+      "abstract": "S\u00f6lve was a sea-king who conquered Vendel-period Sweden by burning the Swedish king Eysteinn to death inside his hall.",
+      "url": "https://en.wikipedia.org/w/index.php?title=S%C3%B6lve&oldid=1345599887",
+      "revision": "1345599887",
+      "source": "wikipedia",
+      "word_count": 392,
+      "timestamp": "2026-03-27T00:48:08Z"
+    }
+  ]
+}

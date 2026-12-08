@@ -1,0 +1,107 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What are diffusion models and how",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "420f0a9001cbfe6cd36952c8001a94ad960e1f6c",
+      "title": "Mechanisms of Projective Composition of Diffusion Models",
+      "doi": "10.48550/arXiv.2502.04549",
+      "arxiv_id": "2502.04549",
+      "abstract": "We study the theoretical foundations of composition in diffusion models, with a particular focus on out-of-distribution extrapolation and length-generalization. Prior work has shown that composing distributions via linear score combination can achieve promising results, including length-generalization in some cases (Du et al., 2023; Liu et al., 2022). However, our theoretical understanding of how and why such compositions work remains incomplete. In fact, it is not even entirely clear what it means for composition to\"work\". This paper starts to address these fundamental gaps. We begin by precisely defining one possible desired result of composition, which we call projective composition. Then, we investigate: (1) when linear score combinations provably achieve projective composition, (2) whether reverse-diffusion sampling can generate the desired composition, and (3) the conditions under which composition fails. We connect our theoretical analysis to prior empirical observations where composition has either worked or failed, for reasons that were unclear at the time. Finally, we propose a simple heuristic to help predict the success or failure of new compositions.",
+      "authors": [
+        "Arwen Bradley",
+        "Preetum Nakkiran",
+        "David Berthelot",
+        "J. Thornton",
+        "J. Susskind"
+      ],
+      "publication_year": 2025,
+      "venue": "International Conference on Machine Learning",
+      "cited_by_count": 20,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "8b7c4a86b3e1d50867b4b90ce176fa46624e9df5",
+      "title": "Generalization through variance: how noise shapes inductive biases in diffusion models",
+      "doi": "10.48550/arXiv.2504.12532",
+      "arxiv_id": "2504.12532",
+      "abstract": "How diffusion models generalize beyond their training set is not known, and is somewhat mysterious given two facts: the optimum of the denoising score matching (DSM) objective usually used to train diffusion models is the score function of the training distribution; and the networks usually used to learn the score function are expressive enough to learn this score to high accuracy. We claim that a certain feature of the DSM objective -- the fact that its target is not the training distribution's score, but a noisy quantity only equal to it in expectation -- strongly impacts whether and to what extent diffusion models generalize. In this paper, we develop a mathematical theory that partly explains this 'generalization through variance' phenomenon. Our theoretical analysis exploits a physics-inspired path integral approach to compute the distributions typically learned by a few paradigmatic under- and overparameterized diffusion models. We find that the distributions diffusion models effectively learn to sample from resemble their training distributions, but with 'gaps' filled in, and that this inductive bias is due to the covariance structure of the noisy target used during training. We also characterize how this inductive bias interacts with feature-related inductive biases.",
+      "authors": [
+        "John J. Vastola"
+      ],
+      "publication_year": 2025,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 31,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "39836e0bbfe84914bcc3465dbc92bafa4f092578",
+      "title": "How compositional generalization and creativity improve as diffusion models are trained",
+      "doi": "10.1088/1742-5468/aeab77",
+      "arxiv_id": "2502.12089",
+      "abstract": "Natural data are often organized as a hierarchical composition of features. How many samples do generative models need to learn composition rules to produce a combinatorially large number of novel data? What signal in the data is exploited to learn those rules? We investigate these questions theoretically and empirically in the context of diffusion models. Theoretically, we consider a simple probabilistic context-free grammar\u2014a treelike graphical model used to represent the hierarchical and compositional structure of data such as language and images. We demonstrate that diffusion models learn the grammar\u2019s composition rules with the sample complexity required for clustering features with statistically similar context, a process similar to the Word2Vec algorithm. However, this clustering emerges hierarchically: higher-level features associated with longer contexts require more data to be identified. This mechanism leads to a sample complexity that scales polynomially with context size. As a result, diffusion models trained on an intermediate dataset size generate data coherent up to a certain scale but lacking global coherence. We tested these predictions across different domains and found remarkable agreement: both generated texts and images achieved progressively larger coherence lengths as training time or dataset size increased. Finally, we discuss connections between the hierarchical clustering mechanism introduced here and the renormalization group in physics.",
+      "authors": [
+        "Alessandro Favero",
+        "Antonio Sclocchi",
+        "F. Cagnetta",
+        "P. Frossard",
+        "M. Wyart"
+      ],
+      "publication_year": 2025,
+      "venue": "International Conference on Machine Learning",
+      "cited_by_count": 33,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "0eef8f9beebce793fb5be5077be1a888d5daaacc",
+      "title": "Get What You Want, Not What You Don't: Image Content Suppression for Text-to-Image Diffusion Models",
+      "doi": "10.48550/arXiv.2402.05375",
+      "arxiv_id": "2402.05375",
+      "abstract": "The success of recent text-to-image diffusion models is largely due to their capacity to be guided by a complex text prompt, which enables users to precisely describe the desired content. However, these models struggle to effectively suppress the generation of undesired content, which is explicitly requested to be omitted from the generated image in the prompt. In this paper, we analyze how to manipulate the text embeddings and remove unwanted content from them. We introduce two contributions, which we refer to as $\\textit{soft-weighted regularization}$ and $\\textit{inference-time text embedding optimization}$. The first regularizes the text embedding matrix and effectively suppresses the undesired content. The second method aims to further suppress the unwanted content generation of the prompt, and encourages the generation of desired content. We evaluate our method quantitatively and qualitatively on extensive experiments, validating its effectiveness. Furthermore, our method is generalizability to both the pixel-space diffusion models (i.e. DeepFloyd-IF) and the latent-space diffusion models (i.e. Stable Diffusion).",
+      "authors": [
+        "Sen-Mao Li",
+        "J. van de Weijer",
+        "Tai-Hang Hu",
+        "Fahad Shahbaz Khan",
+        "Qi-Bin Hou",
+        "Yaxing Wang",
+        "Jian Yang"
+      ],
+      "publication_year": 2024,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 78,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "67868680ef9199adb37e531febe1b63fd2b4cadd",
+      "title": "Isotope fractionation due to aqueous phase diffusion - What do diffusion models and experiments tell? - A review.",
+      "doi": "10.1016/j.chemosphere.2018.12.038",
+      "arxiv_id": null,
+      "abstract": "For the interpretation of stable isotope ratio trends in saturated geochemical systems, the magnitude of aqueous phase diffusion-induced isotope fractionation needs to be known. This study reviews how five diffusion models (Fick, Maxwell-Stefan, Einstein, Langevin, Mode-Coupling Theory Analysis (MCTA) of diffusion) predict isotope fractionation due to aqueous phase diffusion and compares them with experimental results. The reviewed diffusion models were not consistent regarding the prediction of the mass (m) dependency of the aqueous phase diffusion coefficient (D). The predictions range from a square root power law (D\u202f\u221d\u202fm-0.5) to an opposite mass dependency of D (D\u202f\u221d\u202fm\u03b2). Experimental studies exhibited consistently a weak power law mass dependency of the diffusion coefficient (D\u202f\u221d\u202fm-\u03b2 with \u03b2\u202f<\u202f0.5) for the vast majority of dissolved species and a larger diffusion-induced isotope effect for low weight noble gases (D\u202f\u221d\u202fm-0.5). The weak power law mass dependency of D for the species other than low weight noble gases is consistent with the MCTA of diffusion. The MCTA suggests that the weak power law mass dependency of D originates from interplays between strongly mass dependent short-term and mass independent long-term solute-solvent interactions. The larger isotope fractionation for low weight noble gases could be attributed to quantum isotope effects significantly magnifying the aqueous phase diffusion-induced isotope fractionation. Our review shows, that except for low weight noble gases a weak power law mass dependency of D is likely the most adequate assumption for aqueous phase diffusion-induced isotope fractionation in geochemical systems.",
+      "authors": [
+        "Philipp Wanner",
+        "D. Hunkeler"
+      ],
+      "publication_year": 2019,
+      "venue": "Chemosphere",
+      "cited_by_count": 24,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    }
+  ]
+}

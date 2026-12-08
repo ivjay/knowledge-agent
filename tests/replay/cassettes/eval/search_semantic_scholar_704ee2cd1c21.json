@@ -1,0 +1,94 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is the exact number of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "d974398f09a83401f7beca407b9d5793714fa70d",
+      "title": "Who Should Verify? Reviewer Selection with Partial Information and Outcome Audits",
+      "doi": null,
+      "arxiv_id": "2611.26770",
+      "abstract": "Selecting an AI reviewer requires evidence about what it does after reading a draft. On a fixed batch of items, a team can keep the original answers or adopt one reviewer's answers throughout. We ask how much it costs to certify that the chosen procedure falls at most a specified number of correct answers short of the best available procedure, for every completion of the unobserved evidence. When all reviews are available and only verified answer keys cost money, we give an exact stopping rule and an integer program for the cheapest certificate in hindsight. When reviews and keys both have prices, a polynomial-time algorithm using the completed record approximates the minimum certificate cost within a factor logarithmic in the number of procedures. This dependence is tight to leading order unless P equals NP. Finding a certificate can be much more expensive. We exhibit a two-procedure family with $n$ unresolved items where one purchase suffices in hindsight but the exact minimax expected search cost is $(n+1)/2$. For two binary procedures under a known independent and identically distributed item law, five counts suffice to compute an optimal search policy. We replay reviews on 2,000 MMLU questions, 896 numerical reports, and 48 Singapore electricity forecast reports. With reviews available, a targeted audit used 6.9% fewer keys on MMLU and 1.2% fewer on numerical reports than a fixed order selected on development data. Compared with selection by stand-alone accuracy, the chosen procedures gained 2.94 percentage points on held-out MMLU questions and zero on numerical reports. On electricity reports, five checks certified a tie across all 48, yet each procedure was correct only eight times.",
+      "authors": [
+        "The Viet Bui",
+        "T. Mai"
+      ],
+      "publication_year": 2026,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "7b187b9f7b8d997d319c61c069c4127ac2b8f64a",
+      "title": "A Sparse Corner-Difference MILP for Minimum Square Tiling",
+      "doi": null,
+      "arxiv_id": "2609.21453",
+      "abstract": "We study the problem of tiling an $N\\times N$ square with axis-aligned squares whose side lengths are integers strictly less than $N$, with the objective of minimizing the number of tiles. The standard placement-based exact-cover MILP contains $\\Theta(N^5)$ placement-to-cell nonzero coefficients and is also affected by the dihedral symmetry of the square domain. We introduce a Corner-Difference MILP (CD-MILP) that represents each selected square by at most four signed corner coefficients. Two-dimensional prefix reconstruction shows that the resulting constraints are equivalent to the original cell-cover equations, while reducing the coverage-related nonzero count to $\\Theta(N^3)$. We also introduce lightweight corner-ordering constraints that retain at least one representative from every $D_4$ orbit, although ties may leave residual symmetry. Computational experiments on nine prime-size instances compare the baseline, CD-MILP, the baseline with corner ordering, and their combination using Gurobi and COPT. Under the stated experimental settings, the combined formulation solves eight instances with Gurobi and seven with COPT, compared with four and five, respectively, for the baseline. Its average presolved matrixs contain approximately $10^5$ nonzero coefficients on average, compared with approximately $10^7$ for the baseline.",
+      "authors": [
+        "Yu Zhuo",
+        "Yuan Wang",
+        "Zhuo Liu Shenzhen Research Institute of Big Data",
+        "Shenzhen",
+        "China",
+        "The Chinese University of Hong Kong"
+      ],
+      "publication_year": 2026,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "70f0ce36480892bf1e869809071894f60d2e8c66",
+      "title": "The Role of Recovery Residences in Promoting Long-Term Addiction Recovery",
+      "doi": "10.1007/s10464-013-9602-6",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Division 27 of the American Psychological Association The Society for Community Research and Action\u2014Comm"
+      ],
+      "publication_year": 2013,
+      "venue": "American Journal of Community Psychology",
+      "cited_by_count": 47,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "5efb5fe9ebc5575ca00a9589d98dd27ab1793cf6",
+      "title": "The uncovered set in spatial voting games",
+      "doi": "10.1007/BF00126302",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "S. Feld",
+        "B. Grofman",
+        "Richard Hartly",
+        "Marc D. Kilgour",
+        "Nicholas R. Miller",
+        "with the assistance of Nicholas Noviello"
+      ],
+      "publication_year": 1987,
+      "venue": "",
+      "cited_by_count": 65,
+      "publication_types": []
+    },
+    {
+      "s2_id": "f7203b07e19ba7eda6dd99c3dd8accc7dcf108ed",
+      "title": "\u201cAMP v. Myriad\u201d",
+      "doi": "10.1007/s40319-013-0107-5",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Decision of the Supreme Court 13 June 2013 \u2013 Case No. 12-398"
+      ],
+      "publication_year": 2013,
+      "venue": "IIC - International Review of Intellectual Property and Competition Law",
+      "cited_by_count": 0,
+      "publication_types": []
+    }
+  ]
+}

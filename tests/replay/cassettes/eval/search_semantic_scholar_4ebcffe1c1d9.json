@@ -1,0 +1,104 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do different regularization techniques compare:",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "a5dff6ff08feebd3c033d4214640e34ac8997ae1",
+      "title": "A new investigation into regularization techniques for the method of fundamental solutions",
+      "doi": "10.1016/j.matcom.2010.10.030",
+      "arxiv_id": null,
+      "abstract": "This study examines different regularization approaches to investigate the solution stability of the method of fundamental solutions (MFS). We compare three regularization methods in conjunction with two different regularization parameters to find the optimal stable MFS scheme. Meanwhile, we have investigated the relationship among the condition number, the effective condition number, and the MFS solution accuracy. Numerical results show that the damped singular value decomposition under the parameter choice of the generalized cross-validation performs the best in terms of the MFS stability analysis. We also find that the condition number is a superior criterion to the effective condition number.",
+      "authors": [
+        "Ji Lin",
+        "Wen Chen",
+        "Fu-Zhang Wang"
+      ],
+      "publication_year": 2011,
+      "venue": "Mathematics and Computers in Simulation",
+      "cited_by_count": 103,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "23c3a6e9dc74cd28349a9f54335e67e248a8d75c",
+      "title": "Optimizing The Consumption Of Spiking Neural Networks With Activity Regularization",
+      "doi": "10.48550/arXiv.2204.01460",
+      "arxiv_id": "2204.01460",
+      "abstract": "Reducing energy consumption is a critical point for neural network models running on edge devices. In this regard, reducing the number of multiply-accumulate (MAC) operations of Deep Neural Networks (DNNs) running on edge hardware accelerators will reduce the energy consumption during inference. Spiking Neural Networks (SNNs) are an example of bio-inspired techniques that can further save energy by using binary activations, and avoid consuming energy when not spiking. The networks can be configured for equivalent accuracy on a task through DNN-to-SNN conversion frameworks but their conversion is based on rate coding therefore the synaptic operations can be high. In this work, we look into different techniques to enforce sparsity on the neural network activation maps and compare the effect of different training regularizers on the efficiency of the optimized DNNs and SNNs.",
+      "authors": [
+        "Simon Narduzzi",
+        "S. Bigdeli",
+        "Shih-Chii Liu",
+        "L. A. Dunbar"
+      ],
+      "publication_year": 2022,
+      "venue": "IEEE International Conference on Acoustics, Speech, and Signal Processing",
+      "cited_by_count": 19,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "975e33347fd841ded9ebcd77d928b243ea786a8c",
+      "title": "Regularization Matters in Policy Optimization - An Empirical Study on Continuous Control",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Zhuang Liu",
+        "Xuanlin Li",
+        "Bing-Yi Kang",
+        "Trevor Darrell"
+      ],
+      "publication_year": 2020,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 65,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "bb797edf7556c57fe255d29a6c0647d6815f02b9",
+      "title": "Regularization Matters in Policy Optimization",
+      "doi": "10.48550/arXiv.1910.09191",
+      "arxiv_id": "1910.09191",
+      "abstract": "Deep Reinforcement Learning (Deep RL) has been receiving increasingly more attention thanks to its encouraging performance on a variety of control tasks. Yet, conventional regularization techniques in training neural networks (e.g., $L_2$ regularization, dropout) have been largely ignored in RL methods, possibly because agents are typically trained and evaluated in the same environment. In this work, we present the first comprehensive study of regularization techniques with multiple policy optimization algorithms on continuous control tasks. Interestingly, we find conventional regularization techniques on the policy networks can often bring large improvement on the task performance, and the improvement is typically more significant when the task is more difficult. We also compare with the widely used entropy regularization and find $L_2$ regularization is generally better. Our findings are further confirmed to be robust against the choice of training hyperparameters. We also study the effects of regularizing different components and find that only regularizing the policy network is typically enough. We hope our study provides guidance for future practices in regularizing policy optimization algorithms.",
+      "authors": [
+        "Zhuang Liu",
+        "Xuanlin Li",
+        "Bing-Yi Kang",
+        "Trevor Darrell"
+      ],
+      "publication_year": 2019,
+      "venue": "arXiv.org",
+      "cited_by_count": 39,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "560e0e6c3253737bf9ae1a9336b189e29fefe966",
+      "title": "Deep Learning with Kernel Flow Regularization for Time Series Forecasting",
+      "doi": "10.48550/arXiv.2109.11649",
+      "arxiv_id": "2109.11649",
+      "abstract": "Long Short-Term Memory (LSTM) neural networks have been widely used for time series forecasting problems. However, LSTMs are prone to overfitting and performance reduction during test phases. Several different regularization techniques have been shown in literature to prevent overfitting problems in neural networks. In this paper, first, we introduce application of kernel flow methods for time series forecasting in general. Afterward, we examine the effectiveness of applying kernel flow regularization on LSTM layers to avoid overfitting problems. We describe a regularization method by applying kernel flow loss function on LSTM layers. In experimental results, we show that kernel flow outperforms baseline models on time series forecasting benchmarks. We also compare the effect of dropout and kernel flow regularization techniques on LSTMs. The experimental results illustrate that kernel flow achieves similar regularization effect to dropout. It also shows that the best results is obtained using both kernel flow and dropout regularizations with early stopping on LSTM layers on some time series datasets (e.g. power-load demand forecasts).",
+      "authors": [
+        "Mahdy Shirdel",
+        "Reza Asadi",
+        "Duc Do",
+        "Michael Hintlian"
+      ],
+      "publication_year": 2021,
+      "venue": "arXiv.org",
+      "cited_by_count": 8,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

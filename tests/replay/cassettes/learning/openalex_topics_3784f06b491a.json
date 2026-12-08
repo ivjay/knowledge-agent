@@ -1,0 +1,31 @@
+{
+  "tool_name": "openalex_topics",
+  "arguments": {
+    "query": "TCP congestion control",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "id": "T10138",
+      "name": "Network Traffic and Congestion Control",
+      "description": "This cluster of papers focuses on various aspects of congestion control in computer networks, including TCP performance, active queue management, bandwidth estimation, internet topology, multicast routing, delay analysis, wireless networks, and quality of service (QoS) routing.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/congestion-control', 'display_name': 'congestion control', 'score': 0.7049}",
+        "{'id': 'https://openalex.org/keywords/packet-loss', 'display_name': 'packet loss', 'score': 0.2684}",
+        "{'id': 'https://openalex.org/keywords/atm-networks', 'display_name': 'ATM networks', 'score': 0.6053}",
+        "{'id': 'https://openalex.org/keywords/transmission-control-protocol', 'display_name': 'TCP', 'score': 0.5846}",
+        "{'id': 'https://openalex.org/keywords/tcp-congestion-control', 'display_name': 'TCP congestion control', 'score': 0.9013}",
+        "{'id': 'https://openalex.org/keywords/differentiated-services', 'display_name': 'differentiated services', 'score': 0.6458}",
+        "{'id': 'https://openalex.org/keywords/network-congestion', 'display_name': 'network congestion', 'score': 0.3094}",
+        "{'id': 'https://openalex.org/keywords/network-performance', 'display_name': 'network performance', 'score': 0.2674}",
+        "{'id': 'https://openalex.org/keywords/mpls', 'display_name': 'MPLS', 'score': 0.581}",
+        "{'id': 'https://openalex.org/keywords/bandwidth-allocation', 'display_name': 'bandwidth allocation', 'score': 0.2966}"
+      ],
+      "subfield": "Computer Networks and Communications",
+      "field": "Computer Science",
+      "domain": "Physical Sciences",
+      "works_count": 170770,
+      "url": "https://openalex.org/T10138"
+    }
+  ]
+}

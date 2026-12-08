@@ -1,0 +1,87 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does deep Q-learning play Atari",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "51e8a19911828f3e376d8b1b0813d40b18835e04",
+      "title": "Learning To Play Atari Games Using Dueling Q-Learning and Hebbian Plasticity",
+      "doi": "10.48550/arXiv.2405.13960",
+      "arxiv_id": "2405.13960",
+      "abstract": "In this work, an advanced deep reinforcement learning architecture is used to train neural network agents playing atari games. Given only the raw game pixels, action space, and reward information, the system can train agents to play any Atari game. At first, this system uses advanced techniques like deep Q-networks and dueling Q-networks to train efficient agents, the same techniques used by DeepMind to train agents that beat human players in Atari games. As an extension, plastic neural networks are used as agents, and their feasibility is analyzed in this scenario. The plasticity implementation was based on backpropagation and the Hebbian update rule. Plastic neural networks have excellent features like lifelong learning after the initial training, which makes them highly suitable in adaptive learning environments. As a new analysis of plasticity in this context, this work might provide valuable insights and direction for future works.",
+      "authors": [
+        "Md Ashfaq Salehin"
+      ],
+      "publication_year": 2024,
+      "venue": "arXiv.org",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "3250a3eeefec9b25c15d8dafb244226a1b9e28fc",
+      "title": "Neurohex: A Deep Q-learning Hex Agent",
+      "doi": "10.48550/arXiv.1604.07097",
+      "arxiv_id": "1604.07097",
+      "abstract": "DeepMind's recent spectacular success in using deep convolutional neural nets and machine learning to build superhuman level agents --- e.g. for Atari games via deep Q-learning and for the game of Go via Reinforcement Learning --- raises many questions, including to what extent these methods will succeed in other domains. In this paper we consider DQL for the game of Hex: after supervised initialization, we use selfplay to train NeuroHex, an 11-layer CNN that plays Hex on the 13x13 board. Hex is the classic two-player alternate-turn stone placement game played on a rhombus of hexagonal cells in which the winner is whomever connects their two opposing sides. Despite the large action and state space, our system trains a Q-network capable of strong play with no search. After two weeks of Q-learning, NeuroHex achieves win-rates of 20.4% as first player and 2.1% as second player against a 1-second/move version of MoHex, the current ICGA Olympiad Hex champion. Our data suggests further improvement might be possible with more training time.",
+      "authors": [
+        "K. Young",
+        "Gautham Vasan",
+        "R. Hayward"
+      ],
+      "publication_year": 2016,
+      "venue": "CGW@IJCAI",
+      "cited_by_count": 25,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "8258981b4fb57efd7c828366f62a3c3f9c2e45a4",
+      "title": "Learning to Play Breakout Using Deep Q-Learning Networks",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "G. Andersson",
+        "M. Yap"
+      ],
+      "publication_year": 2019,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "6bec1c34c8ace65adc95d39cb0c0e589ae392678",
+      "title": "Using Deep Q-Learning to Compare Strategy Ladders of Yahtzee",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Philip Vasseur",
+        "James Glenn"
+      ],
+      "publication_year": 2019,
+      "venue": "",
+      "cited_by_count": 1,
+      "publication_types": []
+    },
+    {
+      "s2_id": "6b9b427197484b03c3b91057b62fb0e6fff49d2a",
+      "title": "CS 229 Final Report Deep Q-Learning to Play Mario",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Sean Klein"
+      ],
+      "publication_year": 2016,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    }
+  ]
+}

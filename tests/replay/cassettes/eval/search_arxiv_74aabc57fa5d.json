@@ -1,0 +1,47 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How do random forests work as",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1911.10829v2",
+      "title": "Neural Random Forest Imitation",
+      "doi": "10.1007/978-3-031-35374-1_5",
+      "abstract": "We present Neural Random Forest Imitation - a novel approach for transforming random forests into neural networks. Existing methods propose a direct mapping and produce very inefficient architectures. In this work, we introduce an imitation learning approach by generating training data from a random forest and learning a neural network that imitates its behavior. This implicit transformation creates very efficient neural networks that learn the decision boundaries of a random forest. The generated model is differentiable, can be used as a warm start for fine-tuning, and enables end-to-end optimization. Experiments on several real-world benchmark datasets demonstrate superior performance, especially when training with very few training examples. Compared to state-of-the-art methods, we significantly reduce the number of network parameters while achieving the same or even improved accuracy due to better generalization.",
+      "authors": [
+        "Christoph Reinders",
+        "Bodo Rosenhahn"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1911.10829v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1405.0352v2",
+      "title": "Asymptotic Theory for Random Forests",
+      "doi": null,
+      "abstract": "Random forests have proven to be reliable predictive algorithms in many application areas. Not much is known, however, about the statistical properties of random forests. Several authors have established conditions under which their predictions are consistent, but these results do not provide practical estimates of random forest errors. In this paper, we analyze a random forest model based on subsampling, and show that random forest predictions are asymptotically normal provided that the subsample size s scales as s(n)/n = o(log(n)^{-d}), where n is the number of training examples and d is the number of features. Moreover, we show that the asymptotic variance can consistently be estimated using an infinitesimal jackknife for bagged ensembles recently proposed by Efron (2014). In other words, our results let us both characterize and estimate the error-distribution of random forest predictions, thus taking a step towards making random forests tools for statistical inference instead of just black-box predictive algorithms.",
+      "authors": [
+        "Stefan Wager"
+      ],
+      "publication_year": 2014,
+      "url": "http://arxiv.org/abs/1405.0352v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1510.04342v4",
+      "title": "Estimation and Inference of Heterogeneous Treatment Effects using Random Forests",
+      "doi": null,
+      "abstract": "Many scientific and engineering challenges -- ranging from personalized medicine to customized marketing recommendations -- require an understanding of treatment effect heterogeneity. In this paper, we develop a non-parametric causal forest for estimating heterogeneous treatment effects that extends Breiman's widely used random forest algorithm. In the potential outcomes framework with unconfoundedness, we show that causal forests are pointwise consistent for the true treatment effect, and have an asymptotically Gaussian and centered sampling distribution. We also discuss a practical method for constructing asymptotic confidence intervals for the true treatment effect that are centered at the causal forest estimates. Our theoretical results rely on a generic Gaussian theory for a large family of random forest algorithms. To our knowledge, this is the first set of results that allows any type of random forest, including classification and regression forests, to be used for provably valid statistical inference. In experiments, we find causal forests to be substantially more powerful than classical methods based on nearest-neighbor matching, especially in the presence of irrelevant covariates.",
+      "authors": [
+        "Stefan Wager",
+        "Susan Athey"
+      ],
+      "publication_year": 2015,
+      "url": "http://arxiv.org/abs/1510.04342v4",
+      "cited_by_count": 0
+    }
+  ]
+}

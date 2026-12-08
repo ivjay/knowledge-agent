@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does federated learning train models",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "A unified hybrid framework for ocular diagnosis: Integrating few-shot learning with PCA-refined multi-backbone neural embedding fusion and symbolic classifiers.",
+      "doi": "10.1371/journal.pone.0360607",
+      "abstract": "Automated Eye disease classification from retinal images remains challenging due to severe class imbalance and high inter-class similarity among pathological conditions. This study proposes a hybrid learning framework that integrates deep feature extraction, few-shot learning, Principal Component Analysis (PCA), feature fusion, and symbolic machine learning classifiers to address these challenges in a multi-class ocular disease dataset comprising 10 categories. Five convolutional neural network (CNN) architectures namely ResNet50, DenseNet121, VGG16, MobileNetv2, and EfficientNet-B0, and three vision transformer (ViT) architectures including ConViT-Small, MobileViT-S, and EfficientViT-B0 were employed solely as feature extractors by removing their classification heads. The extracted deep features were then classified using five symbolic machine learning models namely Random Forest, AdaBoost, CatBoost, XGBoost, and LightGBM. To mitigate class imbalance, Siamese and Prototypical Networks were explored with the latter demonstrating superior performance. Each symbolic classifier was optimized independently using RandomizedSearchCV over predefined hyperparameter spaces to enhance classification performance. A federated learning (FL) strategy using the Flower framework was implemented as a proof of concept, integrating Prototypical Network with multi-backbones feature fusion and PCA for effective dimensionality reduction. Federated Prototypical Network training was conducted over 10 rounds with 1 simulated client as a proof of concept, using 1000 episodes per model and an episode configuration of N\u2009=\u200910, K\u2009=\u20093, and Q\u2009=\u20094. Experimental results showed that the proposed Prototypical Network training implemented using the Flower framework as a proof of concept, together with feature fusion and PCA, achieved improved convergence and robustness compared to standalone few-shot learning configuration evaluated in this study. The best-performing configuration combined Prototypical Network training implemented using the Flower framework as a proof of concept with feature fusion of transformer model and utilizing PCA followed by CatBoost classification that achieved an accuracy of 90%, precision of 92.11%, recall of 91.17%, and f1-score of 91.52%, highlighting the effectiveness of the hybrid framework for imbalanced image classification while providing an initial proof of concept for its integration with Flower. Future work should consider further evaluation with multiple independent clients, heterogeneous data distributions, and external datasets to assess federated generalizability and broader applicability.",
+      "authors": [
+        "Jahan S",
+        "Alam MGR",
+        "Alam BMS."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43084529",
+      "url": "https://europepmc.org/article/MED/43084529"
+    },
+    {
+      "title": "A Federated Machine Learning Approach to Predicting Traffic Flow for Virtual Traffic Lights",
+      "doi": "10.20944/preprints202502.0987.v2",
+      "abstract": "In order to anticipate traffic, modern traffic systems now employ non-parametric techniques like machine learning. The traffic management system\u2019s execution depends on sensory data sent to it, and a minor infrastructure breakdown, like a power outage, can significantly alter traffic patterns in the area. When this failure happens at a busy crossroads, it increases the time that cars idle, creates a traffic bottleneck, and may even result in a crash. A self-organizing traffic system called Virtual Traffic Light can be used to solve these problems: the vehicles at the intersection collaboratively manage the traffic flow using data from every vehicle present. Federated machine learning can be adopted when the vehicles collaborate to predict traffic, because data privacy is at the center of its operation. In this paper, I evaluate the ten-model zoo of such a system on traffic data from Austin, Texas, comparing centralized, federated, and local training at a single shared training budget and reporting every result against naive baselines on a held-out month. All ten models beat a persistence baseline, the best by 27.9%. The model that is best to deploy, however, is not the one that is most accurate centrally, and the usual explanation does not apply here: the two most accurate models are recurrent networks that can be federated, and at two clients they lose under 2% and remain the best available. The decisive variable is how many vehicles contribute. Across a sweep from 2 to 25 federated clients, the recurrent models lose 276% and 289% of their accuracy and fall below the naive baseline between four and five clients, while the two multi-layer perceptrons lose 14.5% and 18.6% and never fall below it. Only two federated models stay below the baseline under both partitionings at every client count: a multi-layer perceptron occupying 8 KB, 4.9% behind the best model under centralized training, and a 1 KB Ridge model, which is less accurate but almost untouched by federation. Federation is not the best way to train once each participant holds months of its own approach, though: a model trained on that history alone is more accurate than any federated model, at this intersection and at all nine others I tested. A federated model earns its place with a participant that has just joined, which it serves better than persistence for its first days. I further show that how clients are partitioned matters as much as which model is used, since splitting by approach, which is the situation a virtual traffic light is actually in, is considerably harder than splitting at random, and that federation\u2019s cost is concentrated at peak demand: over the whole test month, it is 11.7% in the lower half of the demand distribution and 92.0% in the top decile. Finally, I tested the running system and not only the models. In eighteen live multi-node runs over three transports, some with packet loss, the nodes coordinated with no central server. There was one master at every sampled instant, every federated round finished, and every cycle took well under the 200 ms budget. None of the 1,413 validated plans led to a conflicting green on the road. This depends on the single master. With the single-master safeguards off, every plan still passed validation, yet conflicting greens showed on the road for 150.5 s in total across the same eighteen runs, and splitting the network on purpose caused them as well. A deployment must keep to one master and stop giving green when it cannot. In a queue model replaying the measured demand, adaptive control cleared 10.6% more vehicles than fixed timing at three times the measured demand and none more at the measured demand. The learned forecaster performed no better than naive persistence (within 0.2% at every demand level), since the two chose the same phase group in 97 to 98% of control steps.",
+      "authors": [
+        "Egere SC."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Federated Spiking GANs with R\u00e9nyi Differential Privacy for privacy-preserving synthetic EEG generation in brain-computer interfaces.",
+      "doi": "10.3389/fnhum.2026.1909432",
+      "abstract": "Electroencephalography (EEG) data used in brain-computer and brain-machine interfaces (BCI/BMI) contain sensitive, user-specific information, creating privacy risks in consumer applications such as gaming, human augmentation, and virtual reality. Existing methods like encryption and anonymization either fail to protect data during analysis or still expose identifiable attributes. While differential privacy (DP) offers formal protection, it often reduces data utility. The key challenge is to generate synthetic EEG data that protects sensitive attributes while retaining temporal features for downstream use. To address this, we developed a federated spiking generative framework that integrates a spiking neural network (SNN)-based generator, temporally correlated noise, an artificial neural network (ANN)-based discriminator, and R\u00e9nyi differential privacy (RDP) within a federated learning framework. The SNN-based generator captures temporal characteristics, and the ANN-based discriminator maintains classification accuracy. Federated training prevents centralization of raw client data, while privacy is preserved through controlled perturbation of spike-train and membrane-potential representations, supported by RDP-based privacy accounting. We evaluated our architecture against methods such as RDP-TimeGAN, RDP-CRNN-GAN, RDP-RCGAN, and RDP-Clare-GAN, demonstrating that our approach preserves temporal features and downstream utility while maintaining privacy in synthetic EEG generation. This solution enables privacy-preserving generation of distributed synthetic EEG data for BCI/BMI research and development.",
+      "authors": [
+        "Paul S",
+        "Bajwa G."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42952986",
+      "url": "https://europepmc.org/article/MED/42952986"
+    }
+  ]
+}

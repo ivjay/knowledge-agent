@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "contrastive",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Contrastive",
+      "abstract": "Contrastive may refer to one of several concepts in linguistics:Contrast (linguistics)\nContrastive linguistics\nContrastive distribution\nContrastive analysis\nContrastive rhetoric\nContrastive focus reduplication\nContrastive stress\nContrastive wa; see Japanese grammar\nContrastive units, a basic unit of sound\nChroneme\nPhoneme",
+      "url": "https://en.wikipedia.org/w/index.php?title=Contrastive&oldid=639821268",
+      "revision": "639821268",
+      "source": "wikipedia",
+      "word_count": 73,
+      "timestamp": "2014-12-27T15:57:46Z"
+    },
+    {
+      "title": "Contrastive distribution",
+      "abstract": "A contrastive distribution in linguistics is a relationship between two or more different elements which can appear in the same environment, but cause a change in meaning when one is substituted for another in that environment. A contrastive distribution is demonstrated with a minimal pair.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Contrastive_distribution&oldid=1373148468",
+      "revision": "1373148468",
+      "source": "wikipedia",
+      "word_count": 492,
+      "timestamp": "2026-09-04T07:59:50Z"
+    },
+    {
+      "title": "Contrast",
+      "abstract": "Contrast may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Contrast&oldid=1371446651",
+      "revision": "1371446651",
+      "source": "wikipedia",
+      "word_count": 274,
+      "timestamp": "2026-08-26T13:57:39Z"
+    }
+  ]
+}

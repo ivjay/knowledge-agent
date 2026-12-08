@@ -1,0 +1,55 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do variational autoencoders generate new",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Generative AI as a transformational logic for cognitive neuroscience.",
+      "doi": "10.1038/s42003-026-10642-w",
+      "abstract": "Cognitive neuroscience faces a paradox: neural data are abundant, yet conceptual synthesis has stalled because dominant contrast-based approaches show where activity differs but not how cognitive operations relate or transform. Here, we propose a generative-transformational logic grounded in AI and neural geometry, treating cognition as lawful mappings among neural states. Generative models can learn latent transformations linking states across tasks, contexts, and individuals. Because transformation success is testable, this framework enables counterfactual simulation and connects data-driven modeling with theory-driven inference. It moves cognitive neuroscience from mapping correlates toward algorithmic explanations of how the brain generates and reorganizes cognition over time.",
+      "authors": [
+        "Beste C",
+        "Safavi S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 1,
+      "pmid": "42414558",
+      "url": "https://europepmc.org/article/MED/42414558"
+    },
+    {
+      "title": "Variational Autoencoders for Medical Image Segmentation: A Review.",
+      "doi": "10.3390/jimaging12100481",
+      "abstract": "Medical image segmentation plays an important role in healthcare because it transforms raw scans into useful information for diagnosis and treatment planning. Despite the strong performance of deep learning, most supervised segmentation methods require large amounts of pixel-level annotations and may become less reliable when imaging modalities are incomplete or when prediction uncertainty is not properly considered. Variational autoencoders (VAEs) are deep learning models that were proposed to address some of these limitations, as they can learn probabilistic latent representations capable of capturing meaningful structure in medical images. This review provides a structured survey of how VAEs are applied to medical image segmentation and organizes them around five roles: generating synthetic samples for data augmentation, integrating variational representations into segmentation networks for representation learning and regularization, localizing pathology through reconstruction-based anomaly detection, fusing multiple modalities in a shared latent space for missing-modality segmentation, and learning anatomical shape priors for segmentation correction and quality control. In this work, the reviewed literature includes both approaches where the VAE directly contributes to the segmentation and related applications that support the segmentation pipeline, such as data generation, preprocessing or weak localization. We also summarize the main datasets and evaluation metrics used in the field and discuss current challenges, including blurry reconstructions, the use of hybrid architectures in several reviewed studies, the strong concentration of studies on brain MRI, the limited use of uncertainty, and the possible complementary roles of VAEs alongside diffusion and foundation models. Overall, the studies reviewed here suggest that VAEs can serve as parts of larger systems, where they provide structured representations and help handle missing modalities. Conditional models trained to predict masks can also generate multiple plausible segmentations, which may reflect variation among annotations when the training data capture it.",
+      "authors": [
+        "Marzoug N",
+        "Akhloufi MA."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42930632",
+      "url": "https://europepmc.org/article/MED/42930632"
+    },
+    {
+      "title": "Learning the reaction coordinate: collective variables from physical intuition to generative models.",
+      "doi": "10.1039/d6dd00290k",
+      "abstract": "Collective variables (CVs) are low-dimensional projections of molecular configuration space that serve a dual purpose: they provide mechanistic interpretability by distilling complex transformations into comprehensible reaction coordinates, and they underpin the majority of enhanced sampling methods by defining the directions along which free-energy barriers are overcome. The discovery of suitable CVs has evolved from reliance on chemical intuition, for instance by selecting distances, angles, or dihedrals by hand, the systematic linear approaches, such as principal component analysis and time-lagged independent component analysis, to nonlinear manifold-learning techniques including diffusion maps and variational autoencoders. Deep-learning methods have further expanded this landscape: committor-based neural networks approximate the optimal reaction coordinate from trajectory data, discriminant and variational models learn CVs tied to metastable-state separation or slow kinetics, and equivariant graph neural networks construct symmetry-preserving representations directly from atomic coordinates. In parallel, generative models-normalizing flows, diffusion-based samplers, and learned transfer operators-have begun to bypass explicit dimensionality reduction altogether, learning equilibrium distributions or dynamical propagators in the full configurational space. Yet, these models encode latent structure from which CVs can be extracted <i>a posteriori</i> for mechanistic interpretation. In this Perspective, we trace the arc of CV discovery from intuition-driven heuristics to modern data-driven and generative frameworks, critically assess the strengths and limitations of each class of methods, and outline how the convergence of machine-learned potentials, automated CV learning, generative sampling, and causal interpretability is giving rise to integrated workflows that will reshape predictive molecular simulation across biomolecular, catalytic, and materials systems.",
+      "authors": [
+        "Talmazan RA",
+        "Chen CG",
+        "Tang C",
+        "Meg\u00edas A",
+        "Contreras Arredondo S",
+        "Chipot C."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42666562",
+      "url": "https://europepmc.org/article/MED/42666562"
+    }
+  ]
+}

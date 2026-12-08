@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What are word embeddings and how",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Word embeddings from text corpora: A simulation study on the representation of underlying structures.",
+      "doi": "10.1371/journal.pone.0362816",
+      "abstract": "The grounding problem concerns how symbolic representations acquire meaning through connections to what they refer to. For word embeddings learned from text, a related empirical question is how much of the structure that generated the text they retain. This is difficult to test in natural corpora because that structure is generally unknown. We employed a microsimulation methodology to generate a controlled text corpus from a known spatial structure. A virtual language supermarket with 40 shelves organised into four departments (fruit, vegetables, beverages, extras) served as the generative environment. Product sequences from 80,000 simulated shoppers formed a corpus of 804,422 product selections, with each sequence unique. The GloVe algorithm was applied to this corpus to learn 50-dimensional word embeddings, which we compared with the network of shelves. Cosine distance between products correlated with their shortest-path distance in the network (Spearman \u03c1 = 0.79 over all 7,140 product pairs, Mantel p\u2009=\u20090.001), and on average 61% of a product's network neighbours were among its nearest neighbours in the embedding, against 7% expected by chance. Over ten independent simulations these values were 0.80 \u00b1 0.01 and 0.62 \u00b1 0.02, and shuffling words across the corpus removed the association. Raw co-occurrence counts, PPMI, SVD and word2vec also captured global distance structure but retrieved fewer neighbours (29-50%). Recovery was best with a context window of one word (\u03c1 = 0.93) and was weaker for rare products. K-medoid clustering of all 120 products separated the fruit and extras departments completely, while vegetables and beverages, which are interleaved in the network, were mixed (adjusted Rand index 0.82). UMAP projections followed the network closely (\u03c1 = 0.92) but distorted some parts of it. These findings show that distributional word embeddings can recover much of the structure that a generating process puts into co-occurrence statistics. They do not show that the embeddings are grounded in, or understand, what the words refer to. This controlled simulation provides a reproducible way to measure structural recovery by word embeddings.",
+      "authors": [
+        "Otte WM",
+        "van Wieringen ALHM",
+        "Koet BJ."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43063378",
+      "url": "https://europepmc.org/article/MED/43063378"
+    },
+    {
+      "title": "An exploratory analysis on the explanatory potential of embedding-based measures of semantic transparency for Malay word recognition.",
+      "doi": "10.1007/s11525-026-09473-6",
+      "abstract": "We studied the predictivity of five measures of semantic transparency, each of which used FastText embeddings, for visual lexical decision latencies of Malay prefixed words. All measures emerged as significant predictors of response latencies in generalized additive mixed models above and beyond word frequency, word length, and morphological family size. The measure assessing the correlation between the embedding of a derived word with the embedding of its base substantially outperformed all other measures, with the next-best contender being the correlation between the embedding of a derived word and the embedding of its prefix centroid. These two measures are not strongly correlated with other lexical-distributional predictors, nor with word category, and hence are prime candidates for measures of 'pure' semantic transparency. The regression model that included the interaction between the top-two predictors provided the best fit to the data. Our findings indicate that word recognition is easiest at intermediate levels of similarity between the derived word with both its base and prefix.",
+      "authors": [
+        "Maziyah Mohamed M",
+        "Baayen RH."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43094793",
+      "url": "https://europepmc.org/article/MED/43094793"
+    },
+    {
+      "title": "The social origins of identity and bias: Language models, accumulated meaning and positioning.",
+      "doi": "10.1111/bjso.70146",
+      "abstract": "This paper develops a social psychological interpretation of distributional language models, algorithmically learned representations of natural language. Within these models, words are positioned according to patterns of usage, and the resulting embeddings can be interpreted as maps of cultural associations available for learning. This cultural-learning account explains how patterned meanings become available to individual cognition but leaves open how those meanings are socially produced. Drawing on social identity theory, discursive psychology and a stigmergic-dialogical model of communication, the paper argues that identity and bias emerge through social interaction and the accumulation of linguistic traces. As people take positions, respond to others and circulate formulations, they produce patterns of meaning that locate actors relationally and make alignments and differences recognizable. Bias emerges when this accumulation is uneven, making associations, evaluations and distinctions differentially available across communities. From this perspective, embeddings map patterns accumulated through social activity. Their geometry captures relations through which identities become recognizable and groups distinguishable. The paper extends this approach with speaker landscapes, which locate speakers by their language use and show how groups become differentiated. The result is a framework for studying how meaning, identity, bias and group differentiation are socially produced at scale.",
+      "authors": [
+        "Durrheim K."
+      ],
+      "publication_year": 2027,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42958688",
+      "url": "https://europepmc.org/article/MED/42958688"
+    }
+  ]
+}

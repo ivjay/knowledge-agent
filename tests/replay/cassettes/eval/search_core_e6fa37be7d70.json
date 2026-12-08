@@ -1,0 +1,63 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does neural architecture search find",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Effective, Efficient and Robust Neural Architecture Search",
+      "doi": "10.1109/ijcnn55064.2022.9892654",
+      "abstract": "Designing neural network architecture for embedded devices is practical but challenging because the models are expected to be not only accurate but also enough lightweight and robust. However, it is challenging to balance those trade-offs manually because of the large search space. To solve this problem, we propose an Effective, Efficient, and Robust Neural Architecture Search (E2RNAS) method to automatically search a neural network architecture that balances the performance, robustness, and resource consumption. Unlike previous studies, the objective function of the proposed E2RNAS method is formulated as a multi-objective bi-level optimization problem with the upper-level subproblem as a multi-objective optimization problem that considers the performance, robustness, and resource consumption. To solve the proposed objective function, we integrate the multiple-gradient descent algorithm, a widely studied gradient-based multi-objective optimization algorithm, with the bi-level optimization. Experiments on benchmark datasets show that the proposed E2RNAS method can find robust architecture with low resource consumption and comparable classification accuracy",
+      "authors": [
+        "Yue, Z",
+        "Lin, B",
+        "Liang, C",
+        "Zhang, Y"
+      ],
+      "publication_year": 2023,
+      "download_url": "https://core.ac.uk/download/557053375.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Differentiable neural architecture search in equivalent space with exploration enhancement",
+      "doi": null,
+      "abstract": "Recent works on One-Shot Neural Architecture Search (NAS) mostly adopt a bilevel optimization scheme to alternatively optimize the supernet weights and architecture parameters after relaxing the discrete search space into a differentiable space. However, the non-negligible incongruence in their relaxation methods is hard to guarantee the differentiable optimization in the continuous space is equivalent to the optimization in the discrete space. Differently, this paper utilizes a variational graph autoencoder to injectively transform the discrete architecture space into an equivalently continuous latent space, to resolve the incongruence. A probabilistic exploration enhancement method is accordingly devised to encourage intelligent exploration during the architecture search in the latent space, to avoid local optimal in architecture search. As the catastrophic forgetting in differentiable One-Shot NAS deteriorates supernet predictive ability and makes the bilevel optimization inefficient, this paper further proposes an architecture complementation method to relieve this deficiency. We analyze the proposed method\u2019s effectiveness, and a series of experiments have been conducted to compare the proposed method with state-of-the-art One-Shot NAS methods.Full Tex",
+      "authors": [
+        "Chang, X",
+        "Zhang, M",
+        "Li, H",
+        "Su, S",
+        "Pan, S",
+        "Ge, Z"
+      ],
+      "publication_year": 2020,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "CommGNAS: Unsupervised Graph Neural Architecture Search for Community Detection",
+      "doi": "10.1109/tetc.2023.3270181",
+      "abstract": "Graph neural architecture search (GNAS) has been successful in many supervised learning tasks, such as node classification, graph classification, and link prediction. GNAS uses a search algorithm to sample graph neural network (GNN) architectures from the search space and evaluates sampled GNN architectures based on estimation strategies to generate feedback for the search algorithm. In traditional GNAS, the typical estimation strategy requires using labeled graph data to generate feedback, which plays a fundamental and vital role in the search algorithm to sample a better GNN architecture during the search process. However, a large portion of real-world graph data is unlabeled. The estimation strategy in traditional GNAS cannot use unlabeled graph data to generate feedback for the search algorithm, so the traditional supervised GNAS fails to solve unsupervised problems, such as community detection tasks. To solve this challenge, this paper proposed CommGNAS, an effective node representation learning method with unsupervised graph neural architecture search for community detection. In CommGNAS, we design an unsupervised evaluation strategy with self-supervised and self-representation learning. It represents the first research work in literature to solve the problems of unsupervised graph neural architecture search for community detection. The experimental results show that CommGNAS can obtain the best performance in community detection tasks on real-world graphs against the state-of-the-art baseline methods",
+      "authors": [
+        "Raeed Al-Sabri",
+        "Zhang, Ji",
+        "Li, Zhao",
+        "Oloulade, Babatounde Moctard",
+        "Babatounde Moctard Oloulade",
+        "Gao, Jianliang",
+        "Chen, Jiamin",
+        "Ji Zhang",
+        "Jiamin Chen",
+        "Zhao Li",
+        "Lyu, Tengfei",
+        "Al-Sabri, Raeed",
+        "Tengfei Lyu",
+        "Jianliang Gao"
+      ],
+      "publication_year": 2023,
+      "download_url": "https://core.ac.uk/download/654324268.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

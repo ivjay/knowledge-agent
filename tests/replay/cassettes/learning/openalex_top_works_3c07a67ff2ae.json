@@ -1,0 +1,73 @@
+{
+  "tool_name": "openalex_top_works",
+  "arguments": {
+    "topic_ids": [
+      "T12794",
+      "T10567",
+      "T10743"
+    ],
+    "per_topic": 2
+  },
+  "response": {
+    "T12794": [
+      {
+        "id": "W2334782222",
+        "title": "Markov Decision Processes: Discrete Stochastic Dynamic Programming",
+        "doi": "10.1002/9780470316887",
+        "year": 1994,
+        "cited_by_count": 9309,
+        "topic_id": "T12794",
+        "url": "https://doi.org/10.1002/9780470316887"
+      },
+      {
+        "id": "W4237171445",
+        "title": "Adaptive Control Processes: A Guided Tour",
+        "doi": "10.1515/9781400874668",
+        "year": 1961,
+        "cited_by_count": 4470,
+        "topic_id": "T12794",
+        "url": "https://doi.org/10.1515/9781400874668"
+      }
+    ],
+    "T10567": [
+      {
+        "id": "W2111563176",
+        "title": "The Truck Dispatching Problem",
+        "doi": "10.1287/mnsc.6.1.80",
+        "year": 1959,
+        "cited_by_count": 6793,
+        "topic_id": "T10567",
+        "url": "https://doi.org/10.1287/mnsc.6.1.80"
+      },
+      {
+        "id": "W2096305430",
+        "title": "Algorithms for the Vehicle Routing and Scheduling Problems with Time Window Constraints",
+        "doi": "10.1287/opre.35.2.254",
+        "year": 1987,
+        "cited_by_count": 5407,
+        "topic_id": "T10567",
+        "url": "https://doi.org/10.1287/opre.35.2.254"
+      }
+    ],
+    "T10743": [
+      {
+        "id": "W1710734607",
+        "title": "KLEE: unassisted and automatic generation of high-coverage tests for complex systems programs",
+        "doi": "",
+        "year": 2008,
+        "cited_by_count": 4123,
+        "topic_id": "T10743",
+        "url": "https://openalex.org/W1710734607"
+      },
+      {
+        "id": "W2101512909",
+        "title": "Symbolic execution and program testing",
+        "doi": "10.1145/360248.360252",
+        "year": 1976,
+        "cited_by_count": 3713,
+        "topic_id": "T10743",
+        "url": "https://doi.org/10.1145/360248.360252"
+      }
+    ]
+  }
+}

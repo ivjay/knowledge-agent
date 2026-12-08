@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "mixture",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Mixture",
+      "abstract": "\nIn chemistry, a mixture is a material made up of two or more different chemical substances which can be separated by physical method. It is an impure substance made up of two or more elements or compounds mechanically mixed together in any proportion. A mixture is the physical combination of two or more substances in which the identities are retained and are mixed in the form of solutions, suspensions or colloids.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mixture&oldid=1385050187",
+      "revision": "1385050187",
+      "source": "wikipedia",
+      "word_count": 1942,
+      "timestamp": "2026-11-11T16:36:19Z"
+    },
+    {
+      "title": "Racemic mixture",
+      "abstract": "\nIn chemistry, a racemic mixture or racemate is a mixture that has equal amounts (50:50) of left- and right-handed enantiomers of a chiral molecule or salt. Racemic mixtures are rare in nature, but many compounds are produced industrially as racemates.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Racemic_mixture&oldid=1376106930",
+      "revision": "1376106930",
+      "source": "wikipedia",
+      "word_count": 1842,
+      "timestamp": "2026-09-22T03:10:03Z"
+    },
+    {
+      "title": "Mixture model",
+      "abstract": "In statistics, a mixture model is a probabilistic model for representing the presence of subpopulations within an overall population, without requiring that an observed data set should identify the sub-population to which an individual observation belongs. Formally a mixture model corresponds to the mixture distribution that represents the probability distribution of observations in the overall population. However, while problems associated with \"mixture distributions\" relate to deriving the properties of the overall population from those of the sub-populations, \"mixture models\" are used to make statistical inferences about the properties of the sub-populations given only observations on the pooled population, without sub-population identity information. Mixture models are used for clustering, under the name model-based clustering, and also for density estimation.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mixture_model&oldid=1386923043",
+      "revision": "1386923043",
+      "source": "wikipedia",
+      "word_count": 6834,
+      "timestamp": "2026-11-21T13:04:46Z"
+    }
+  ]
+}

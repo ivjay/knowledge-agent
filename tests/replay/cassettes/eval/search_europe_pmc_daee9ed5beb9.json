@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What are diffusion models and how",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "A Survey of Knowledge-Augmented Text-Conditioned Generative Models for Histopathology Image Synthesis",
+      "doi": "10.21203/rs.3.rs-11746705/v1",
+      "abstract": "<title>Abstract</title>  <p>Synthetic histopathology images are increasingly used to offset scarce annotated data, skewed class distributions, and restrictions on sharing patient material. Realistic appearance, however, is a weak guarantee: a generated patch can look convincing yet show tissue architecture that no pathologist would accept, or fail to match the diagnosis it was meant to depict. The problem is sharpest for rare tumor subtypes, where both images and matching text descriptions are scarce. This review examines how generative models for histopathology are conditioned, and what external knowledge could add to that conditioning. We searched PubMed, OpenAlex, arXiv, and medRxiv for studies published from January 2014 to October 2026, added citation searching, screened 5,294 records, and included 274 studies; the search is reported according to PRISMA 2020. Text alone conditioned generation in only 17 of the 241 studies that generate images, and usually the text was a class name or a template rather than a description of the tissue. We compare generative adversarial networks, variational autoencoders, and diffusion models, and review pathology vision\u2013language models, image\u2013text datasets, and text-guided diffusion. Three difficulties recur: specialized diagnostic vocabulary, incomplete captions, and a mismatch between the scale of reports and of generated images. We then examine ontologies, knowledge graphs, and retrieval-augmented generation as sources of grounding, propose a design space for where such knowledge can enter a diffusion pipeline, and summarize datasets and evaluation practice. Knowledge-enhanced pretraining has improved pathology representations; whether it improves synthesis remains largely untested.</p>",
+      "authors": [
+        "Alaadin M",
+        "Elsayed AS",
+        "Nazmy T."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Process bigraphs and the architecture of compositional systems biology.",
+      "doi": "10.1371/journal.pcbi.1014819",
+      "abstract": "Building multiscale biological models requires the integration of independently developed submodels, which means moving shared variables between them and coordinating when each submodel runs. Existing tools typically address isolated biological mechanisms with specific numerical methods, rarely specify which variables each model reads and writes, how those variables are translated, and how model updates are synchronized. We present Process Bigraph, a framework for composing and simulating multiscale models. Process Bigraph generalizes the architectural ideas previously used in the Vivarium software into a shared specification that describes process interfaces, hierarchical data structures, composition patterns, and orchestration patterns. The paper explains how the framework is organized and why it makes biological models easier to understand, reuse, and build on; S1 Text provides the formal specification. We introduce Vivarium 2.0 as an open-source implementation of the process bigraph framework. We demonstrate its utility with Spatio-Flux, a standalone library of microbial ecosystem simulations that combine kinetic equations, dynamic flux balance analysis, and different spatial processes. These simulations illustrated how the framework effectively integrates diverse biological processes, leading to emergent spatially organized population dynamics. Finally, we discuss implications for emerging multiscale modeling standards. Availability and implementation: Vivarium 2.0 is a suite of software libraries that include: (1) bigraph-schema, for defining and operating on data types within a hierarchical JSON-based format; (2) process-bigraph, for defining process interfaces, composite simulations, and executing them; and (3) viva-superpowers, for AI-assisted construction and composition of process bigraphs. Spatio-Flux is a reference application used in this paper to demonstrate the framework's utility. S1 Text provides detailed descriptions of these software libraries. All software is open-source and available at: https://github.com/vivarium-collective.",
+      "authors": [
+        "Agmon E",
+        "Spangler RK."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42853869",
+      "url": "https://europepmc.org/article/MED/42853869"
+    },
+    {
+      "title": "Unpacking K-12 Teachers\u2019 Adoption of Generative Artificial Intelligence in China: An Integrated Diffusion and Configuration Analysis",
+      "doi": "10.21203/rs.3.rs-11756265/v1",
+      "abstract": "<title>Abstract</title>  <p>The widespread diffusion of Generative Artificial Intelligence (GenAI) in education hinges critically on its acceptance and use by frontline teachers. How are primary and secondary educators currently adopting GenAI technologies? What factors drive or hinder this process? Grounded in Rogers\u2019 Innovation Diffusion Theory (IDT), this study employs fuzzy-set Qualitative Comparative Analysis (fsQCA) to analyze questionnaire data from 286 teachers. Solutions for high and low diffusion are derived separately, unpacking the conjunctural pathways through which six conditions, namely relative advantage, complexity, information channels, organizational climate, personal innovation, and AI-Enhanced professional Identity, jointly shape adoption. The findings reveal: (1) a prevalent \u201chigh intention but low practice\u201d pattern, reflecting the classic cognitive and behavioral gap in early innovation adoption; (2) no single condition acting as a uniform driver or barrier, with relative advantage and individual innovativeness showing a comparatively stable directional association and AI-Enhanced professional Identity functioning closer to a reinforcing element; (3) four configurations meeting the consistency criterion, two for high diffusion and two for low diffusion, with the former not simple mirror images of the latter, and complexity, neither necessary nor sufficient on its own, entering only two paths while blank cells cannot be read as evidence of no influence. These results underscore the necessity of moving beyond linear models, since a condition\u2019s effect depends on the configuration in which it is embedded. Accordingly, the study proposes low-threshold tools, stronger information channels, professional value framing, and demonstrative effects of pioneers, with risk communication positioned as a supporting measure rather than a preemptive constraint, to foster the deep integration of GenAI into school ecosystems.</p>",
+      "authors": [
+        "Zhang J",
+        "Meng S",
+        "Ding L",
+        "Yang Y."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

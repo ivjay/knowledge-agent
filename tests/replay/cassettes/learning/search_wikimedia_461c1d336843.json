@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikiversity",
+    "query": "B-tree",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "WikiJournal Preprints/Tree swallow",
+      "url": "https://en.wikiversity.org/wiki/WikiJournal_Preprints/Tree_swallow",
+      "snippet": "effects on nestling tree swallows\". Ecology 65 (5): 1641\u20131647. doi:10.2307/1939142. ISSN 0012-9658. Chapman, L. B. (1935). \"Studies of a tree swallow colony\"",
+      "project": "wikiversity"
+    },
+    {
+      "title": "UTPA STEM/CBI Courses/Databases/Partitioning",
+      "url": "https://en.wikiversity.org/wiki/UTPA_STEM/CBI_Courses/Databases/Partitioning",
+      "snippet": "entries in a B+ tree index? Cost? How to locate index entries in a hash index? Cost? How to retrieve tuples using an integrated B+ tree index? Cost? How",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Virginia Native Tree Leaf Identification Project/Allegheny Chinkapin/Workspace",
+      "url": "https://en.wikiversity.org/wiki/Virginia_Native_Tree_Leaf_Identification_Project/Allegheny_Chinkapin/Workspace",
+      "snippet": "title=Virginia_Native_Tree_Leaf_Identification_Project/1st_page&diff=1745161&oldid=1745160--- 1 a. Leaves are needle or scale-like, go to 2. b. Leaves are broad",
+      "project": "wikiversity"
+    }
+  ]
+}

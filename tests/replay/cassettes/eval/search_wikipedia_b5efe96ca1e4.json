@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "vision",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Vision",
+      "abstract": "Vision, Visions, or The Vision may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vision&oldid=1389075666",
+      "revision": "1389075666",
+      "source": "wikipedia",
+      "word_count": 1117,
+      "timestamp": "2026-12-01T17:46:41Z"
+    },
+    {
+      "title": "Infinity Vision",
+      "abstract": "Infinity Vision is a premium large format (PLF) theater certification program established by the Walt Disney Company. The program identifies theaters that meet Disney's technical standards for screen size, immersive audio, and certain brightness levels. As of October 2026, approximately 5,500 screens worldwide were Infinity Vision-certified. The program began in September 2026 with Avengers Endgame: Encore, a re-release of Avengers: Endgame (2019). Following the film's release, Disney began exploring partnerships with other studios to extend the certification program to their films.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Infinity_Vision&oldid=1388712672",
+      "revision": "1388712672",
+      "source": "wikipedia",
+      "word_count": 1201,
+      "timestamp": "2026-11-29T17:38:37Z"
+    },
+    {
+      "title": "VisionQuest",
+      "abstract": "VisionQuest is an American television miniseries created by Terry Matalas for the streaming service Disney+, based on Marvel Comics featuring the character Vision. A spin-off from and sequel to the miniseries WandaVision (2021), it is the 18th television series in the Marvel Cinematic Universe (MCU) from Marvel Studios and is produced under its Marvel Television label. The series shares continuity with the films of the MCU. It follows the synthezoid Vision as he attempts to understand who he is by communicating with AI personas embedded in his programming, and goes on the run with a mysterious teenager who may be his reincarnated son. Matalas serves as showrunner and a director.",
+      "url": "https://en.wikipedia.org/w/index.php?title=VisionQuest&oldid=1389638809",
+      "revision": "1389638809",
+      "source": "wikipedia",
+      "word_count": 12780,
+      "timestamp": "2026-12-04T21:37:00Z"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What is the chemical formula for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1110.3412v6",
+      "title": "Chemical Reaction due to Stronger Ramachandran Interaction",
+      "doi": null,
+      "abstract": "The origin of a chemical reaction between two reactant atoms is associated to the activation energy, with the assumption that, high-energy collisions between these atoms, are the ones that overcome the activation energy. Here, we (i) show that a stronger attractive van der Waals (vdW) and electron-ion Coulomb interactions between two polarized atoms are responsible to initiate a chemical reaction, either before or after the collision. We derive this stronger vdW attraction formula exactly using the quasi one-dimensional Drude model within the ionization energy theory and the energy-level spacing renormalization group method. Along the way, we (ii) expose the precise physical mechanism responsible for the existence of a stronger vdW interaction for both long and short distances, and also show how to technically avoid the electron-electron Coulomb repulsion between polarized electrons from these two reactant atoms. Finally, we properly and correctly associate the existence of this stronger attraction to Ramachandran's 'normal limits' (distance shorter than what is allowed by the standard vdW bond) between chemically nonbonded atoms.",
+      "authors": [
+        "Andrew Das Arulsamy"
+      ],
+      "publication_year": 2011,
+      "url": "http://arxiv.org/abs/1110.3412v6",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1802.05745v1",
+      "title": "Model reduction in chemical dynamics: slow invariant manifolds, singular perturbations, thermodynamic estimates, and analysis of reaction graph",
+      "doi": "10.1016/j.coche.2018.02.009",
+      "abstract": "The paper has two goals:   It presents basic ideas, notions, and methods for reduction of reaction kinetics models: quasi-steady-state, quasi-equilibrium, slow invariant manifolds, and limiting steps.   It describes briefly the current state of the art and some latest achievements in the broad area of model reduction in chemical and biochemical kinetics, including new results in methods of invariant manifolds, computation singular perturbation, bottleneck methods, asymptotology, tropical equilibration, and reaction mechanism skeletonisation.",
+      "authors": [
+        "A. N. Gorban"
+      ],
+      "publication_year": 2018,
+      "url": "http://arxiv.org/abs/1802.05745v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1906.01073v1",
+      "title": "Three waves of chemical dynamics",
+      "doi": null,
+      "abstract": "Three epochs in development of chemical dynamics are presented. We try to understand the modern research programs in the light of classical works. Three eras (or waves) of chemical dynamics can be revealed in the flux of research and publications. These waves may be associated with leaders: the first is the van't Hoof wave, the second may be called the Semenov--Hinshelwood wave and the third is definitely the Aris wave. Of course, the whole building was impossible without efforts of hundreds of other researchers. Some of of them are mentioned in our brief review.",
+      "authors": [
+        "A. N. Gorban",
+        "G. S. Yablonsky"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1906.01073v1",
+      "cited_by_count": 0
+    }
+  ]
+}

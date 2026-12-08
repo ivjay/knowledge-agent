@@ -1,0 +1,135 @@
+{
+  "tool_name": "wikipedia_outline",
+  "arguments": {
+    "query": "hash table",
+    "max_links": 20
+  },
+  "response": {
+    "title": "Hash table",
+    "extract": "In computer science, a hash table is a data structure that implements an associative array, also called a dictionary or simply map; an associative array is an abstract data type that maps keys to values. A hash table uses a hash function to compute an index, also called a hash code, into an array of buckets or slots, from which the desired value can be found.",
+    "revision": 1388366563,
+    "url": "https://en.wikipedia.org/w/index.php?title=Hash_table&oldid=1388366563",
+    "links": [
+      {
+        "title": "Computer science",
+        "extract": "Computer science is the study of computation, information, and automation, together with their associated phenomena. Included broadly in the sciences, computer science spans theoretical disciplines (such as algorithms, theory of computation, and information theory) to applied disciplines (including the design and implementation of hardware and software).",
+        "revision": 1388332971,
+        "url": "https://en.wikipedia.org/w/index.php?title=Computer_science&oldid=1388332971"
+      },
+      {
+        "title": "Data structure",
+        "extract": "In computer science, a data structure is a way to organize and store data that is usually chosen for efficient access to data. More precisely, a data structure is the physical implementation of a data type, including specifications of the data organization and storage format, as well as functions or operations for working with this data.",
+        "revision": 1389653726,
+        "url": "https://en.wikipedia.org/w/index.php?title=Data_structure&oldid=1389653726"
+      },
+      {
+        "title": "Associative array",
+        "extract": "In computer science, an associative array, key-value store, map, symbol table, or dictionary is an abstract data type that stores a collection of key/value pairs, such that each possible key appears at most once in the collection. In mathematical terms, an associative array is a function with finite domain.",
+        "revision": 1361955845,
+        "url": "https://en.wikipedia.org/w/index.php?title=Associative_array&oldid=1361955845"
+      },
+      {
+        "title": "Abstract data type",
+        "extract": "In computer science, an abstract data type (ADT) is a mathematical model for data types, defined by its behavior (semantics) from the point of view of a user of the data, specifically in terms of possible values, possible operations on data of this type, and the behavior of these operations. This mathematical model contrasts with data structures, which are concrete representations of data, and represent the point of view of an implementer, not a user.",
+        "revision": 1383351459,
+        "url": "https://en.wikipedia.org/w/index.php?title=Abstract_data_type&oldid=1383351459"
+      },
+      {
+        "title": "Unique key",
+        "extract": "In relational database management systems, a unique key is a candidate key. All the candidate keys of a relation can uniquely identify the records of the relation, but only one of them is used as the primary key of the relation.",
+        "revision": 1365428876,
+        "url": "https://en.wikipedia.org/w/index.php?title=Unique_key&oldid=1365428876"
+      },
+      {
+        "title": "Value (computer science)",
+        "extract": "In computer science and software programming, a value is the representation of some entity that can be manipulated by a program. The members of a type are the values of that type.",
+        "revision": 1373541180,
+        "url": "https://en.wikipedia.org/w/index.php?title=Value_(computer_science)&oldid=1373541180"
+      },
+      {
+        "title": "Hash function",
+        "extract": "A hash function is any function that can be used to map data of arbitrary size to fixed-size values, though there are some hash functions that support variable-length output. The values returned by a hash function are called hash values, hash codes, (hash/message) digests, or simply hashes.",
+        "revision": 1384559204,
+        "url": "https://en.wikipedia.org/w/index.php?title=Hash_function&oldid=1384559204"
+      },
+      {
+        "title": "Perfect hash function",
+        "extract": "In computer science, a perfect hash function h for a set S is a hash function that maps distinct elements in S to a set of m integers, with no collisions. In mathematical terms, it is an injective function.",
+        "revision": 1374738467,
+        "url": "https://en.wikipedia.org/w/index.php?title=Perfect_hash_function&oldid=1374738467"
+      },
+      {
+        "title": "Hash collision",
+        "extract": "In computer science, a hash collision or hash clash is when two distinct pieces of data in a hash table share the same hash value. The hash value in this case is derived from a hash function which takes a data input and returns a fixed length of bits.",
+        "revision": 1381966608,
+        "url": "https://en.wikipedia.org/w/index.php?title=Hash_collision&oldid=1381966608"
+      },
+      {
+        "title": "Name\u2013value pair",
+        "extract": "A name\u2013value pair, also known as an attribute\u2013value pair, key\u2013value pair, or field\u2013value pair, is a fundamental data representation in computer systems and applications. Designers often desire an open-ended data structure that allows for future extension without modifying existing code or data.",
+        "revision": 1313000797,
+        "url": "https://en.wikipedia.org/w/index.php?title=Name%E2%80%93value_pair&oldid=1313000797"
+      },
+      {
+        "title": "Amortized analysis",
+        "extract": "In computer science, amortized analysis is a method for analyzing a given algorithm's complexity, or how much of a resource, especially time or memory, it takes to execute. The motivation for amortized analysis is that looking at the worst-case run time can be too pessimistic.",
+        "revision": 1380651778,
+        "url": "https://en.wikipedia.org/w/index.php?title=Amortized_analysis&oldid=1380651778"
+      },
+      {
+        "title": "Space\u2013time tradeoff",
+        "extract": "A space\u2013time trade-off (also known as time\u2013memory trade-off or the algorithmic space-time continuum) in computer science is a trade-off where an algorithm or program increased space usage with decreased time. Here, space refers to the data storage consumed in performing a given task (RAM, HDD, etc.), and time refers to the time consumed in performing a given task (computation time or response time).",
+        "revision": 1385109608,
+        "url": "https://en.wikipedia.org/w/index.php?title=Space%E2%80%93time_tradeoff&oldid=1385109608"
+      },
+      {
+        "title": "Computer memory",
+        "extract": "Computer memory stores information, such as data and programs, for immediate use in the computer; instructions fetched by the computer, and data fetched and stored by those instructions, are located in computer memory. The terms memory, main memory, and primary storage are also used for computer memory.",
+        "revision": 1389320885,
+        "url": "https://en.wikipedia.org/w/index.php?title=Computer_memory&oldid=1389320885"
+      },
+      {
+        "title": "Binary search",
+        "extract": "In computer science, binary search, also known as half-interval search, logarithmic search, or binary chop, is a search algorithm that finds the position of a target value within a sorted array. Binary search compares the target value to the middle element of the array.",
+        "revision": 1388328581,
+        "url": "https://en.wikipedia.org/w/index.php?title=Binary_search&oldid=1388328581"
+      },
+      {
+        "title": "Linear search",
+        "extract": "In computer science, linear search or sequential search is a method for finding an element within a list. It sequentially checks each element of the list until a match is found or the whole list has been searched.",
+        "revision": 1379509240,
+        "url": "https://en.wikipedia.org/w/index.php?title=Linear_search&oldid=1379509240"
+      },
+      {
+        "title": "Search tree",
+        "extract": "In computer science, a search tree is a tree data structure used for locating specific keys from within a set. In order for a tree to function as a search tree, the key for each node must be greater than any keys in subtrees on the left, and less than any keys in subtrees on the right.",
+        "revision": 1379481358,
+        "url": "https://en.wikipedia.org/w/index.php?title=Search_tree&oldid=1379481358"
+      },
+      {
+        "title": "Lookup table",
+        "extract": "In computer science, a lookup table (LUT) is an array that replaces runtime computation of a mathematical function with a simpler array indexing operation, in a process termed as direct addressing. The savings in processing time can be significant, because retrieving a value from memory is often faster than carrying out an \"expensive\" computation or input/output operation.",
+        "revision": 1382622022,
+        "url": "https://en.wikipedia.org/w/index.php?title=Lookup_table&oldid=1382622022"
+      },
+      {
+        "title": "Software",
+        "extract": "Software (SW) consists of computer programs that instruct the execution of a computer. Software also includes design documents and specifications.",
+        "revision": 1381250151,
+        "url": "https://en.wikipedia.org/w/index.php?title=Software&oldid=1381250151"
+      },
+      {
+        "title": "Database index",
+        "extract": "A database index is a data structure that improves the speed of data retrieval operations on a database table at the cost of additional writes and storage space to maintain the index data structure. Indexes are used to quickly locate data without having to search every row in a database table every time said table is accessed.",
+        "revision": 1386942346,
+        "url": "https://en.wikipedia.org/w/index.php?title=Database_index&oldid=1386942346"
+      },
+      {
+        "title": "Cache (computing)",
+        "extract": "In computing, a cache ( KASH) is a hardware or software component that stores data so that future requests for that data can be served faster; the data stored in a cache might be the result of an earlier computation or a copy of data stored elsewhere. A cache hit occurs when the requested data can be found in a cache, while a cache miss occurs when it cannot.",
+        "revision": 1387835297,
+        "url": "https://en.wikipedia.org/w/index.php?title=Cache_(computing)&oldid=1387835297"
+      }
+    ]
+  }
+}

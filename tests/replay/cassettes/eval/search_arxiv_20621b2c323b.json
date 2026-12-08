@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What are residual connections in deep",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2301.00942v1",
+      "title": "Deep Learning and Computational Physics (Lecture Notes)",
+      "doi": null,
+      "abstract": "These notes were compiled as lecture notes for a course developed and taught at the University of the Southern California. They should be accessible to a typical engineering graduate student with a strong background in Applied Mathematics.   The main objective of these notes is to introduce a student who is familiar with concepts in linear algebra and partial differential equations to select topics in deep learning. These lecture notes exploit the strong connections between deep learning algorithms and the more conventional techniques of computational physics to achieve two goals. First, they use concepts from computational physics to develop an understanding of deep learning algorithms. Not surprisingly, many concepts in deep learning can be connected to similar concepts in computational physics, and one can utilize this connection to better understand these algorithms. Second, several novel deep learning algorithms can be used to solve challenging problems in computational physics. Thus, they offer someone who is interested in modeling a physical phenomena with a complementary set of tools.",
+      "authors": [
+        "Deep Ray",
+        "Orazio Pinti",
+        "Assad A. Oberai"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2301.00942v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1912.06732v2",
+      "title": "On the approximation of rough functions with deep neural networks",
+      "doi": null,
+      "abstract": "Deep neural networks and the ENO procedure are both efficient frameworks for approximating rough functions. We prove that at any order, the ENO interpolation procedure can be cast as a deep ReLU neural network. This surprising fact enables the transfer of several desirable properties of the ENO procedure to deep neural networks, including its high-order accuracy at approximating Lipschitz functions. Numerical tests for the resulting neural networks show excellent performance for approximating solutions of nonlinear conservation laws and at data compression.",
+      "authors": [
+        "Tim De Ryck",
+        "Siddhartha Mishra",
+        "Deep Ray"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1912.06732v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2107.09957v2",
+      "title": "Memorization in Deep Neural Networks: Does the Loss Function matter?",
+      "doi": null,
+      "abstract": "Deep Neural Networks, often owing to the overparameterization, are shown to be capable of exactly memorizing even randomly labelled data. Empirical studies have also shown that none of the standard regularization techniques mitigate such overfitting. We investigate whether the choice of the loss function can affect this memorization. We empirically show, with benchmark data sets MNIST and CIFAR-10, that a symmetric loss function, as opposed to either cross-entropy or squared error loss, results in significant improvement in the ability of the network to resist such overfitting. We then provide a formal definition for robustness to memorization and provide a theoretical explanation as to why the symmetric losses provide this robustness. Our results clearly bring out the role loss functions alone can play in this phenomenon of memorization.",
+      "authors": [
+        "Deep Patel",
+        "P. S. Sastry"
+      ],
+      "publication_year": 2021,
+      "url": "http://arxiv.org/abs/2107.09957v2",
+      "cited_by_count": 0
+    }
+  ]
+}

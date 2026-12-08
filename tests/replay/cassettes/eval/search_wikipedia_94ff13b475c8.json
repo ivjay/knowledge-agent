@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "exist",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Exist",
+      "abstract": "Exist or exists may refer to:Existence\n\neXist, an open source database management system built on XML\nExistential quantification, in logic and mathematics \n&exist;, the HTML code for the existential quantifier symbol\nEnergetic X-ray Survey Telescope, a proposed hard X-ray imaging all-sky deep survey mission\nExist (album), a studio album by Exo\nExi(s)t, a studio album by Reflections\nExist!, a studio album by Alexandros\nExists (band), formerly Exist, a Malaysian band\nExists (film), a 2014 horror film\nXIST (gene) X inactive specific transcript, a gene which inactivates extra copies of X-chromosomes.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Exist&oldid=1373920658",
+      "revision": "1373920658",
+      "source": "wikipedia",
+      "word_count": 158,
+      "timestamp": "2026-09-08T19:14:26Z"
+    },
+    {
+      "title": "EXist",
+      "abstract": "eXist-db is an open source software project for NoSQL databases built on XML technology. It is classified as both a NoSQL document-oriented database system and a native XML database. Unlike most relational database management systems (RDBMS) and NoSQL databases, eXist-db provides XQuery and XSLT as its query and application programming languages.",
+      "url": "https://en.wikipedia.org/w/index.php?title=EXist&oldid=1388537890",
+      "revision": "1388537890",
+      "source": "wikipedia",
+      "word_count": 455,
+      "timestamp": "2026-11-28T17:50:04Z"
+    },
+    {
+      "title": "Mamat Exist",
+      "abstract": "Mohd Ali bin Kamarudin, professionally known as Mamat Exist, is a Malaysian singer. Formerly a vocalist in the rock band Exist, Mamat began holding solo performances in 1995. He is known for producing the songs: Langkah Seiringan, Ibu, Di Sebalik Pohon Cemara, Salju Di Danau Rindu and Hanya Engkau Kekasih. In 2019, he made a comeback in industry as Exists announced their reunion with him and other former members.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mamat_Exist&oldid=1385679752",
+      "revision": "1385679752",
+      "source": "wikipedia",
+      "word_count": 285,
+      "timestamp": "2026-11-14T17:55:40Z"
+    }
+  ]
+}

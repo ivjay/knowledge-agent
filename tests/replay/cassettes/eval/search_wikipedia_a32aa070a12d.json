@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "optimizers",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Query optimization",
+      "abstract": "Query optimization is a feature of many relational database management systems and other databases such as NoSQL and graph databases. The query optimizer attempts to determine the most efficient way to execute a given query by considering the possible query plans.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Query_optimization&oldid=1387207833",
+      "revision": "1387207833",
+      "source": "wikipedia",
+      "word_count": 2238,
+      "timestamp": "2026-11-23T01:11:32Z"
+    },
+    {
+      "title": "Search engine optimization",
+      "abstract": "Search engine optimization (SEO) is the practice of improving the visibility and overall performance of websites and web pages in search engine results pages (SERPs). It focuses on increasing the quantity and quality of traffic from unpaid (organic) search results rather than paid advertising. SEO applies to multiple search formats, including web, image, video, news, academic, and vertical search engines, as well as AI-assisted search interfaces.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Search_engine_optimization&oldid=1387519748",
+      "revision": "1387519748",
+      "source": "wikipedia",
+      "word_count": 4819,
+      "timestamp": "2026-11-24T09:26:34Z"
+    },
+    {
+      "title": "Optimizely",
+      "abstract": "Optimizely is an AI platform purpose-built for enterprise marketing teams. They offer an agent platform to build and deploy AI agents, a content management system, agentic experimentation, A/B testing and multivariate testing tools, personalization, and feature toggle capabilities, as well as a content marketing platform and digital commerce solutions.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Optimizely&oldid=1389591819",
+      "revision": "1389591819",
+      "source": "wikipedia",
+      "word_count": 1444,
+      "timestamp": "2026-12-04T16:40:42Z"
+    }
+  ]
+}

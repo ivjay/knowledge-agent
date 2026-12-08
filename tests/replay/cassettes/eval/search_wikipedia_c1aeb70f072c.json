@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "variational",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Variational",
+      "abstract": "Variational may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Variational&oldid=914346182",
+      "revision": "914346182",
+      "source": "wikipedia",
+      "word_count": 150,
+      "timestamp": "2019-09-06T20:34:47Z"
+    },
+    {
+      "title": "Variational autoencoder",
+      "abstract": "In machine learning, a variational autoencoder (VAE) is an artificial neural network architecture introduced by Diederik P. Kingma and Max Welling in 2013. It is part of the families of probabilistic graphical models and variational Bayesian methods.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Variational_autoencoder&oldid=1385104882",
+      "revision": "1385104882",
+      "source": "wikipedia",
+      "word_count": 2901,
+      "timestamp": "2026-11-11T22:17:33Z"
+    },
+    {
+      "title": "Calculus of variations",
+      "abstract": "The calculus of variations is a field of mathematical analysis that uses variations, which are small changes in functions\nand functionals, to find maxima and minima of functionals: mappings from a set of functions to the real numbers. Functionals are often expressed as definite integrals involving functions and their derivatives. Functions that maximize or minimize functionals may be found using the Euler\u2013Lagrange equation of the calculus of variations.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Calculus_of_variations&oldid=1383393756",
+      "revision": "1383393756",
+      "source": "wikipedia",
+      "word_count": 6804,
+      "timestamp": "2026-11-02T13:13:51Z"
+    }
+  ]
+}

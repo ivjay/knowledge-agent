@@ -1,0 +1,120 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What are the main approaches to",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "e47c30f9c6e0a1c7c36ef716ef6758a5adb96343",
+      "title": "What Are the Main Approaches to Moral Education",
+      "doi": "10.4324/9780203136058-7",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "R. Straughan"
+      ],
+      "publication_year": 2012,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "381a2ff11b3e48b72f49f8fcde3d9678f036530d",
+      "title": "Characterization of Serum Cytokine Patterns in Frequent-Exacerbation Asthma: Implications for Phenotyping and Management",
+      "doi": "10.3390/arm92060047",
+      "arxiv_id": null,
+      "abstract": "Highlights What are the main findings? Asthma patients with frequent exacerbations show significantly elevated serum concentrations of IL-4 and IL-13, along with higher rates of allergic history and specific comorbidities. Significant positive correlations exist between inflammatory cytokines (IL-17 and IL-1\u03b2) and IgE levels and both IFN-\u03b1 and TNF-\u03b1 as well as between FeNO levels. What is the implication of the main finding? The distinct cytokine signature in frequent exacerbators suggests potential targets for personalized therapeutic approaches in this high-risk population. Integration of cytokine profiling with clinical characteristics may improve patient stratification and guide targeted treatment selection in severe asthma. Abstract (1) Background: Asthma exacerbations represent significant clinical events, however, the underlying inflammatory mechanisms and cytokine profiles in patients with frequent exacerbations remain incompletely understood; (2) Methods: In this prospective, cross-sectional study of 120 stable asthma patients, we compared the serum concentrations of eight key cytokines (IL-4, IL-12, IL-13, IL-17, IFN-\u03b1, IFN-\u03b3, TNF-\u03b1, and IL-1\u03b2) between two groups: 60 patients with frequent exacerbations (\u2265 2 events per year) and 60 matched controls with few exacerbations (1 event per year); (3) Results: Patients with frequent exacerbations showed significantly higher serum concentrations of IL-4 and IL-13 (p < 0.05), along with an increased prevalence of allergic history and comorbidities (chronic rhinosinusitis, GERD, OSA; all p < 0.05). The IgE levels correlated positively with IFN-\u03b1 (rh = 0.26) and TNF-\u03b1 (rh = 0.29), while the FeNO levels correlated with IL-17 (rh = 0.26) and IL-1\u03b2 (rh = 0.33) (all p < 0.05); (4) Conclusions: Our findings identify a distinct cytokine signature in frequent exacerbators characterized by elevated IL-4 and IL-13 levels. The correlations between specific cytokines and established biomarkers suggest potential mechanisms underlying exacerbation susceptibility, which may inform targeted therapeutic strategies for this high-risk population.",
+      "authors": [
+        "Dao Ngoc Bang",
+        "The Dac Pham",
+        "Nhung Thi Kim Pham",
+        "Dung Tien Nguyen",
+        "Bach Quoc Tuan",
+        "V. D\u01b0\u01a1ng",
+        "Le Thi Dieu Hien",
+        "Ta Ba Thang"
+      ],
+      "publication_year": 2024,
+      "venue": "Advances in Respiratory Medicine",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "e2fea94b98c5d3f9e5264569422c8250fd224476",
+      "title": "Long COVID Risk and Pre-COVID Vaccination: An EHR-Based Cohort Study from the RECOVER Program",
+      "doi": "10.1101/2022.10.06.22280795",
+      "arxiv_id": null,
+      "abstract": "Importance: Characterizing the effect of vaccination on long COVID allows for better healthcare recommendations. Objective: To determine if, and to what degree, vaccination prior to COVID-19 is associated with eventual long COVID onset, among those a documented COVID-19 infection. Design, Settings, and Participants: Retrospective cohort study of adults with evidence of COVID-19 between August 1, 2021 and January 31, 2022 based on electronic health records from eleven healthcare institutions taking part in the NIH Researching COVID to Enhance Recovery (RECOVER) Initiative, a project of the National Covid Cohort Collaborative (N3C). Exposures: Pre-COVID-19 receipt of a complete vaccine series versus no pre-COVID-19 vaccination. Main Outcomes and Measures: Two approaches to the identification of long COVID were used. In the clinical diagnosis cohort (n=47,752), ICD-10 diagnosis codes or evidence of a healthcare encounter at a long COVID clinic were used. In the model-based cohort (n=199,498), a computable phenotype was used. The association between pre-COVID vaccination and long COVID was estimated using IPTW-adjusted logistic regression and Cox proportional hazards. Results: In both cohorts, when adjusting for demographics and medical history, pre-COVID vaccination was associated with a reduced risk of long COVID (clinic-based cohort: HR, 0.66; 95% CI, 0.55-0.80; OR, 0.69; 95% CI, 0.59-0.82; model-based cohort: HR, 0.62; 95% CI, 0.56-0.69; OR, 0.70; 95% CI, 0.65-0.75). Conclusions and Relevance: Long COVID has become a central concern for public health experts. Prior studies have considered the effect of vaccination on the prevalence of future long COVID symptoms, but ours is the first to thoroughly characterize the association between vaccination and clinically diagnosed or computationally derived long COVID. Our results bolster the growing consensus that vaccines retain protective effects against long COVID even in breakthrough infections.",
+      "authors": [
+        "M. Brannock",
+        "Robert F. Chew",
+        "A. Preiss",
+        "E. Hadley",
+        "J. McMurry",
+        "P. Leese",
+        "A. Girvin",
+        "M. Crosskey",
+        "Abigail Zhou",
+        "R. Moffitt",
+        "M. Jonsson Funk",
+        "E. Pfaff",
+        "M. Haendel",
+        "C. Chute",
+        "-. C. Consortium",
+        "-. R. Consortium"
+      ],
+      "publication_year": 2022,
+      "venue": "medRxiv",
+      "cited_by_count": 50,
+      "publication_types": []
+    },
+    {
+      "s2_id": "7f25be896c93bbac8713cd9441987c911adcffd4",
+      "title": "Experiences of using the Theoretical Domains Framework across diverse clinical environments: a qualitative study",
+      "doi": "10.2147/JMDH.S78458",
+      "arxiv_id": null,
+      "abstract": "Background The Theoretical Domains Framework (TDF) is an integrative framework developed from a synthesis of psychological theories as a vehicle to help apply theoretical approaches to interventions aimed at behavior change. Purpose This study explores experiences of TDF use by professionals from multiple disciplines across diverse clinical settings. Methods Mixed methods were used to examine experiences, attitudes, and perspectives of health professionals in using the TDF in health care implementation projects. Individual interviews were conducted with ten health care professionals from six disciplines who used the TDF in implementation projects. Deductive content and thematic analysis were used. Results Three main themes and associated subthemes were identified including: 1) reasons for use of the TDF (increased confidence, broader perspective, and theoretical underpinnings); 2) challenges using the TDF (time and resources, operationalization of the TDF) and; 3) future use of the TDF. Conclusion The TDF provided a useful, flexible framework for a diverse group of health professionals working across different clinical settings for the assessment of barriers and targeting resources to influence behavior change for implementation projects. The development of practical tools and training or support is likely to aid the utility of TDF.",
+      "authors": [
+        "C. Phillips",
+        "A. Marshall",
+        "N. Chaves",
+        "S. Jankelowitz",
+        "I. Lin",
+        "C. Loy",
+        "G. Rees",
+        "L. Sakzewski",
+        "S. Thomas",
+        "The-Phung To",
+        "S. Wilkinson",
+        "S. Michie"
+      ],
+      "publication_year": 2015,
+      "venue": "Journal of Multidisciplinary Healthcare",
+      "cited_by_count": 236,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "54e4b0500384773617b7c236192725376c15100f",
+      "title": "The growing concept of green dialysis: how to heal our sick dialysis wards?",
+      "doi": "10.1007/s40620-023-01629-5",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "G. Piccoli",
+        "O. B. O. T. E. S. O. P. Nephrology"
+      ],
+      "publication_year": 2023,
+      "venue": "JN. Journal of Nephrology (Milano. 1992)",
+      "cited_by_count": 8,
+      "publication_types": [
+        "Editorial",
+        "JournalArticle"
+      ]
+    }
+  ]
+}

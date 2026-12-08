@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How do support vector machines use",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Support Vector Machines in R",
+      "doi": null,
+      "abstract": "Being among the most popular and efficient classification and regression methods currently available, implementations of support vector machines exist in almost every popular programming language. Currently four R packages contain SVM related software. The purpose of this paper is to present and compare these implementations.",
+      "authors": [
+        "Kurt Hornik",
+        "David Meyer",
+        "Alexandros Karatzoglou"
+      ],
+      "publication_year": null,
+      "download_url": "https://core.ac.uk/download/6303276.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Support Vector Machines in R",
+      "doi": "10.18637/jss.v015.i09",
+      "abstract": "Being among the most popular and efficient classification and regression methods currently available, implementations of support vector machines exist in almost every popular programming language. Currently four R packages contain SVM related software. The purpose of this paper is to present and compare these implementations. (author's abstract)Series: Research Report Series / Department of Statistics and Mathematic",
+      "authors": [
+        "Kurt Hornik",
+        "David Meyer",
+        "Karatzoglou, Alexandros",
+        "Hornik, Kurt",
+        "Meyer, David",
+        "Alexandros Karatzoglou"
+      ],
+      "publication_year": 2005,
+      "download_url": "https://core.ac.uk/download/11007383.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Nonlinear support vector machines through iterative majorization and I-splines",
+      "doi": null,
+      "abstract": "To minimize the primal support vector machine (SVM) problem, wepropose to use iterative majorization. To do so, we propose to use it-erative majorization. To allow for nonlinearity of the predictors, we use(non)monotone spline transformations. An advantage over the usual ker-nel approach in the dual problem is that the variables can be easily inter-preted. We illustrate this with an example from the literature.iterative majorization;support vector machines;I-Splines",
+      "authors": [
+        "Groenen, P.J.F.",
+        "Bioch, J.C.",
+        "Nalbantov, G.I."
+      ],
+      "publication_year": null,
+      "download_url": "https://core.ac.uk/download/6904766.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

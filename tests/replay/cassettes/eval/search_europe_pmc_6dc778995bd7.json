@@ -1,0 +1,61 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Is batch normalization always better than",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "mapfx.norm: a method for removing unwanted variation from massively parallel cytometry data.",
+      "doi": "10.1093/nargab/lqag133",
+      "abstract": "Massively parallel cytometry (MPC) experiments allow cost-effective quantification of >200 surface proteins at single-cell resolution. The Infinity Flow protocol was developed to measure highly informative protein 'Backbone' markers on all cells in wells distributed across plates, along with well-specific exploratory protein 'Infinity' markers. Backbone markers are then used to impute the Infinity markers using machine learning methods. This protocol offers unprecedented opportunities for more comprehensive classification of cell types. However, the protocol can be improved, particularly in removal of unwanted variation. Here, we propose mapfx.norm, a novel method for removing background noise and batch effects from MPC data. It is developed as part of the MAssively Parallel Flow cytometry Xplorer R package, an end-to-end toolbox for analysing MPC data, including pre-processing and imputing missing Infinity markers in wells where those markers were not measured. Unique features of our method include performing background correction to eliminate the noise from electronic baseline restoration and fluorescence compensation prior to imputation, and removing unwanted variation at the cell level while explicitly accounting for the potential association between biology and unwanted factors. We benchmark our method against alternatives and demonstrate that our approach is better at preserving biological signals, removing unwanted variation, and imputing unmeasured Infinity markers.",
+      "authors": [
+        "Liao HC",
+        "Speed TP",
+        "McCarthy DJ",
+        "Salim A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43074858",
+      "url": "https://europepmc.org/article/MED/43074858"
+    },
+    {
+      "title": "Systematic benchmarking and optimal strategy selection of cross-species integration methods.",
+      "doi": "10.1093/bib/bbag490",
+      "abstract": "Single-cell RNA sequencing provides an unprecedented resolution for cellular heterogeneity and gene regulation, fostering cross-species comparative analyses with increasing interspecies data. However, integrating single-cell transcriptomic data faces challenges, including gene selection, evolutionary distance, and batch effects, with varying method performances. We utilized single-cell transcriptomic data from hippocampal tissues of seven mammals (e.g. mouse, human), evaluating 13 mainstream integration methods across 27 tasks with 11 metrics. To compare the performance of different methods, we developed a machine learning-based scoring model that assesses the contribution of each metric in a data-driven manner, thereby addressing the oversimplified assumptions of traditional manual weighting approaches. Our findings show that selecting highly variable one-to-one orthologous genes best balances species differences and commonalities. Most methods integrated closely related species, whereas scVI, a probabilistic model with distributions specified by deep neural networks, and its semi\u2011supervised extension scANVI, as well as the Seurat v5 method, which uses reciprocal principal component analysis (RPCAv5), effectively mapped distantly related species. Increased species numbers reduce gene overlap and heighten heterogeneity, increasing integration difficulty. The scANVI best maintained quality by balancing the biological signals and batch effect removal. Furthermore, we established an evaluation website to guide researchers in selecting the optimal integration methods for cross-species single-cell transcriptomic data analysis. Collectively, our findings provide a systematic, evidence-based framework that can assist researchers in rapidly selecting appropriate integration methods for cross-species single-cell transcriptomic studies.",
+      "authors": [
+        "Wang R",
+        "Zheng J",
+        "Mao C",
+        "Zhang YP",
+        "Ding Z",
+        "Wang GD."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42721443",
+      "url": "https://europepmc.org/article/MED/42721443"
+    },
+    {
+      "title": "Robust Metabolomics Data Normalization across Scales and Experimental Designs.",
+      "doi": "10.1021/acs.analchem.5c06841",
+      "abstract": "Metabolomics studies employing liquid chromatography-mass spectrometry are affected by signal drift and batch effects, introducing technical variance that impedes biological knowledge discovery. Quality control (QC) sample-based normalization strategies are widely implemented but remain vulnerable to outliers, thereby reducing normalization performance. We introduce rLOESS, rGAM, and tGAM, three robust normalization methods that improve resistance to outliers by downweighting or accommodating them. Leveraging additive models, the rGAM and tGAM methods allow flexible nonlinear modeling, differential sample weighting, and data-driven QC representativeness evaluation. Implementations of these methods are gathered in the Metanorm R package, integrating robust normalization with visualization for performance verification while supporting efficient parallel processing. In in silico and/or experimental data sets, the robust methods, relative to several popular existing strategies, improved replicate concordance and reduced drift and batch effects. The robust methods, with improved recovery of the underlying signal demonstrated in simulation, produced distinct differential abundance results, highlighting the impact of normalization on downstream statistical inference. Overall, tGAM-based normalization suggested the best performance across scenarios and is proposed as the default choice. Metanorm is versatile, supporting normalization in metabolomics studies across scales and experimental setups. Metanorm is freely available at https://github.com/UGent-LIMET/Metanorm.",
+      "authors": [
+        "Vynck M",
+        "Vangeenderhuysen P",
+        "De Paepe E",
+        "Nawrot T",
+        "Plekhova V",
+        "Vanhaecke L."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42275003",
+      "url": "https://europepmc.org/article/MED/42275003"
+    }
+  ]
+}

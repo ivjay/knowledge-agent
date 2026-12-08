@@ -1,0 +1,91 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How do variational autoencoders generate new",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2467604901",
+      "title": "Tutorial on Variational Autoencoders",
+      "doi": "10.48550/arxiv.1606.05908",
+      "abstract": "In just three years, Variational Autoencoders (VAEs) have emerged as one of the most popular approaches to unsupervised learning of complicated distributions. VAEs are appealing because they are built on top of standard function approximators (neural networks), and can be trained with stochastic gradient descent. VAEs have already shown promise in generating many kinds of complicated data, including handwritten digits, faces, house numbers, CIFAR images, physical models of scenes, segmentation, and predicting the future from static images. This tutorial introduces the intuitions behind VAEs, explains the mathematics behind them, and describes some empirical behavior. No prior knowledge of variational Bayesian methods is assumed.",
+      "authors": [
+        "Carl Doersch"
+      ],
+      "publication_year": 2016,
+      "source": "arXiv",
+      "cited_by_count": 2974,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2948978827",
+      "title": "An Introduction to Variational Autoencoders",
+      "doi": "10.1561/2200000056",
+      "abstract": "Variational autoencoders provide a principled framework for learning deep latent-variable models and corresponding inference models. In this work, we provide an introduction to variational autoencoders and some important extensions.",
+      "authors": [
+        "Diederik P. Kingma",
+        "Max Welling"
+      ],
+      "publication_year": 2019,
+      "source": "Foundations and Trends\u00ae in Machine Learning",
+      "cited_by_count": 3988,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3103543904",
+      "title": "An Introduction to Variational Autoencoders",
+      "doi": "10.1561/9781680836233",
+      "abstract": "In this monograph, the authors present an introduction to the framework of variational autoencoders (VAEs) that provides a principled method for jointly learning deep latent-variable models and corresponding inference models using stochastic gradient descent. The framework has a wide array of applications from generative modeling, semi-supervised learning to representation learning. The authors expand earlier work and provide the reader with the fine detail on the important topics giving deep insight into the subject for the expert and student alike. Written in a survey-like nature the text serves as a review for those wishing to quickly deepen their knowledge of the topic. An Introduction to Variational Autoencoders provides a quick summary for the reader of a topic that has become an important tool in modern-day deep learning techniques.",
+      "authors": [
+        "Diederik P. Kingma",
+        "Max Welling"
+      ],
+      "publication_year": 2019,
+      "source": null,
+      "cited_by_count": 800,
+      "type": "book",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2560512785",
+      "title": "Variational Lossy Autoencoder",
+      "doi": "10.48550/arxiv.1611.02731",
+      "abstract": "Representation learning seeks to expose certain aspects of observed data in a learned representation that's amenable to downstream tasks like classification. For instance, a good representation for 2D images might be one that describes only global structure and discards information about detailed texture. In this paper, we present a simple but principled method to learn such global representations by combining Variational Autoencoder (VAE) with neural autoregressive models such as RNN, MADE and PixelRNN/CNN. Our proposed VAE model allows us to have control over what the global latent code can learn and , by designing the architecture accordingly, we can force the global latent code to discard irrelevant information such as texture in 2D images, and hence the VAE only \"autoencodes\" data in a lossy fashion. In addition, by leveraging autoregressive models as both prior distribution $p(z)$ and decoding distribution $p(x|z)$, we can greatly improve generative modeling performance of VAEs, achieving new state-of-the-art results on MNIST, OMNIGLOT and Caltech-101 Silhouettes density estimation tasks.",
+      "authors": [
+        "Xi Chen",
+        "Diederik P. Kingma",
+        "Tim Salimans",
+        "Yan Duan",
+        "Prafulla Dhariwal",
+        "John Schulman",
+        "Ilya Sutskever",
+        "Pieter Abbeel"
+      ],
+      "publication_year": 2016,
+      "source": "arXiv",
+      "cited_by_count": 557,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2963085847",
+      "title": "Variational Autoencoders for Collaborative Filtering",
+      "doi": "10.1145/3178876.3186150",
+      "abstract": "We extend variational autoencoders (VAEs) to collaborative filtering for implicit feedback. This non-linear probabilistic model enables us to go beyond the limited modeling capacity of linear factor models which still largely dominate collaborative filtering research. We introduce a generative model with multinomial likelihood and use Bayesian inference for parameter estimation. Despite widespread use in language modeling and economics, the multinomial likelihood receives less attention in the recommender systems literature. We introduce a different regularization parameter for the learning objective, which proves to be crucial for achieving competitive performance. Remarkably, there is an efficient way to tune the parameter using annealing. The resulting model and learning algorithm has information-theoretic connections to maximum entropy discrimination and the information bottleneck principle. Empirically, we show that the proposed approach significantly outperforms several state-of-the-art baselines, including two recently-proposed neural network approaches, on several real-world datasets. We also provide extended experiments comparing the multinomial likelihood with other commonly used likelihood functions in the latent factor collaborative filtering literature and show favorable results. Finally, we identify the pros and cons of employing a principled Bayesian inference approach and characterize settings where it provides the most significant improvements.",
+      "authors": [
+        "Dawen Liang",
+        "Rahul G. Krishnan",
+        "Matthew D. Hoffman",
+        "Tony Jebara"
+      ],
+      "publication_year": 2018,
+      "source": "International World Wide Web Conference (WWW)",
+      "cited_by_count": 1930,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

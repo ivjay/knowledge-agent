@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "distillation",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Distillation",
+      "abstract": "Distillation, also classical distillation, is the process of separating the component substances of a liquid mixture of two or more chemically discrete substances by selective boiling of the mixture and the condensation of the vapors in a still.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Distillation&oldid=1380759048",
+      "revision": "1380759048",
+      "source": "wikipedia",
+      "word_count": 8890,
+      "timestamp": "2026-10-17T18:12:22Z"
+    },
+    {
+      "title": "Fractional distillation",
+      "abstract": "Fractional distillation is the separation of a mixture into its component parts, or fractions. Chemical compounds are separated by heating them to a temperature at which one or more fractions of the mixture will vaporize. It uses distillation to fractionate. Generally the component parts have boiling points that differ by less than 25\u00a0\u00b0C (45\u00a0\u00b0F) from each other under a pressure of one atmosphere. If the difference in boiling points is greater than 25\u00a0\u00b0C, a simple distillation is typically used.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fractional_distillation&oldid=1384306993",
+      "revision": "1384306993",
+      "source": "wikipedia",
+      "word_count": 2418,
+      "timestamp": "2026-11-07T17:17:37Z"
+    },
+    {
+      "title": "ASTM distillation",
+      "abstract": "ASTM Distillation refers to a diverse group of different ASTM International standards. These different ASTM standards all use the distillation (volatility) characteristics of the substrate in determining the adherence of the substrate to the standard.",
+      "url": "https://en.wikipedia.org/w/index.php?title=ASTM_distillation&oldid=1175693696",
+      "revision": "1175693696",
+      "source": "wikipedia",
+      "word_count": 140,
+      "timestamp": "2023-09-16T19:28:27Z"
+    }
+  ]
+}

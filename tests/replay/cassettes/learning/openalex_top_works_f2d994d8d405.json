@@ -1,0 +1,52 @@
+{
+  "tool_name": "openalex_top_works",
+  "arguments": {
+    "topic_ids": [
+      "T11269",
+      "T10742"
+    ],
+    "per_topic": 2
+  },
+  "response": {
+    "T11269": [
+      {
+        "id": "W2099111195",
+        "title": "Elements of Information Theory",
+        "doi": "10.1002/0471200611",
+        "year": 2001,
+        "cited_by_count": 20412,
+        "topic_id": "T11269",
+        "url": "https://doi.org/10.1002/0471200611"
+      },
+      {
+        "id": "W2087064593",
+        "title": "Identification of common molecular subsequences",
+        "doi": "10.1016/0022-2836(81)90087-5",
+        "year": 1981,
+        "cited_by_count": 11726,
+        "topic_id": "T11269",
+        "url": "https://doi.org/10.1016/0022-2836(81)90087-5"
+      }
+    ],
+    "T10742": [
+      {
+        "id": "W2158049821",
+        "title": "Chord: A scalable peer-to-peer lookup service for internet applications",
+        "doi": "10.1145/383059.383071",
+        "year": 2001,
+        "cited_by_count": 7234,
+        "topic_id": "T10742",
+        "url": "https://doi.org/10.1145/383059.383071"
+      },
+      {
+        "id": "W2167898414",
+        "title": "Pastry: Scalable, Decentralized Object Location, and Routing for Large-Scale Peer-to-Peer Systems",
+        "doi": "10.1007/3-540-45518-3_18",
+        "year": 2001,
+        "cited_by_count": 6266,
+        "topic_id": "T10742",
+        "url": "https://doi.org/10.1007/3-540-45518-3_18"
+      }
+    ]
+  }
+}

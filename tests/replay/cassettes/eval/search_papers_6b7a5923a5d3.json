@@ -1,0 +1,93 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What are the differences between GANs,",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2981479880",
+      "title": "Seeing What a GAN Cannot Generate",
+      "doi": "10.1109/iccv.2019.00460",
+      "abstract": "Despite the success of Generative Adversarial Networks (GANs), mode collapse remains a serious issue during GAN training. To date, little work has focused on understanding and quantifying which modes have been dropped by a model. In this work, we visualize mode collapse at both the distribution level and the instance level. First, we deploy a semantic segmentation network to compare the distribution of segmented objects in the generated images with the target distribution in the training set. Differences in statistics reveal object classes that are omitted by a GAN. Second, given the identified omitted object classes, we visualize the GAN's omissions directly. In particular, we compare specific differences between individual photos and their approximate inversions by a GAN. To this end, we relax the problem of inversion and solve the tractable problem of inverting a GAN layer instead of the entire generator. Finally, we use this framework to analyze several recent GANs trained on multiple datasets and identify their typical failure cases.",
+      "authors": [
+        "David Bau",
+        "Jun-Yan Zhu",
+        "Jonas Wulff",
+        "William Peebles",
+        "Bolei Zhou",
+        "Hendrik Strobelt",
+        "Antonio B. Torralba"
+      ],
+      "publication_year": 2019,
+      "source": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "cited_by_count": 409,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3037567775",
+      "title": "Wasserstein GAN",
+      "doi": "10.48550/arxiv.1701.07875",
+      "abstract": "We introduce a new algorithm named WGAN, an alternative to traditional GAN training. In this new model, we show that we can improve the stability of learning, get rid of problems like mode collapse, and provide meaningful learning curves useful for debugging and hyperparameter searches. Furthermore, we show that the corresponding optimization problem is sound, and provide extensive theoretical work highlighting the deep connections to other distances between distributions.",
+      "authors": [
+        "Mart\u00edn Arjovsky",
+        "Soumith Chintala",
+        "L\u00e9on Bottou"
+      ],
+      "publication_year": 2017,
+      "source": "arXiv",
+      "cited_by_count": 7107,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3120777408",
+      "title": "GAN-Control: Explicitly Controllable GANs",
+      "doi": "10.1109/iccv48922.2021.01382",
+      "abstract": "We present a framework for training GANs with explicit control over generated facial images. We are able to control the generated image by settings exact attributes such as age, pose, expression, etc. Most approaches for manipulating GAN-generated images achieve partial control by leveraging the latent space disentanglement properties, obtained implicitly after standard GAN training. Such methods are able to change the relative intensity of certain attributes, but not explicitly set their values. Recently proposed methods, designed for explicit control over human faces, harness morphable 3D face models (3DMM) to allow fine-grained control capabilities in GANs. Unlike these methods, our control is not constrained to 3DMM parameters and is extendable beyond the domain of human faces. Using contrastive learning, we obtain GANs with an explicitly disentangled latent space. This disentanglement is utilized to train control-encoders mapping human-interpretable inputs to suitable latent vectors, thus allowing explicit control. In the domain of human faces we demonstrate control over identity, age, pose, expression, hair color and illumination. We also demonstrate control capabilities of our framework in the domains of painted portraits and dog image generation. We demonstrate that our approach achieves state-of-the-art performance both qualitatively and quantitatively.",
+      "authors": [
+        "Alon Shoshan",
+        "Nadav Bhonker",
+        "Igor Kviatkovsky",
+        "G\u00e9rard G. Medioni"
+      ],
+      "publication_year": 2021,
+      "source": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "cited_by_count": 194,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3175375202",
+      "title": "PD-GAN: Probabilistic Diverse GAN for Image Inpainting",
+      "doi": "10.1109/cvpr46437.2021.00925",
+      "abstract": "We propose PD-GAN, a probabilistic diverse GAN for image inpainting. Given an input image with arbitrary hole regions, PD-GAN produces multiple inpainting results with diverse and visually realistic content. Our PD-GAN is built upon a vanilla GAN which generates images based on random noise. During image generation, we modulate deep features of input random noise from coarse-to-fine by injecting an initially restored image and the hole regions in multiple scales. We argue that during hole filling, the pixels near the hole boundary should be more deterministic (i.e., with higher probability trusting the context and initially restored image to create natural inpainting boundary), while those pixels lie in the center of the hole should enjoy more degrees of freedom (i.e., more likely to depend on the random noise for enhancing diversity). To this end, we propose spatially probabilistic diversity normalization (SPDNorm) inside the modulation to model the probability of generating a pixel conditioned on the context information. SPDNorm dynamically balances the realism and diversity inside the hole region, making the generated content more diverse towards the hole center and resemble neighboring image content more towards the hole boundary. Meanwhile, we propose a perceptual diversity loss to further empower PD-GAN for diverse content generation. Experiments on benchmark datasets including CelebA-HQ, Places2 and Paris Street View indicate that PD-GAN is effective for diverse and visually realistic image restoration.",
+      "authors": [
+        "Hongyu Liu",
+        "Ziyu Wan",
+        "Wei Huang",
+        "Yibing Song",
+        "Xintong Han",
+        "Jing Liao"
+      ],
+      "publication_year": 2021,
+      "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "cited_by_count": 336,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2985060393",
+      "title": "Seeing What a GAN Cannot Generate",
+      "doi": null,
+      "abstract": "\u00a9 2019 IEEE. Despite the success of Generative Adversarial Networks (GANs), mode collapse remains a serious issue during GAN training. To date, little work has focused on understanding and quantifying which modes have been dropped by a model. In this work, we visualize mode collapse at both the distribution level and the instance level. First, we deploy a semantic segmentation network to compare the distribution of segmented objects in the generated images with the target distribution in the training set. Differences in statistics reveal object classes that are omitted by a GAN. Second, given the identified omitted object classes, we visualize the GAN's omissions directly. In particular, we compare specific differences between individual photos and their approximate inversions by a GAN. To this end, we relax the problem of inversion and solve the tractable problem of inverting a GAN layer instead of the entire generator. Finally, we use this framework to analyze several recent GANs trained on multiple datasets and identify their typical failure cases.",
+      "authors": [],
+      "publication_year": 2020,
+      "source": "DSpace@MIT (Massachusetts Institute of Technology)",
+      "cited_by_count": 31,
+      "type": "preprint",
+      "is_retracted": false
+    }
+  ]
+}

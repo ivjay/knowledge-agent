@@ -1,0 +1,48 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do support vector machines use",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Editorial: Machine learning integration in computational neuroscience: enhancing neural data decoding and prediction.",
+      "doi": "10.3389/fncom.2026.2030505",
+      "abstract": null,
+      "authors": [
+        "Giakos G."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43047510",
+      "url": "https://europepmc.org/article/MED/43047510"
+    },
+    {
+      "title": "Allocentric navigation is computationally universal.",
+      "doi": "10.1007/s10867-026-09726-9",
+      "abstract": "I present three proofs that idealized neurocomputational architectures capable of navigation guided by allocentric maps with landmark structure can be computationally universal. Navigation may occur online, in the environment, or offline, in the animal's head. The first proof encodes the counters of a two-counter machine as positions of movable markers on orthogonal axes. The second directly simulates a one-tape Turing machine using a writable tape-path embedded in the map. The third realizes the tape-path's predecessor/successor relation through local cues at a two-row landmark track rather than through a globally indexed path primitive. I establish universality in two senses: each class of navigation models is Turing-complete, and each contains a single machine that simulates every machine in its class. These constructions are mathematically close to classical graph-based models, including Kolmogorov-Uspensky machines, storage-modification machines, and graph Turing machines, so the bare computability results are unsurprising. My contribution is to reconstruct them explicitly within an allocentric cognitive-map architecture whose representational and computational primitives are drawn from empirical and theoretical work on spatial navigation and cognitive control. This shows that an allocentric navigation-based architecture can be computationally universal and opens the possibility of reconstructing aspects of biological cognition, including symbolic processing, in navigation-based terms.",
+      "authors": [
+        "Piccinini G."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42888355",
+      "url": "https://europepmc.org/article/MED/42888355"
+    },
+    {
+      "title": "When Human Nature and AI Collide: Identifying Emergent Biases in Risk Management Through Netnography.",
+      "doi": "10.1111/risa.70417",
+      "abstract": "As artificial intelligence (AI) systems increasingly support expert judgment in risk management, the interaction between human and machine generates unintended consequences in the form of emergent biases that distort decision-making and undermine risk assessments. Taking human-AI teaming as the unit of analysis, this study investigates how collaborative judgment produces biases that neither human error nor software failure alone can explain. Through a netnographic analysis of publicly available podcasts, complemented by three documented case studies, it identifies a cascading, self-reinforcing cycle of emergent biases (AI Washing [macro-organizational], Validation [meso-behavioral], and Off-Loading [micro-cognitive]) and the structural interventions (independent benchmarking, temporal separation, and vendor/resource decentralization) positioned at each juncture of that cycle. In doing so, the study defines a new category of risk arising specifically from the relationship between human and AI systems, responds to urgent calls in the risk management literature, and offers organizations a preliminary calibration mechanism for interrupting the bias cascade in AI-augmented decision environments.",
+      "authors": [
+        "Issa H."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43100000",
+      "url": "https://europepmc.org/article/MED/43100000"
+    }
+  ]
+}

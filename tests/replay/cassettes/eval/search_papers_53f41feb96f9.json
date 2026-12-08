@@ -1,0 +1,88 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is BERT and how is",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3006881356",
+      "title": "A Primer in BERTology: What We Know About How BERT Works",
+      "doi": "10.1162/tacl_a_00349",
+      "abstract": "Transformer-based models have pushed state of the art in many areas of NLP, but our understanding of what is behind their success is still limited. This paper is the first survey of over 150 studies of the popular BERT model. We review the current state of knowledge about how BERT works, what kind of information it learns and how it is represented, common modifications to its training objectives and architecture, the overparameterization issue, and approaches to compression. We then outline directions for future research.",
+      "authors": [
+        "Anna Rogers",
+        "Olga Kovaleva",
+        "Anna Rumshisky"
+      ],
+      "publication_year": 2020,
+      "source": "Transactions of the Association for Computational Linguistics",
+      "cited_by_count": 2589,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3092444529",
+      "title": "BERTering RAMS: What and How Much does BERT Already Know About Event Arguments? - A Study on the RAMS Dataset",
+      "doi": "10.18653/v1/2020.blackboxnlp-1.1",
+      "abstract": "Using the attention map based probing framework from (Clark et al., 2019), we observe that, on the RAMS dataset (Ebner et al., 2020), BERT\u2019s attention heads have modest but well above-chance ability to spot event arguments sans any training or domain finetuning, varying from a low of 17.77% for Place to a high of 51.61% for Artifact. Next, we find that linear combinations of these heads, estimated with approx. 11% of available total event argument detection supervision, can push performance well higher for some roles \u2014 highest two being Victim (68.29% Accuracy) and Artifact (58.82% Accuracy). Furthermore, we investigate how well our methods do for cross-sentence event arguments. We propose a procedure to isolate \u201cbest heads\u201d for cross-sentence argument detection separately of those for intra-sentence arguments. The heads thus estimated have superior cross-sentence performance compared to their jointly estimated equivalents, albeit only under the unrealistic assumption that we already know the argument is present in another sentence. Lastly, we seek to isolate to what extent our numbers stem from lexical frequency based associations between gold arguments and roles. We propose NONCE, a scheme to create adversarial test examples by replacing gold arguments with randomly generated \u201cnonce\u201d words. We find that learnt linear combinations are robust to NONCE, though individual best heads can be more sensitive.",
+      "authors": [
+        "Varun Gangal",
+        "Eduard H. Hovy"
+      ],
+      "publication_year": 2020,
+      "source": "BlackboxNLP Workshop on Analyzing and Interpreting Neural Networks for NLP (BlackboxNLP)",
+      "cited_by_count": 4,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2953337107",
+      "title": "What Does BERT Look at? An Analysis of BERT\u2019s Attention",
+      "doi": "10.18653/v1/w19-4828",
+      "abstract": "Large pre-trained neural networks such as BERT have had great recent success in NLP, motivating a growing body of research investigating what aspects of language they are able to learn from unlabeled data. Most recent analysis has focused on model outputs (e.g., language model surprisal) or internal vector representations (e.g., probing classifiers). Complementary to these works, we propose methods for analyzing the attention mechanisms of pre-trained models and apply them to BERT. BERT\u2019s attention heads exhibit patterns such as attending to delimiter tokens, specific positional offsets, or broadly attending over the whole sentence, with heads in the same layer often exhibiting similar behaviors. We further show that certain attention heads correspond well to linguistic notions of syntax and coreference. For example, we find heads that attend to the direct objects of verbs, determiners of nouns, objects of prepositions, and coreferent mentions with remarkably high accuracy. Lastly, we propose an attention-based probing classifier and use it to further demonstrate that substantial syntactic information is captured in BERT\u2019s attention.",
+      "authors": [
+        "Kevin Clark",
+        "Urvashi Khandelwal",
+        "Omer Levy",
+        "Christopher D. Manning"
+      ],
+      "publication_year": 2019,
+      "source": "BlackboxNLP Workshop on Analyzing and Interpreting Neural Networks for NLP (BlackboxNLP)",
+      "cited_by_count": 2743,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3046039946",
+      "title": "What does BERT know about books, movies and music? Probing BERT for Conversational Recommendation",
+      "doi": "10.1145/3383313.3412249",
+      "abstract": "Heavily pre-trained transformer models such as BERT have recently shown to be remarkably powerful at language modelling, achieving impressive results on numerous downstream tasks. It has also been shown that they implicitly store factual knowledge in their parameters after pre-training. Understanding what the pre-training procedure of LMs actually learns is a crucial step for using and improving them for Conversational Recommender Systems (CRS). We first study how much off-the-shelf pre-trained BERT \u201cknows\u201d about recommendation items such as books, movies and music. In order to analyze the knowledge stored in BERT\u2019s parameters, we use different probes (i.e., tasks to examine a trained model regarding certain properties) that require different types of knowledge to solve, namely content-based and collaborative-based. Content-based knowledge is knowledge that requires the model to match the titles of items with their content information, such as textual descriptions and genres. In contrast, collaborative-based knowledge requires the model to match items with similar ones, according to community interactions such as ratings. We resort to BERT\u2019s Masked Language Modelling (MLM) head to probe its knowledge about the genre of items, with cloze style prompts. In addition, we employ BERT\u2019s Next Sentence Prediction (NSP) head and representations\u2019 similarity (SIM) to compare relevant and non-relevant search and recommendation query-document inputs to explore whether BERT can, without any fine-tuning, rank relevant items first. Finally, we study how BERT performs in a conversational recommendation downstream task. To this end, we fine-tune BERT to act as a retrieval-based CRS. Overall, our experiments show that: (i) BERT has knowledge stored in its parameters about the content of books, movies and music; (ii) it has more content-based knowledge than collaborative-based knowledge; and (iii) fails on conversational recommendation when faced with adversarial data.",
+      "authors": [
+        "Gustavo Penha",
+        "Claudia Hauff"
+      ],
+      "publication_year": 2020,
+      "source": "ACM Conference on Recommender Systems (RecSys)",
+      "cited_by_count": 130,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2948947170",
+      "title": "What Does BERT Learn about the Structure of Language?",
+      "doi": "10.18653/v1/p19-1356",
+      "abstract": "BERT is a recent language representation model that has surprisingly performed well in diverse language understanding benchmarks. This result indicates the possibility that BERT networks capture structural information about language. In this work, we provide novel support for this claim by performing a series of experiments to unpack the elements of English language structure learned by BERT. Our findings are fourfold. BERT\u2019s phrasal representation captures the phrase-level information in the lower layers. The intermediate layers of BERT compose a rich hierarchy of linguistic information, starting with surface features at the bottom, syntactic features in the middle followed by semantic features at the top. BERT requires deeper layers while tracking subject-verb agreement to handle long-term dependency problem. Finally, the compositional scheme underlying BERT mimics classical, tree-like structures.",
+      "authors": [
+        "Ganesh Jawahar",
+        "Beno\u00eet Sagot",
+        "Djam\u00e9 Seddah"
+      ],
+      "publication_year": 2019,
+      "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "cited_by_count": 2128,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

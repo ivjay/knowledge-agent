@@ -1,0 +1,53 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Is reinforcement learning from human feedback",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Reinforcement learning from human feedback improves automatic speech recognition models for ancient Thai language.",
+      "doi": "10.1038/s41598-026-54756-x",
+      "abstract": "Thailand's ancient medicinal manuscripts preserve centuries of therapeutic wisdom but are threatened by physical deterioration. Conventional digitization via Optical Character Recognition (OCR) is largely ineffective due to faded ink and archaic orthography on palm leaves. Consequently, oral recitation by expert practitioners remains the most reliable method for preserving this content. This study proposes an Automatic Speech Recognition (ASR) framework enhanced with Reinforcement Learning from Human Feedback (RLHF) to transcribe ancient Thai Traditional Medicine (TTM) recitations. We developed a domain-specific corpus and applied rigorous data augmentation techniques (pitch shifting and time stretching) to expand the dataset from 2,000 to 14,000 utterances, recorded from ten certified practitioners. Two state-of-the-art architectures, Whisper-small and Wav2Vec2, were evaluated before and after optimization using a reward model trained on expert linguistic judgments of phonetic, tonal, and semantic fidelity. Experimental results demonstrate that RLHF, combined with the augmented dataset, substantially improves transcription quality. Whisper-small achieved a 42.2% reduction in Word Error Rate (WER) and demonstrated superior tonal preservation compared to supervised baselines. These findings highlight the effectiveness of human-aligned ASR for low-resource tonal languages and support the scalable digitization of endangered medical heritage.",
+      "authors": [
+        "Popun J",
+        "Lee W",
+        "Srisomboon K",
+        "Pipanmekaporn L",
+        "Prayote A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42215577",
+      "url": "https://europepmc.org/article/MED/42215577"
+    },
+    {
+      "title": "Introduction to Reinforcement Learning from Human Feedback: A Review of Current Developments",
+      "doi": "10.20944/preprints202503.1159.v1",
+      "abstract": "Reinforcement Learning from Human Feedback (RLHF) has emerged as a pivotal technique for aligning large language models (LLMs) with human preferences. This paper provides a comprehensive overview of RLHF, examining its methodologies, challenges, and recent advancements. We analyze various approaches, including reward modeling, preference optimization, and the integration of AI feedback. This paper also provides theoretical foundations, practical implementations, and challenges. We explore the evolution of RLHF, its comparison with Reinforcement Learning from AI Feedback (RLAIF), and the role of reward models in optimizing LLMs. Additionally, we discuss recent advancements such as Safe RLHF, Direct Preference Optimization (DPO), and the integration of RLHF with online learning frameworks. The paper concludes with future directions and open problems in RLHF research. We also discuss the practical aspects of implementing RLHF, covering workflow from data collection to online training.",
+      "authors": [
+        "Joshi S."
+      ],
+      "publication_year": 2025,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Human-Machine Collaborative Model for Dynamic Translation of Intangible Cultural Heritage Patterns Based on Generative Adversarial Network and Reinforcement Learning from Human Feedback",
+      "doi": "10.21203/rs.3.rs-8484987/v1",
+      "abstract": "<title>Abstract</title>  <p>At present, there is a lack of cultural and artistic expression in the modern design transformation of Intangible Cultural Heritage (ICH) patterns. For this reason, this study proposes a dynamic translation human-machine collaborative model that combines the Generative Adversarial Network (GAN) with Feedback Learning from Human Feedback (RLHF), with the aim of improving the cultural accuracy and quality of the generation of ICH patterns by means of human-machine collaborative. The model includes the content and style extraction module based on conditional Generative Adversarial Network (cGAN) and RLHF mechanism. The former is used to separate and extract the structure and aesthetic features of patterns, while the latter uses reward model to learn expert preferences, and selects near-end strategy to optimize Proximal Policy Optimization (PPO) algorithm to iteratively optimize the generation process. The model is verified on a dataset containing a large number of embroidery images, and it is found that the objective index of the model is better than that of the contrast model, with Fr\u00e9chet Incidence Distance (FID) of 28.5 and Learned Perceptual Image Patch Similarity (LPIPS) of 0.162. In the subjective evaluation, the score of cultural fit is 4.35 (5-point scale), the designer's task completion time is shortened, and the cognitive load is reduced from 6.2 to 3.1. The above results show that the proposed model can effectively transform the non-legacy patterns with high quality, and strengthen the content style while maintaining the basic cultural characteristics of the patterns, which provides certain technical ideas for the cultural inheritance and innovation of man-machine collaboration.</p>",
+      "authors": [
+        "Ma K",
+        "Qi L."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+ "_note": "Live run db49621bed0e (2026-12-06), retrieve step: the question, the plan, and the 14 passages the hybrid index ranked (top_k 12 kept), with their index scores. Passage text is source data. The core passage 34809aa1a3b8 (heart-disease prediction) was rank 11 and reached the draft.",
+ "run_id": "db49621bed0e",
+ "question": "How does the transformer attention mechanism work?",
+ "plan": {
+  "concepts": [
+   {
+    "term": "tokenization",
+    "sub_question": "What is tokenization?"
+   },
+   {
+    "term": "embeddings",
+    "sub_question": "What are token embeddings?"
+   },
+   {
+    "term": "transformer",
+    "sub_question": "What is the transformer architecture?"
+   },
+   {
+    "term": "attention",
+    "sub_question": "What is scaled dot-product attention with queries, keys, and values?"
+   },
+   {
+    "term": "multi-head attention",
+    "sub_question": "What is multi-head attention?"
+   },
+   {
+    "term": "transformer attention mechanism",
+    "sub_question": "How does the transformer attention mechanism work?"
+   }
+  ]
+ },
+ "search_terms": [
+  "Attention is all you need transformer self-attention",
+  "scaled dot-product attention queries keys values",
+  "multi-head self-attention mechanism analysis",
+  "neural machine translation attention alignment"
+ ],
+ "background_terms": [
+  "Transformer (deep learning architecture)",
+  "Attention (machine learning)",
+  "Word embedding"
+ ],
+ "top_k": 12,
+ "ranked": [
+  {
+   "id": "7d601b8a88a0",
+   "source": "library",
+   "tier": 1,
+   "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+   "text": "d-query attention. We will then describe how multi-head self-attention and MLPs are connected as building blocks inside a Transformer. As the input to the language model is a sequence of tokens, the model needs to gather information from all the previous tokens to predict the next token. This is not easily achievable in the standard feedforward neural net- works, as the input dimension will be changing with T . The self-attention mechanism introduced in this section is the core design today for",
+   "doi": null,
+   "year": null,
+   "hit": {
+    "rank": 1,
+    "rrf_score": 0.03177805800756621,
+    "score": 0.5153814554214478,
+    "vector_rank": 5,
+    "vector_score": 0.5153814554214478,
+    "bm25_rank": 1,
+    "bm25_score": 13.904218472174843
+   },
+   "kept_live": true
+  },
+  {
+   "id": "a2964c40cf20",
+   "source": "arxiv",
+   "tier": 3,
+   "title": "Self-Attention as Distributional Projection: A Unified Interpretation of Transformer Architecture",
+   "text": "This paper presents a mathematical interpretation of self-attention by connecting it to distributional semantics principles. We show that self-attention emerges from projecting corpus-level co-occurrence statistics into sequence context. Starting from the co-occurrence matrix underlying GloVe embeddings, we demonstrate how the projection naturally captures contextual influence, with the query-key-value mechanism arising as the natural asymmetric extension for modeling directional relationships. Positional encodings and multi-head attention then follow as structured refinements of this same projection principle. Our analysis demonstrates that the Transformer architecture's particular algebraic form follows from these projection principles rather than being an arbitrary design choice.",
+   "doi": null,
+   "year": 2025,
+   "hit": {
+    "rank": 2,
+    "rrf_score": 0.031754032258064516,
+    "score": 0.5160727500915527,
+    "vector_rank": 4,
+    "vector_score": 0.5160727500915527,
+    "bm25_rank": 2,
+    "bm25_score": 13.758423088514284
+   },
+   "kept_live": true
+  },
+  {
+   "id": "d0b27555c9bc",
+   "source": "wikipedia",
+   "tier": 0,
+   "title": "Transformer (deep learning)",
+   "text": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-attention is permutation-equivariant, transformers typically add static or learned positional encodings to capture token order. Causal masking also provides an implicit positional signal.",
+   "doi": null,
+   "year": null,
+   "hit": {
+    "rank": 3,
+    "rrf_score": 0.03047794966520434,
+    "score": 0.6263078451156616,
+    "vector_rank": 1,
+    "vector_score": 0.6263078451156616,
+    "bm25_rank": 11,
+    "bm25_score": 11.508079598111701
+   },
+   "kept_live": true
+  },
+  {
+   "id": "40ce9811ed3f",
+   "source": "europe_pmc",
+   "tier": 1,
+   "title": "One Vector Is All You Need for O(1) Self-Attention: The Ocean State",
+   "text": "<title>Abstract</title>  <p>The O(N²) cost of self-attention is structural: N tokens require O(N²) computation and an O(N) cache that grows with context. This work eliminates the cost: attention is computed between the current token and a single persistent vector—the ocean state, the previous hidden state—so each step costs O(1) in computation and memory. Only two repositionings to a standard Transformer: the ocean state, and BPTT for the backward pass. The ocean state outperforms the standard Transformer, with a stable training gain without exception, and at 10 million steps of context it shows no sign of forgetting.</p>",
+   "doi": "10.21203/rs.3.rs-10916252/v1",
+   "year": 2026,
+   "hit": {
+    "rank": 4,
+    "rrf_score": 0.03007688828584351,
+    "score": 0.48871690034866333,
+    "vector_rank": 7,
+    "vector_score": 0.48871690034866333,
+    "bm25_rank": 6,
+    "bm25_score": 12.040878004444412
+   },
+   "kept_live": true
+  },
+  {
+   "id": "fc87a5848cd9",
+   "source": "openalex",
+   "tier": 1,
+   "title": "On The Alignment Problem In Multi-Head Attention-Based Neural Machine Translation",
+   "text": "This work investigates the alignment problem in state-of-the-art multi-head attention models based on the transformer architecture. We demonstrate that alignment extraction in transformer models can be improved by augmenting an additional alignment head to the multi-head source-to-target attention component. This is used to compute sharper attention weights. We describe how to use the alignment head to achieve competitive performance. To study the effect of adding the alignment head, we simulate a dictionary-guided translation task, where the user wants to guide translation using pre-defined dictionary entries. Using the proposed approach, we achieve up to 3.8% BLEU improvement when using the dictionary, in comparison to 2.4% BLEU in the baseline case. We also propose alignment pruning to speed up decoding in alignment-based neural machine translation (ANMT), which speeds up translation by a factor of 1.8 without loss in translation performance. We carry out experiments on the shared WMT 2016 English→Romanian news task and the BOLT Chinese→English discussion forum task.",
+   "doi": "10.18653/v1/w18-6318",
+   "year": 2018,
+   "hit": {
+    "rank": 5,
+    "rrf_score": 0.029206349206349208,
+    "score": 0.36711323261260986,
+    "vector_rank": 15,
+    "vector_score": 0.36711323261260986,
+    "bm25_rank": 3,
+    "bm25_score": 13.707262431711031
+   },
+   "kept_live": true
+  },
+  {
+   "id": "1ef11cb8a7bd",
+   "source": "arxiv",
+   "tier": 3,
+   "title": "Attention Guided CAM: Visual Explanations of Vision Transformer Guided by Self-Attention",
+   "text": "Vision Transformer(ViT) is one of the most widely used models in the computer vision field with its great performance on various tasks. In order to fully utilize the ViT-based architecture in various applications, proper visualization methods with a decent localization performance are necessary, but these methods employed in CNN-based models are still not available in ViT due to its unique structure. In this work, we propose an attention-guided visualization method applied to ViT that provides a high-level semantic explanation for its decision. Our method selectively aggregates the gradients directly propagated from the classification output to each self-attention, collecting the contribution of image features extracted from each location of the input image. These gradients are additionally guided by the normalized self-attention scores, which are the pairwise patch correlation scores. They are used to supplement the gradients on the patch-level context information efficiently detected by the self-attention mechanism. This approach of our method provides elaborate high-level semantic explanations with great localization performance only with the class labels. As a result, our method outperforms the previous leading explainability methods of ViT in the weakly-supervised localization task and presents great capability in capturing the full instances of the target class object. Meanwhile, our method provides a visualization that faithfully explains the model, which is demonstrated in the perturbation comparison test.",
+   "doi": null,
+   "year": 2024,
+   "hit": {
+    "rank": 6,
+    "rrf_score": 0.02900988017658188,
+    "score": 0.40694695711135864,
+    "vector_rank": 11,
+    "vector_score": 0.40694695711135864,
+    "bm25_rank": 7,
+    "bm25_score": 12.00943485604811
+   },
+   "kept_live": true
+  },
+  {
+   "id": "34097847f928",
+   "source": "library",
+   "tier": 1,
+   "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+   "text": "s that are 211 𝑥! 𝑥\" 𝑥# 𝑒$! 𝑒$\" 𝑒$#… attention MLP MLP MLP… attention MLP MLP MLP…… attention MLP MLP MLP… LN LN LN… LN LN LN… attention LN LN LN… MLP MLP MLP… LN LN LN… Transformer PreNorm Transformer Block PostNorm Transformer Block Figure 17.3: The structure of Transformers and Transformer blocks. denoted by att1h1,··· , att1hnh. In practice, people choose nh and dh satisfy- ing nh·dh = d. Recall that the outputs of these single-head attention modules are att1h1(h1,...,hT ),··· , att1hnh(h1,.",
+   "doi": null,
+   "year": null,
+   "hit": {
+    "rank": 7,
+    "rrf_score": 0.028949545078577336,
+    "score": 0.5612819194793701,
+    "vector_rank": 2,
+    "vector_score": 0.5612819194793701,
+    "bm25_rank": 18,
+    "bm25_score": 10.567588517453888
+   },
+   "kept_live": true
+  },
+  {
+   "id": "d24ab02201dd",
+   "source": "openalex",
+   "tier": 1,
+   "title": "Encoder-Decoder Attention ≠ Word Alignment: Axiomatic Method of Learning Word Alignments for Neural Machine Translation",
+   "text": "The encoder-decoder attention matrix has been regarded as the (soft) alignment model for conventional neural machine translation (NMT) models such as RNN-based models. However, we show empirically that this is not true for the Transformer. By comparing the Transformer with the RNN-based NMT model, we find two inherent differences, and accordingly present two methods of capturing word alignments in the Transformer. Furthermore, instead of focusing on the Transformer, we present three axioms for the attention mechanism that captures word alignments, and propose a new attention mechanism based on these axioms that we have termed the axiomatic attention mechanism (AAM), and which is applicable to any NMT models. The AAM depends on a perturbation function, and we apply several perturbation functions to the AAM, including a novel function based on the masked language model (Devlin, Chang, Lee, and Toutanova 2019). Using the AAM to guide the training of an NMT model improved both the translation performance and the learning of word alignments of the NMT model. Our research sheds light on the interpretation of sequence-to-sequence models on neural machine translation.",
+   "doi": "10.5715/jnlp.27.531",
+   "year": 2020,
+   "hit": {
+    "rank": 8,
+    "rrf_score": 0.028381642512077296,
+    "score": 0.4058421850204468,
+    "vector_rank": 12,
+    "vector_score": 0.4058421850204468,
+    "bm25_rank": 9,
+    "bm25_score": 11.677111508371253
+   },
+   "kept_live": true
+  },
+  {
+   "id": "d3c20d43fce1",
+   "source": "openalex",
+   "tier": 1,
+   "title": "Generating Alignments Using Target Foresight in Attention-Based Neural Machine Translation",
+   "text": "Neural machine translation (NMT) has shown large improvements in recent years. The currently most successful approach in this area relies on the attention mechanism, which is often interpreted as an alignment, even though it is computed without explicit knowledge of the target word. This limitation is the most likely reason that the quality of attention-based alignments is inferior to the quality of traditional alignment methods. Guided alignment training has shown that alignments are still capable of improving translation quality. In this work, we propose an extension of the attention-based NMT model that introduces target information into the attention mechanism to produce high-quality alignments. In comparison to the conventional attention-based alignments, our model halves the Aer with an absolute improvement of 19.1% Aer. Compared to GIZA++ it shows an absolute improvement of 2.0% Aer.",
+   "doi": "10.1515/pralin-2017-0006",
+   "year": 2017,
+   "hit": {
+    "rank": 9,
+    "rrf_score": 0.028205128205128206,
+    "score": 0.33904165029525757,
+    "vector_rank": 18,
+    "vector_score": 0.33904165029525757,
+    "bm25_rank": 5,
+    "bm25_score": 12.071009251740279
+   },
+   "kept_live": true
+  },
+  {
+   "id": "ea04448ac17d",
+   "source": "library",
+   "tier": 1,
+   "title": "Stanford CS229 Machine Learning - main_notes.pdf",
+   "text": "autoregressive Transformer, the ﬁnal output at position t, that is fθ(x0,...,xt) deﬁned in Section 17.2, shouldn’t depend on any xj with j > t. As we will see in later part where we combine attention with 210 MLP into a Transformer, the autoregressive property corresponds to the requirement for the attention module that the output vector at position t should not depend on any input vector at position j >t. This is achieved by modifying the deﬁnition of the attention by introducing an attention",
+   "doi": null,
+   "year": null,
+   "hit": {
+    "rank": 10,
+    "rrf_score": 0.027777777777777776,
+    "score": 0.5495867729187012,
+    "vector_rank": 3,
+    "vector_score": 0.5495867729187012,
+    "bm25_rank": 24,
+    "bm25_score": 10.37029170557415
+   },
+   "kept_live": true
+  },
+  {
+   "id": "34809aa1a3b8",
+   "source": "core",
+   "tier": 1,
+   "title": "Enhancing heart disease prediction using a self-attention-based transformer model",
+   "text": "Cardiovascular diseases (CVDs) continue to be the leading cause of more than 17 million mortalities worldwide. The early detection of heart failure with high accuracy is crucial for clinical trials and therapy. Patients will be categorized into various types of heart disease based on characteristics like blood pressure, cholesterol levels, heart rate, and other characteristics. With the use of an automatic system, we can provide early diagnoses for those who are prone to heart failure by analyzing their characteristics. In this work, we deploy a novel self-attention-based transformer model, that combines self-attention mechanisms and transformer networks to predict CVD risk. The self-attention layers capture contextual information and generate representations that effectively model complex patterns in the data. Self-attention mechanisms provide interpretability by giving each component of the input sequence a certain amount of attention weight. This includes adjusting the input and output layers, incorporating more layers, and modifying the attention processes to collect relevant information. This also makes it possible for physicians to comprehend which features of the data contributed to the model's predictions. The proposed model is tested on the Cleveland dataset, a benchmark dataset of the University of California Irvine (UCI) machine learning (ML) repository. Comparing the proposed model to several baseline approaches, we achieved the highest accuracy of 96.51%. Furthermore, the outcomes of our experiments demonstrate that the prediction rate of our model is higher than that of other cutting-edge approaches used for heart disease prediction",
+   "doi": null,
+   "year": 2024,
+   "hit": {
+    "rank": 11,
+    "rrf_score": 0.027402402402402402,
+    "score": 0.3677746653556824,
+    "vector_rank": 14,
+    "vector_score": 0.3677746653556824,
+    "bm25_rank": 12,
+    "bm25_score": 11.441102132712665
+   },
+   "kept_live": true
+  },
+  {
+   "id": "09ea65099dd2",
+   "source": "openalex",
+   "tier": 1,
+   "title": "Scaled-Dot-Product Attention as One-Sided Entropic Optimal Transport",
+   "text": "The scaled-dot-product attention (SDPA) mechanism is a core component of modern deep learning, but its mathematical form is often motivated by heuristics. This work provides a first-principles justification for SDPA. We first show that the attention forward pass is the exact solution to a degenerate, one-sided Entropic Optimal Transport (EOT) problem, which seeks a distribution that maximizes similarity while being maximally entropic. This optimization perspective has a direct consequence for the backward pass. We prove that the standard gradient computed via backpropagation is mathematically identical to an advantage-based policy gradient, a variance-reduced update rule from reinforcement learning. Crucially, we demonstrate that the EOT formulation of the forward pass induces a specific information geometry on the space of attention distributions. It is this geometry, characterized by the Fisher Information Matrix, that dictates the precise form of the learning gradient, revealing the advantage-based update as a natural consequence of the optimization problem being solved. This unified view reveals SDPA as a principled mechanism where the forward pass performs optimal inference and the backward pass implements a rational, manifold-aware learning update.",
+   "doi": "10.48550/arxiv.2508.08369",
+   "year": 2025,
+   "hit": {
+    "rank": 12,
+    "rrf_score": 0.027205882352941177,
+    "score": 0.31039729714393616,
+    "vector_rank": 20,
+    "vector_score": 0.31039729714393616,
+    "bm25_rank": 8,
+    "bm25_score": 11.769564555446054
+   },
+   "kept_live": true
+  },
+  {
+   "id": "8539526583b0",
+   "source": "library",
+   "tier": 1,
+   "title": "Dive into Deep Learning - index.html",
+   "text": "2 Attention Scoring and Masking 10.3 Self-Attention and Multiple Heads 10.4 Positional Information 10.5 The Cost of Attention 10.6 Windowed and Linear Attention 10.7 Attention Circuits 10.8 Further Reading 11 Transformers 11.1 The Transformer Block 11.2 Decoder-Only Language Models (GPT) 11.3 The KV Cache and Cache Reduction 11.4 Encoders, Decoders, and Cross-Attention 11.5 Vision Transformer (ViT) 11.6",
+   "doi": null,
+   "year": null,
+   "hit": {
+    "rank": 13,
+    "rrf_score": 0.02719970792259949,
+    "score": 0.5137525796890259,
+    "vector_rank": 6,
+    "vector_score": 0.5137525796890259,
+    "bm25_rank": 23,
+    "bm25_score": 10.402728974596249
+   },
+   "kept_live": false
+  },
+  {
+   "id": "e7a7f836b255",
+   "source": "openalex",
+   "tier": 1,
+   "title": "Alternatives to the Scaled Dot Product for Attention in the Transformer Neural Network Architecture",
+   "text": "The transformer neural network architecture uses a form of attention in which the dot product of query and key is divided by the square root of the key dimension before applying softmax. This scaling of the dot product is designed to avoid the absolute value of the dot products becoming so large that applying softmax leads to vanishing gradients. In this paper, we propose some alternative scalings, including dividing the dot product instead by the sum of the key lengths before applying softmax. We use simulated keys and queries to show that in many situations this appears to be more effective at avoiding regions where applying softmax leads to vanishing gradients.",
+   "doi": "10.48550/arxiv.2311.09406",
+   "year": 2023,
+   "hit": {
+    "rank": 14,
+    "rrf_score": 0.02591362126245847,
+    "score": 0.4376220107078552,
+    "vector_rank": 10,
+    "vector_score": 0.4376220107078552,
+    "bm25_rank": 26,
+    "bm25_score": 10.278549012740246
+   },
+   "kept_live": false
+  }
+ ]
+}

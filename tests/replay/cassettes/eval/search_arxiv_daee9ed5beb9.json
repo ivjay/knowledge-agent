@@ -1,0 +1,84 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What are diffusion models and how",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2504.17803v1",
+      "title": "Proceedings to the 27th Workshop \"What Comes Beyond the Standard Models\" Bled, July 8-17, 2024",
+      "doi": "10.51746/9789612974848",
+      "abstract": "The series of meetings ``What comes beyond the Standard Models'' started in 1998 with the idea of organizing a workshop where participants would spend most of the time in discussions, confronting different approaches and ideas.   The idea was successful and has developed into an annual workshop, which is taking place every year since 1998. Very open-minded and fruitful discussions have become the trademark of our workshops, producing several published works.   We discussed a lot of concepts which could help to understand our universe from the level of the second quantized elementary fermion and boson fields up to the level of the born of our universe.",
+      "authors": [
+        "R. Bernabei",
+        "P. Belli",
+        "A. Bussolotti",
+        "V. Caracciolo",
+        "R. Cerulli",
+        "A. Leoncini",
+        "V. Merlo",
+        "F. Montecchia",
+        "F. Cappella",
+        "A. d'Angelo",
+        "A. Incicchitti",
+        "A. Mattei",
+        "C. J. Dai",
+        "X. H. Ma",
+        "X. D. Sheng",
+        "Z. P. Ye",
+        "V. A. Beylin",
+        "M. Yu. Khlopov",
+        "D. O. Sopin",
+        "T. E. Bikbaev",
+        "M. Yu. Khlopov",
+        "A. G. Mayorov",
+        "Stanley Brodsky",
+        "Daniele Fargion",
+        "A. M. Kharakashyan",
+        "A. Kleppe",
+        "M. A. Krasnov",
+        "O. Trivedi",
+        "Norma Susana Mankoc Borstnik",
+        "Holger Bech Nielsen",
+        "Euich Miztani",
+        "Keiichi Nagayo",
+        "Konstantin Stepanyantz",
+        "Elia Dmitrieff",
+        "Albino Hern\u00e1ndez-Galeana"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2504.17803v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2312.03397v1",
+      "title": "Generalized Contrastive Divergence: Joint Training of Energy-Based Model and Diffusion Model through Inverse Reinforcement Learning",
+      "doi": null,
+      "abstract": "We present Generalized Contrastive Divergence (GCD), a novel objective function for training an energy-based model (EBM) and a sampler simultaneously. GCD generalizes Contrastive Divergence (Hinton, 2002), a celebrated algorithm for training EBM, by replacing Markov Chain Monte Carlo (MCMC) distribution with a trainable sampler, such as a diffusion model. In GCD, the joint training of EBM and a diffusion model is formulated as a minimax problem, which reaches an equilibrium when both models converge to the data distribution. The minimax learning with GCD bears interesting equivalence to inverse reinforcement learning, where the energy corresponds to a negative reward, the diffusion model is a policy, and the real data is expert demonstrations. We present preliminary yet promising results showing that joint training is beneficial for both EBM and a diffusion model. GCD enables EBM training without MCMC while improving the sample quality of a diffusion model.",
+      "authors": [
+        "Sangwoong Yoon",
+        "Dohyun Kwon",
+        "Himchan Hwang",
+        "Yung-Kyun Noh",
+        "Frank C. Park"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2312.03397v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2401.08741v1",
+      "title": "Fixed Point Diffusion Models",
+      "doi": null,
+      "abstract": "We introduce the Fixed Point Diffusion Model (FPDM), a novel approach to image generation that integrates the concept of fixed point solving into the framework of diffusion-based generative modeling. Our approach embeds an implicit fixed point solving layer into the denoising network of a diffusion model, transforming the diffusion process into a sequence of closely-related fixed point problems. Combined with a new stochastic training method, this approach significantly reduces model size, reduces memory usage, and accelerates training. Moreover, it enables the development of two new techniques to improve sampling efficiency: reallocating computation across timesteps and reusing fixed point solutions between timesteps. We conduct extensive experiments with state-of-the-art models on ImageNet, FFHQ, CelebA-HQ, and LSUN-Church, demonstrating substantial improvements in performance and efficiency. Compared to the state-of-the-art DiT model, FPDM contains 87% fewer parameters, consumes 60% less memory during training, and improves image generation quality in situations where sampling computation or time is limited. Our code and pretrained models are available at https://lukemelas.github.io/fixed-point-diffusion-models.",
+      "authors": [
+        "Xingjian Bai",
+        "Luke Melas-Kyriazi"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2401.08741v1",
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What will be the dominant programming",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "What Does Aspect\u2212Oriented Programming Mean for Functional Programmers?",
+      "doi": "10.1145/1596614.1596621",
+      "abstract": "Aspect-Oriented Programming (AOP) aims at modularising crosscutting concerns that show up in software. The success of AOP has been almost viral and nearly all areas in Software Engineering and Programming Languages have become \"infected\" by the AOP bug in one way or another. Interestingly the functional programming community (and, in particular, the pure functional programming community) seems to be resistant to the pandemic. The goal of this paper is to debate the possible causes of the functional programming community's resistance and to raise awareness and interest by showcasing the benefits that could be gained from having a functional AOP language. At the same time, we identify the main challenges and explore the possible design-space",
+      "authors": [
+        "Oliveira, BCDS",
+        "Oliveira, Bruno C D S",
+        "Oliveira, Bruno",
+        "Wang, M",
+        "Bruno C. d. S. Oliveira",
+        "Meng Wang",
+        "Wang, Meng"
+      ],
+      "publication_year": 2009,
+      "download_url": "https://core.ac.uk/download/29809378.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Automating iterative tasks with programming by demonstration",
+      "doi": null,
+      "abstract": "Programming by demonstration is an end-user programming technique that allows people to create programs by showing the computer examples of what they want to do. Users do not need specialised programming skills. Instead, they instruct the computer by demonstrating examples, much as they might show another person how to do the task. Programming by demonstration empowers users to create programs that perform tedious and time-consuming computer chores. However, it is not in widespread use, and is instead confined to research applications that end users never see. This makes it difficult to evaluate programming by demonstration tools and techniques.\r\n\r\nThis thesis claims that domain-independent programming by demonstration can be made available in existing applications and used to automate iterative tasks by end users. It is supported by Familiar, a domain-independent, AppleScript-based programming-by-demonstration tool embodying standard machine learning algorithms. Familiar is designed for end users, so works in the existing applications that they regularly use.\r\n\r\nThe assertion that programming by demonstration can be made available in existing applications is validated by identifying the relevant platform requirements and a range of platforms that meet them. A detailed scrutiny of AppleScript highlights problems with the architecture and with many implementations, and yields a set of guidelines for designing applications that support programming-by-demonstration.\r\n\r\nAn evaluation shows that end users are capable of using programming by demonstration to automate iterative tasks. However, the subjects tended to prefer other tools, choosing Familiar only when the alternatives were unsuitable or unavailable. Familiar's inferencing is evaluated on an extensive set of examples, highlighting the tasks it can perform and the functionality it requires",
+      "authors": [
+        "Paynter, Gordon W."
+      ],
+      "publication_year": 2000,
+      "download_url": "https://core.ac.uk/download/29196333.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "What will be studied in the environmental analysis?. Chinese",
+      "doi": null,
+      "abstract": "Title from PDF caption (viewed on December 8, 2022).This archived document is maintained by the State Library of Oregon as part of the Oregon Documents Depository Program. It is for informational purposes and may not be suitable for legal purposes.Mode of access: Internet from the Oregon Government Publications Collection.Text in Simplified Chinese",
+      "authors": [],
+      "publication_year": 2022,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

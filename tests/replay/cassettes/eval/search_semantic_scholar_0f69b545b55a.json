@@ -1,0 +1,104 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does contrastive learning work for",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "53dcf467fbded741dd08902d4203a9b57e889c87",
+      "title": "Contrastive Learning as Goal-Conditioned Reinforcement Learning",
+      "doi": "10.48550/arXiv.2206.07568",
+      "arxiv_id": "2206.07568",
+      "abstract": "In reinforcement learning (RL), it is easier to solve a task if given a good representation. While deep RL should automatically acquire such good representations, prior work often finds that learning representations in an end-to-end fashion is unstable and instead equip RL algorithms with additional representation learning parts (e.g., auxiliary losses, data augmentation). How can we design RL algorithms that directly acquire good representations? In this paper, instead of adding representation learning parts to an existing RL algorithm, we show (contrastive) representation learning methods can be cast as RL algorithms in their own right. To do this, we build upon prior work and apply contrastive representation learning to action-labeled trajectories, in such a way that the (inner product of) learned representations exactly corresponds to a goal-conditioned value function. We use this idea to reinterpret a prior RL method as performing contrastive learning, and then use the idea to propose a much simpler method that achieves similar performance. Across a range of goal-conditioned RL tasks, we demonstrate that contrastive RL methods achieve higher success rates than prior non-contrastive methods, including in the offline RL setting. We also show that contrastive RL outperforms prior methods on image-based tasks, without using data augmentation or auxiliary objectives.",
+      "authors": [
+        "Benjamin Eysenbach",
+        "Tianjun Zhang",
+        "S. Levine",
+        "R. Salakhutdinov"
+      ],
+      "publication_year": 2022,
+      "venue": "Neural Information Processing Systems",
+      "cited_by_count": 371,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "2b9455fceb0ff58f28a46aebfb8df6f7003e9e40",
+      "title": "How Does SimSiam Avoid Collapse Without Negative Samples? A Unified Understanding with Self-supervised Contrastive Learning",
+      "doi": "10.48550/arXiv.2203.16262",
+      "arxiv_id": "2203.16262",
+      "abstract": "To avoid collapse in self-supervised learning (SSL), a contrastive loss is widely used but often requires a large number of negative samples. Without negative samples yet achieving competitive performance, a recent work has attracted significant attention for providing a minimalist simple Siamese (SimSiam) method to avoid collapse. However, the reason for how it avoids collapse without negative samples remains not fully clear and our investigation starts by revisiting the explanatory claims in the original SimSiam. After refuting their claims, we introduce vector decomposition for analyzing the collapse based on the gradient analysis of the $l_2$-normalized representation vector. This yields a unified perspective on how negative samples and SimSiam alleviate collapse. Such a unified perspective comes timely for understanding the recent progress in SSL.",
+      "authors": [
+        "Chao-Ning Zhang",
+        "Kang Zhang",
+        "Chen-Shuang Zhang",
+        "T. Pham",
+        "C. D. Yoo",
+        "In-So Kweon"
+      ],
+      "publication_year": 2022,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 94,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "61de9f09345117c8b709b8fa58fb6b53bde04288",
+      "title": "Contrastive Learning to Improve Retrieval for Real-World Fact Checking",
+      "doi": "10.48550/arXiv.2410.04657",
+      "arxiv_id": "2410.04657",
+      "abstract": "Recent work on fact-checking addresses a realistic setting where models incorporate evidence retrieved from the web to decide the veracity of claims. A bottleneck in this pipeline is in retrieving relevant evidence: traditional methods may surface documents directly related to a claim, but fact-checking complex claims requires more inferences. For instance, a document about how a vaccine was developed is relevant to addressing claims about what it might contain, even if it does not address them directly. We present Contrastive Fact-Checking Reranker (CFR), an improved retriever for this setting. By leveraging the AVeriTeC dataset, which annotates subquestions for claims with human written answers from evidence documents, we fine-tune Contriever with a contrastive objective based on multiple training signals, including distillation from GPT-4, evaluating subquestion answers, and gold labels in the dataset. We evaluate our model on both retrieval and end-to-end veracity judgments about claims. On the AVeriTeC dataset, we find a 6% improvement in veracity classification accuracy. We also show our gains can be transferred to FEVER, ClaimDecomp, HotpotQA, and a synthetic dataset requiring retrievers to make inferences.",
+      "authors": [
+        "Aniruddh Sriram",
+        "Fangyuan Xu",
+        "Eunsol Choi",
+        "Greg Durrett"
+      ],
+      "publication_year": 2024,
+      "venue": "FEVER",
+      "cited_by_count": 9,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "70c1d6b9baa5ac3d239fe0812e705165be397f97",
+      "title": "SBP-GCA: Social Behavior Prediction via Graph Contrastive Learning With Attention",
+      "doi": "10.1109/TAI.2024.3395574",
+      "arxiv_id": null,
+      "abstract": "Social behavior prediction on social media is attracting significant attention from researchers. Social e-commerce focuses on engagement marketing, which emphasizes social behavior because it effectively increases brand recognition. Currently, existing works on social behavior prediction suffer from two main problems: 1) they assume that social influence probabilities can be learned independently of each other, and their calculations do not include any influence probability estimations based on friends\u2019 behavior; and 2) negative sampling of subgraphs is usually ignored in social behavior prediction work. To the best of our knowledge, introducing graph contrastive learning (GCL) to social behavior prediction is novel and interesting. In this article, we propose a framework, social behavior prediction via graph contrastive learning with attention named SBP-GCA, to promote social behavior prediction. First, two methods are designed to extract subgraphs from the original graph, and their structural features are learned by GCL. Then, it models how a user's behavior is influenced by neighbors and learns influence features via graph attention networks (GATs). Furthermore, it combines structural features, influence features, and intrinsic features to predict social behavior. Extensive and systematic experiments on three datasets validate the superiority of the proposed SBP-GCA.",
+      "authors": [
+        "Yu-Fei Liu",
+        "Jia Wu",
+        "Jie Cao"
+      ],
+      "publication_year": 2024,
+      "venue": "IEEE Transactions on Artificial Intelligence",
+      "cited_by_count": 7,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "05eecd15d3bd1df709a6f2706ed909d6ecc6a7a6",
+      "title": "Contrastive Learning of Preferences with a Contextual InfoNCE Loss",
+      "doi": "10.48550/arXiv.2407.05898",
+      "arxiv_id": "2407.05898",
+      "abstract": "A common problem in contextual preference ranking is that a single preferred action is compared against several choices, thereby blowing up the complexity and skewing the preference distribution. In this work, we show how one can solve this problem via a suitable adaptation of the CLIP framework.This adaptation is not entirely straight-forward, because although the InfoNCE loss used by CLIP has achieved great success in computer vision and multi-modal domains, its batch-construction technique requires the ability to compare arbitrary items, and is not well-defined if one item has multiple positive associations in the same batch. We empirically demonstrate the utility of our adapted version of the InfoNCE loss in the domain of collectable card games, where we aim to learn an embedding space that captures the associations between single cards and whole card pools based on human selections. Such selection data only exists for restricted choices, thus generating concrete preferences of one item over a set of other items rather than a perfect fit between the card and the pool. Our results show that vanilla CLIP does not perform well due to the aforementioned intuitive issues. However, by adapting CLIP to the problem, we receive a model outperforming previous work trained with the triplet loss, while also alleviating problems associated with mining triplets.",
+      "authors": [
+        "Timo Bertram",
+        "Johannes F\u00fcrnkranz",
+        "Martin M\u00fcller"
+      ],
+      "publication_year": 2024,
+      "venue": "arXiv.org",
+      "cited_by_count": 12,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

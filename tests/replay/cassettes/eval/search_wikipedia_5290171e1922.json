@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "natural",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Nature",
+      "abstract": "Nature, in the broadest sense, is the physical world or universe. In this general sense nature refers to the laws, elements and phenomena of the physical world, including life. Although humans are part of nature, human activity or humans as a whole are often described as at times at odds, or outright separate and even superior to nature.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nature&oldid=1389429481",
+      "revision": "1389429481",
+      "source": "wikipedia",
+      "word_count": 12338,
+      "timestamp": "2026-12-03T17:32:13Z"
+    },
+    {
+      "title": "ADABAS",
+      "abstract": "\nAdabas, a contraction of \"adaptable database system\", is a database package that was developed by Software\u00a0AG to run on IBM mainframes. It was launched in 1971 as a non-relational database. As of 2019, Adabas is marketed for use on a wider range of platforms, including Linux, Unix, and Windows.",
+      "url": "https://en.wikipedia.org/w/index.php?title=ADABAS&oldid=1380835865",
+      "revision": "1380835865",
+      "source": "wikipedia",
+      "word_count": 1733,
+      "timestamp": "2026-10-18T06:38:52Z"
+    },
+    {
+      "title": "The Natural",
+      "abstract": "The Natural is a 1952 novel about baseball by Bernard Malamud, and is his debut novel. The story follows Roy Hobbs, a baseball prodigy whose career is sidetracked after he is shot by a woman whose motivation remains mysterious. The story mostly concerns his attempts to return to baseball later in life, when he plays for the fictional New York Knights with the bat he made, \"Wonderboy.\"",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Natural&oldid=1384236558",
+      "revision": "1384236558",
+      "source": "wikipedia",
+      "word_count": 1415,
+      "timestamp": "2026-11-07T07:27:31Z"
+    }
+  ]
+}

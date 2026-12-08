@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "differences",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Difference",
+      "abstract": "Difference commonly refers to:Difference (philosophy), the set of properties by which items are distinguished\nDifference (mathematics), the result of a subtraction",
+      "url": "https://en.wikipedia.org/w/index.php?title=Difference&oldid=1379029382",
+      "revision": "1379029382",
+      "source": "wikipedia",
+      "word_count": 316,
+      "timestamp": "2026-10-07T13:43:17Z"
+    },
+    {
+      "title": "Difference in differences",
+      "abstract": "Difference in differences is a quasi-experimental statistical technique used in econometrics and quantitative research in the social sciences that attempts to mimic an experimental research design using observational study data by studying the differential effect of a treatment on a \"treatment group\" versus a \"control group\" in a natural experiment. It calculates the effect of a treatment on an outcome by comparing the average change over time in the outcome variable for the treatment group to the average change over time for the control group. Although it is intended to mitigate the effects of extraneous factors and selection bias, depending on how the treatment group is chosen, this method may still be subject to certain biases.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Difference_in_differences&oldid=1388246368",
+      "revision": "1388246368",
+      "source": "wikipedia",
+      "word_count": 3232,
+      "timestamp": "2026-11-27T07:01:17Z"
+    },
+    {
+      "title": "Irreconcilable differences",
+      "abstract": "Irreconcilable differences is a legal term meaning deep disagreements between spouses that cause a permanent breakdown of the marriage and cannot be resolved. It serves as the primary ground for a no-fault divorce in many jurisdictions. The concept of irreconcilable differences provides possible grounds for divorce in the United States and Australia, among other jurisdictions.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Irreconcilable_differences&oldid=1382656290",
+      "revision": "1382656290",
+      "source": "wikipedia",
+      "word_count": 296,
+      "timestamp": "2026-10-29T17:34:47Z"
+    }
+  ]
+}

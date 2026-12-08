@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is BERT and how is",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "User Perceptions of a Large Language Model-Based Chatbot for Cognitive Reappraisal of Stress: Mixed Methods Feasibility Study.",
+      "doi": "10.2196/89736",
+      "abstract": "<h4>Background</h4>Cognitive reappraisal is a widely studied emotion regulation strategy that helps individuals reinterpret stressful situations in ways that reduce their emotional impact. Digital mental health (DMH) tools often struggle to support this process because scripted templates fail to adapt to the varied and incomplete ways users describe their stressors. Large language models (LLMs) offer opportunities to increase conversational flexibility while preserving structured intervention steps.<h4>Objective</h4>This study aimed to examine the feasibility of an LLM-based single-session intervention (SSI) for stress reappraisal. We assessed whether the activity was associated with short-term improvements in stress-related outcomes, and explored the design tensions that arose during user interactions.<h4>Methods</h4>We conducted a feasibility study with 100 employees from a large US technology company. Participants completed a structured cognitive reappraisal session delivered by a GPT-4o-based chatbot within Qualtrics. Pre-post measures included situational stress intensity, stress mindset, perceived demand, and perceived resources (all 5-point scales). Paired Wilcoxon signed-rank tests were used with Benjamini-Hochberg correction. To complement self-reports, we analyzed sentiment and stress trajectories across conversation tertiles using a Robustly Optimized BERT Pretraining Approach (RoBERTa; BERT: Bidirectional Encoder Representations from Transformers) sentiment classifier, a RoBERTa stress classifier, and an LLM-based stress rater. We also conducted a thematic analysis of participants' open-ended responses covering stress impact, perspective change, liked and disliked aspects, and improvement suggestions, alongside their conversation logs.<h4>Results</h4>Significant reductions were observed in situational stress intensity (mean 0.29, SD 0.83, <i>r</i><sub>rb</sub>=0.54; <i>P</i>=.002) and significant improvements in stress mindset (mean 1.70, SD 4.37, <i>r</i><sub>rb</sub>=0.44; <i>P</i>=.002). Sentiment and stress classifiers showed consistent declines in negative sentiment and stress from conversation start to end (all omnibus Friedman tests <i>P</i><.001). Thematic analysis of open-ended responses surfaced several patterns in how participants engaged with the activity: they valued the structured prompts for organizing their thoughts, described shifts in how they interpreted their stressors, used the interaction to identify concrete next steps, and experienced the chatbot as a nonjudgmental space for reflection. Reported design tensions included perceived scriptedness, variable preferences for conversation length, and mixed reactions to AI-driven empathy.<h4>Conclusions</h4>An LLM-enhanced cognitive reappraisal activity showed promise to be delivered as a brief digital intervention and is associated with short-term improvements in situational stress and stress mindset. Participants appreciated the clarity and reflection supported by the structured sequence, while noting important design challenges in balancing structure with conversational naturalness and contextual depth. These findings highlight both the promise and the design constraints of integrating LLMs into DMH interventions.",
+      "authors": [
+        "Bhattacharjee A",
+        "Suh J",
+        "Chandra M",
+        "Hernandez J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42955710",
+      "url": "https://europepmc.org/article/MED/42955710"
+    },
+    {
+      "title": "Automated Extraction and Coding of Qualitative Data Within Physician-Patient Communication in Cancer Care Using Natural Language Processing: Development and Validation Study.",
+      "doi": "10.2196/88404",
+      "abstract": "<h4>Background</h4>Large-scale analysis of qualitative clinical communication data typically requires substantial manual coding. Natural language processing (NLP) may reduce this burden by converting unstructured physician-patient communication transcripts into structured qualitative data.<h4>Objective</h4>This study aimed to develop, test, and validate an NLP application for identifying quality-of-life factors in cancer care communication. We also compared traditional machine learning (ML), rule-based, transformer-based, and out-of-the-box (OoB) large language model (LLM) approaches.<h4>Methods</h4>We analyzed 434 standardized patient encounter transcripts of physician-patient interactions collected from a prior study. A rule-based SpaCy model, traditional ML models, bidirectional encoder representations from transformer (BERT), Robustly Optimized BERT Pretraining Approach (RoBERTa), and the OoB Qwen3 LLM were evaluated using <i>F</i><sub>1</sub>-scores. The highest-performing model was incorporated into a web-based NLP application and further assessed through manual validation.<h4>Results</h4>Transformer-based models demonstrated the strongest performance. RoBERTa achieved the highest initial <i>F</i><sub>1</sub>-score of 83%, outperforming BERT at 80%, the OoB Qwen3 LLM model at 39%, and the rule-based SpaCy baseline at 34%. Manual validation of the RoBERTa model produced an <i>F</i><sub>1</sub>-score of 91%. The comparatively low performance of Qwen3 indicated that OoB LLM use alone may not produce reliable results for qualitative, domain-specific clinical communication tasks.<h4>Conclusions</h4>A fine-tuned transformer model (RoBERTa) was better suited to capturing the complexity of patient encounter transcripts than traditional ML, rule-based approaches, or an OoB LLM. The findings demonstrate the feasibility of using a manually validated, web-based NLP application trained on gold-standard annotations to transform large-scale physician-patient communication transcripts into structured qualitative data. Hybrid systems combining rule-based precision with the contextual capabilities of transformer models may further improve the identification of longer conversational sequences, including emotional expressions, question-answer exchanges, and multitopic utterances.",
+      "authors": [
+        "Patel JS",
+        "Siminoff LA",
+        "Siddiqui ZA",
+        "Thomson MD",
+        "Katiyar R",
+        "Memar O."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43097417",
+      "url": "https://europepmc.org/article/MED/43097417"
+    },
+    {
+      "title": "Monitoring Canada's Health Care Polycrisis Through News Headline Analysis: Infodemiology Study.",
+      "doi": "10.2196/99655",
+      "abstract": "<h4>Background</h4>The health care polycrisis in Canada comprises several concurrent crises, namely workforce shortages; food insecurity; housing stress; and health inequities affecting Indigenous peoples, low-income families, and racialized communities. A scalable infoveillance system is needed to monitor these related but distinct crises concurrently using natural language processing (NLP) and statistical forecasting.<h4>Objective</h4>This study applied a multimethod NLP pipeline to characterize discourse dynamics, causal interdependencies among crisis themes, and the responsiveness of policy-making to those dynamics within Canada's health care system from 2020 to 2025.<h4>Methods</h4>We used an NLP pipeline to examine the language and sentiment of 6757 online news headlines regarding Canada's health care system over approximately 5 years (2020-2025), using 2 methods for sentiment analysis: a fine-tuned BERT (Bidirectional Encoder Representations from Transformers) model (test accuracy of 0.97) and VADER (Valence Aware Dictionary and Sentiment Reasoner) for valence and subjectivity. We used latent Dirichlet allocation to identify topics within the headlines, then applied time series analysis, using both ARIMA (autoregressive integrated moving average) and ETS (error, trend, and seasonality) methods, to predict trends in each topic. Finally, we used Granger causality testing to determine whether past values of one theme could predict future values of another.<h4>Results</h4>Seven major discourse topics emerged, of which 5 were retained for the surveillance analysis. The health care system crisis theme was the most prevalent (1200/6757, 17.8% of all headlines), followed by economic determinants of health (1017/6757, 15.1%), housing as a health determinant (958/6757, 14.2%), food insecurity health impact (929/6757, 13.7%), and social inequality health effects (699/6757, 10.3%). Strong statistical evidence showed that the volume of discourse around food insecurity health impact was temporally predictive of subsequent discourse volume around housing as a health determinant (F<sub>1,54</sub>=17.361; false discovery rate-adjusted P=.002). Sentiment analysis showed no statistically significant change after any policy intervention (Cohen d <0.2), and the 12-month forecasts were flat or slightly lower for 4 of the 5 retained themes and rose only for health care system crisis (all 95% CIs included zero).<h4>Conclusions</h4>These findings illustrate the complexity of issues currently facing Canada and suggest that policymakers should consider implementing NLP-based infoveillance systems to monitor and analyze complex relationships between these crises. Further, our findings suggest a persistent policy perception gap with significant implications for designing health informatics surveillance systems.",
+      "authors": [
+        "Muteba Mwamba JW",
+        "Mago V."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42956365",
+      "url": "https://europepmc.org/article/MED/42956365"
+    }
+  ]
+}

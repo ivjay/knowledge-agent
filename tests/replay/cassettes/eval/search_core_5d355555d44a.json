@@ -1,0 +1,69 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What is the melting point of",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Modeling the relationship between melting point of a metal nanowire and its cap surface curvature",
+      "doi": "10.1039/c5ra01203a",
+      "abstract": "\n\t\n\t\tIt is of practical importance to predict the melting point of metal nanowires in a confined environment. Based on molecular dynamics (MD) simulations, a universal model unravelling the relationship between the melting point of a metal nanowire in nanoconfinement and its cap surface curvature has been developed for the first time. The results have demonstrated that both the interaction strength between the nanowire and the nanoconfinement and the diameter of nanoconfinement dramatically affect the melting point of the embedded nanowire. These phenomena can be further expressed in a mathematical formula directly describing the curvature-dependent melting point. It is also found that the melting feature of the metal nanowire under weak interaction is quite different from that under strong interaction. Furthermore, the melting point of the free cluster can also be predicted using this model. Our findings have provided a direct way to analyze the melting point&nbsp;via&nbsp;the observed morphology of the metal nanoparticle.\n\n\n\t</div",
+      "authors": [
+        "Jiang YY",
+        "Zhang K(\u5f20\u5764)",
+        "\u5f20\u5764"
+      ],
+      "publication_year": 2016,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Palm-Based Standard Reference Materials for Iodine Value and Slip Melting Point",
+      "doi": "10.4137/aci.s1052",
+      "abstract": " This work described study protocols on the production of Palm-Based Standard Reference Materials for iodine value and slip melting point. Thirty-three laboratories collaborated in the inter-laboratory proficiency tests for characterization of iodine value, while thirty-two laboratories for characterization of slip melting point. The iodine value and slip melting point of palm oil, palm olein and palm stearin were determined in accordance to MPOB Test Methods p3.2:2004 and p4.2:2004, respectively. The consensus values and their uncertainties were based on the acceptability of statistical agreement of results obtained from collaborating laboratories. The consensus values and uncertainties for iodine values were 52.63 \u00b1 0.14 Wijs in palm oil, 56.77 \u00b1 0.12 Wijs in palm olein and 33.76 \u00b1 0.18 Wijs in palm stearin. For the slip melting points, the consensus values and uncertainties were 35.6 \u00b1 0.3 \u00b0C in palm oil, 22.7 \u00b1 0.4 \u00b0C in palm olein and 53.4 \u00b1 0.2 \u00b0C in palm stearin. Repeatability and reproducibility relative standard deviations were found to be good and acceptable, with values much lower than that of 10%. Stability of Palm-Based Standard Reference Materials remained stable at temperatures of -20 \u00b0C, 0 \u00b0C, 6 \u00b0C and 24 \u00b0C upon storage for one year. </jats:p",
+      "authors": [
+        "Siew Wai Lin",
+        "Ainie Kuntom",
+        "Azmil Haizam Ahmad Tarmizi",
+        "Tarmizi, Azmil Haizam Ahmad",
+        "Lin, Siew Wai",
+        "Kuntom, Ainie"
+      ],
+      "publication_year": 2008,
+      "download_url": "https://core.ac.uk/download/8300222.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Development and Inter-Laboratory Validation of Unlabeled Probe Melting Curve Analysis for Detection of JAK2 V617F Mutation in Polycythemia Vera",
+      "doi": "10.1371/journal.pone.0026534",
+      "abstract": "BACKGROUND: JAK2 V617F, a somatic point mutation that leads to constitutive JAK2 phosphorylation and kinase activation, has been incorporated into the WHO classification and diagnostic criteria of myeloid neoplasms. Although various approaches such as restriction fragment length polymorphism, amplification refractory mutation system and real-time PCR have been developed for its detection, a generic rapid closed-tube method, which can be utilized on routine genetic testing instruments with stability and cost-efficiency, has not been described. METHODOLOGY/PRINCIPAL FINDINGS: Asymmetric PCR for detection of JAK2 V617F with a 3'-blocked unlabeled probe, saturate dye and subsequent melting curve analysis was performed on a Rotor-Gene\u00ae Q real-time cycler to establish the methodology. We compared this method to the existing amplification refractory mutation systems and direct sequencing. Hereafter, the broad applicability of this unlabeled probe melting method was also validated on three diverse real-time systems (Roche LightCycler\u00ae 480, Applied Biosystems ABI\u00ae 7500 and Eppendorf Mastercycler\u00ae ep realplex) in two different laboratories. The unlabeled probe melting analysis could genotype JAK2 V617F mutation explicitly with a 3% mutation load detecting sensitivity. At level of 5% mutation load, the intra- and inter-assay CVs of probe-DNA heteroduplex (mutation/wild type) covered 3.14%/3.55% and 1.72%/1.29% respectively. The method could equally discriminate mutant from wild type samples on the other three real-time instruments. CONCLUSIONS: With a high detecting sensitivity, unlabeled probe melting curve analysis is more applicable to disclose JAK2 V617F mutation than conventional methodologies. Verified with the favorable inter- and intra-assay reproducibility, unlabeled probe melting analysis provided a generic mutation detecting alternative for real-time instruments",
+      "authors": [
+        "Ming Guan",
+        "Zhang, Xinju",
+        "Wei Zhang",
+        "Guan, Ming",
+        "Zhiyuan Wu",
+        "Zhang Xinju",
+        "Zhang, Wei",
+        "Guan Ming",
+        "Wu Zhiyuan",
+        "Wu, Zhiyuan",
+        "Xinju Zhang",
+        "Liu Weiwei",
+        "Xu Jinhua",
+        "Liu, Weiwei",
+        "Zhang Wei",
+        "Yuan, Hong",
+        "Xu, Jinhua",
+        "Hong Yuan",
+        "Yuan Hong",
+        "Jinhua Xu",
+        "Weiwei Liu"
+      ],
+      "publication_year": 2011,
+      "download_url": "https://core.ac.uk/download/8631498.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

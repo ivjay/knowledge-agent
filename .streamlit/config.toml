@@ -1,0 +1,135 @@
+# .streamlit/config.toml: the QA Agent theme ("Paper & Ink").
+# DESIGN.md's YAML front matter is the authority for every value below.
+# Light is the day theme (the default); dark is the night theme. Both are
+# defined so the Settings appearance toggle keeps working. Fonts load from
+# Google Fonts through Streamlit's quoted "'Family':URL" syntax: no local
+# assets, no new Python dependencies. Every key is listed by
+# `streamlit config show` for Streamlit 1.67. client.toolbarMode is left at
+# its default (auto) so the owner keeps Rerun and Clear cache locally; a
+# deployment that wants "minimal" sets it in its own config.
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+# --- type (rem values assume the 15 px root below) --------------------
+font = "'Fira Sans':https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+headingFont = "'Newsreader':https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap"
+codeFont = "'Fira Mono':https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap"
+baseFontSize = 15
+baseFontWeight = 400
+# h1 = headline (page titles), h2 = title (sections), then deck, body, small, label.
+headingFontSizes = ["1.75rem", "1.25rem", "1.0667rem", "1rem", "0.8667rem", "0.8rem"]
+headingFontWeights = [400, 500, 500, 600, 600, 600]
+codeFontSize = "0.8rem"
+codeFontWeight = 400
+# st.metric matches the readout figure (typography.figure).
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 400
+linkUnderline = true
+
+# --- shape --------------------------------------------------------------
+baseRadius = "2px"          # rounded.hair: square-cut paper, never soft
+buttonRadius = "2px"
+showWidgetBorder = true     # every input shows its rule-control border
+showSidebarBorder = false   # the ink sidebar needs no rule against paper
+paddingTop = "1.5rem"
+paddingBottom = "4rem"
+
+# ======================================================================
+# DAY (light, default)
+# ======================================================================
+[theme.light]
+primaryColor = "#221E19"               # ink-press: primary buttons, focus, toggles, sliders, checkboxes
+backgroundColor = "#F6F1E7"            # paper
+secondaryBackgroundColor = "#ECE4D4"   # manila: inputs, code, table headers
+textColor = "#1E1A15"                  # ink
+linkColor = "#2A5A86"
+borderColor = "#93887A"                # rule-control: 3.09:1, so every control is visible on paper
+codeBackgroundColor = "#ECE4D4"
+codeTextColor = "#1E1A15"
+dataframeBorderColor = "#D6CBB6"       # decorative row hairlines
+dataframeHeaderBackgroundColor = "#ECE4D4"   # manila header: keeps row-selection checkboxes visible
+dataframeHeaderTextColor = "#1E1A15"
+# Semantic inks drive st.info/success/warning/error, st.badge, :color[] and
+# st.status icons. They encode tier, verdict or outcome only (DESIGN.md,
+# The Encoding-Only Rule).
+blueColor = "#2E5E8C"     # tier-1
+greenColor = "#2A6F47"    # supported
+redColor = "#B33A26"      # contradicted
+orangeColor = "#8F5A0E"   # not-found
+yellowColor = "#8F5A0E"   # no separate yellow in the system: warnings read as not-found ochre
+violetColor = "#6B4C93"   # tier-2
+grayColor = "#6F665C"     # pending, tier-background
+# Plain series are ink, then chart-neutral-2; further series stay neutral.
+chartCategoricalColors = ["#1E1A15", "#8C8275", "#4A4239", "#B3A894", "#6A6056", "#D2C7B2"]
+chartSequentialColors = ["#F6F1E7", "#E8E0CE", "#D6CDB5", "#C0B79D", "#A69E88", "#8A8470", "#6E6B5A", "#514F45", "#353430", "#1E1A15"]
+chartDivergingColors = ["#7A2116", "#A8321F", "#C8604C", "#E0978A", "#F0CBC3", "#CFE1D3", "#9DC7A9", "#64A47D", "#3A8259", "#1F5C3C"]
+
+# ======================================================================
+# NIGHT (dark)
+# ======================================================================
+[theme.dark]
+primaryColor = "#3F74A8"               # night-primary: white label 4.91:1
+backgroundColor = "#1A1712"            # night-paper
+secondaryBackgroundColor = "#262118"   # night-manila
+textColor = "#EDE5D6"                  # night-ink
+linkColor = "#8DB4DC"
+borderColor = "#756A5A"                # night-rule-control: 3.37:1
+codeBackgroundColor = "#262118"
+codeTextColor = "#EDE5D6"
+dataframeBorderColor = "#3A3328"
+dataframeHeaderBackgroundColor = "#302A1F"   # night-manila-deep
+dataframeHeaderTextColor = "#EDE5D6"
+blueColor = "#7FA9D4"
+greenColor = "#6FBF8A"
+redColor = "#E0735F"
+orangeColor = "#D9A441"
+yellowColor = "#D9A441"
+violetColor = "#B39AD6"
+grayColor = "#A69B8D"
+chartCategoricalColors = ["#EDE5D6", "#8F8576", "#C6BDA8", "#5E5547", "#A89C8C", "#4A4239"]
+chartSequentialColors = ["#262118", "#3A3328", "#4F473A", "#655C4C", "#7B7260", "#948A76", "#ADA48F", "#C6BDA8", "#DCD4C1", "#EDE5D6"]
+chartDivergingColors = ["#E0735F", "#C9604D", "#A94D3C", "#83402F", "#4E2E25", "#263B2E", "#2F5C40", "#3F8056", "#55A06D", "#6FBF8A"]
+
+# ======================================================================
+# SIDEBAR: ink in both themes. It holds the logo and the nav only.
+# The semantic set is lit for a dark surface so anything placed there
+# (a badge, an alert) stays readable while the main area is on paper.
+# ======================================================================
+[theme.sidebar]
+backgroundColor = "#1C1915"            # sidebar
+secondaryBackgroundColor = "#2A2620"   # sidebar-raised: the active page tint
+textColor = "#EDE5D6"                  # sidebar-text: 13.99:1
+linkColor = "#9FC0E0"
+borderColor = "#3A3328"
+primaryColor = "#E07A5A"               # sidebar-pencil: 5.92:1; ink-press would measure 1.06 here
+codeBackgroundColor = "#2A2620"
+codeTextColor = "#EDE5D6"
+showWidgetBorder = false
+blueColor = "#7FA9D4"
+greenColor = "#6FBF8A"
+redColor = "#E0735F"
+orangeColor = "#D9A441"
+yellowColor = "#D9A441"
+violetColor = "#B39AD6"
+grayColor = "#A69B8D"
+blueBackgroundColor = "#1F2A36"
+greenBackgroundColor = "#1E2E24"
+redBackgroundColor = "#36201B"
+orangeBackgroundColor = "#332A17"
+yellowBackgroundColor = "#332A17"
+violetBackgroundColor = "#2B2535"
+grayBackgroundColor = "#2A2620"
+dataframeBorderColor = "#3A3328"
+dataframeHeaderBackgroundColor = "#2A2620"
+dataframeHeaderTextColor = "#EDE5D6"
+chartCategoricalColors = ["#EDE5D6", "#8F8576", "#C6BDA8", "#5E5547", "#A89C8C", "#4A4239"]
+paddingTop = "0.75rem"
+paddingBottom = "1rem"
+
+[theme.dark.sidebar]
+backgroundColor = "#121009"            # night-sidebar
+secondaryBackgroundColor = "#1E1A13"
+primaryColor = "#E07A5A"               # 6.43:1 on night-sidebar
+codeBackgroundColor = "#1E1A13"

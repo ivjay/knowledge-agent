@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What are generative adversarial networks?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2104.09630v2",
+      "title": "Quaternion Generative Adversarial Networks",
+      "doi": "10.1007/978-3-030-91390-8_4",
+      "abstract": "Latest Generative Adversarial Networks (GANs) are gathering outstanding results through a large-scale training, thus employing models composed of millions of parameters requiring extensive computational capabilities. Building such huge models undermines their replicability and increases the training instability. Moreover, multi-channel data, such as images or audio, are usually processed by realvalued convolutional networks that flatten and concatenate the input, often losing intra-channel spatial relations. To address these issues related to complexity and information loss, we propose a family of quaternion-valued generative adversarial networks (QGANs). QGANs exploit the properties of quaternion algebra, e.g., the Hamilton product, that allows to process channels as a single entity and capture internal latent relations, while reducing by a factor of 4 the overall number of parameters. We show how to design QGANs and to extend the proposed approach even to advanced models.We compare the proposed QGANs with real-valued counterparts on several image generation benchmarks. Results show that QGANs are able to obtain better FID scores than real-valued GANs and to generate visually pleasing images. Furthermore, QGANs save up to 75% of the training parameters. We believe these results may pave the way to novel, more accessible, GANs capable of improving performance and saving computational resources.",
+      "authors": [
+        "Eleonora Grassucci",
+        "Edoardo Cicero",
+        "Danilo Comminiello"
+      ],
+      "publication_year": 2021,
+      "url": "http://arxiv.org/abs/2104.09630v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1702.06762v2",
+      "title": "Style Transfer Generative Adversarial Networks: Learning to Play Chess Differently",
+      "doi": null,
+      "abstract": "The idea of style transfer has largely only been explored in image-based tasks, which we attribute in part to the specific nature of loss functions used for style transfer. We propose a general formulation of style transfer as an extension of generative adversarial networks, by using a discriminator to regularize a generator with an otherwise separate loss function. We apply our approach to the task of learning to play chess in the style of a specific player, and present empirical evidence for the viability of our approach.",
+      "authors": [
+        "Muthuraman Chidambaram",
+        "Yanjun Qi"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1702.06762v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1905.11475v4",
+      "title": "GAT: Generative Adversarial Training for Adversarial Example Detection and Robust Classification",
+      "doi": null,
+      "abstract": "The vulnerabilities of deep neural networks against adversarial examples have become a significant concern for deploying these models in sensitive domains. Devising a definitive defense against such attacks is proven to be challenging, and the methods relying on detecting adversarial samples are only valid when the attacker is oblivious to the detection mechanism. In this paper we propose a principled adversarial example detection method that can withstand norm-constrained white-box attacks. Inspired by one-versus-the-rest classification, in a K class classification problem, we train K binary classifiers where the i-th binary classifier is used to distinguish between clean data of class i and adversarially perturbed samples of other classes. At test time, we first use a trained classifier to get the predicted label (say k) of the input, and then use the k-th binary classifier to determine whether the input is a clean sample (of class k) or an adversarially perturbed example (of other classes). We further devise a generative approach to detecting/classifying adversarial examples by interpreting each binary classifier as an unnormalized density model of the class-conditional data. We provide comprehensive evaluation of the above adversarial example detection/classification methods, and demonstrate their competitive performances and compelling properties.",
+      "authors": [
+        "Xuwang Yin",
+        "Soheil Kolouri",
+        "Gustavo K. Rohde"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1905.11475v4",
+      "cited_by_count": 0
+    }
+  ]
+}

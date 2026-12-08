@@ -1,0 +1,76 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What are the main approaches to",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3013012867",
+      "title": "What Are the Main Approaches to Moral Education?",
+      "doi": "10.4324/9780203136058-7",
+      "abstract": null,
+      "authors": [],
+      "publication_year": 2012,
+      "source": "Routledge eBooks",
+      "cited_by_count": 0,
+      "type": "book-chapter",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7204808608",
+      "title": "What are the main approaches to managing tachy-brady syndrome?",
+      "doi": "10.5281/zenodo.22207754",
+      "abstract": "Main approaches to managing tachy-brady syndrome include permanent pacemaker implantation and catheter ablation, with pharmacological management playing a supportive role. Choice of therapy should consider individual patient characteristics and underlying arrhythmia causes.",
+      "authors": [
+        "Tripdatabase"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7131078910",
+      "title": "What Are the Main Therapy Approaches Clinical Psychologists Use?",
+      "doi": "10.5040/9781399833356.ch-004",
+      "abstract": null,
+      "authors": [],
+      "publication_year": 2024,
+      "source": "Jessica Kingsley Publishers eBooks",
+      "cited_by_count": 0,
+      "type": "book-chapter",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1846590967",
+      "title": "What are the main concepts and approaches within integration policy",
+      "doi": null,
+      "abstract": "This briefing clarifies what \u2018integration\u2019 denotes when applied to all members of a culturally diverse society or just its immigrants and ethnic minorities. It examines different policy approaches to integration and outlines a plausible way to think about such integration.",
+      "authors": [
+        "Varun Uberoi"
+      ],
+      "publication_year": 2014,
+      "source": "Brunel University Research Archive (BURA) (Brunel University London)",
+      "cited_by_count": 1,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2803525973",
+      "title": "Left Main Disease: What Is the Correct Approach to Revascularization?",
+      "doi": "10.1097/crd.0000000000000213",
+      "abstract": "Percutaneous coronary intervention of the left main coronary artery has evolved through registries and meta analyses, supported by results from the EXCEL [Everolimus-Eluting Stents (EES) or Bypass Surgery for Left Main Coronary Artery Disease] and NOBLE (Percutaneous Coronary Angioplasty versus Coronary Artery Bypass Grafting in Treatment of Unprotected Left Main Stenosis) trials as an acceptable alternative to coronary artery bypass grafting in patients with low and intermediate Syntax scores. Advances in stenting strategies and the availability of larger diameter drug-eluting stents improve patient safety and optimize procedural and patient outcomes.",
+      "authors": [
+        "Tanveer Rab",
+        "Spencer B. King"
+      ],
+      "publication_year": 2018,
+      "source": "Cardiology in Review",
+      "cited_by_count": 1,
+      "type": "review",
+      "is_retracted": false
+    }
+  ]
+}

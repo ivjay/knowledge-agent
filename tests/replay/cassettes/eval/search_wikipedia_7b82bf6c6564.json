@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "secret",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Secret (disambiguation)",
+      "abstract": "A secret is information kept hidden.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Secret_(disambiguation)&oldid=1383929699",
+      "revision": "1383929699",
+      "source": "wikipedia",
+      "word_count": 841,
+      "timestamp": "2026-11-05T17:32:06Z"
+    },
+    {
+      "title": "Secrecy",
+      "abstract": "Secrecy is the practice of hiding information from certain individuals or groups who do not have the \"need to know\", perhaps while sharing it with other individuals. That which is kept hidden is known as the secret.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Secrecy&oldid=1369703075",
+      "revision": "1369703075",
+      "source": "wikipedia",
+      "word_count": 2119,
+      "timestamp": "2026-08-16T16:41:49Z"
+    },
+    {
+      "title": "The Secret of Secrets (novel)",
+      "abstract": "The Secret of Secrets is a mystery thriller novel by American author Dan Brown and the sixth installment in his Robert Langdon series, following Origin. The book was released on September 9, 2025.",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Secret_of_Secrets_(novel)&oldid=1384505961",
+      "revision": "1384505961",
+      "source": "wikipedia",
+      "word_count": 1554,
+      "timestamp": "2026-11-08T15:45:13Z"
+    }
+  ]
+}

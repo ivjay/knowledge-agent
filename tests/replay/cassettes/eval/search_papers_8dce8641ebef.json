@@ -1,0 +1,89 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is backpropagation?",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2150355110",
+      "title": "Backpropagation through time: what it does and how to do it",
+      "doi": "10.1109/5.58337",
+      "abstract": "Basic backpropagation, which is a simple method now being widely used in areas like pattern recognition and fault diagnosis, is reviewed. The basic equations for backpropagation through time, and applications to areas like pattern recognition involving dynamic systems, systems identification, and control are discussed. Further extensions of this method, to deal with systems other than neural networks, systems involving simultaneous equations, or true recurrent networks, and other practical issues arising with the method are described. Pseudocode is provided to clarify the algorithms. The chain rule for ordered derivatives-the theorem which underlies backpropagation-is briefly discussed. The focus is on designing a simpler version of backpropagation which can be translated into computer code and applied directly by neutral network users.>",
+      "authors": [
+        "Paul J. Werbos"
+      ],
+      "publication_year": 1990,
+      "source": "Proceedings of the IEEE",
+      "cited_by_count": 6378,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1525827038",
+      "title": "What Size Neural Network Gives Optimal Generalization? Convergence Properties of Backpropagation",
+      "doi": null,
+      "abstract": "One of the most important aspects of any machine learning paradigm is how it scales according to problem size and complexity. Using a task with known optimal training error, and a pre-specified maximum number of training updates, we investigate the convergence of the backpropagation algorithm with respect to a) the complexity of the required function approximation, b) the size of the network in relation to the size required for an optimal solution, and c) the degree of noise in the training data. In general, for a) the solution found is worse when the function to be approximated is more complex, for b) oversize networks can result in lower training and generalization error, and for c) the use of committee or ensemble techniques can be more beneficial as the amount of noise in the training data is increased. For the experiments we performed, we do not obtain the optimal solution in any case. We further support the observation that larger networks can produce better training and generalization error using a face recognition example where a network with many more parameters than training points generalizes better than smaller networks. (Also cross-referenced as UMIACS-TR-96-22)",
+      "authors": [
+        "Steve Lawrence",
+        "Clyde Lee Giles",
+        "Ah Chung Tsoi"
+      ],
+      "publication_year": 1998,
+      "source": "University Libraries (University of Maryland)",
+      "cited_by_count": 308,
+      "type": "report",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3016391357",
+      "title": "Backpropagation and the brain",
+      "doi": "10.1038/s41583-020-0277-3",
+      "abstract": null,
+      "authors": [
+        "Timothy Lillicrap",
+        "Adam Santoro",
+        "Luke Marris",
+        "Colin J. Akerman",
+        "Geoffrey E. Hinton"
+      ],
+      "publication_year": 2020,
+      "source": "Nature reviews. Neuroscience",
+      "cited_by_count": 1444,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4416260468",
+      "title": "Memory Savings at What Cost? A Study of Alternatives to Backpropagation",
+      "doi": "10.48550/arxiv.2506.21833",
+      "abstract": "Forward-mode automatic differentiation (FmAD) and zero-order (ZO) optimization are increasingly proposed as memory-efficient, backpropagation-free alternatives for large language model (LLM) fine-tuning, yet their benefits are typically evaluated only against standard backpropagation (BP), omitting memory-efficient variants such as activation checkpointing. We present a unified theoretical and empirical comparison of BP, checkpointed BP, FmAD, and ZO for LLM and vision-language model training, showing that while FmAD and ZO reduce activation memory, they trade memory for higher computational cost and longer wall-clock time to convergence, resulting in lower accuracy and slower training, especially under constrained perturbation budgets. Across models, BP with checkpointing outperforms FmAD and ZO variants, including variance-reduced methods, achieving up to 31.1% higher accuracy, 34.8% faster convergence, and 3.8x fewer computations at comparable memory usage, while also revealing instability-related failure modes in FmAD and ZO. Overall, our results correct a one-sided benchmarking narrative by showing that memory-efficient methods entail fundamentally different trade-offs, and that ignoring these distinctions has led to misleading conclusions about LLM optimization in prior work. Our source code is available at {https://github.com/Astuary/Gradient_Estimation_Methods}.",
+      "authors": [
+        "Kunjal Panchal",
+        "Sunav Choudhary",
+        "Yuriy Brun",
+        "Hui Guan"
+      ],
+      "publication_year": 2026,
+      "source": "International Conference on Machine Learning",
+      "cited_by_count": 2,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W86972778",
+      "title": "Speeding up Backpropagation",
+      "doi": "10.1016/b978-0-444-88400-8.50022-4",
+      "abstract": null,
+      "authors": [
+        "Fernando Mira da Silva",
+        "Lu\u00eds B. Almeida"
+      ],
+      "publication_year": 1990,
+      "source": "Elsevier eBooks",
+      "cited_by_count": 175,
+      "type": "book-chapter",
+      "is_retracted": false
+    }
+  ]
+}

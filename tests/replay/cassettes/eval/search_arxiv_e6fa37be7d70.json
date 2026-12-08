@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does neural architecture search find",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1901.01074v3",
+      "title": "Multi-Objective Reinforced Evolution in Mobile Neural Architecture Search",
+      "doi": null,
+      "abstract": "Fabricating neural models for a wide range of mobile devices demands for a specific design of networks due to highly constrained resources. Both evolution algorithms (EA) and reinforced learning methods (RL) have been dedicated to solve neural architecture search problems. However, these combinations usually concentrate on a single objective such as the error rate of image classification. They also fail to harness the very benefits from both sides. In this paper, we present a new multi-objective oriented algorithm called MoreMNAS (Multi-Objective Reinforced Evolution in Mobile Neural Architecture Search) by leveraging good virtues from both EA and RL. In particular, we incorporate a variant of multi-objective genetic algorithm NSGA-II, in which the search space is composed of various cells so that crossovers and mutations can be performed at the cell level. Moreover, reinforced control is mixed with a natural mutating process to regulate arbitrary mutation, maintaining a delicate balance between exploration and exploitation. Therefore, not only does our method prevent the searched models from degrading during the evolution process, but it also makes better use of learned knowledge. Our experiments conducted in Super-resolution domain (SR) deliver rivalling models compared to some state-of-the-art methods with fewer FLOPS.",
+      "authors": [
+        "Xiangxiang Chu",
+        "Bo Zhang",
+        "Ruijun Xu",
+        "Hailong Ma"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1901.01074v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2007.16149v1",
+      "title": "HMCNAS: Neural Architecture Search using Hidden Markov Chains and Bayesian Optimization",
+      "doi": null,
+      "abstract": "Neural Architecture Search has achieved state-of-the-art performance in a variety of tasks, out-performing human-designed networks. However, many assumptions, that require human definition, related with the problems being solved or the models generated are still needed: final model architectures, number of layers to be sampled, forced operations, small search spaces, which ultimately contributes to having models with higher performances at the cost of inducing bias into the system. In this paper, we propose HMCNAS, which is composed of two novel components: i) a method that leverages information about human-designed models to autonomously generate a complex search space, and ii) an Evolutionary Algorithm with Bayesian Optimization that is capable of generating competitive CNNs from scratch, without relying on human-defined parameters or small search spaces. The experimental results show that the proposed approach results in competitive architectures obtained in a very short time. HMCNAS provides a step towards generalizing NAS, by providing a way to create competitive models, without requiring any human knowledge about the specific task.",
+      "authors": [
+        "Vasco Lopes",
+        "Lu\u00eds A. Alexandre"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2007.16149v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2010.08219v2",
+      "title": "How Does Supernet Help in Neural Architecture Search?",
+      "doi": null,
+      "abstract": "Weight sharing, as an approach to speed up architecture performance estimation has received wide attention. Instead of training each architecture separately, weight sharing builds a supernet that assembles all the architectures as its submodels. However, there has been debate over whether the NAS process actually benefits from weight sharing, due to the gap between supernet optimization and the objective of NAS. To further understand the effect of weight sharing on NAS, we conduct a comprehensive analysis on five search spaces, including NAS-Bench-101, NAS-Bench-201, DARTS-CIFAR10, DARTS-PTB, and ProxylessNAS. We find that weight sharing works well on some search spaces but fails on others. Taking a step forward, we further identified biases accounting for such phenomenon and the capacity of weight sharing. Our work is expected to inspire future NAS researchers to better leverage the power of weight sharing.",
+      "authors": [
+        "Yuge Zhang",
+        "Quanlu Zhang",
+        "Yaming Yang"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2010.08219v2",
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What are diffusion models and how",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "International diffusion of new technology",
+      "doi": null,
+      "abstract": "This study explores the international diffusion of new technology i.e. changes over time in the extent to which world output is produced using, or world consumption is made up of products incorporating, specific new technologies. This topic has received relatively little attention in the literature. Many of the theoretical arguments developed in the literature for the study of domestic diffusion are here systematically applied to international diffusion for the first time.\n\nWe propose that patterns of international diffusion derive from two related processes: inter-country diffusion or the extensive margin, and intra-country diffusion or the intensive margin. We start with a study of the relative importance of these two processes. Using data on four technologies we show that the relative importance of the intensive to the extensive margin increases over time. The same pattern was identified by Battisti and Stoneman (2003) in their study of the importance of inter- and intra-firm diffusion in domestic diffusion.\n\nThe main body of the thesis is concerned with the question how (if at all) does international diffusion affect domestic diffusion? Two theoretical arguments are explored: the first uses an epidemic and the second a decision-theoretic model. The models are extensions of the seminal models of Bass (1969), Mansfield (1961) and Reinganum (1981b). Two specific hypotheses arise, namely that international diffusion affects domestic diffusion through: i) an exogenous learning effect or inter-country spillovers; and ii) a negative stock effect. The hypotheses have contradictory empirical implications.\n\nThe epidemic model is tested using data on steam- and motor ship diffusion. We find evidence of spillovers however the direction of the effect is not robust across countries. We discuss the time-series properties of the data, which is rarely done in the literature, and find some problems which may partly explain the results.\n\nWe then develop an international stock effect hypothesis using a decision-theoretic model based on the closed economy model of Reinganum (1981b). This allows for firm heterogeneity in production costs. We discuss how heterogeneity impacts on international diffusion patterns when some of that heterogeneity is on the country-level.\n\nEmpirically we find evidence of an international stock effect in the diffusion of the basic oxygen furnace. A number of explanatory variables which capture cross-country differences in production and adoption costs are also significant",
+      "authors": [
+        "Pulkki-Br\u00e4nnstr\u00f6m, Anni-Maria Katariina"
+      ],
+      "publication_year": null,
+      "download_url": "https://core.ac.uk/download/46506.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "A Dynamic Flexible Partial-Adjustment Model of International Diffusion of the Internet",
+      "doi": null,
+      "abstract": "The paper introduces a dynamic, flexible partial-adjustment model and uses it to analyze the diffusion of Internet connectivity. It specifies and estimates desired levels of Internet diffusion and the speed at which countries achieve the target levels. The target levels and speed of adjustment are both country and time specific. Factors affecting Internet diffusion across countries are identified, and, using nonlinear least squares, the Gompertz growth model is generalized and estimated using data on Internet users for 59 countries observed over the years 1995 to 2002. The empirical results show that infrastructure variables such as personal computer ownership and telephone service increase the equilibrium level of internet diffusion. The speed of adjustment toward a target level decreases over time. Regarding model performance, the generalized dynamic Gompertz model that accounts for unobserved country heterogeneity effects outperforms other, simpler and static model specifications.technology diffusion; Internet; panel data; technology adoption; Gompertz model",
+      "authors": [
+        "Heshmati, Almas",
+        "Lee, Minkyu"
+      ],
+      "publication_year": null,
+      "download_url": "https://core.ac.uk/download/7088874.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Is there more to international Diffusion than Culture? An investigation on the Role of Marketing and Industry Variables",
+      "doi": null,
+      "abstract": "Companies employ international diffusion models to assess the local market potential and local diffusion speed to support their decision making on market entry. After their entry into a country, they use the model forecasts for their performance controlling. To this end, empirical applications of international diffusion models aim to link differential diffusion patterns across countries to various exogenous drivers. In the literature, macro- and socioeconomic variables like population characteristics, culture, economic development, etc. have been linked to differential penetration developments across countries. But as companies cannot influence these drivers, their marketing decisions that shape national diffusion patterns are ignored. Is this reasonable? What then, is the role of marketing instruments in an international diffusion context? We address this issue and compare the influence of these prominent exogenous drivers of international diffusion with that of industry and marketing-mix variables. To account for all of these factors and simultaneously accommodate the influence of varying cross-country interactions, we develop a more flexible yet parsimonious model of international diffusion. Finally, to avoid technical issues in implementing spatially dependent error terms we introduce the test concept of Moran's I to international diffusion model. We demonstrate that the lead-lag effect in conjunction with spatial neighborhood effects controls most of the spatial autocorrelation. Using this combined approach we find that --- for cellulars --- industry and marketing-mix variables explain international diffusion patterns better than macro- and socioeconomic drivers. --",
+      "authors": [
+        "Peters, Kay",
+        "Kumar, V.",
+        "Albers, S\u00f6nke"
+      ],
+      "publication_year": null,
+      "download_url": "https://core.ac.uk/download/6476974.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

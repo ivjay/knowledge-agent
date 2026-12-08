@@ -1,0 +1,100 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do support vector machines use",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "a351ffd1634b0930bd51ff225a8836e540269947",
+      "title": "Text Categorization with Support Vector Machines: Learning with Many Relevant Features",
+      "doi": "10.1007/BFb0026683",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "T. Joachims"
+      ],
+      "publication_year": 1999,
+      "venue": "European Conference on Machine Learning",
+      "cited_by_count": 9975,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "62ed272e0e8b7be356c7f7595f5b7a22797a1c3e",
+      "title": "Support vector machines for classification and regression.",
+      "doi": "10.1039/b918972f",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "R. Brereton",
+        "G. Lloyd"
+      ],
+      "publication_year": 2010,
+      "venue": "In Analysis",
+      "cited_by_count": 2672,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "990a02f20529f5ce3b382f1d54648afaab391179",
+      "title": "Poisoning Attacks against Support Vector Machines",
+      "doi": null,
+      "arxiv_id": "1206.6389",
+      "abstract": "We investigate a family of poisoning attacks against Support Vector Machines (SVM). Such attacks inject specially crafted training data that increases the SVM's test error. Central to the motivation for these attacks is the fact that most learning algorithms assume that their training data comes from a natural or well-behaved distribution. However, this assumption does not generally hold in security-sensitive settings. As we demonstrate, an intelligent adversary can, to some extent, predict the change of the SVM's decision function due to malicious input and use this ability to construct malicious data. \n \nThe proposed attack uses a gradient ascent strategy in which the gradient is computed based on properties of the SVM's optimal solution. This method can be kernelized and enables the attack to be constructed in the input space even for non-linear kernels. We experimentally demonstrate that our gradient ascent procedure reliably identifies good local maxima of the non-convex validation error surface, which significantly increases the classifier's test error.",
+      "authors": [
+        "B. Biggio",
+        "B. Nelson",
+        "P. Laskov"
+      ],
+      "publication_year": 2012,
+      "venue": "International Conference on Machine Learning",
+      "cited_by_count": 1965,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "a86171e13f84fe32212dd7fb6a1c31a34a47155f",
+      "title": "Knowledge-based analysis of microarray gene expression data by using support vector machines.",
+      "doi": "10.1073/PNAS.97.1.262",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "M. S. Brown",
+        "W. N. Grundy",
+        "D. Lin",
+        "N. Cristianini",
+        "C. Sugnet",
+        "T. Furey",
+        "M. Ares",
+        "D. Haussler"
+      ],
+      "publication_year": 2000,
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "cited_by_count": 2552,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "2e8494ec8349f49cd6d331cd349c393ab4b00676",
+      "title": "Performance Analysis of Deep Convolutional Features using Support Vector Machines for COVID-19 Diagnosis on X-ray Images",
+      "doi": "10.1109/ETI4.051663.2021.9619357",
+      "arxiv_id": null,
+      "abstract": "Since the first case of COVID-19 appeared in Wuhan city, China, in December 2019, the disease has affected more than millions of people worldwide. Therefore, early detection of COVID-19 is important to prevent transmission to more people. One method widely used to detect COVID-19 through X-ray images is Convolutional Neural Networks (CNN). However, CNN needs large amounts of image data to build models with high accuracy, while the medical image has limited amounts of data. To overcome this problem, transfer learning technique where CNN is used as a feature extraction method is usually be chosen as an alternative. However, most studies use the extraction results of the final layers such as fully connected layer or the last convolutional layer. In this study, all layers will be used by turns to analyze how the extraction results affect the performance of classification method. The CNN models used are pre-trained models VGG16 and VGG19, while the classification method used is Support Vector Machines (SVM). Based on the results of the study, the extraction results by the initial layer gave a better performance on SVM compared to the layers that are deeper in the selected CNN architecture. Several layers in CNN model did not analyze due to limited source capability in doing computation. Therefore, as the future work, the rest layers of CNN in this study can be analyzed as well as the other CNN models and the classification method.",
+      "authors": [
+        "Z. Rustam",
+        "S. Hartini"
+      ],
+      "publication_year": 2021,
+      "venue": "2021 Emerging Trends in Industry 4.0 (ETI 4.0)",
+      "cited_by_count": 0,
+      "publication_types": []
+    }
+  ]
+}

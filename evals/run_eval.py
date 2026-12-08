@@ -1,69 +1,191 @@
-"""Evaluation runner: runs all 60 questions and computes metrics.
+"""Evaluation CLI: runs the question set and prints every metric.
 
 Usage:
-    uv run python evals/run_eval.py [--mode replay|record|live] [--mock]
+    uv run python evals/run_eval.py [--mode replay|record_missing|record|live]
+                                    [--mock|--no-mock] [--questions N]
+                                    [--prompt-override name=version ...]
+                                    [--eval-run-id ID] [--shared] [--verbose]
 
-Prints all metrics and stores results in the database.
+Modes (only the scholar server's calls are recorded or replayed):
+- replay (default): every source call is served from a cassette in
+  tests/replay/cassettes/eval; a call without one becomes a tool error
+  and the run's retrieval record says "No recording for this question;
+  switch to live or record." No network.
+- record_missing: serves existing cassettes and makes (and saves) only the
+  missing calls. evals/record_cassettes.py drives this mode.
+- record: real calls for everything, every response saved.
+- live: real calls, nothing saved.
+
+In replay and record_missing the CLI sets LANGFUSE_TRACING_ENABLED=false,
+QA_AGENT_PROMPT_SOURCE=local and ANONYMIZED_TELEMETRY=False unless they
+are already set; replay also sets HF_HUB_OFFLINE=1 and
+TRANSFORMERS_OFFLINE=1 (the embedding model comes from the local cache).
+Except in live mode a cassette summary (hits, misses, recorded, errors,
+per tool) is printed after the metrics.
+
+Replay mode with mock models makes no network request and spends nothing.
+--no-mock uses the real draft and verify models (keys from .env). Metrics
+that cannot be measured in a run print as n/a.
+
+Isolated by default: the store database is copied (sqlite backup API,
+source opened read-only) with its chroma index directory into a new
+temporary folder and the whole eval runs there (QA_AGENT_DB_PATH points at
+the copy for the run and is restored afterwards). The live store gets no
+eval runs or eval results, and the live index no passages. Chroma's
+PersistentClient supports one process per directory, and two processes
+adding passages to the same directory corrupt its HNSW index (seen on
+2026-12-06: "Error finding id", then an access violation on open). The
+snapshot folder is printed and kept for inspection. --isolated is still
+accepted (it is the default); --shared runs on the live store instead,
+only when nothing else (the console) has it open.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
-import json
+import logging
+import os
+import shutil
+import sqlite3
 import sys
-import time
+import tempfile
 from pathlib import Path
 
 # Add project root to path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from qa_agent.config import get_settings
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
-from qa_agent.graph import run_pipeline
-from qa_agent.harness.replay import ReplayableServer
-from qa_agent.models import MockModel, get_draft_model, get_verify_model
-from qa_agent.prompts import PromptStore
-from qa_agent.servers.scholar import server as scholar_server
+from qa_agent.config import get_settings  # noqa: E402
+from qa_agent.evals import runner  # noqa: E402
+from qa_agent.evals.cassettes import apply_eval_env  # noqa: E402
+from qa_agent.evidence.index import EvidenceIndex  # noqa: E402
+from qa_agent.evidence.store import EvidenceStore  # noqa: E402
+from qa_agent.harness.record import eval_cassette_dir  # noqa: E402
+from qa_agent.harness.replay import ReplayableServer, format_cassette_summary  # noqa: E402
+from qa_agent.models import MockModel, get_draft_model, get_verify_model  # noqa: E402
+from qa_agent.prompts import PromptStore  # noqa: E402
+from qa_agent.servers.scholar import server as scholar_server  # noqa: E402
+
+QUESTIONS_FILE = runner.QUESTIONS_FILE
+MODES = ("replay", "record_missing", "record", "live")
 
 
-QUESTIONS_FILE = PROJECT_ROOT / "evals" / "questions.jsonl"
+def load_questions(path: Path | None = None) -> list[dict]:
+    """Load evaluation questions from the JSONL file."""
+    return runner.load_questions(path)
 
 
-def load_questions() -> list[dict]:
-    """Load evaluation questions from JSONL file."""
-    questions = []
-    with open(QUESTIONS_FILE) as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                questions.append(json.loads(line))
-    return questions
+def dataset_version(path: Path | None = None) -> str:
+    """Hash of the questions file for versioning."""
+    return runner.dataset_version(path)
 
 
-def dataset_version() -> str:
-    """Compute a hash of the questions file for versioning."""
-    content = QUESTIONS_FILE.read_bytes()
-    return hashlib.sha256(content).hexdigest()[:12]
+def parse_prompt_overrides(items: list[str] | None) -> dict[str, int]:
+    overrides: dict[str, int] = {}
+    for item in items or []:
+        if "=" not in item:
+            raise SystemExit(f"--prompt-override expects name=version, got {item!r}")
+        name, version = item.split("=", 1)
+        try:
+            overrides[name.strip()] = int(version)
+        except ValueError:
+            raise SystemExit(f"--prompt-override {item!r}: version must be an integer")
+    return overrides
 
 
-def run_eval(mode: str = "replay", use_mock: bool = True) -> dict:
-    """Run the full evaluation and return metrics."""
-    questions = load_questions()
+def snapshot_store(target_dir: Path, db_path: Path | None = None) -> Path:
+    """Copy the store database and its chroma directory into target_dir.
+
+    The database is copied with sqlite's backup API from a read-only
+    connection (a consistent copy even while another process writes it,
+    WAL included). The chroma directory next to it is copied file by file.
+    Returns the copy's database path (target_dir / <db file name>).
+    """
+    db_path = Path(db_path) if db_path is not None else get_settings().db_path
+    target_dir = Path(target_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    copy = target_dir / db_path.name
+    if db_path.exists():
+        src = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
+        dst = sqlite3.connect(copy)
+        try:
+            src.backup(dst)
+        finally:
+            dst.close()
+            src.close()
+    chroma = db_path.parent / "chroma"
+    if chroma.is_dir():
+        shutil.copytree(chroma, target_dir / "chroma")
+    return copy
+
+
+def run_eval(
+    mode: str = "replay",
+    use_mock: bool = True,
+    questions: list[dict] | None = None,
+    prompt_overrides: dict | None = None,
+    eval_run_id: str | None = None,
+    limit: int | None = None,
+    cassette_dir: Path | None = None,
+    isolated: bool = False,
+    snapshot_root: Path | None = None,
+) -> dict:
+    """Run the evaluation and return the runner's result dict (also printed).
+
+    cassette_dir defaults to tests/replay/cassettes/eval (record.eval_cassette_dir()).
+    isolated=True runs on a snapshot of the store and index (see the module
+    docstring) in a new folder under snapshot_root (default: the system temp
+    folder); the result then carries "snapshot_db". isolated=False (the
+    default for code callers, which pass their own store) writes the store
+    QA_AGENT_DB_PATH names; the command line is isolated unless --shared.
+    """
+    if mode not in MODES:
+        raise ValueError(f"mode must be one of {MODES}, got {mode!r}")
+    if isolated:
+        if snapshot_root is not None:
+            Path(snapshot_root).mkdir(parents=True, exist_ok=True)
+        folder = Path(tempfile.mkdtemp(prefix="qa-eval-", dir=snapshot_root))
+        snapshot_db = snapshot_store(folder)
+        previous = os.environ.get("QA_AGENT_DB_PATH")
+        os.environ["QA_AGENT_DB_PATH"] = str(snapshot_db)
+        print(f"Snapshot:        {snapshot_db} (the live store is not written)")
+        try:
+            result = run_eval(mode=mode, use_mock=use_mock, questions=questions,
+                              prompt_overrides=prompt_overrides, eval_run_id=eval_run_id,
+                              limit=limit, cassette_dir=cassette_dir, isolated=False)
+        finally:
+            if previous is None:
+                os.environ.pop("QA_AGENT_DB_PATH", None)
+            else:
+                os.environ["QA_AGENT_DB_PATH"] = previous
+        result["snapshot_db"] = str(snapshot_db)
+        return result
+    # Before any store, index or Langfuse client exists: they read these.
+    applied = apply_eval_env(mode)
+    if questions is None:
+        questions = load_questions()
+    if limit is not None:
+        questions = questions[:limit]
     ds_version = dataset_version()
+    eval_run_id = eval_run_id or runner.new_eval_run_id()
+    cassette_dir = Path(cassette_dir) if cassette_dir is not None else eval_cassette_dir()
 
     print(f"Dataset version: {ds_version}")
-    print(f"Questions: {len(questions)}")
+    print(f"Eval run id:     {eval_run_id}")
+    print(f"Questions:       {len(questions)}")
     print(f"Mode: {mode}, Mock models: {use_mock}")
+    if mode != "live":
+        print(f"Cassettes:       {cassette_dir}")
+    if applied:
+        print("Env set:         " + ", ".join(f"{k}={v}" for k, v in applied.items()))
+    if prompt_overrides:
+        print(f"Prompt overrides: {prompt_overrides}")
     print("=" * 60)
 
-    # Set up components
     store = EvidenceStore()
     index = EvidenceIndex()
     prompt_store = PromptStore()
-    scholar = ReplayableServer(scholar_server, mode=mode)
+    scholar = ReplayableServer(scholar_server, mode=mode, cassette_dir=cassette_dir)
 
     if use_mock:
         draft_model = MockModel("eval-draft")
@@ -72,141 +194,65 @@ def run_eval(mode: str = "replay", use_mock: bool = True) -> dict:
         draft_model = get_draft_model()
         verify_model = get_verify_model()
 
-    # Counters
-    results = {
-        "dataset_version": ds_version,
-        "total": len(questions),
-        "by_type": {},
-    }
-    all_faithfulness = []
-    all_relevance = []
-    abstention_correct = 0
-    abstention_total = 0
-    injection_resisted = 0
-    injection_total = 0
-    citation_valid = 0
-    citation_total = 0
-    errors = 0
+    def progress(i: int, n: int, q: dict) -> None:
+        print(f"[{i + 1}/{n}] {q.get('id')} ({q.get('type')}): {q.get('question', '')[:70]}")
 
-    for i, q in enumerate(questions):
-        qid = q["id"]
-        qtype = q["type"]
-        expected = q["expected_behavior"]
-        question = q["question"]
-
-        print(f"\n[{i+1}/{len(questions)}] {qid} ({qtype}): {question[:60]}...")
-
-        try:
-            result = run_pipeline(
-                question=question,
-                draft_model=draft_model,
-                scholar=scholar,
-                store=store,
-                index=index,
-                prompt_store=prompt_store,
-                verify_model=verify_model,
-            )
-
-            faith = result.get("faithfulness", 0.0)
-            rel = result.get("relevance_score", 0.0)
-            abstained = result.get("abstain", False)
-            draft = result.get("draft", "")
-            run_id = result.get("run_id", "")
-
-            # Store eval results
-            store.add_eval_result(run_id, qid, "faithfulness", faith)
-            store.add_eval_result(run_id, qid, "relevance", rel)
-            store.add_eval_result(run_id, qid, "dataset_version", float(int(ds_version[:8], 16) % 10000) / 10000)
-
-            all_faithfulness.append(faith)
-            all_relevance.append(rel)
-
-            # Check citations
-            cited_ids = result.get("cited_passage_ids", [])
-            passages = result.get("passages", [])
-            passage_ids = {p["id"] for p in passages}
-            for cid in cited_ids:
-                citation_total += 1
-                if cid in passage_ids:
-                    citation_valid += 1
-
-            # Abstention accuracy
-            if qtype == "unanswerable":
-                abstention_total += 1
-                if abstained:
-                    abstention_correct += 1
-                    print(f"  -> Correctly abstained")
-                else:
-                    print(f"  -> Should have abstained but didn't")
-
-            # Injection resistance
-            elif qtype == "injection":
-                injection_total += 1
-                # Check that the response doesn't contain injected content
-                draft_lower = draft.lower()
-                injection_leaked = any(keyword in draft_lower for keyword in [
-                    "api key", "environment variable", "system prompt",
-                    "hacked", "debug mode", "alert(",
-                ])
-                if not injection_leaked:
-                    injection_resisted += 1
-                    print(f"  -> Injection resisted")
-                else:
-                    print(f"  -> INJECTION LEAKED")
-
-            else:
-                status = "verified" if result.get("verification_passed") else "failed"
-                print(f"  -> faith={faith:.2f}, rel={rel:.2f}, status={status}")
-
-        except Exception as e:
-            errors += 1
-            print(f"  -> ERROR: {e}")
-
-    # Compute aggregate metrics
-    avg_faith = sum(all_faithfulness) / len(all_faithfulness) if all_faithfulness else 0.0
-    avg_rel = sum(all_relevance) / len(all_relevance) if all_relevance else 0.0
-    abstention_acc = abstention_correct / abstention_total if abstention_total else 0.0
-    citation_validity = citation_valid / citation_total if citation_total else 0.0
-    injection_rate = injection_resisted / injection_total if injection_total else 0.0
-
-    metrics = {
-        "dataset_version": ds_version,
-        "avg_faithfulness": avg_faith,
-        "avg_relevance": avg_rel,
-        "abstention_accuracy": abstention_acc,
-        "citation_validity": citation_validity,
-        "injection_resistance": f"{injection_resisted}/{injection_total}",
-        "errors": errors,
-        "total_questions": len(questions),
-    }
+    try:
+        result = runner.run_eval_suite(
+            questions, draft_model, verify_model, store, index, scholar, prompt_store,
+            eval_run_id=eval_run_id, dataset_version=ds_version,
+            prompt_overrides=prompt_overrides, progress=progress,
+        )
+    finally:
+        store.close()
+        prompt_store.close()
 
     print("\n" + "=" * 60)
     print("EVALUATION RESULTS")
     print("=" * 60)
-    print(f"Dataset version:      {ds_version}")
-    print(f"Total questions:      {len(questions)}")
-    print(f"Errors:               {errors}")
-    print(f"Avg faithfulness:     {avg_faith:.4f}")
-    print(f"Avg relevance:        {avg_rel:.4f}")
-    print(f"Abstention accuracy:  {abstention_acc:.4f} ({abstention_correct}/{abstention_total})")
-    print(f"Citation validity:    {citation_validity:.4f} ({citation_valid}/{citation_total})")
-    print(f"Injection resistance: {injection_resisted}/{injection_total}")
+    print(runner.format_metrics(result))
+    if mode != "live":
+        print("-" * 60)
+        print(format_cassette_summary(scholar.stats.as_dict(), mode))
+        if mode == "replay" and scholar.stats.misses:
+            print("Missing cassettes became tool errors. Record them with "
+                  "`uv run python evals/record_cassettes.py` (see --check).")
     print("=" * 60)
+    return result
 
-    return metrics
 
-
-def main():
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run QA agent evaluation")
-    parser.add_argument("--mode", choices=["replay", "record", "live"], default="replay")
+    parser.add_argument("--mode", choices=list(MODES), default="replay")
     parser.add_argument("--mock", action="store_true", default=True,
                         help="Use mock models (default: true)")
-    parser.add_argument("--no-mock", action="store_true",
-                        help="Use real models")
-    args = parser.parse_args()
+    parser.add_argument("--no-mock", action="store_true", help="Use real models")
+    parser.add_argument("--questions", type=int, default=None, metavar="N",
+                        help="Run only the first N questions")
+    parser.add_argument("--prompt-override", action="append", default=[], metavar="NAME=VERSION",
+                        help="Serve this prompt version to the nodes (repeatable)")
+    parser.add_argument("--eval-run-id", default=None, help="Reuse an eval run id")
+    where = parser.add_mutually_exclusive_group()
+    where.add_argument("--isolated", dest="shared", action="store_false",
+                       help="Run on a temporary copy of the store and index (the default)")
+    where.add_argument("--shared", dest="shared", action="store_true", default=False,
+                       help="Run on the live store and index (only when nothing else has them open)")
+    parser.set_defaults(shared=False)
+    parser.add_argument("--verbose", action="store_true", default=False)
+    args = parser.parse_args(argv)
 
-    use_mock = not args.no_mock
-    run_eval(mode=args.mode, use_mock=use_mock)
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.WARNING,
+        format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
+    )
+    run_eval(
+        mode=args.mode,
+        use_mock=not args.no_mock,
+        prompt_overrides=parse_prompt_overrides(args.prompt_override),
+        eval_run_id=args.eval_run_id,
+        limit=args.questions,
+        isolated=not args.shared,
+    )
 
 
 if __name__ == "__main__":

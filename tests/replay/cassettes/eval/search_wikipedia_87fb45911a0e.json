@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "models",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Model",
+      "abstract": "A model is an informative representation of an object, person, or system. The term originally denoted the plans of a building in 16th-century English, and derived via French and Italian ultimately from Latin modulus, 'a measure'.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Model&oldid=1381602283",
+      "revision": "1381602283",
+      "source": "wikipedia",
+      "word_count": 1715,
+      "timestamp": "2026-10-23T16:32:33Z"
+    },
+    {
+      "title": "Model (person)",
+      "abstract": "A model is a person with a role either to display commercial products or to serve as an artist's model.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Model_(person)&oldid=1388638723",
+      "revision": "1388638723",
+      "source": "wikipedia",
+      "word_count": 10404,
+      "timestamp": "2026-11-29T04:04:08Z"
+    },
+    {
+      "title": "Wilhelmina Models",
+      "abstract": "Wilhelmina International Inc., formerly Wilhelmina Models, is a modeling and talent agency headquartered in New York City, US. The company also has offices in Los Angeles, Miami and London. Founded in 1967 by Wilhelmina Cooper, it provides representation and management to models, entertainers, artists, musicians, and athletes. In 2009, the company became the first and only publicly traded modeling and talent agency after its acquisition by New Century Equity Holdings Corp.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wilhelmina_Models&oldid=1389630227",
+      "revision": "1389630227",
+      "source": "wikipedia",
+      "word_count": 949,
+      "timestamp": "2026-12-04T20:42:10Z"
+    }
+  ]
+}

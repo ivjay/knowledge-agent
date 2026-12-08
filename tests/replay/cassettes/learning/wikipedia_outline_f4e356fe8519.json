@@ -1,0 +1,87 @@
+{
+  "tool_name": "wikipedia_outline",
+  "arguments": {
+    "query": "B-tree",
+    "max_links": 20
+  },
+  "response": {
+    "title": "B-tree",
+    "extract": "In computer science, a B-tree is a self-balancing tree data structure that maintains sorted data and allows searches, sequential access, insertions, and deletions in logarithmic time. The B-tree generalizes the binary search tree, allowing nodes to have more than two children.",
+    "revision": 1385842661,
+    "url": "https://en.wikipedia.org/w/index.php?title=B-tree&oldid=1385842661",
+    "links": [
+      {
+        "title": "Computer science",
+        "extract": "Computer science is the study of computation, information, and automation, together with their associated phenomena. Included broadly in the sciences, computer science spans theoretical disciplines (such as algorithms, theory of computation, and information theory) to applied disciplines (including the design and implementation of hardware and software).",
+        "revision": 1388332971,
+        "url": "https://en.wikipedia.org/w/index.php?title=Computer_science&oldid=1388332971"
+      },
+      {
+        "title": "Tree (abstract data type)",
+        "extract": "In computer science, a tree is a widely used abstract data type that represents a hierarchical tree structure with a set of connected nodes. Each node in the tree can be connected to many children (depending on the type of tree), but must be connected to exactly one parent, except for the root node, which has no parent (i.e., the root node as the top-most node in the tree hierarchy).",
+        "revision": 1317276420,
+        "url": "https://en.wikipedia.org/w/index.php?title=Tree_(abstract_data_type)&oldid=1317276420"
+      },
+      {
+        "title": "Time complexity",
+        "extract": "In theoretical computer science, the time complexity is the computational complexity that describes the amount of computer time it takes to run an algorithm. Time complexity is commonly estimated by counting the number of elementary operations performed by the algorithm, supposing that each elementary operation takes a fixed amount of time to perform.",
+        "revision": 1387512544,
+        "url": "https://en.wikipedia.org/w/index.php?title=Time_complexity&oldid=1387512544"
+      },
+      {
+        "title": "Binary search tree",
+        "extract": "In computer science, a binary search tree (BST), also called an ordered or sorted binary tree, is a rooted binary tree data structure with the key of each internal node being greater than all the keys in the respective node's left subtree and less than the ones in its right subtree. The time complexity of operations on the binary search tree is linear with respect to the height of the tree.",
+        "revision": 1380655902,
+        "url": "https://en.wikipedia.org/w/index.php?title=Binary_search_tree&oldid=1380655902"
+      },
+      {
+        "title": "Node (computer science)",
+        "extract": "A node is a basic unit of a data structure, such as a linked list or tree data structure. Nodes contain data and also may link to other nodes.",
+        "revision": 1377718094,
+        "url": "https://en.wikipedia.org/w/index.php?title=Node_(computer_science)&oldid=1377718094"
+      },
+      {
+        "title": "Self-balancing binary search tree",
+        "extract": "In computer science, a self-balancing binary search tree (BST) is any node-based binary search tree that automatically keeps its height (maximal number of levels below the root) small in the face of arbitrary item insertions and deletions. These operations when designed for a self-balancing binary search tree, contain precautionary measures against boundlessly increasing tree height, so that these abstract data structures receive the attribute \"self-balancing\".",
+        "revision": 1371949161,
+        "url": "https://en.wikipedia.org/w/index.php?title=Self-balancing_binary_search_tree&oldid=1371949161"
+      },
+      {
+        "title": "Computer data storage",
+        "extract": "Computer data storage or digital data storage is the retention of digital data via technology consisting of computer components and recording media. Digital data storage is a core function and fundamental component of computers.",
+        "revision": 1389321146,
+        "url": "https://en.wikipedia.org/w/index.php?title=Computer_data_storage&oldid=1389321146"
+      },
+      {
+        "title": "Block (data storage)",
+        "extract": "In computing (specifically data transmission and data storage), a block, sometimes called a physical record, is a sequence of bytes or bits, usually containing some whole number of records, having a fixed length; a block size. Data thus structured are said to be blocked.",
+        "revision": 1374163855,
+        "url": "https://en.wikipedia.org/w/index.php?title=Block_(data_storage)&oldid=1374163855"
+      },
+      {
+        "title": "Database",
+        "extract": "In computing, a database is an organized collection of data or a type of data store based on the use of a database management system (DBMS), the software that interacts with end users, applications, and the database itself to capture and analyze the data. The DBMS additionally encompasses the core facilities provided to administer the database.",
+        "revision": 1389139271,
+        "url": "https://en.wikipedia.org/w/index.php?title=Database&oldid=1389139271"
+      },
+      {
+        "title": "File system",
+        "extract": "In computing, a file system or filesystem (FS or fs) governs file organization and access. A local file system is a capability of an operating system that services the applications running on the same computer.",
+        "revision": 1386173425,
+        "url": "https://en.wikipedia.org/w/index.php?title=File_system&oldid=1386173425"
+      },
+      {
+        "title": "CPU cache",
+        "extract": "A CPU cache is a hardware cache used by the central processing unit (CPU) of a computer to reduce the average cost (time or energy) to access data from the main memory. A cache is a smaller, faster memory, located closer to a processor core, which stores copies of the data from frequently used main memory locations, avoiding the need to always refer to main memory which may be tens to hundreds of times slower to access.",
+        "revision": 1385553409,
+        "url": "https://en.wikipedia.org/w/index.php?title=CPU_cache&oldid=1385553409"
+      },
+      {
+        "title": "Cache (computing)",
+        "extract": "In computing, a cache ( KASH) is a hardware or software component that stores data so that future requests for that data can be served faster; the data stored in a cache might be the result of an earlier computation or a copy of data stored elsewhere. A cache hit occurs when the requested data can be found in a cache, while a cache miss occurs when it cannot.",
+        "revision": 1387835297,
+        "url": "https://en.wikipedia.org/w/index.php?title=Cache_(computing)&oldid=1387835297"
+      }
+    ]
+  }
+}

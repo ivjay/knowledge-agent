@@ -1,0 +1,59 @@
+{
+  "tool_name": "search_open_library",
+  "arguments": {
+    "query": "dynamic programming",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "title": "Markov Decision Processes",
+      "authors": [
+        "Martin L. Puterman"
+      ],
+      "year": 1994,
+      "edition_count": 7,
+      "ebook_access": "printdisabled",
+      "url": "https://openlibrary.org/works/OL3904991W"
+    },
+    {
+      "title": "Dynamic programming and optimal control",
+      "authors": [
+        "Dimitri P. Bertsekas"
+      ],
+      "year": 1995,
+      "edition_count": 2,
+      "ebook_access": "unclassified",
+      "url": "https://openlibrary.org/works/OL2021789W"
+    },
+    {
+      "title": "Nonlinear and dynamic programming",
+      "authors": [
+        "George Hadley"
+      ],
+      "year": 1964,
+      "edition_count": 3,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL8018556W"
+    },
+    {
+      "title": "Dynamic Programming and Optimal Control, Vol. I, 4th Edition",
+      "authors": [
+        "Dimitri Bertsekas"
+      ],
+      "year": 2017,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL26416736W"
+    },
+    {
+      "title": "Dynamic Programming",
+      "authors": [
+        "Richard Bellman"
+      ],
+      "year": 2003,
+      "edition_count": 2,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL7938636W"
+    }
+  ]
+}

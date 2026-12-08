@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What are the main approaches to",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1711.04482v1",
+      "title": "Exciton-polaritons in cuprous oxide: Theory and comparison with experiment",
+      "doi": "10.1103/PhysRevB.96.245202",
+      "abstract": "The observation of giant Rydberg excitons in cuprous oxide $\\left(\\mathrm{Cu_{2}O}\\right)$ up to a principal quantum number of $n=25$ by T.~Kazimierczuk \\emph{et al.} [Nature \\textbf{514}, 343, (2014)] inevitably raises the question whether these quasi-particles must be described within a multi-polariton framework since excitons and photons are always coupled in the solid. In this paper we present the theory of exciton-polaritons in $\\mathrm{Cu_{2}O}$. To this end we extend the Hamiltonian which includes the complete valence band structure, the exchange interaction, and the central-cell corrections effects, and which has been recently deduced by F.~Schweiner \\emph{et al.} [Phys.~Rev.~B \\textbf{95}, 195201, (2017)], for finite values of the exciton momentum $\\hbar K$. We derive formulas to calculate not only dipole but also quadrupole oscillator strengths when using the complete basis of F.~Schweiner \\emph{et al.}. Very complex polariton spectra for the three orientations of $\\boldsymbol{K}$ along the axes $[001]$, $[110]$, and $[111]$ of high symmetry are obtained and a strong mixing of exciton states is reported. The main focus is on the $1S$ ortho exciton-polariton, for which pronounced polariton effects have been measured in experiments. We set up a $5\\times 5$ matrix model, which accounts for both the polariton effect and the $K$-dependent splitting, and which allows treating the anisotropic polariton dispersion for any direction of $\\boldsymbol{K}$. We especially discuss the dispersions for $\\boldsymbol{K}$ being oriented in the planes perpendicular to $[1\\bar{1}0]$ and $[111]$, for which experimental transmission spectra have been measured. Furthermore, we compare our results with experimental values of the $K$-dependent splitting, the group velocity, and the oscillator strengths of this exciton-polariton.",
+      "authors": [
+        "Frank Schweiner",
+        "Jan Ertl",
+        "J\u00f6rg Main",
+        "G\u00fcnter Wunner",
+        "Christoph Uihlein"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1711.04482v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1007.3182v2",
+      "title": "Variational methods with coupled Gaussian functions for Bose-Einstein condensates with long-range interactions. II. Applications",
+      "doi": "10.1103/PhysRevA.82.023611",
+      "abstract": "Bose-Einstein condensates with an attractive 1/r interaction and with dipole-dipole interaction are investigated in the framework of the Gaussian variational ansatz introduced by S. Rau, J. Main, and G. Wunner [Phys. Rev. A, submitted]. We demonstrate that the method of coupled Gaussian wave packets is a full-fledged alternative to direct numerical solutions of the Gross-Pitaevskii equation, or even superior in that coupled Gaussians are capable of producing both, stable and unstable states of the Gross-Pitaevskii equation, and thus of giving access to yet unexplored regions of the space of solutions of the Gross-Pitaevskii equation. As an alternative to numerical solutions of the Bogoliubov-de Gennes equations, the stability of the stationary condensate wave functions is investigated by analyzing the stability properties of the dynamical equations of motion for the Gaussian variational parameters in the local vicinity of the stationary fixed points. For blood-cell-shaped dipolar condensates it is shown that on the route to collapse the condensate passes through a pitchfork bifurcation, where the ground state itself turns unstable, before it finally vanishes in a tangent bifurcation.",
+      "authors": [
+        "Stefan Rau",
+        "J\u00f6rg Main",
+        "Holger Cartarius",
+        "Patrick K\u00f6berle",
+        "G\u00fcnter Wunner"
+      ],
+      "publication_year": 2010,
+      "url": "http://arxiv.org/abs/1007.3182v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1202.2758v1",
+      "title": "Transition state theory for wave packet dynamics. I. Thermal decay in metastable Schr\u00f6dinger systems",
+      "doi": "10.1088/1751-8113/45/15/155201",
+      "abstract": "We demonstrate the application of transition state theory to wave packet dynamics in metastable Schr\u00f6dinger systems which are approached by means of a variational ansatz for the wave function and whose dynamics is described within the framework of a time-dependent variational principle. The application of classical transition state theory, which requires knowledge of a classical Hamilton function, is made possible by mapping the variational parameters to classical phase space coordinates and constructing an appropriate Hamiltonian in action variables. This mapping, which is performed by a normal form expansion of the equations of motion and an additional adaptation to the energy functional, as well as the requirements to the variational ansatz are discussed in detail. The applicability of the procedure is demonstrated for a cubic model potential for which we calculate thermal decay rates of a frozen Gaussian wave function. The decay rate obtained with a narrow trial wave function agrees perfectly with the results using the classical normal form of the corresponding point particle. The results with a broader trial wave function go even beyond the classical approach, i.e., they agree with those using the quantum normal form. The method presented here will be applied to Bose-Einstein condensates in the following paper [A. Junginger, M. Dorwarth, J. Main, and G. Wunner, submitted to J. Phys. A].",
+      "authors": [
+        "Andrej Junginger",
+        "J\u00f6rg Main",
+        "G\u00fcnter Wunner",
+        "Markus Dorwarth"
+      ],
+      "publication_year": 2012,
+      "url": "http://arxiv.org/abs/1202.2758v1",
+      "cited_by_count": 0
+    }
+  ]
+}

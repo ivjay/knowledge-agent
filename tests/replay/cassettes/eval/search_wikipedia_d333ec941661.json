@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "convolutional",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Convolution",
+      "abstract": "In mathematics, convolution is a mathematical operation on two functions and that produces a third function, as the integral of the product of the two functions after one is reflected about the y-axis and shifted. The term convolution refers to both the resulting function and to the process of computing it. The integral is evaluated for all values of shift, producing the convolution function. The choice of which function is reflected and shifted before the integral does not change the integral result. Graphically, it expresses how the 'shape' of one function is modified by the other.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Convolution&oldid=1385457244",
+      "revision": "1385457244",
+      "source": "wikipedia",
+      "word_count": 7120,
+      "timestamp": "2026-11-13T10:29:25Z"
+    },
+    {
+      "title": "Convolutional neural network",
+      "abstract": "A convolutional neural network (CNN) is a type of feedforward neural network that learns features via filter optimization. This type of deep learning network has been applied to process and make predictions from many different types of data including text, images and audio. CNNs are the de-facto standard in deep learning-based approaches to computer vision and image processing, and have only recently been replaced\u2014in some cases\u2014by newer architectures such as the transformer.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Convolutional_neural_network&oldid=1385764536",
+      "revision": "1385764536",
+      "source": "wikipedia",
+      "word_count": 15622,
+      "timestamp": "2026-11-15T03:04:20Z"
+    },
+    {
+      "title": "Convolutional code",
+      "abstract": "In telecommunication, a convolutional code is a type of error-correcting code that generates parity symbols via the sliding application of a boolean polynomial function to a data stream. The sliding application represents the 'convolution' of the encoder over the data, which gives rise to the term 'convolutional coding'. The sliding nature of the convolutional codes facilitates trellis decoding using a time-invariant trellis. Time invariant trellis decoding allows convolutional codes to be maximum-likelihood soft-decision decoded with reasonable complexity.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Convolutional_code&oldid=1366655790",
+      "revision": "1366655790",
+      "source": "wikipedia",
+      "word_count": 2709,
+      "timestamp": "2026-07-29T09:40:52Z"
+    }
+  ]
+}

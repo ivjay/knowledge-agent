@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does neural architecture search find",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Quining qualia again. Ten reasons.",
+      "doi": "10.3389/fpsyg.2026.1758241",
+      "abstract": "Qualia have long occupied a central place in the science and philosophy of consciousness, often invoked as the subjective residue that eludes physical explanation. In this paper, we argue that the classical concept faces serious explanatory and ontological difficulties. We present 10 reasons for setting it aside: (1) its unstable causal status; (2) the regress of the inner observer; (3) the absence of a determinate neuroscientific target; (4) the lack of autonomous empirical evidence for a quale as such; (5) its epistemic redundancy and duplication of properties already attributed to the world; (6) the reflexive architecture that makes experience available in a first-person format; (7) the limits and reconstructive character of introspection; (8) linguistic reification; (9) the apparent immediacy of experience; and (10) the persistence of residual dualist pictures. We do not deny that experiences occur, differ qualitatively, and are undergone from a first-person point of view. We reject the stronger interpretation of those differences as intrinsic, ineffable, immediately self-revealing, and metaphysically private properties located in an inner mental domain.",
+      "authors": [
+        "Manzotti R",
+        "Perconti P."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43047637",
+      "url": "https://europepmc.org/article/MED/43047637"
+    },
+    {
+      "title": "From a surgeon's stroke to a third hemisphere-The auxilium architecture for brain restoration and extension.",
+      "doi": "10.3389/fnhum.2026.1893045",
+      "abstract": "A surgeon was exercising on a stationary bicycle when he had a large ischemic left middle cerebral artery territory stroke, complicated by hemorrhagic transformation requiring hemicraniectomy and cranioplasty. He developed right-sided spastic hemiplegia and a mixed aphasia. This paper takes that case as its anchor to pose the question: beyond improving residual function, what would it mean to restore cognitive function that was lost so that the person fully returns to their pre-stroke baseline? Existing brain-computer interfaces rely on the person having an intact cortical substrate for intended movement and speech. Here we propose the Auxilium, a brain restoration architecture for the situation where that substrate is no longer present: an extracranial auxiliary brain system, agnostic to its substrate, that connects to a person's residual cortex through whatever input-output technology proves most appropriate, and that supplies, in parallel and in real time, new substrate, whether biological or synthetic. We address an assumption of brain-computer interface development, that throughput is the binding constraint. Linking a kHz brain to MHz digital does not impart the higher clock speed, because the limitation lies not in the port but in the architecture of the entire brain and body imparted by evolution. We posit that the substrate of canonical circuits and their integration areas is essential, and the Auxilium can be understood as restoring both connectivity (linkage between disconnected areas) and computation (information generation capability of a volume of neural tissue). We propose a near-term de-risking pipeline using stereoelectroencephalography during surgical epilepsy evaluation, comparing extracranial modules spanning threshold rules, PID controllers, expert systems, artificial neural networks, neuromorphic devices, and biological specimens, each linked in real time to a participant serving as their own control on naturalistic tasks. If ports alone restore the lost function, the requirement is routing connectivity. If performance improves only when the module supplies its own dynamics, the requirement is computational substrate. We expect the answer to depend on how much tissue was lost, how quickly, and on the individual's reserve, and we treat routing and substrate as endpoints of a continuum to be mapped empirically.",
+      "authors": [
+        "Serruya MD."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43048172",
+      "url": "https://europepmc.org/article/MED/43048172"
+    },
+    {
+      "title": "Systematic discovery of circular permutations across the protein universe using CIRPIN.",
+      "doi": "10.1073/pnas.2605178123",
+      "abstract": "Protein structure search has been revolutionized by deep learning methods that can rapidly search massive databases. However, current structure search tools often miss proteins related by topological rearrangements, particularly circular permutation, wherein proteins share highly similar structure but differ in the positioning of their termini. We introduce a circular permutation-invariant graph neural network (CIRPIN) that addresses this limitation through a data augmentation strategy using synthetic circular permutations. We demonstrate that CIRPIN learns representations of proteins that are invariant to circular permutation, enabling it to identify structurally similar proteins within the Structural Classification of Proteins and AlphaFold Cluster Representatives databases. Using CIRPIN, we created CIRPIN-DB, a database of 18.3 million protein pairs highly enriched for circular permutation relationships. Our database contains structures from 845 unique topologies in the CATH Protein Structure Classification database representing the largest and most comprehensive resource of proteins related by a circular permutation assembled to date. Notably, among several novel circular permutants, we find that the PDZ domain-the most commonly inserted domain within multidomain proteins-exists in four distinct circularly permuted forms. Our results establish CIRPIN as a powerful tool to investigate the evolutionary mechanisms underlying circularly permuted proteins.",
+      "authors": [
+        "Kolodziej AR",
+        "Abulnaga SM",
+        "Ovchinnikov S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42696540",
+      "url": "https://europepmc.org/article/MED/42696540"
+    }
+  ]
+}

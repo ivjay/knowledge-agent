@@ -1,0 +1,62 @@
+{
+  "tool_name": "search_open_library",
+  "arguments": {
+    "query": "hash table",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "title": "The Joys of Hashing",
+      "authors": [
+        "Thomas Mailund"
+      ],
+      "year": 2019,
+      "edition_count": 2,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL20151505W"
+    },
+    {
+      "title": "Hash Table Structures",
+      "authors": [
+        "Takanori Ueda"
+      ],
+      "year": 2020,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL30800049W"
+    },
+    {
+      "title": "Distributed Hash Table",
+      "authors": [
+        "Hao Zhang",
+        "Yonggang Wen",
+        "Haiyong Xie"
+      ],
+      "year": 2013,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL25688349W"
+    },
+    {
+      "title": "Distributed Hash Table Theory Platforms And Applications",
+      "authors": [
+        "Hao Zhang"
+      ],
+      "year": 2013,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL17492054W"
+    },
+    {
+      "title": "Data Management Solutions Using SAS Hash Table Operations",
+      "authors": [
+        "Paul Dorfman",
+        "Don Henderson"
+      ],
+      "year": 2019,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL27842647W"
+    }
+  ]
+}

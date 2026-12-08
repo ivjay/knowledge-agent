@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="QA Agent">
+  <!-- the seal in ink, for the header on paper (day theme) -->
+  <g fill="none" stroke="#1E1A15" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="30" stroke-width="2"/>
+    <circle cx="32" cy="32" r="25.5" stroke-width="1"/>
+    <!-- Q -->
+    <circle cx="23.5" cy="32" r="7.5" stroke-width="3"/>
+    <path d="M28 37 L33.5 42.5" stroke-width="3"/>
+    <!-- A -->
+    <path d="M34.5 42 L42 22 L49.5 42 M37.5 35 L46.5 35" stroke-width="3"/>
+  </g>
+</svg>

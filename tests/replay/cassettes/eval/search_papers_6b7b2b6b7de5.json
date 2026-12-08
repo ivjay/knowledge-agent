@@ -1,0 +1,81 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is the melting point of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W1972772912",
+      "title": "What Rules the Melting Point of Semi\u2010Crystalline Polymers?",
+      "doi": "10.1002/bscb.19900991120",
+      "abstract": "The melting point Tm of semi\u2010crystalline polyethylene terephthalate is correlated with the thickness lc/nm of the crystalline lamellae by the unique relation 1/Tm = 1/594.5 + 0.001759/lc. This correlation is independent of the temperature of crystallization, the molecular weight or the annealing. This demonstrates that the melting point is ruled only by the characteristics of the crystalline parts. The molar heat of fusion is 18.4 kJmol\u22121 per crystallized segment and the corresponding entropy change 30.5 JKmol\u22121. Both are independent of lc. In the amorphous parts the two segments adjacent to the crystalline lamella have their entropy reduced by 15 J/Kmol as a consequence of the limitations in their possibilities of orientation. However this is a constant effect, independent of the thickness of the amorphous zones, possible entanglements or other characteristics of the amorphous parts.",
+      "authors": [
+        "P. Huyskens",
+        "G. Groeninckx",
+        "Peter Vandevyvere"
+      ],
+      "publication_year": 1990,
+      "source": "Bulletin des Soci\u00e9t\u00e9s Chimiques Belges",
+      "cited_by_count": 11,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1983019414",
+      "title": "What is the True Melting Point of Osmium?",
+      "doi": "10.1595/147106705x70264",
+      "abstract": "It is proposed that 3400 \u00b1 50 K is probably closer to the melting point of pure osmium than the value of 3300 K for impure metal which is usually quoted.",
+      "authors": [
+        "John W. Arblaster"
+      ],
+      "publication_year": 2005,
+      "source": "Platinum Metals Review",
+      "cited_by_count": 13,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2990467741",
+      "title": "Observation: What is special about the melting and freezing point of a substance?",
+      "doi": "10.4324/9781315640082-37",
+      "abstract": "This chapter describes the procedure for observing the melting and freezing points of stearic acid and plotting the resulting melting and cooling curve. This real-world science experiment is structured as a problem-solving activity thus helping KS3 science teachers to engage students effectively in the secondary school classroom. First, background science knowledge for this experiment is provided, along with the learning objectives, list of materials needed for the experiment, safety and technical notes, and a list of engaging activities to be performed by students. Data collection ideas are subsequently provided, together with useful questions to ask the students and also suggestions for homework.",
+      "authors": [
+        "Tracy-ann Aston"
+      ],
+      "publication_year": 2017,
+      "source": "Routledge eBooks",
+      "cited_by_count": 0,
+      "type": "book-chapter",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2052351751",
+      "title": "What Determines the Size of Liquid Capillary Condensates Below the Bulk Melting Point?",
+      "doi": "10.1021/jp066556b",
+      "abstract": "Capillary condensation from vapor has been studied at temperatures below the bulk melting point T m of the condensing substance using a surface force apparatus. Both mica and mica modified by self-assembly of a fluorinated surfactant (perfluoro-1H,1H,2H,2H-decylpyridinium chloride) have been used as substrate surfaces. The condensing liquids, cyclooctane and menthol, nearly wet (contact angle <15\u00b0) mica but show a high (\u223c60\u00b0) contact angle on the fluorinated surface. As in previous studies with unmodified mica, we find that both cyclooctane and menthol condense as liquids below T m, and that the size of the condensates at solid\u2212vapor coexistence is limited and inversely proportional to the temperature depression below T m, or \u0394 T . A comparison of the size of the condensates between the fluorocarbon surfaces and the mica surfaces and the quantitative dependence of the size of the condensate on \u0394 T for cyclooctane lead us to conclude that the maximum condensate size is determined by the equilibrium between condensed, \u201csupercooled\u201d liquid and vapor, and is hence proportional to the surface tension of the liquid\u2212vapor interface. From a consideration of the equilibrium between a liquid and a hypothetical solid condensate, it is concluded that a solid condensate does not usually form for kinetic reasons although two exceptions were found in earlier work.",
+      "authors": [
+        "P. Barber",
+        "T. Asakawa",
+        "Hugo K. Christenson"
+      ],
+      "publication_year": 2007,
+      "source": "The Journal of Physical Chemistry C",
+      "cited_by_count": 7,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4246063479",
+      "title": "Now... Mettler does for melting point determinations what they've done for weighings",
+      "doi": "10.1021/cen-v045n001.p018",
+      "abstract": null,
+      "authors": [],
+      "publication_year": 1967,
+      "source": "Chemical & Engineering News",
+      "cited_by_count": 0,
+      "type": "paratext",
+      "is_retracted": false
+    }
+  ]
+}

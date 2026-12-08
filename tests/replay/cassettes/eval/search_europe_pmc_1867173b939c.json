@@ -1,0 +1,74 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do different attention mechanisms compare",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Visual attention: Defining the origin of the current terms of engagement.",
+      "doi": "10.3758/s13414-026-03354-0",
+      "abstract": "Our environment bombards the mind with far more visual information than can be processed. Because of this overload of information, our minds focus on only a subset of the visual inputs that land on our retinas. The visual attention mechanisms of the brain select which inputs we process to the level of awareness, store in memory, and act upon. Here I provide an overview of the topics, tasks, and methods that researchers have developed to study visual attention and conclude by discussing continuing controversies. Finally, weaknesses in our understanding of the brain's limited capacity ability to process visual information are identified as potential targets for future study.",
+      "authors": [
+        "Woodman GF."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42934394",
+      "url": "https://europepmc.org/article/MED/42934394"
+    },
+    {
+      "title": "Dealing with the self in empirical cognitive science: a case study of four conceptual approaches.",
+      "doi": "10.1007/s00426-026-02404-4",
+      "abstract": "Cognitive science has a persistent interest in understanding the self, yet researchers often use the term in different ways and for different explanatory purposes. Drawing on conceptual analyses conducted within the German Research Foundation (DFG) Priority Program The Active Self, this article presents a case study of how concepts of the self are operationalized in interdisciplinary empirical research. Project members were invited to describe the concepts of self guiding their research, and these descriptions were synthesized into a set of recurring conceptual categories. This analysis identified four recurring uses of the concept of self: as a na\u00efve theory, as a placeholder for agent-related implicit knowledge, as phenomenal experience, and as a carrier of psychological function. We argue that these uses should not be understood as competing empirical theories of the same entity. Rather, they differ in the explanatory role assigned to the self, namely as explanandum, explanans, operational placeholder, or phenomenological target. Analysis of these roles reveals conceptual tensions that arise when they are conflated, including reification, category mistakes, and pseudo-mechanistic explanation. We suggest that greater clarity regarding the explanatory function of self concepts can facilitate interdisciplinary communication and theoretical integration. More generally, this case study illustrates how conceptual heterogeneity within collaborative research programs can impede integration when underlying assumptions remain implicit.",
+      "authors": [
+        "Hommel B",
+        "Verschoor S",
+        "Eppe M",
+        "Forch V",
+        "Georgie YK",
+        "Najafabadi AJ",
+        "Johannsen L",
+        "Kaiser J",
+        "Kaltwasser L",
+        "Kollakowski NA",
+        "K\u00fcster D",
+        "Leib R",
+        "Musculus-Sch\u00f6nenborn L",
+        "Pohl J",
+        "Hafner VV",
+        "Paulus M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42993316",
+      "url": "https://europepmc.org/article/MED/42993316"
+    },
+    {
+      "title": "When Personalization Does Not Change Care: A Critical Narrative Review and an Organizational Decoupling Framework.",
+      "doi": "10.3390/healthcare14193136",
+      "abstract": "<h4>Background/objectives</h4>Patient-centred practices do not by themselves show whether an individual's priorities influence care. This review asks how organizational decoupling theory can inform a traceable response to those priorities and locate a loss of influence.<h4>Methods</h4>A theory-informed critical narrative review used a purposive analytical bibliography of 63 publications. The authors' preliminary categories, professional experience, and organizational theory guided interpretation. A source-to-claim matrix separates published findings, conceptual arguments, and proposed mechanisms. The framework was refined through comparison with literature, without independent inductive coding.<h4>Results</h4>Three candidate mechanisms concern influence over service design, the expression and recognition of patient goals, and the organizational response to experience and outcome data. They may overlap and do not exhaust the possible explanations. A proposed loop links the goal, decision, action, outcome, and review. Its assessment distinguishes evidence of lost influence from justified plan retention and insufficient information. A hypothetical care pathway and a research programme specify how to test these distinctions while accounting for changing preferences, implementation fidelity, and documentation burden.<h4>Conclusions</h4>The contribution is an account of where patient influence may be lost and what a considered response would involve. The three mechanisms and the order of the loop are conceptual propositions. Their reliability, explanatory value, and effects on care require independent evaluation before use as performance indicators.",
+      "authors": [
+        "Berikkhanov Z",
+        "Akulov Z",
+        "Pilipenko M",
+        "Sukhanova M",
+        "Tarabrin E",
+        "Shestakov A",
+        "Nikolaev A",
+        "Kotelnikov A",
+        "Razumovsky V",
+        "Ivanova M",
+        "Nourmahal S",
+        "Muraviev S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42881575",
+      "url": "https://europepmc.org/article/MED/42881575"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikibooks",
+    "query": "gradient descent",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Artificial Neural Networks/Error-Correction Learning",
+      "url": "https://en.wikibooks.org/wiki/Artificial_Neural_Networks/Error-Correction_Learning",
+      "snippet": "need to discuss the gradient descent algorithm in order to fully understand the backpropagation algorithm. The gradient descent algorithm is used to",
+      "project": "wikibooks"
+    },
+    {
+      "title": "Introduction to Numerical Methods/Regression",
+      "url": "https://en.wikibooks.org/wiki/Introduction_to_Numerical_Methods/Regression",
+      "snippet": "the parameters. Gradient descent is a method for finding local minimum of a function. The method is based on the concept of Gradient, which is a generalization",
+      "project": "wikibooks"
+    },
+    {
+      "title": "Signal Processing/Steepest Descent Algorithm",
+      "url": "https://en.wikibooks.org/wiki/Signal_Processing/Steepest_Descent_Algorithm",
+      "snippet": "The steepest descent algorithm is an old mathematical tool for numerically finding the minimum value of a function, based on the gradient of that function",
+      "project": "wikibooks"
+    }
+  ]
+}

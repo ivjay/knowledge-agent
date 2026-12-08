@@ -1,0 +1,61 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do random forests work as",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Forest Kernel Balancing Weights: Outcome-Guided Features for Causal Inference.",
+      "doi": "10.1002/sim.70720",
+      "abstract": "While balancing covariates between groups is central for observational causal inference, selecting which features to balance remains a challenging problem. Kernel balancing is a promising approach that first estimates a kernel that captures similarity across units and then balances a (possibly low-dimensional) summary of that kernel, indirectly learning important features to balance. In this paper, we propose forest kernel balancing, which leverages the underappreciated fact that tree-based machine learning models, namely random forests and Bayesian additive regression trees (BART), implicitly estimate a kernel based on the co-occurrence of observations in the same terminal leaf node. Thus, even though the resulting kernel is solely a function of baseline features, the selected nonlinearities and other interactions are important for predicting the outcome-and therefore are important for addressing confounding. Through simulations and applied illustrations, we show that forest kernel balancing leads to meaningful computational and statistical improvement relative to standard kernel methods, which do not incorporate outcome information when learning features.",
+      "authors": [
+        "Shen AA",
+        "Ben-Michael E",
+        "Feller A",
+        "Keele L",
+        "Murray J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42658030",
+      "url": "https://europepmc.org/article/MED/42658030"
+    },
+    {
+      "title": "Integrating transfer learning with epidemic dynamics: A hybrid FTRF-SIR framework for robust infectious disease forecasting.",
+      "doi": "10.1016/j.idm.2026.11.005",
+      "abstract": "Accurate forecasting of infectious diseases is critical for effective prevention, yet disease prediction is often hindered by data heterogeneity, scarcity, and constraints on data sharing. To address these challenges, we investigate transfer learning for cross-regional influenza forecasting using four U.S. surveillance data sources. We combine a susceptible-infectious-removed (SIR) model with random forest residual correction and source-region predictions in a federated transfer random forest-SIR (FTRF-SIR) framework, motivated by one-shot federated transfer learning. Time-ordered comparisons evaluate three weekly surveillance indicators, supplemented by five regression outcomes and controlled simulations. With 52 target training samples, the framework improves predictive performance over a target-only random forest by 22.9%, 18.2%, and 6.0% for influenza-like illness, clinical laboratory positivity, and historical combined laboratory positivity, respectively, measured as relative root mean squared error improvement. These percentages use target-only random forest as the reference and therefore reflect the combined change in mechanistic offset, residual learning, and source information rather than the isolated effect of regional transfer. Comparisons with simpler residual models show that the incremental transfer benefit is smaller and depends on the surveillance indicator and residual construction. These findings support the use of epidemic forecasts within transfer learning under a restricted target fitting sample drawn from an established surveillance series, while identifying negative transfer and interval calibration as important constraints on application.",
+      "authors": [
+        "Zhang Y",
+        "Song P",
+        "Xiao Y",
+        "Sun X."
+      ],
+      "publication_year": 2027,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43105913",
+      "url": "https://europepmc.org/article/MED/43105913"
+    },
+    {
+      "title": "Assembling ensembles: A typology for approaches across disciplines.",
+      "doi": "10.1371/journal.pcbi.1014964",
+      "abstract": "The term \"ensemble\" is widely used across disciplines, but it can refer to fundamentally different objects and operations. The very meaning of 'ensemble'-a collection together-conjures different ideas even within disciplines when approaching phenomena. For example, one might think of a set of descriptions of a phenomenon in the world, perhaps a time series or a snapshot of multivariate space, and perhaps that set is comprised of data-independent descriptions, or perhaps it is quite intentionally fit *to* data, or even a suite of data sets with a common theme or intention. Recently, ensemble models have appeared widely across applications, for disease forecasting, environmental suitability modeling, and more. In this piece, we present a typology of the scope of potential perspectives across disciplines to disambiguate terms, concepts, and processes associated with 'ensembles' and 'ensembling'. We do not provide an exhaustive review nor do we recommend that all disciplines must adopt a common suite of terms, but instead focus on facilitating communication, awareness, identification of gaps, and adoption of tools to avoid independent efforts to reinvent the wheel across disciplines. To anchor our discussion, we provide a Shiny App to contain the typology, with a living collection, or compendium, of example publications about ensembles.",
+      "authors": [
+        "Bleichrodt A",
+        "Ryan SJ",
+        "Bourouiba L",
+        "Chowell G",
+        "Lofgren ET",
+        "Reed JM",
+        "Fefferman NH."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43118220",
+      "url": "https://europepmc.org/article/MED/43118220"
+    }
+  ]
+}

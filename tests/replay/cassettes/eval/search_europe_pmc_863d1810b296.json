@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is the REINFORCE algorithm for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Do Upper-limb Shortening Procedures That Preserve Hand Function in Patients With Large Upper-limb Sarcomas Improve Functional and Patient-reported Outcomes Compared With Amputation?",
+      "doi": "10.1097/corr.0000000000004218",
+      "abstract": "<h4>Background</h4>Primary bone tumors of the upper limb constitute a unique surgical challenge because their management consistently calls for balancing potential oncologic outcomes and functional preservation. Alternative limb shortening procedures such as upper-limb rotationplasty, surgical phocomelia, clavicula pro humero, and resection-replantation allow preservation of the patient's hand when the distal neurovascular bundle is intact, but these techniques lack unified terminology and comparative outcome data. Given the rarity of these procedures, we developed an algorithm-based treatment approach to guide selection between limb preservation with upper-limb shortening procedures and amputation, and we assessed the outcomes associated with this strategy in our cohort.<h4>Questions/purposes</h4>(1) What were the oncologic outcomes (local recurrence, metastasis, and overall survival) at a minimum of 30 months? (2) What were the outcome scores using the Musculoskeletal Tumor Society (MSTS) score and the Toronto Extremity Salvage Score (TESS)? (3) What complications occurred in each treatment group?<h4>Methods</h4>This retrospective study was conducted at a tertiary cancer center between January 2015 and June 2023. During that period, we generally offered upper-limb shortening procedures that retained a functional hand to patients with resectable, nonmetastatic disease and achievable oncologic margins; disease confined to the arm or forearm; preserved or reconstructable distal neurovascular structures with meaningful radial, median, and ulnar nerve function; and the potential for feasible mechanical reconstruction and who chose this option after counseling. We generally offered amputation when the patient had nonmetastatic or metastatic disease, when there was an inability to achieve adequate margins, when there was hand involvement, when there was a nonreconstructable neurovascular involvement or injury, or when the surgeons felt that the hand-preserving approach was mechanically not feasible. During the study period, 151 patients with upper-limb bone tumors were treated, and 60% (90 of 151) underwent limb salvage surgery. Of the remaining 61 patients, 23% (14 of 61) underwent an upper-limb shortening procedure and 77% (47 of 61) underwent amputation. In the upper-limb shortening group, one patient was lost to follow-up, leaving 93% (13 of 14) for analysis. In the amputation group, 32% (15 of 47) were excluded because the amputation was palliative, 13% (6 of 47) because they were lost to follow-up, and 13% (6 of 47) because they underwent secondary amputation for nononcologic indications, leaving 43% (20 of 47) for analysis. All patients included in the analysis were followed for a minimum of 30 months or until death. The median (range) follow-up (time from surgery to last follow-up or death) was 28 months (8 to 98) in the upper-limb shortening group and 27.5 months (8 to 90) in the amputation group. Because patients were assigned to upper-limb shortening or amputation according to our treatment algorithm, which used different surgical indications for each procedure, the two groups differed at baseline; we therefore did not compare them statistically and instead report the results of each group separately. Data on demographics (age, gender, diagnosis), tumor characteristics (size, stage, vascular involvement), treatments (neoadjuvant and/or adjuvant therapy), and outcomes were extracted from a longitudinally maintained database. The median (range) age was 24 years (16 to 72) in the upper-limb shortening group and 22.5 years (13 to 64) in the amputation group. Oncologic outcomes included local recurrence, distant metastasis, overall survival, and disease-free survival, analyzed using the Kaplan-Meier method. Functional outcomes used the validated TESS and MSTS score assessed at 3, 6, and 12 months postoperatively and annually thereafter (last predeath value used). Complications were identified from the medical records.<h4>Results</h4>Among the 13 patients treated with upper-limb shortening procedures with hand preservation, local recurrence developed in 8% (1 of 13) and distant metastases in 54% (7 of 13). Among the 20 patients treated with amputation, local recurrence developed in 10% (2 of 20) and distant metastases in 55% (11 of 20). Kaplan-Meier analysis showed an estimated 30-month overall survival of 46% (95% confidence interval [CI] 19% to 70%) in the upper-limb shortening group and 50% (95% CI 27% to 69%) in the amputation group. The estimated 30-month disease-free survival was 46% (95% CI 19% to 70%) in the upper-limb shortening group and 45% (95% CI 23% to 65%) in the amputation group. The Kaplan-Meier estimated median overall survival was 28 months in the upper-limb shortening group and 23 months in the amputation group. Among patients treated with upper-limb shortening procedures with hand preservation, the median (range) MSTS score at the latest follow-up was 23 (18 to 27) of 30 points (77%), and the mean \u00b1 SD TESS was 73% \u00b1 10%. Among patients treated with amputation, the median (range) MSTS score was 18 (8 to 27) of 30 points (60%), and the mean \u00b1 SD TESS was 67% \u00b1 14%. In the upper-limb shortening group, radial nerve palsy occurred in 15% (2 of 13) of patients, wound gaping and/or flap necrosis in 15% (2 of 13), vessel thrombosis in 15% (2 of 13), hematoma in 8% (1 of 13), and surgical site infection in 8% (1 of 13). In patients with upper-limb shortening, the limb was preserved in 77% (10 of 13), whereas 23% (3 of 13) ultimately underwent secondary amputation because of vessel thrombosis (two patients) or wound gaping and flap necrosis (one patient). Among patients in the conventional amputation group, skin flap necrosis occurred in 5% (1 of 20).<h4>Conclusion</h4>Upper-limb shortening surgery with preservation of the native hand represents a valuable reconstructive option for selected patients with complex upper-extremity sarcomas that will be treated with extensive skeletal resection. This approach provided acceptable oncologic outcomes in those patients who were deemed candidates for the procedure while preserving critical hand function, resulting in favorable functional outcomes and independence in activities of daily living, as reflected by patient-reported TESS scores. Our findings reinforce the principle that preservation of function, rather than restoration of anatomy alone, should remain a key objective in upper-extremity oncologic reconstruction. Careful patient selection, planning, and structured rehabilitation are essential to achieving satisfactory functional outcomes while maintaining sound oncologic principles. Although not a novel surgical philosophy, this structured framework highlights that in complex upper-limb sarcomas, function-not limb length-should guide reconstruction.<h4>Level of evidence</h4>Level IV, therapeutic study.",
+      "authors": [
+        "Salunke AA",
+        "Patel D",
+        "Bharwani N",
+        "Warikoo V",
+        "Patel K",
+        "Maheshwari V",
+        "Saraiya H",
+        "Patil P",
+        "Sharma M",
+        "Pandya S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43117902",
+      "url": "https://europepmc.org/article/MED/43117902"
+    },
+    {
+      "title": "From Machine Learning Models to Intelligent Biomedical Systems: Closing Editorial for \"New Insights into Machine Learning and Biomedicine: Updates and Directions\".",
+      "doi": "10.3390/bioengineering13111381",
+      "abstract": "Machine learning and artificial intelligence are increasingly becoming integral components of contemporary bioengineering and biomedical research [...].",
+      "authors": [
+        "Luca C."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43088104",
+      "url": "https://europepmc.org/article/MED/43088104"
+    },
+    {
+      "title": "GLP-1 Ads Are Everywhere. What Are They Doing to Our Body Image?",
+      "doi": "10.2196/113477",
+      "abstract": "<h4>Unlabelled</h4>GLP-1 medications are incredibly accessible-while this may be a net positive for eligible patients, their widespread marketing may not be. In this <i>News and Perspectives</i> article, JMIR Correspondent Anna Zucker reports on concerns being raised about the potential impact of GLP-1 marketing practices on body image and well-being.",
+      "authors": [
+        "Zucker A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42911952",
+      "url": "https://europepmc.org/article/MED/42911952"
+    }
+  ]
+}

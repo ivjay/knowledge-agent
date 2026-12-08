@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "thoughts",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Thought",
+      "abstract": "Thought, or thinking, is a cognitive process in which the mind considers, creates, or manipulates ideas, representations, or information. Core forms include judging, reasoning, concept formation, problem solving, and deliberation. Other processes, such as entertaining an idea, memory, or imagination, are also frequently considered types of thought. Thought may arise in response to perception, but can also occur without immediate input from the sensory organs. In a broader sense, any mental event\u2014including perception and unconscious processes\u2014may be described as forms of thought. The term can also denote not the process itself, but the resulting mental states or systems of ideas.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thought&oldid=1386666297",
+      "revision": "1386666297",
+      "source": "wikipedia",
+      "word_count": 13329,
+      "timestamp": "2026-11-19T21:00:47Z"
+    },
+    {
+      "title": "Bad Thoughts",
+      "abstract": "Bad Thoughts is an American dark sketch comedy television series created by Tom Segura for Netflix. It stars Segura, alongside an ensemble cast that includes Daniella Pineda, Robert Iler, Arturo Castro, Kirk Fox, Christina Pazsitzky, Tim Baltz, Dan Stevens, and Jimmy Kimmel. The series premiered on Netflix on May 13, 2025.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bad_Thoughts&oldid=1388528300",
+      "revision": "1388528300",
+      "source": "wikipedia",
+      "word_count": 912,
+      "timestamp": "2026-11-28T16:45:14Z"
+    },
+    {
+      "title": "Intrusive thought",
+      "abstract": "An intrusive thought is an unwelcome, involuntary thought, image, or unpleasant idea that may become an obsession, is upsetting or distressing, and can feel difficult to manage or eliminate. When such thoughts are paired with obsessive\u2013compulsive disorder (OCD), Tourette syndrome (TS), depression, autism, body dysmorphic disorder (BDD), and sometimes attention deficit hyperactivity disorder (ADHD), the thoughts may become paralyzing, anxiety-provoking, or persistent. Intrusive thoughts may also be associated with episodic memory, unwanted worries or memories from OCD, post-traumatic stress disorder (PTSD), other anxiety disorders, eating disorders, or psychosis. Intrusive thoughts, urges, and images are of inappropriate things at inappropriate times, and generally have aggressive or sexual themes.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Intrusive_thought&oldid=1389861160",
+      "revision": "1389861160",
+      "source": "wikipedia",
+      "word_count": 5876,
+      "timestamp": "2026-12-06T03:38:34Z"
+    }
+  ]
+}

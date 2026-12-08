@@ -1,0 +1,92 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What approaches exist for making deep",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "ad6614b064f8065a17eaadfcb0fc8c90b97afdb2",
+      "title": "Making Deep Q-learning methods robust to time discretization",
+      "doi": "10.48550/arXiv.1901.09732",
+      "arxiv_id": "1901.09732",
+      "abstract": "Despite remarkable successes, Deep Reinforcement Learning (DRL) is not robust to hyperparameterization, implementation details, or small environment changes (Henderson et al. 2017, Zhang et al. 2018). Overcoming such sensitivity is key to making DRL applicable to real world problems. In this paper, we identify sensitivity to time discretization in near continuous-time environments as a critical factor; this covers, e.g., changing the number of frames per second, or the action frequency of the controller. Empirically, we find that Q-learning-based approaches such as Deep Q- learning (Mnih et al., 2015) and Deep Deterministic Policy Gradient (Lillicrap et al., 2015) collapse with small time steps. Formally, we prove that Q-learning does not exist in continuous time. We detail a principled way to build an off-policy RL algorithm that yields similar performances over a wide range of time discretizations, and confirm this robustness empirically.",
+      "authors": [
+        "Corentin Tallec",
+        "L\u00e9onard Blier",
+        "Y. Ollivier"
+      ],
+      "publication_year": 2019,
+      "venue": "International Conference on Machine Learning",
+      "cited_by_count": 127,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "891a5e780c939408d7a6039d812af6b2a4ea23d4",
+      "title": "Efficient Deep Learning Approaches for Health Informatics",
+      "doi": "10.1016/B978-0-12-816718-2.00014-2",
+      "arxiv_id": null,
+      "abstract": "Abstract The need of data analytics in health informatics for better decision making is a challenging domain for the past decade. This stimulates more interest of researchers for the design of data driven models on the basis of machine learning such as deep learning models for health informatics. Deep learning is an emerging machine learning technique with various applications for health care monitoring such as medical imaging, bioinformatics, pervasive sensing and public health care, etc. There exist various deep learning approaches with their own pros and cons for health informatics to address multiple challenges in medical data processing such as high dimensional, heterogeneous, incomplete, unstructured biomedical, temporally dependent and irregular data, and so on. Deep learning techniques have their own added characteristics suited for health informatics such as enhanced performance, end-to-end learning embedded with features learning, executing complex and multimodal data, etc. Deep learning has proven its performance in multiple domains and showed progressive improvements, which in turn provide more opportunities to design new models for health informatics. Although the existing deep learning approaches designed for health informatics addressed multiple challenges, processed and analyzed complex data, new medical issues and kinds of data are arising every day in the health care domain. Hence, there is a need for in-depth exploration of deep learning approaches to address various challenges related to the health care features. Thus this book chapter deals with detailed analysis of various deep learning approaches in health informatics. A comparative analysis shows the pros and cons of each model and their applications in the health care domain. Also the work explores the challenges and limitations existing in the deep learning models and highlights the new kinds of data which have to be identified to connect with health care information work flow and also for clinical decision making.",
+      "authors": [
+        "T. M. Navamani"
+      ],
+      "publication_year": 2019,
+      "venue": "Deep Learning and Parallel Computing Environment for Bioengineering Systems",
+      "cited_by_count": 57,
+      "publication_types": []
+    },
+    {
+      "s2_id": "9b7e5af07541e3a25e00923a46c9f4e37fe377d6",
+      "title": "Exploring Machine Learning and Deep Learning Techniques for Univariate and Multivariate Time Series Forecasting in the Area of Barisal in Bangladesh",
+      "doi": "10.22214/ijraset.2025.66099",
+      "arxiv_id": null,
+      "abstract": "Bangladesh, a densely populated country in South Asia, faces substantial challenges in water resources management\ndue to its geographic location, hydrological features, and socio-economic aspects. Groundwater plays a dynamic role in meeting\nthe water needs of both rural and urban population, accounting for approximately 85% of the total drinking water supply and a\nsignificant portion of irrigation water. With rapid population growing, urbanization, and industrialization, the demand for\ngroundwater is constantly growing, increasing pressure on existing water resources and necessitating effective managing\napproaches. The consequence of this study lies in its potential to improve the correctness and trustworthiness of groundwater\nlevel forecasts, thereby supporting more conversant decision-making in water resources management, urban planning, and\nstructure development.\nBy using advanced machine learning and deep learning performances, this research challenges to fill the gaps that exist in\ntraditional predicting methods and contribute to the justifiable use of groundwater resources in Bangladesh.",
+      "authors": [
+        "Rakib Uddin"
+      ],
+      "publication_year": 2025,
+      "venue": "International Journal for Research in Applied Science and Engineering Technology",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "5897389d1e85d0dd9a97ab24aaaf673775650923",
+      "title": "Medical Dead-ends and Learning to Identify High-risk States and Treatments",
+      "doi": "10.48550/arXiv.2110.04186",
+      "arxiv_id": "2110.04186",
+      "abstract": "Machine learning has successfully framed many sequential decision making problems as either supervised prediction, or optimal decision-making policy identification via reinforcement learning. In data-constrained offline settings, both approaches may fail as they assume fully optimal behavior or rely on exploring alternatives that may not exist. We introduce an inherently different approach that identifies possible\"dead-ends\"of a state space. We focus on the condition of patients in the intensive care unit, where a\"medical dead-end\"indicates that a patient will expire, regardless of all potential future treatment sequences. We postulate\"treatment security\"as avoiding treatments with probability proportional to their chance of leading to dead-ends, present a formal proof, and frame discovery as an RL problem. We then train three independent deep neural models for automated state construction, dead-end discovery and confirmation. Our empirical results discover that dead-ends exist in real clinical data among septic patients, and further reveal gaps between secure treatments and those that were administered.",
+      "authors": [
+        "Mehdi Fatemi",
+        "Taylor W. Killian",
+        "J. Subramanian",
+        "M. Ghassemi"
+      ],
+      "publication_year": 2021,
+      "venue": "Neural Information Processing Systems",
+      "cited_by_count": 53,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "ec3eb9a3ab57d5865bb72c1f2be2dc1e31fc04fc",
+      "title": "Uncertainty, politics, and technology: Expert perceptions on energy transitions in the United Kingdom",
+      "doi": "10.1016/J.ERSS.2017.10.003",
+      "arxiv_id": null,
+      "abstract": "Abstract Energy policy is beset by deep uncertainties, owing to the scale of future transitions, the long-term timescales for action, and numerous stakeholders. This paper provides insights from semi-structured interviews with 31 UK experts from government, industry, academia, and civil society. Participants were asked for their views on the major uncertainties surrounding the ability of the UK to meet its 2050 climate targets. The research reveals a range of views on the most critical uncertainties, how they can be mitigated, and how the research community can develop approaches to better support strategic decision-making. The study finds that the socio-political dimensions of uncertainty are discussed by experts almost as frequently as technological ones, but that there exist divergent perspectives on the role of government in the transition and whether or not there is a requirement for increased societal engagement. Finally, the study finds that decision-makers require a new approach to uncertainty assessment that overcomes analytical limits to existing practice, is more flexible and adaptable, and which better integrates qualitative narratives with quantitative analysis. Policy design must escape from \u2018caged\u2019 thinking concerning what can or cannot be included in models, and therefore what types of uncertainties can or cannot be explored.",
+      "authors": [
+        "Francis G. N. Li",
+        "S. Pye"
+      ],
+      "publication_year": 2018,
+      "venue": "",
+      "cited_by_count": 70,
+      "publication_types": []
+    }
+  ]
+}

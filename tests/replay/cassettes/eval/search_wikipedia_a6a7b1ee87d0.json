@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "vector",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Vector",
+      "abstract": "Vector most often refers to:Disease vector, an agent that carries and transmits an infectious pathogen into another living organism\nEuclidean vector, a quantity with a magnitude and a direction",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vector&oldid=1383583012",
+      "revision": "1383583012",
+      "source": "wikipedia",
+      "word_count": 734,
+      "timestamp": "2026-11-03T14:08:14Z"
+    },
+    {
+      "title": "Vector graphics",
+      "abstract": "Vector graphics are a form of computer graphics in which visual images are created directly from geometric shapes defined on a Cartesian plane, such as points, lines, curves and polygons. The associated mechanisms may include vector display and printing hardware, vector data models and file formats, as well as the software based on these data models. Vector graphics are an alternative to raster or bitmap graphics, with each having advantages and disadvantages in specific situations.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vector_graphics&oldid=1388204683",
+      "revision": "1388204683",
+      "source": "wikipedia",
+      "word_count": 3299,
+      "timestamp": "2026-11-27T01:38:52Z"
+    },
+    {
+      "title": "Versatile Expeditionary Commando Tactial Off Road",
+      "abstract": "The VECTOR is a Dutch light all-terrain tactical vehicle, designed and developed by defence contractor Defenture for use with special operations forces. The VECTOR was developed in close cooperation with the Korps Commandotroepen (KCT) of the Royal Netherlands Army and is tailor-made for use in special operations, providing a combination of high mobility and firepower with light armour.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Versatile_Expeditionary_Commando_Tactial_Off_Road&oldid=1348770755",
+      "revision": "1348770755",
+      "source": "wikipedia",
+      "word_count": 1590,
+      "timestamp": "2026-04-14T05:34:18Z"
+    }
+  ]
+}

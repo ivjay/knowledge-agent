@@ -1,0 +1,52 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does federated learning train models",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2207.02337v1",
+      "title": "Federated and Transfer Learning: A Survey on Adversaries and Defense Mechanisms",
+      "doi": "10.1007/978-3-031-11748-0_3",
+      "abstract": "The advent of federated learning has facilitated large-scale data exchange amongst machine learning models while maintaining privacy. Despite its brief history, federated learning is rapidly evolving to make wider use more practical. One of the most significant advancements in this domain is the incorporation of transfer learning into federated learning, which overcomes fundamental constraints of primary federated learning, particularly in terms of security. This chapter performs a comprehensive survey on the intersection of federated and transfer learning from a security point of view. The main goal of this study is to uncover potential vulnerabilities and defense mechanisms that might compromise the privacy and performance of systems that use federated and transfer learning.",
+      "authors": [
+        "Ehsan Hallaji",
+        "Roozbeh Razavi-Far",
+        "Mehrdad Saif"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2207.02337v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2611.06064v1",
+      "title": "Learning From Static Context in Federated Time Series Forecasting",
+      "doi": null,
+      "abstract": "Time series forecasting is shifting from locally trained, per-series models to global models trained across many heterogeneous series, which requires learning what sets the series apart. When the raw data cannot be centralized, such a global model is trained with federated learning (FL), one client per data owner. State-of-the-art forecasters such as the Temporal Fusion Transformer (TFT) tell series apart through a static input that describes each series and does not change over time. In the special case of a federated setting where each client holds a single series, this static input is constant within each client and varies only across clients. We ask whether a federated TFT can learn from it. Per-batch FedAdam, which aggregates gradients after every batch, uses the static input almost as well as central training, whereas communication-efficient schemes with local epochs (FedAvg, FedAdam+Prox) extract far less from it and gain nothing significant on either application dataset. At the same local computation, an Adam-compatible SCAFFOLD keeps the static pathway responsive on wind power and gains significantly there. On building energy its error still drops, but the static pathway falls silent, so drift and communication frequency cannot be fully separated as the cause. Only per-batch FedAdam matches or beats the per-client local models across all datasets. We confirm the effect on building-energy meter data, a wind-power dataset, and a controlled synthetic dataset. The loss is not specific to the TFT: on the synthetic and the wind data two further architectures with different static-conditioning mechanisms show it as well.",
+      "authors": [
+        "Viktor Walter",
+        "Andreas Wagner",
+        "Fabian Stricker"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2611.06064v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2007.06081v1",
+      "title": "VAFL: a Method of Vertical Asynchronous Federated Learning",
+      "doi": null,
+      "abstract": "Horizontal Federated learning (FL) handles multi-client data that share the same set of features, and vertical FL trains a better predictor that combine all the features from different clients. This paper targets solving vertical FL in an asynchronous fashion, and develops a simple FL method. The new method allows each client to run stochastic gradient algorithms without coordination with other clients, so it is suitable for intermittent connectivity of clients. This method further uses a new technique of perturbed local embedding to ensure data privacy and improve communication efficiency. Theoretically, we present the convergence rate and privacy level of our method for strongly convex, nonconvex and even nonsmooth objectives separately. Empirically, we apply our method to FL on various image and healthcare datasets. The results compare favorably to centralized and synchronous FL methods.",
+      "authors": [
+        "Tianyi Chen",
+        "Xiao Jin",
+        "Yuejiao Sun",
+        "Wotao Yin"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2007.06081v1",
+      "cited_by_count": 0
+    }
+  ]
+}

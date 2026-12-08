@@ -1,0 +1,104 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How does LSTM solve the vanishing",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3119096943",
+      "title": "MC-LSTM: Mass-Conserving LSTM",
+      "doi": "10.48550/arxiv.2101.05186",
+      "abstract": "Conference paper submitted to ICLR 2021.",
+      "authors": [
+        "Pieter-Jan Hoedt",
+        "Frederik Kratzert",
+        "Daniel Klotz",
+        "Christina Halmich",
+        "Markus Holzleitner",
+        "Grey Nearing",
+        "Sepp Hochreiter",
+        "G\u00fcnter Klambauer"
+      ],
+      "publication_year": 2021,
+      "source": "International Conference on Machine Learning",
+      "cited_by_count": 228,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2963311488",
+      "title": "EA-LSTM: Evolutionary attention-based LSTM for time series prediction",
+      "doi": "10.1016/j.knosys.2019.05.028",
+      "abstract": null,
+      "authors": [
+        "Youru Li",
+        "Zhenfeng Zhu",
+        "Deqiang Kong",
+        "Hua Han",
+        "Yao Zhao"
+      ],
+      "publication_year": 2019,
+      "source": "Knowledge-Based Systems",
+      "cited_by_count": 560,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2967476362",
+      "title": "AT-LSTM: An Attention-based LSTM Model for Financial Time Series Prediction",
+      "doi": "10.1088/1757-899x/569/5/052037",
+      "abstract": "This paper proposes an attention-based LSTM (AT-LSTM) model for financial time series prediction. We divide the prediction process into two stages. For the first stage, we apply an attention model to assign different weights to the input features of the financial time series at each time step. In the second stage, the attention feature is utilized to effectively select the relevant feature sequences as input to the LSTM neural network for the prediction in the next time frame. Our proposed framework not only solves the long-term dependence problem of time series prediction effectively, but also improves the interpretability of the time series prediction methods based on the neural network. In the end of this paper, we conducted experiments on financial time series prediction task with three real-world data sets. The experimental results show that our framework for time series pre-diction is state-of-the-art against the baselines.",
+      "authors": [
+        "Xuan Zhang",
+        "Xun Liang",
+        "Aakas Zhiyuli",
+        "Shusen Zhang",
+        "Rui Xu",
+        "Bo Wu"
+      ],
+      "publication_year": 2019,
+      "source": "IOP Conference Series Materials Science and Engineering",
+      "cited_by_count": 248,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2402268235",
+      "title": "LSTM neural networks for language modeling",
+      "doi": "10.21437/interspeech.2012-65",
+      "abstract": "Neural networks have become increasingly popular for the task of language modeling. Whereas feed-forward networks only exploit a fixed context length to predict the next word of a sequence, conceptually, standard recurrent neural networks can take into account all of the predecessor words. On the other hand, it is well known that recurrent networks are difficult to train and therefore are unlikely to show the full potential of recurrent models. These problems are addressed by a the Long Short-Term Memory neural network architecture. In this work, we apply this type of network to an English and a large French language modeling task. Experiments show improvements of about 8% relative in perplexity over standard recurrent neural network LMs. In addition, we gain considerable improvements in WER on top of a state-of-the-art speech recognition system.",
+      "authors": [
+        "Martin Sundermeyer",
+        "Ralf Schl\u00fcter",
+        "Hermann Ney"
+      ],
+      "publication_year": 2012,
+      "source": "Interspeech (USB)",
+      "cited_by_count": 2404,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2972548215",
+      "title": "Explaining and Interpreting LSTMs",
+      "doi": "10.1007/978-3-030-28954-6_11",
+      "abstract": null,
+      "authors": [
+        "Leila Arras",
+        "Jose A. Arjona-Medina",
+        "Michael Widrich",
+        "Gr\u00e9goire Montavon",
+        "Michael Gillhofer",
+        "Klaus-Robert M\u00fcller",
+        "Sepp Hochreiter",
+        "Wojciech Samek"
+      ],
+      "publication_year": 2019,
+      "source": "Lecture notes in computer science",
+      "cited_by_count": 140,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

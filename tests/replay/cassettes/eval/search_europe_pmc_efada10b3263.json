@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does the transformer attention mechanism",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Explainability in transformer-based models: methods, tools, and applications in natural language processing and bioinformatics.",
+      "doi": "10.1093/bib/bbag447",
+      "abstract": "In recent years, Transformer-based models have become state of the art in natural language processing (NLP) and have achieved exceptional performance in a wide range of tasks. Their impact has extended to critical domains such as healthcare and bioinformatics. Transformer models are nonlinear and complex, making it challenging for researchers to understand different aspects of model performance and decision-making processes. Given the widespread use of these models in data processing, particularly in applications related to human health, the need for interpretable and transparent models has become essential. The goal of this paper is to provide a comprehensive review of explainability methods for transformer models, as well as the interpretability tools commonly used in NLP and bioinformatics. First, interpretable methods in different domains are broadly categorized. It then presents a focused discussion on strategies for explaining transformer-based models. By analyzing and comparing these methods, their strengths, applicability to transformers, and limitations are highlighted. As model complexity increases, understanding model behavior becomes more challenging. Explainability techniques can help address this gap and support tasks such as error diagnostics, model improvement, and other applications. Greater clarity in a model's decision-making process can increase user confidence. Interpretable models are particularly important in critical applications such as drug design, where they can support deeper investigation and facilitate new discoveries. Finally, this paper outlines potential directions for future research.",
+      "authors": [
+        "Karimi NM",
+        "Rezaeian M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43016167",
+      "url": "https://europepmc.org/article/MED/43016167"
+    },
+    {
+      "title": "Transformer models in genomics: from sequence analysis to population genetics and biodiversity.",
+      "doi": "10.1093/bib/bbag628",
+      "abstract": "Modern genomics and artificial intelligence converge at a breakthrough point with the emergence of transformer-based large language models for genomic analysis. This review examines how transformer-based models have advanced genomic sequence analysis through novel tokenization strategies, self-attention mechanisms, and pre-training/fine-tuning paradigms. Unlike prior broad surveys, we focus on three sub-areas of genomics where transformer architectures have had a substantive impact: sequence-level analysis, population-level genetics, including genetic imputation and genome-wide association analysis, and biodiversity research, while addressing challenges like genome-scale computational demands, training biases, and interpreting attention in biological contexts. Looking forward, we outline how emerging foundation models, multi-modal integration, and biologically informed attention mechanisms could transform our understanding of genome function, providing a roadmap for leveraging genome language models to decode genome complexity and advance functional and population-level genomics.",
+      "authors": [
+        "Farooq I",
+        "Atito S",
+        "Prokopenko I",
+        "Awais M",
+        "Demirkan A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43035902",
+      "url": "https://europepmc.org/article/MED/43035902"
+    },
+    {
+      "title": "The neuroscience of transformers.",
+      "doi": "10.1007/s11571-026-10566-5",
+      "abstract": "Neuroscience has long informed the development of artificial neural networks, but the success of modern architectures invites, in turn, the converse: can modern networks teach us lessons about brain function? Here, we examine the structure of the cortical column and propose that the transformer provides a natural computational analogy for multiple elements of cortical microcircuit organization. Rather than claiming a literal implementation of transformer equations in cortex, we develop a hypothetical mapping between transformer operations and laminar cortical features, using the analogy as an orienting framework for analysis and discussion. This mapping allows us to examine in greater depth how contextual selection, content routing, recurrent integration, and interlaminar transformations may be distributed across cortical circuitry. In doing so, we generate a broad set of predictions and experimentally testable hypotheses concerning laminar specialization, contextual modulation, dendritic integration, oscillatory coordination, and the effective connectivity of cortical columns. This proposal is intended as a structured hypothesis rather than a definitive account of cortical computation. Placing transformer operations and cortical architectonics into a common descriptive framework sharpens questions, reveals new functional correspondences, and opens a productive route for reciprocal exchange between systems neuroscience and modern AI. More broadly, this perspective suggests that comparing brains and architectures at the level of computational organization can yield genuine insight into both.",
+      "authors": [
+        "K\u00f6nig P",
+        "Negrello M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42857257",
+      "url": "https://europepmc.org/article/MED/42857257"
+    }
+  ]
+}

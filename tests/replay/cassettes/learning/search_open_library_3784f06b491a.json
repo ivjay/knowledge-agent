@@ -1,0 +1,63 @@
+{
+  "tool_name": "search_open_library",
+  "arguments": {
+    "query": "TCP congestion control",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "title": "TCP Congestion Control",
+      "authors": [
+        "Larry L. Peterson",
+        "Lawrence Brakmo",
+        "Bruce S. Davie"
+      ],
+      "year": 2022,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL28580220W"
+    },
+    {
+      "title": "TCP/IP Illustrated",
+      "authors": [
+        "W. Richard Stevens",
+        "Kevin R. Fall",
+        "Gary R. Wright"
+      ],
+      "year": 1993,
+      "edition_count": 4,
+      "ebook_access": "printdisabled",
+      "url": "https://openlibrary.org/works/OL2705896W"
+    },
+    {
+      "title": "End to end adaptive congestion control in TCP/IP networks",
+      "authors": [
+        "Christos N. Houmkozlis"
+      ],
+      "year": 2012,
+      "edition_count": 7,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL16557845W"
+    },
+    {
+      "title": "An application of active congestion control in TCP-Vegas",
+      "authors": [
+        "Abdollah Aghassi"
+      ],
+      "year": 2000,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL13239490W"
+    },
+    {
+      "title": "The Mathematics of Internet Congestion Control (Systems & Control: Foundations & Applications)",
+      "authors": [
+        "Rayadurgam Srikant"
+      ],
+      "year": 2003,
+      "edition_count": 1,
+      "ebook_access": "printdisabled",
+      "url": "https://openlibrary.org/works/OL8532874W"
+    }
+  ]
+}

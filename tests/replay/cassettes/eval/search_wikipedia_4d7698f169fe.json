@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "learning",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Learning",
+      "abstract": "Learning is the process of acquiring new understanding, knowledge, behavior, skills, values, attitudes, and preferences. The ability to learn is possessed by humans, other animals, and some machines. There is also evidence for some kind of learning in certain plants. Some learning is immediate, induced by a single event, but much skill and knowledge accumulate from repeated experiences. The changes induced by learning often last a lifetime, and it is hard to distinguish learned material that seems to be \"lost\" from that which cannot be retrieved.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Learning&oldid=1386100354",
+      "revision": "1386100354",
+      "source": "wikipedia",
+      "word_count": 9985,
+      "timestamp": "2026-11-16T23:03:22Z"
+    },
+    {
+      "title": "Machine learning",
+      "abstract": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Machine_learning&oldid=1389478872",
+      "revision": "1389478872",
+      "source": "wikipedia",
+      "word_count": 16734,
+      "timestamp": "2026-12-03T23:15:58Z"
+    },
+    {
+      "title": "Active learning (machine learning)",
+      "abstract": "Active learning is a special case of machine learning in which a learning algorithm can interactively query a human user to label new data points with the desired outputs. The human user must possess expertise in the problem domain, including the ability to consult authoritative sources when necessary. In statistics literature, it is sometimes also called optimal experimental design. The information source is also called teacher or oracle.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Active_learning_(machine_learning)&oldid=1385710025",
+      "revision": "1385710025",
+      "source": "wikipedia",
+      "word_count": 2344,
+      "timestamp": "2026-11-14T21:37:16Z"
+    }
+  ]
+}

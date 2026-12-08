@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikibooks",
+    "query": "dynamic programming",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Algorithms/Dynamic Programming",
+      "url": "https://en.wikibooks.org/wiki/Algorithms/Dynamic_Programming",
+      "snippet": "term dynamic in dynamic programming should not be confused with dynamic programming languages, like Scheme or Lisp. Nor should the term programming be confused",
+      "project": "wikibooks"
+    },
+    {
+      "title": "Programming Fundamentals/Fixed and Dynamic Arrays",
+      "url": "https://en.wikibooks.org/wiki/Programming_Fundamentals/Fixed_and_Dynamic_Arrays",
+      "snippet": "removed. It is supplied with standard libraries in many modern programming languages. Dynamic arrays overcome a limit of static arrays, which have a fixed",
+      "project": "wikibooks"
+    },
+    {
+      "title": "Mathematics Foundations/19.3 Dynamic Programming",
+      "url": "https://en.wikibooks.org/wiki/Mathematics_Foundations/19.3_Dynamic_Programming",
+      "snippet": "Dynamic programming (DP) is a mathematical optimization method that breaks down complex problems into simpler subproblems and solves each subproblem only",
+      "project": "wikibooks"
+    }
+  ]
+}

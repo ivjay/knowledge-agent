@@ -1,0 +1,120 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does federated learning train models",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "5cfc112c932e38df95a0ba35009688735d1a386b",
+      "title": "Federated Learning with Non-IID Data",
+      "doi": "10.48550/arXiv.1806.00582",
+      "arxiv_id": "1806.00582",
+      "abstract": "Federated learning enables resource-constrained edge compute devices, such as mobile phones and IoT devices, to learn a shared model for prediction, while keeping the training data local. This decentralized approach to train models provides privacy, security, regulatory and economic benefits. In this work, we focus on the statistical challenge of federated learning when local data is non-IID. We first show that the accuracy of federated learning reduces significantly, by up to 55% for neural networks trained for highly skewed non-IID data, where each client device trains only on a single class of data. We further show that this accuracy reduction can be explained by the weight divergence, which can be quantified by the earth mover's distance (EMD) between the distribution over classes on each device and the population distribution. As a solution, we propose a strategy to improve training on non-IID data by creating a small subset of data which is globally shared between all the edge devices. Experiments show that accuracy can be increased by 30% for the CIFAR-10 dataset with only 5% globally shared data.",
+      "authors": [
+        "Yue Zhao",
+        "Meng Li",
+        "Liangzhen Lai",
+        "Naveen Suda",
+        "Damon Civin",
+        "V. Chandra"
+      ],
+      "publication_year": 2018,
+      "venue": "arXiv.org",
+      "cited_by_count": 3713,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "7ae48b24cbf955bf9b9498fb287bf4c5cd3b73d4",
+      "title": "OpenFedLLM: Training Large Language Models on Decentralized Private Data via Federated Learning",
+      "doi": "10.1145/3637528.3671582",
+      "arxiv_id": "2402.06954",
+      "abstract": "Trained on massive publicly available data, large language models (LLMs) have demonstrated tremendous success across various fields. While more data contributes to better performance, a disconcerting reality is that high-quality public data will be exhausted in a few years. In this paper, we offer a potential next step for contemporary LLMs: collaborative and privacy-preserving LLM training on the underutilized distributed private data via federated learning (FL), where multiple data owners collaboratively train a shared model without transmitting raw data. To achieve this, we build a concise, integrated, and research-friendly framework/codebase, named OpenFedLLM. It covers federated instruction tuning for enhancing instruction-following capability, federated value alignment for aligning with human values, and 7 representative FL algorithms. Besides, OpenFedLLM supports training on diverse domains, where we cover 8 training datasets; and provides comprehensive evaluations, where we cover 30+ evaluation metrics. Through extensive experiments, we observe that all FL algorithms outperform local training on training LLMs, demonstrating a clear performance improvement across a variety of settings. Notably, in a financial benchmark, Llama2-7B fine-tuned by applying any FL algorithm can outperform GPT-4 by a significant margin, while the model obtained through individual training cannot, demonstrating strong motivation for clients to participate in FL. The code is available at https://github.com/rui-ye/OpenFedLLM. The full version of our paper is available at https://arxiv.org/pdf/2402.06954.",
+      "authors": [
+        "Rui Ye",
+        "Wen-Hao Wang",
+        "Jing-Yi Chai",
+        "Dihan Li",
+        "Ze-Xi Li",
+        "Yinda Xu",
+        "Ya-Xin Du",
+        "Yan-Feng Wang",
+        "Si-Heng Chen"
+      ],
+      "publication_year": 2024,
+      "venue": "Knowledge Discovery and Data Mining",
+      "cited_by_count": 291,
+      "publication_types": [
+        "JournalArticle",
+        "Book",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "748c4f1945b0d994ecef38c8aac01db1c6dc7029",
+      "title": "Model-Contrastive Federated Learning",
+      "doi": "10.1109/CVPR46437.2021.01057",
+      "arxiv_id": "2103.16257",
+      "abstract": "Federated learning enables multiple parties to collaboratively train a machine learning model without communicating their local data. A key challenge in federated learning is to handle the heterogeneity of local data distribution across parties. Although many studies have been proposed to address this challenge, we find that they fail to achieve high performance in image datasets with deep learning models. In this paper, we propose MOON: model-contrastive federated learning. MOON is a simple and effective federated learning framework. The key idea of MOON is to utilize the similarity between model representations to correct the local training of individual parties, i.e., conducting contrastive learning in model-level. Our extensive experiments show that MOON significantly outperforms the other state-of-the-art federated learning algorithms on various image classification tasks.",
+      "authors": [
+        "Qin-Bin Li",
+        "Bing-Sheng He",
+        "D. Song"
+      ],
+      "publication_year": 2021,
+      "venue": "Computer Vision and Pattern Recognition",
+      "cited_by_count": 2051,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "22f084c55f5897706bc6d82c3784ebeb84433c34",
+      "title": "FedLLM-Bench: Realistic Benchmarks for Federated Learning of Large Language Models",
+      "doi": "10.48550/arXiv.2406.04845",
+      "arxiv_id": "2406.04845",
+      "abstract": "Federated learning has enabled multiple parties to collaboratively train large language models without directly sharing their data (FedLLM). Following this training paradigm, the community has put massive efforts from diverse aspects including framework, performance, and privacy. However, an unpleasant fact is that there are currently no realistic datasets and benchmarks for FedLLM and previous works all rely on artificially constructed datasets, failing to capture properties in real-world scenarios. Addressing this, we propose FedLLM-Bench, which involves 8 training methods, 4 training datasets, and 6 evaluation metrics, to offer a comprehensive testbed for the FedLLM community. FedLLM-Bench encompasses three datasets (e.g., user-annotated multilingual dataset) for federated instruction tuning and one dataset (e.g., user-annotated preference dataset) for federated preference alignment, whose scale of client number ranges from 38 to 747. Our datasets incorporate several representative diversities: language, quality, quantity, instruction, length, embedding, and preference, capturing properties in real-world scenarios. Based on FedLLM-Bench, we conduct experiments on all datasets to benchmark existing FL methods and provide empirical insights (e.g., multilingual collaboration). We believe that our FedLLM-Bench can benefit the FedLLM community by reducing required efforts, providing a practical testbed, and promoting fair comparisons. Code and datasets are available at https://github.com/rui-ye/FedLLM-Bench.",
+      "authors": [
+        "Rui Ye",
+        "Rui Ge",
+        "Xinyu Zhu",
+        "Jing-Yi Chai",
+        "Ya-Xin Du",
+        "Yang Liu",
+        "Yan-Feng Wang",
+        "Si-Heng Chen"
+      ],
+      "publication_year": 2024,
+      "venue": "Neural Information Processing Systems",
+      "cited_by_count": 69,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "d148ac6641e849bac77791b2fb96bf3af3d7157e",
+      "title": "A Comprehensive Survey on Communication-Efficient Federated Learning in Mobile Edge Environments",
+      "doi": "10.1109/COMST.2025.3535957",
+      "arxiv_id": null,
+      "abstract": "In traditional centralized machine learning, transmitting raw data to a cloud center incurs high communication costs and raises privacy concerns. This is particularly challenging in mobile edge environments, where devices are dynamic and resource-constrained. Federated Learning (FL) addresses these issues by allowing devices to train models locally and upload parameters to a central server without sharing local data. However, limited wireless channel resources and dynamic transmission performance make communication overhead a major bottleneck of FL in mobile edge environments. Concerning this challenge, this survey provides a comprehensive summary of methods to improve communication efficiency in FL, focusing on: 1) minimizing communication complexity to reduce total transmission volume, 2) scheduling resources appropriately to improve training efficiency, 3) utilizing over-the-air computation (OTA) to integrate computation into communication for accommodating the computation/communication characteristics of FL in mobile edge environments. Thus, this work analyzes research from the perspective of convergence and data heterogeneity to reduce communication rounds by optimizing algorithm performance. We hope that this survey could offer insights into communication-efficient FL for future research.",
+      "authors": [
+        "Ning-Hui Jia",
+        "Zhi-Hao Qu",
+        "Bao-Liu Ye",
+        "Yan-Yan Wang",
+        "Shihong Hu",
+        "Song Guo"
+      ],
+      "publication_year": 2025,
+      "venue": "IEEE Communications Surveys and Tutorials",
+      "cited_by_count": 93,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "melting",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Melting",
+      "abstract": "Melting, or fusion, is a physical process that results in the phase transition of a substance from a solid to a liquid. This occurs when the internal energy of the solid increases, typically by the application of heat or pressure, which increases the substance's temperature to the melting point. At the melting point, the ordering of ions or molecules in the solid breaks down to a less ordered state, and the solid melts to become a liquid.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Melting&oldid=1378391931",
+      "revision": "1378391931",
+      "source": "wikipedia",
+      "word_count": 1383,
+      "timestamp": "2026-10-04T07:19:17Z"
+    },
+    {
+      "title": "Melting point",
+      "abstract": "The melting point of a substance is the temperature at which it changes state from solid to liquid. At the melting point the solid and liquid phase exist in equilibrium. The melting point of a substance depends on pressure and is usually specified at a standard pressure such as 1 atmosphere or 100 kPa.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Melting_point&oldid=1388424631",
+      "revision": "1388424631",
+      "source": "wikipedia",
+      "word_count": 2974,
+      "timestamp": "2026-11-28T04:03:36Z"
+    },
+    {
+      "title": "Melting pot",
+      "abstract": "A melting pot is a metaphor for a heterogeneous society becoming more homogeneous, with the different elements \"melting together\" with a common culture or monoculture; an alternative being a homogeneous society becoming more heterogeneous through the influx of foreign elements with different cultural backgrounds. It can also create a harmonious hybridized society known as cultural amalgamation. In the United States, the term is often used to describe the cultural integration of immigrants to the country. A related concept has been defined as \"cultural additivity\".",
+      "url": "https://en.wikipedia.org/w/index.php?title=Melting_pot&oldid=1381289878",
+      "revision": "1381289878",
+      "source": "wikipedia",
+      "word_count": 3458,
+      "timestamp": "2026-10-21T10:20:10Z"
+    }
+  ]
+}

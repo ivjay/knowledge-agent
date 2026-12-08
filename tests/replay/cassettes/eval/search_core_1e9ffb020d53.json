@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What is the backpropagation algorithm?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "FMX (EEPIS FACIAL EXPRESSION MECHANISM EXPERIMENT): PENGENALAN EKSPRESI WAJAH MENGGUNAKAN NEURAL NETWORK BACKPROPAGATION",
+      "doi": null,
+      "abstract": "In the near future, it is expected that the robot can interact with humans. Communication itself has many varieties. Not only from word to word, but body language also be the medium. One of them is using facial expressions. Facial expression in human communication is always used to show human emotions. Whether it is happy, sad, angry, shocked, disappointed, or even relaxed? This final project focused on how to make robots that only consist of head, so it could make a variety facial expression like human beings. This Face Humanoid Robot divided into several subsystems. There are image processing subsystem, hardware subsystem and subsystem of controllers. In image processing subsystem, webcam is used for image data acquisition processed by a computer. This process needs Microsoft Visual C compiler for programming that has been installed with the functions of the Open Source Computer Vision Library (OpenCV). Image processing subsystem is used for recognizing human facial expressions. With image processing, it can be seen the pattern of an object. Backpropagation Neural Network is useful to recognize the object pattern. Subsystem hardware is a Humanoid Robot Face. Subsystem controller is a single microcontroller ATMega128 and a camera that can capture images at a distance of 50 to 120 cm. The process of running the robot is as follows. Images captured by a camera webcam. From the images that have been processed with image processing by a computer, human facial expression is obtained. Data results are sent to the subsystem controller via serial communications. Microcontroller subsystem hardware then ordered to make that facial expression. Result of this final project is all of the subsystems can be integrated to make the robot that can respond the form of human expression. The method used is simple but looks quite capable of recognizing human facial expression. Keyword: OpenCV, Neural Network BackPropagation, Humanoid Robo",
+      "authors": [
+        "Dwijotomo, Abdurahman",
+        "Sulistijono, Indra Adji"
+      ],
+      "publication_year": 2010,
+      "download_url": "https://core.ac.uk/download/12343337.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "A Conjugate Gradient-Based BPTT-Like Optimal Control Algorithm With Vehicle Dynamics Control Application",
+      "doi": "10.1109/tcst.2010.2084088",
+      "abstract": "The paper presents a gradient-based algorithm for optimal control of nonlinear multivariable systems with control and state vectors constraints. The algorithm has a backward-in-time recurrent structure similar to the backpropagation-through-time algorithm, which is mostly used as a learning algorithm for dynamic neural networks. Other main features of the algorithm include the use of higher order Adams time-discretization schemes, numerical calculation of Jacobians, and advanced conjugate gradient methods for favorable convergence properties. The algorithm performance is illustrated on an example of off-line vehicle dynamics control optimization based on a realistic high-order vehicle model. The optimized control variables are active rear differential torque transfer and active rear steering road wheel angle, while the optimization tasks are trajectory tracking and roll minimization for a double lane change maneuver",
+      "authors": [
+        "Kolmanovsky, Ilya V.",
+        "Novakovic, Branko",
+        "Jo\u0161ko Deur",
+        "Josip Kasac",
+        "Kasac, Josip",
+        "Francis Assadian",
+        "Branko Novakovic",
+        "Deur, Josko",
+        "Assadian, Francis",
+        "Kolmanovsky, Ilya",
+        "Ilya V. Kolmanovsky"
+      ],
+      "publication_year": 2010,
+      "download_url": "https://core.ac.uk/download/140624.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Optimal Convergence of On-Line Backpropagation",
+      "doi": "10.1109/72.478415",
+      "abstract": "Many researchers are quite skeptical about the actual behavior of neural network learning algorithms like Backpropagation. One of the major problems is with the lack of clear theoretical results on optimal convergence, particularly for pattern mode algorithms. In this paper, we prove the companion of Rosenblatt&apos;s PC (Perceptron Convergence) theorem for feedforward networks, stating that pattern mode Backpropagation converges to an optimal solution for linearly-separable patterns. 1 Introduction  A remarkable aspect of the current debate on neural networks concerns the theoretical foundations of commonly used learning algorithms. As far as optimal convergence is concerned, Minsky and Papert, in their extended edition of Perceptron [1], give an intriguing epilogue on PDP&apos;s novel issues. They point out that what the PDP group call a &quot;powerful new learning result&quot; is &quot;nothing more than a straightforward hill-climbing algorithm&quot;. Minsky and Papert&apos;s issues call for the need to give optimal ..",
+      "authors": [
+        "MAGGINI, MARCO",
+        "GORI, MARCO",
+        "M. Maggini",
+        "M. Gori"
+      ],
+      "publication_year": 1996,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

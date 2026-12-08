@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "knowledge",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Knowledge",
+      "abstract": "Knowledge is an awareness of facts, a familiarity with individuals and situations, or a practical skill. Descriptive knowledge, also called propositional knowledge, is often characterized as true belief that is distinct from opinion or guesswork by virtue of justification. While there is wide agreement among philosophers that propositional knowledge is a form of true belief, many controversies focus on justification. This includes questions like how to understand justification, whether it is needed at all, and whether something else besides it is needed. These controversies intensified in the latter half of the 20th century due to a series of thought experiments called Gettier cases that provoked alternative definitions.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Knowledge&oldid=1389837695",
+      "revision": "1389837695",
+      "source": "wikipedia",
+      "word_count": 19009,
+      "timestamp": "2026-12-06T00:31:22Z"
+    },
+    {
+      "title": "Epistemology",
+      "abstract": "\n\nEpistemology is the branch of philosophy that examines the nature, origin, and limits of knowledge. Also called the theory of knowledge, it explores different types of knowledge, such as propositional knowledge about facts, practical knowledge in the form of skills, and knowledge by acquaintance as a familiarity through experience. Epistemologists study the concepts of belief, truth, and justification to understand the nature of knowledge. To discover how knowledge arises, they investigate sources of justification, such as perception, introspection, memory, reason, and testimony.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Epistemology&oldid=1386559227",
+      "revision": "1386559227",
+      "source": "wikipedia",
+      "word_count": 19950,
+      "timestamp": "2026-11-19T04:23:52Z"
+    },
+    {
+      "title": "Knowledge graph",
+      "abstract": "In knowledge representation and reasoning, a knowledge graph is a knowledge base that uses a graph-structured data model or topology to represent and operate on data. Knowledge graphs are often used to store interlinked descriptions of entities\u00a0\u2013 objects, events, situations or abstract concepts\u00a0\u2013 while also encoding the free-form semantics or relationships underlying these entities.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Knowledge_graph&oldid=1382603053",
+      "revision": "1382603053",
+      "source": "wikipedia",
+      "word_count": 2860,
+      "timestamp": "2026-10-29T12:32:42Z"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does LSTM solve the vanishing",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "e65e7f6f872105c13bfba33bdf746bbe43990947",
+      "title": "A Deep Learning Approach for Prediction of Stock Price Based on Neural Network Models: LSTM and GRU",
+      "doi": "10.1109/ICCCNT51525.2021.9579782",
+      "arxiv_id": null,
+      "abstract": "In recent years, there has been a predominant use of Artificial Neural Networks (ANN) to solve real-world problems. One such conundrum is the prediction of stock prices since they are convoluted, sporadic, and dynamic. This study focuses on the use of RNN, the Recurrent Neural Networks to identify and forecast trends that stock prices will follow using based on historical data. The LSTM and GRU models are considered for developing prediction models of stock prices. These models do not have the vanishing gradient problem, unlike traditional RNN. Both models are compared and analyzed to find a model that would predict satisfactory prices with maximum accuracy which can help a trader to make efficient decisions.",
+      "authors": [
+        "Vijayakumar Polepally",
+        "N. S. Reddy",
+        "M. Sindhuja",
+        "N. Anjali",
+        "K. J. Reddy"
+      ],
+      "publication_year": 2021,
+      "venue": "International Conference on Computing Communication and Networking Technologies",
+      "cited_by_count": 15,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "21c4a89a3c0f33cd21bb3b08e1d0ee54c1a30045",
+      "title": "Multicommodity Prices Prediction Using Multivariate Data-Driven Modeling: Indonesia Case",
+      "doi": "10.1109/TCSS.2022.3229772",
+      "arxiv_id": null,
+      "abstract": "One of the problems experienced by micro, small, and medium enterprises (MSMEs) during this pandemic is that most MSME actors do not understand plan-making during a crisis. This situation was exacerbated by erratic commodity prices, which resulted in several MSME players choosing to temporarily close because their turnover got a drastic decline. To help MSME actors maintain their business by knowing commodity price predictions, we propose a deep learning model using the long short-term memory (LSTM) method to predict commodity prices in Indonesia. LSTM is a type of recurrent neural network (RNN) with a memory cell to store information and solve the vanishing gradient problem in RNN. Furthermore, multivariate LSTM leverages the model to predict datasets with more than one feature. This study used a dataset collected from the Pusat Informasi Harga Pangan Strategis Nasional (PIHPS Nasional) managed by the Indonesian Ministry of Finance and Bank Indonesia consisting of significantly contributed food commodities to the formation of (strategic) inflation rates in Indonesia. The time range of commodity prices is from August 1, 2017, to July 30, 2021. There are 11 commodity price features in the dataset, namely, rice, chicken meat, eggs, onions, garlic, large red chilies, curly red chilies, red chilies, green chilies, cooking oil, and sugar. The lowest mean absolute error (MAE) on prediction is up to 255.998 obtained by the attention multivariate LSTM model with the Adam optimizer, adding batch normalization (Batchnorm) layer, reducing LSTM layer, hidden size, and grouped features. It makes the prediction more accurate and avoids overfitting and underfitting in this case.",
+      "authors": [
+        "M. Halim",
+        "N. Yudistira",
+        "Candra Dewi"
+      ],
+      "publication_year": 2024,
+      "venue": "IEEE Transactions on Computational Social Systems",
+      "cited_by_count": 8,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "0a36d9457ede51f9daa6426955b1a7f9a4777f58",
+      "title": "Improving cryptocurrency price prediction through advanced LSTMbased deep learning techniques",
+      "doi": "10.47974/jsms-1275",
+      "arxiv_id": null,
+      "abstract": "One In the evolving financial market landscape, cryptocurrencies have seen a notable surge in investments. This study delves into the advancements in cryptocurrency price predictions using LSTM (Long Short-Term Memory) neural networks. One of the integral components of our neural architecture is the \u201cdense layer\u201d, which plays a pivotal role infinalizing the output from the LSTM layers, making the predictions more compact and refined, by focusing on four major cryptocurrencies: We used LSTM networks to improve the precision of forecasting for USDT, BTC, ETH, and BNB. One important aspect of this study is that it includes the \u201cLeakyReLU\u201d function which helps to solve the issue of vanishing gradients, thus enhancing the predictive power of LSTM networks. This integration is really accurate in making predictions, it sets a new standard. We also put in a lot of effort to analyze the optimum value for the \u201clookback\u201d parameter, to determine how it can impact the efficiency of the model. This highlights how crucial it is to carefully adjust the settings to improve the accuracy of the predictions. In terms of performance metrics, the best MAPE outcomes were achieved for USDT with a \u2018lookback\u2019 of 5 (MAPE = 0.000256%), BTC with a \u2018lookback\u2019 of 10 (MAPE = 0.030105%), ETH with a \u2018lookback\u2019 of 30 (MAPE = 0.038678%), and BNB with a \u2018lookback\u2019 of 30 (MAPE = 0.030903%). These reports will provide the investors with the legitimate and trustable level of understanding related to cryptocurrencies.",
+      "authors": [
+        "Rihab Qasim Abdulkadhim",
+        "H. Abdullah",
+        "M. J. Hadi"
+      ],
+      "publication_year": 2024,
+      "venue": "Journal of Statistics & Management Systems",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "c9a036d00b698c8d14f1704d597516ee2d1b6598",
+      "title": "Dengue Trend Prediction by Learning Long Term Sequences",
+      "doi": "10.1007/978-981-15-1420-3_167",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Sourabh Dattawad",
+        "S. Deshpande",
+        "Subarna Roy"
+      ],
+      "publication_year": 2020,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "cddbffe328f41ea45e59840787439942a0a8aece",
+      "title": "Deep spatio-temporal dependent convolutional LSTM network for traffic flow prediction",
+      "doi": "10.1038/s41598-025-95711-6",
+      "arxiv_id": null,
+      "abstract": "With the rapid development of economy, the concept of intelligent transportation system (ITS) and smart city has been mentioned. The most important part of building them is whether they can accurately predict traffic flow. An accurate traffic flow forecast can help manage traffic, plan travel paths in advance, and rationally allocate public resources such as shared bicycles. The biggest difficulty in this task is how to solve the problem of spatial imbalance and the problem of temporal imbalance. In this paper, we propose a deep learning algorithm STDConvLSTM. Firstly, for spatial features, most scholars use convolutional neural networks (with fixed kernel size) to capture. However, this does not solve the problem of spatial imbalance, i.e. each region has a different size of correlated regions (e.g., the busy area has a wider range of correlated regions). In this paper, we design a space-dependent attention mechanism, which assigns a convolutional neural network with a different kernel size to each region through attention weights. Secondly, for time features, most scholars use time series prediction models, such as recurrent neural networks and their variants. However, in the actual forecasting process, the importance of historical data in different time steps is not the same. In this paper, we design a time-dependent attention mechanism that assigns different weights to historical data to solve the time imbalance. In the end, we ran experiments on two real-world data sets and achieve good performance.",
+      "authors": [
+        "Jie Tang",
+        "Rong Zhu",
+        "Fengyun Wu",
+        "Xuansen He",
+        "Jing Huang",
+        "Xianlai Zhou",
+        "Yi-Shuai Sun"
+      ],
+      "publication_year": 2025,
+      "venue": "Scientific Reports",
+      "cited_by_count": 29,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

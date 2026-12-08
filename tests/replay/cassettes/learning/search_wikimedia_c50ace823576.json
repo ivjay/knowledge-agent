@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikiversity",
+    "query": "attention mechanism",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Recurrent Neural Networks/Attention is All you Need",
+      "url": "https://en.wikiversity.org/wiki/Recurrent_Neural_Networks/Attention_is_All_you_Need",
+      "snippet": "encoder-decoder recurrent neural network (RNN)? What improvements does the attention mechanism provide over RNN encoder-decoder? How does the model architecture",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Evidence-based assessment/Attention deficit hyperactivity disorder (assessment portfolio)",
+      "url": "https://en.wikiversity.org/wiki/Evidence-based_assessment/Attention_deficit_hyperactivity_disorder_(assessment_portfolio)",
+      "snippet": "version of this page here. ICD-11 Diagnostic Criteria General Description: Attention deficit hyperactivity disorder is characterized by a persistent pattern",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Artificial Consciousness/Neural Correlates/Functional Models/Attention",
+      "url": "https://en.wikiversity.org/wiki/Artificial_Consciousness/Neural_Correlates/Functional_Models/Attention",
+      "snippet": "probably the Dorso-Lateral PFC, using the same mechanism that it uses to suppress earlier forms of attention. Although we are not sure, at this point what",
+      "project": "wikiversity"
+    }
+  ]
+}

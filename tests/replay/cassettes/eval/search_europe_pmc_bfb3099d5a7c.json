@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is the chemical formula for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Which Babies Actually Need These 2 Pricey Additives in Their Formula?",
+      "doi": "10.1021/acscentsci.6c01907",
+      "abstract": "DHA and ARA are marketed as brain-building ingredients and priced at a premium, but the data backing them divide scientists.",
+      "authors": [
+        "Szalinski C."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43122200",
+      "url": "https://europepmc.org/article/MED/43122200"
+    },
+    {
+      "title": "AI-Assisted Molecular Structure Prediction from Tandem Mass Spectra: Reliability and Validation.",
+      "doi": "10.3390/ijms272110012",
+      "abstract": "Artificial intelligence (AI) has broadened the interpretation of tandem mass spectra (MS/MS) beyond experimental library matching, enabling molecular fingerprint prediction, candidate ranking, and generation of previously unlisted structures. Yet these outputs do not all support the same claim about chemical identity. This review briefly summarizes database-restricted retrieval, database-free generation, and scaffold-guided hybrid methods, and then asks what additional evidence is needed to turn a plausible structure into a defensible annotation. We examine failure modes involving incomplete candidate spaces, erroneous precursor assignments, structurally related isomers, leakage between training and test data, and misinterpreted confidence scores. The review contributes two practical elements: a candidate-discrimination workflow, in which alternative structures are retained and targeted measurements such as multienergy fragmentation, retention behavior, ion mobility, and authentic standards are selected according to the unresolved structural question; and an evidence-to-claim checklist that links each question to the most informative measurement and to the strongest supportable identification confidence level. Both synthesize established analytical principles for small-molecule electrospray LC-HRMS/MS rather than constituting a validated scoring algorithm. By making the basis of each annotation transparent, they are intended to improve the practical value of AI-assisted MS/MS in metabolomics, pharmaceutical analysis, environmental screening, and forensic toxicology.",
+      "authors": [
+        "Yu JS",
+        "Jeong SH",
+        "Kim Y",
+        "Lee DK",
+        "Yoo HH."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43028255",
+      "url": "https://europepmc.org/article/MED/43028255"
+    },
+    {
+      "title": "A Comparison of the Structure Determination of the Fungal Natural Product Curvularin Carried Out Before and After the Ready Availability of Mass Spectrometry and Nuclear Magnetic Resonance. ",
+      "doi": "10.1002/mrc.70163",
+      "abstract": "Methods to determine the structure of natural products have changed enormously since the 1950s. Classical methods used microanalysis to determine a molecular formula and degradation of large amounts of compound to study products and compare these to known standards. The logic is very different from that of modern spectroscopic structure determination of natural products, which relies on constructing substructures and combining these into structural proposals which can then be evaluated. We compare these two approaches using the fungal natural product curvularin as a case study. The classical approach is discussed first, showing how the molecular formula was determined, which reactions were carried out and how the results were interpreted. It shows how a knowledge of chemical reactivity is essential and how unexpected outcomes can lead to the discovery of new chemistry. Use of UV spectroscopy also shows how certain features of a compound, in this case co-planarity of an aromatic ring and carbonyl group, can be derived. The use of NMR and MS data to solve the structure of curvularin is presented in a didactic fashion. Both classical and spectroscopic methods struggle to obtain the absolute stereochemistry easily. Finally, we discuss what has been lost and what has been gained in the last 70\u2009years, showing how modern natural product structure determination owes a debt of gratitude to the pioneers of classical structure determination.",
+      "authors": [
+        "Musgrave OC",
+        "Oluwabusola ET",
+        "Casolari F",
+        "Ebel R",
+        "Jaspars M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43139776",
+      "url": "https://europepmc.org/article/MED/43139776"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do random forests work as",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "ce1eff06ce4a424967a576ac6aa829a5edd86531",
+      "title": "Why do Random Forests Work? Understanding Tree Ensembles as Self-Regularizing Adaptive Smoothers",
+      "doi": "10.48550/arXiv.2402.01502",
+      "arxiv_id": "2402.01502",
+      "abstract": "Despite their remarkable effectiveness and broad application, the drivers of success underlying ensembles of trees are still not fully understood. In this paper, we highlight how interpreting tree ensembles as adaptive and self-regularizing smoothers can provide new intuition and deeper insight to this topic. We use this perspective to show that, when studied as smoothers, randomized tree ensembles not only make predictions that are quantifiably more smooth than the predictions of the individual trees they consist of, but also further regulate their smoothness at test-time based on the dissimilarity between testing and training inputs. First, we use this insight to revisit, refine and reconcile two recent explanations of forest success by providing a new way of quantifying the conjectured behaviors of tree ensembles objectively by measuring the effective degree of smoothing they imply. Then, we move beyond existing explanations for the mechanisms by which tree ensembles improve upon individual trees and challenge the popular wisdom that the superior performance of forests should be understood as a consequence of variance reduction alone. We argue that the current high-level dichotomy into bias- and variance-reduction prevalent in statistics is insufficient to understand tree ensembles -- because the prevailing definition of bias does not capture differences in the expressivity of the hypothesis classes formed by trees and forests. Instead, we show that forests can improve upon trees by three distinct mechanisms that are usually implicitly entangled. In particular, we demonstrate that the smoothing effect of ensembling can reduce variance in predictions due to noise in outcome generation, reduce variability in the quality of the learned function given fixed input data and reduce potential bias in learnable functions by enriching the available hypothesis space.",
+      "authors": [
+        "Alicia Curth",
+        "Alan Jeffares",
+        "M. van der Schaar"
+      ],
+      "publication_year": 2024,
+      "venue": "arXiv.org",
+      "cited_by_count": 27,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "9a7e46b0c3e89e859ac4e7f51c94e84d18c3682c",
+      "title": "When do Random Forests work?",
+      "doi": "10.48550/arXiv.2504.12860",
+      "arxiv_id": "2504.12860",
+      "abstract": "We study the effectiveness of randomizing split-directions in random forests. Prior literature has shown that, randomization can reduce variance through decorrelation, and, randomization regularizes and works in low signal-to-noise ratio (SNR) environments. First, we revisit decorrelation and regularization by presenting a systematic analysis of out-of-sample mean-squared error (MSE) for different SNR scenarios based on commonly-used data-generating processes. We point out that there is no consensus in the literature on how the MSE is computed and the terms\"variance\"and\"bias\"are not uniquely defined. We obtain MSE decompositions by averaging over training sets first and then covariates. We find that variance reduction tends to increase with the SNR and forests outperform bagging when the SNR is low because, in low SNR cases, variance dominates bias for both methods. Second, we show that the effectiveness of randomization is a question that goes beyond SNRs. We present a simulation study with fixed and moderate SNR, in which we examine the effectiveness of randomization for other data characteristics. In particular, we find that (i) randomization can increase bias in the presence of fat tails in the distribution of covariates; (ii) in the presence of irrelevant covariates randomization is ineffective because bias dominates variance; and (iii) when covariates are mutually correlated randomization tends to be effective because variance dominates bias. Beyond randomization, we find that, for both bagging and random forests, bias can be significantly reduced in the presence of correlated covariates. This last finding goes beyond the prevailing view that averaging mostly works by variance reduction. Given that in practice covariates are often correlated, our findings on correlated covariates could open the way for a better understanding of why random forests work well in many applications.",
+      "authors": [
+        "Christos Revelas",
+        "O. Boldea",
+        "B. Werker"
+      ],
+      "publication_year": 2025,
+      "venue": "arXiv.org",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "628f10d534fd1db2dfb1710aacf6f4aba29ef893",
+      "title": "How Random Forests work and what does a Random Forests model look like ?",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [],
+      "publication_year": null,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "1cad2bca90b23346b43dbf9f0b362fbee32600c1",
+      "title": "Using Random Forests to Compare the Sensitivity of Observed Particulate Inorganic and Particulate Organic Carbon to Environmental Conditions",
+      "doi": "10.1029/2024GL110972",
+      "arxiv_id": null,
+      "abstract": "The balance between particulate inorganic carbon (PIC) and particulate organic carbon (POC) holds significant importance in carbon storage within the ocean. A recent investigation delved into the spatial distribution of phytoplankton and the physiological mechanisms governing their growth. Employing random forests, a machine learning technique, this study unveiled apparent relationships between POC and 10 environmental fields. In this work, we extend the use of random forests to compare how observed PIC and POC respond to environmental conditions. PIC and POC exhibit similar responses to certain environmental drivers, suggesting that these do not explain differences in their distribution. However, PIC is less sensitive to iron and more sensitive to light and mixed layer depth. Intriguingly, both PIC and POC display weak sensitivity to CO2, contrary to previous studies, possibly due to the elevated pCO2 in our data set. This research sheds light on the underlying processes influencing carbon sequestration and ocean productivity.",
+      "authors": [
+        "Rui Jin",
+        "A. Gnanadesikan",
+        "Christopher Holder"
+      ],
+      "publication_year": 2024,
+      "venue": "Geophysical Research Letters",
+      "cited_by_count": 5,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "e3597414d6cc5f741636f98eb0181ba7616c7762",
+      "title": "Stability of Random Forests and Coverage of Random-Forest Prediction Intervals",
+      "doi": "10.48550/arXiv.2310.18814",
+      "arxiv_id": "2310.18814",
+      "abstract": "We establish stability of random forests under the mild condition that the squared response ($Y^2$) does not have a heavy tail. In particular, our analysis holds for the practical version of random forests that is implemented in popular packages like \\texttt{randomForest} in \\texttt{R}. Empirical results show that stability may persist even beyond our assumption and hold for heavy-tailed $Y^2$. Using the stability property, we prove a non-asymptotic lower bound for the coverage probability of prediction intervals constructed from the out-of-bag error of random forests. With another mild condition that is typically satisfied when $Y$ is continuous, we also establish a complementary upper bound, which can be similarly established for the jackknife prediction interval constructed from an arbitrary stable algorithm. We also discuss the asymptotic coverage probability under assumptions weaker than those considered in previous literature. Our work implies that random forests, with its stability property, is an effective machine learning method that can provide not only satisfactory point prediction but also justified interval prediction at almost no extra computational cost.",
+      "authors": [
+        "Yan Wang",
+        "Huai-Qing Wu",
+        "D. Nettleton"
+      ],
+      "publication_year": 2023,
+      "venue": "Neural Information Processing Systems",
+      "cited_by_count": 18,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

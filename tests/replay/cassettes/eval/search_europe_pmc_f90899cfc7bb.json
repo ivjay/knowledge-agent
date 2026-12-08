@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is a mixture of experts",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Expert Collapse Is Not Inherited from Weights:\\\\Depth-Localized Re-Collapse across Three Mixture-of-Experts Architectures,\\\\and the Dimensional Artifact of the Weight--Activation Gap",
+      "doi": "10.21203/rs.3.rs-11744885/v1",
+      "abstract": "<title>Abstract</title>  <p>  Kim (2026) reports a ``weight--activation disconnect'' in Mixture-of-Experts models: regularizing expert weights toward orthogonality leaves activation-space overlap unchanged, and activation MSO sits roughly $1{,}000\\times$ above weight MSO. The number is quoted as evidence that weight-space geometry carries no information about functional specialization. We show that this ratio is an artifact of dimension. MSO is a mean of squared cosines, so for random vectors its expectation is $1/d$---and the two spaces being compared have $d\\approx10^{6}$--$10^{8}$ (expert weight matrices) versus $d\\approx10^{2}$--$10^{3}$ (residual-stream activations). Kim's $1{,}050\\times$ ratio is the same order as what two unrelated spaces of those dimensionalities produce ($2{,}048\\times$ for his model). Normalized by the random floor, his model's ratio is $0.51\\times$, and the activation space is in fact \\emph{  <italic>less</italic>  } aligned than the weight space. Re-measuring five models spanning $130$M to $47$B parameters with a single metric, we find that the disconnect does not generalize. Floor-normalized, the ratio of activation to weight overlap spans six orders of magnitude across the five models, so it is a property of each model rather than of MoE. And three of them sit at the weight-space independence floor ($R_w=1.1$--$1.2$), so their weight geometry carries no ranking at all, while their activation overlap spans a factor of $30$: weight space stops discriminating before activation space does. Our main result is depth-resolved, and it replicates across architectures. In all three $1$B+ models we measure---Mixtral ($8$ experts, top-2), OLMoE ($64$ experts, top-8) and DeepSeek-MoE ($64{+}2$, top-6)---expert outputs are statistically independent through the middle of the network and then re-align sharply in the last one to three layers: swings of $16.7\\times$, $336\\times$ and $65\\times$ against a flat weight profile. The magnitude of the final collapse varies by a factor of $22$ across the three; its location does not. Over the same layers the weight geometry is either flat (Mixtral, $1.09\\times$ after consensus removal) or pinned at the floor (OLMoE, DeepSeek, $R_w\\approx1.2$). Collapse is generated in the forward pass near the output, not inherited from the weights of the layers in which it appears. Finally, we show that the natural way to test this---subtracting the cross-expert consensus---has its own null distribution, $1/(E-1)^2$, which is $5\\times10^{4}$ times larger than the independence floor when $E=64$. Without it, centering manufactures overlap that is not there.  </p>",
+      "authors": [
+        "\u5f20 \u5e86."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "MoEMory: Long-Term User Memory as a Routing Policy on Frozen Mixture-of-Experts Language Models",
+      "doi": "10.21203/rs.3.rs-10770216/v1",
+      "abstract": "<title>Abstract</title>  <p>Long-term memory for language models is today built by injection: retrieval injects tokens into the context, and parametric methods (per-user LoRA, memory-tuning) inject content into the weights. Both add material to the model\u2019s computation, and both are judged by recall\u2014whether the stored content is reproduced. We identify a missing, orthogonal axis: memory as selection rather than injection, in which memory adds no content and instead biases which of a frozen model\u2019s existing capabilities are used.We instantiate this axis as MoEMory, which stores per-user memory in the routing policy of a frozen Mixture-of-Experts (MoE) model\u2014a peruser additive bias ru on the router logits, applied before top-k selection\u2014with the backbone entirely frozen, no history at test time, no training, and no added tokens or parameters at inference. Because a routing bias can only re-schedule frozen experts and cannot realize behavior outside the model\u2019s routeclosure, MoEMory attains non-interference by construction rather than by tuning. We make this precise with a routerealizability bound and a capacity/trigger theory (a staticO(1) disposition module and a dynamic O(M) selection module). Empirically, injecting a single memory causes retrieval, peruser LoRA (OPPU), and memory-tuning (Lamini) to leak it into 45\u201362% of unrelated queries, whereas MoEMory leaks in 0.7%, and its residual leakage is exactly the route-realizable cases the theory predicts. MoEMory still produces a selective disposition effect\u2014engaging a memory only when the query is relevant\u2014and its dynamic module extends the multimemory frontier. Because selection-based memory governs when capabilities may act rather than adding what is said, it is complementary to\u2014not competitive with\u2014injection-based memory and can be composed with it: existing methods supply the content, MoEMory supplies the control.</p>",
+      "authors": [
+        "He C."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Leakage-Controlled and Information-Bounded Evaluation of Multi-Task Learning for Crumb-Rubber Modified Asphalt: What Twenty Mix Designs Can and Cannot Support.",
+      "doi": "10.3390/ma19173727",
+      "abstract": "Data-driven prediction of crumb-rubber modified asphalt (CRMA) binder properties is usually reported on datasets in which a small number of mix-designs is swept across several test temperatures, so that the row count greatly exceeds the number of independent experiments. This study asks what such a dataset can actually support. Using 221 laboratory measurements drawn from 20 independent CRMA mix designs, we evaluate a task-adaptive mixture-of-experts multi-task network (TA-MoE-MTL), a locked Huber-anchored hybrid extension, and fourteen deep and classical reference models for the joint prediction of penetration, softening point, ductility and rutting factor. Three methodological elements are introduced. First, model selection is made strictly nested and group-aware: the stopping epoch is chosen on an inner split of the training designs and the held-out designs are used once. Second, we bound what the recorded inputs can explain before any model is fitted: because the consistency targets are constant within a mix design and because eight designs share identical input vectors while their rutting factors differ, the attainable coefficient of determination for the rutting factor is 0.790 rather than unity. Third, performance is reported with each mix design weighted equally, so that high replication designs cannot dominate. The locked hybrid assigns 90% weight to a Huber-anchored robust expert branch and 10% to a freshly trained TA-MoE-MTL branch. It attains pooled out-of-fold coefficients of determination of 0.613/0.594/0.878/0.685 and ranks first of 16 models at a mean pooled R<sup>2</sup> 0.693, exceeding MLP-sklearn (0.656) by 0.037. Across three seeds, seeds 42/43/44 give mean pooled R<sup>2</sup> values of 0.693/0.689/0.693 (mean 0.691 \u00b1 0.002), and all three runs remain above the frozen MLP sklearn reference. A learning curve over the number of training designs is still rising at the largest size the data allow. The contribution of this work is an evaluation protocol for replicated mix design datasets, a way of bounding their information content, and a robust hybrid that exposes rather than hides the value of a simple small-sample anchor.",
+      "authors": [
+        "Huang H",
+        "Gao Y",
+        "Tian B",
+        "Yang Z."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42738163",
+      "url": "https://europepmc.org/article/MED/42738163"
+    }
+  ]
+}

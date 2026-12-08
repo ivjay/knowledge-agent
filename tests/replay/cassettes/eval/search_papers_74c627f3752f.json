@@ -1,0 +1,91 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How does sequence-to-sequence learning work for",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2130942839",
+      "title": "Sequence to Sequence Learning with Neural Networks",
+      "doi": "10.48550/arxiv.1409.3215",
+      "abstract": "Deep Neural Networks (DNNs) are powerful models that have achieved excellent performance on difficult learning tasks. Although DNNs work well whenever large labeled training sets are available, they cannot be used to map sequences to sequences. In this paper, we present a general end-to-end approach to sequence learning that makes minimal assumptions on the sequence structure. Our method uses a multilayered Long Short-Term Memory (LSTM) to map the input sequence to a vector of a fixed dimensionality, and then another deep LSTM to decode the target sequence from the vector. Our main result is that on an English to French translation task from the WMT'14 dataset, the translations produced by the LSTM achieve a BLEU score of 34.8 on the entire test set, where the LSTM's BLEU score was penalized on out-of-vocabulary words. Additionally, the LSTM did not have difficulty on long sentences. For comparison, a phrase-based SMT system achieves a BLEU score of 33.3 on the same dataset. When we used the LSTM to rerank the 1000 hypotheses produced by the aforementioned SMT system, its BLEU score increases to 36.5, which is close to the previous best result on this task. The LSTM also learned sensible phrase and sentence representations that are sensitive to word order and are relatively invariant to the active and the passive voice. Finally, we found that reversing the order of the words in all source sentences (but not target sentences) improved the LSTM's performance markedly, because doing so introduced many short term dependencies between the source and the target sentence which made the optimization problem easier.",
+      "authors": [
+        "Ilya Sutskever",
+        "Oriol Vinyals",
+        "Quoc Viet Le"
+      ],
+      "publication_year": 2014,
+      "source": "neural information processing systems",
+      "cited_by_count": 20911,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2613904329",
+      "title": "Convolutional Sequence to Sequence Learning",
+      "doi": "10.48550/arxiv.1705.03122",
+      "abstract": "The prevalent approach to sequence to sequence learning maps an input sequence to a variable length output sequence via recurrent neural networks. We introduce an architecture based entirely on convolutional neural networks. Compared to recurrent models, computations over all elements can be fully parallelized during training and optimization is easier since the number of non-linearities is fixed and independent of the input length. Our use of gated linear units eases gradient propagation and we equip each decoder layer with a separate attention module. We outperform the accuracy of the deep LSTM setup of Wu et al. (2016) on both WMT'14 English-German and WMT'14 English-French translation at an order of magnitude faster speed, both on GPU and CPU.",
+      "authors": [
+        "Jonas Gehring",
+        "Michael Auli",
+        "David Grangier",
+        "Denis Yarats",
+        "Yann Dauphin"
+      ],
+      "publication_year": 2017,
+      "source": "International Conference on Machine Learning",
+      "cited_by_count": 4179,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2963620441",
+      "title": "Sequence-to-Sequence Learning as Beam-Search Optimization",
+      "doi": "10.18653/v1/d16-1137",
+      "abstract": "Sequence-to-Sequence (seq2seq) modeling has rapidly become an important generalpurpose NLP tool that has proven effective for many text-generation and sequence-labeling tasks. Seq2seq builds on deep neural language modeling and inherits its remarkable accuracy in estimating local, next-word distributions. In this work, we introduce a model and beamsearch training scheme, based on the work of Daum\u00e9 III and Marcu (2005), that extends seq2seq to learn global sequence scores. This structured approach avoids classical biases associated with local training and unifies the training loss with the test-time usage, while preserving the proven model architecture of seq2seq and its efficient training approach. We show that our system outperforms a highlyoptimized attention-based seq2seq system and other baselines on three different sequence to sequence tasks: word ordering, parsing, and machine translation.",
+      "authors": [
+        "Sam Wiseman",
+        "Alexander M. Rush"
+      ],
+      "publication_year": 2016,
+      "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "cited_by_count": 685,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2907705732",
+      "title": "SEQUENCER: Sequence-to-Sequence Learning for End-to-End Program Repair",
+      "doi": "10.1109/tse.2019.2940179",
+      "abstract": "This paper presents a novel end-to-end approach to program repair based on sequence-to-sequence learning. We devise, implement, and evaluate a technique, called SequenceR, for fixing bugs based on sequence-to-sequence learning on source code. This approach uses the copy mechanism to overcome the unlimited vocabulary problem that occurs with big code. Our system is data-driven; we train it on 35,578 samples, carefully curated from commits to open-source repositories. We evaluate SequenceR on 4,711 independent real bug fixes, as well on the Defects4J benchmark used in program repair research. SequenceR is able to perfectly predict the fixed line for 950/4,711 testing samples, and find correct patches for 14 bugs in Defects4J benchmark. SequenceR captures a wide range of repair operators without any domain-specific top-down design.",
+      "authors": [
+        "Zimin Chen",
+        "Steve Kommrusch",
+        "Michele Tufano",
+        "Louis-No\u00ebl Pouchet",
+        "Denys Poshyvanyk",
+        "Martin Monperrus"
+      ],
+      "publication_year": 2019,
+      "source": "IEEE Transactions on Software Engineering",
+      "cited_by_count": 610,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2950129230",
+      "title": "Compositional generalization through meta sequence-to-sequence learning",
+      "doi": "10.48550/arxiv.1906.05381",
+      "abstract": "People can learn a new concept and use it compositionally, understanding how to \"blicket twice\" after learning how to \"blicket.\" In contrast, powerful sequence-to-sequence (seq2seq) neural networks fail such tests of compositionality, especially when composing new concepts together with existing concepts. In this paper, I show how memory-augmented neural networks can be trained to generalize compositionally through meta seq2seq learning. In this approach, models train on a series of seq2seq problems to acquire the compositional skills needed to solve new seq2seq problems. Meta se2seq learning solves several of the SCAN tests for compositional learning and can learn to apply implicit rules to variables.",
+      "authors": [
+        "Brenden M. Lake"
+      ],
+      "publication_year": 2019,
+      "source": "neural information processing systems",
+      "cited_by_count": 204,
+      "type": "conference-paper",
+      "is_retracted": false
+    }
+  ]
+}

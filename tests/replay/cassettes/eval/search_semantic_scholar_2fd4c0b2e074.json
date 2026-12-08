@@ -1,0 +1,92 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What are word embeddings and how",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "49e1cc6ea9b710d35677f4f4ff316172454b84f5",
+      "title": "Word Embeddings: What Works, What Doesn\u2019t, and How to Tell the Difference for Applied Research",
+      "doi": "10.1086/715162",
+      "arxiv_id": null,
+      "abstract": "Word embeddings are becoming popular for political science research, yet we know little about their properties and performance. To help scholars seeking to use these techniques, we explore the effects of key parameter choices\u2014including context window length, embedding vector dimensions, and pretrained versus locally fit variants\u2014on the efficiency and quality of inferences possible with these models. Reassuringly we show that results are generally robust to such choices for political corpora of various sizes and in various languages. Beyond reporting extensive technical findings, we provide a novel crowdsourced \u201cTuring test\u201d\u2013style method for examining the relative performance of any two models that produce substantive, text-based outputs. Our results are encouraging: popular, easily available pretrained embeddings perform at a level close to\u2014or surpassing\u2014both human coders and more complicated locally fit models. For completeness, we provide best practice advice for cases where local fitting is required.",
+      "authors": [
+        "Pedro L. Rodr\u00edguez",
+        "A. Spirling"
+      ],
+      "publication_year": 2021,
+      "venue": "Journal of Politics",
+      "cited_by_count": 207,
+      "publication_types": []
+    },
+    {
+      "s2_id": "5bbee71d1c67229c279f2c8ed5fff4e35729b7f4",
+      "title": "Meaning in Hyperspace: Word Embeddings as Tools for Cultural Measurement",
+      "doi": "10.1146/annurev-soc-090324-024027",
+      "arxiv_id": null,
+      "abstract": "Word embeddings are language models that represent words as positions in an abstract many-dimensional meaning space. Despite a growing range of applications demonstrating their utility for sociology, there is little conceptual clarity regarding what exactly embeddings measure and whether this matches what we need them to measure. Here, we fill this theoretical gap by clarifying how cultural meaning can be understood in spatial terms. We argue that embeddings operationalize context spaces, where words\u2019 positions can reflect any regularity in usage. We then examine sociologists' embeddings-based measurements to argue that most sociologists are instead implicitly interested in capturing concept spaces, where positions strictly indicate meaningful conceptual features (e.g., femininity or status). Because meaningful features yield regularities in usage, context spaces can proxy for concept spaces. However, context spaces also reflect surface regularities in language\u2014e.g., syntax, morphology, dialect, and phraseology\u2014which are irrelevant to most sociological investigations and can bias cultural measurement. We draw on our framework to propose best practices for measuring meaning with embeddings.",
+      "authors": [
+        "Andrei Boutyline",
+        "Alina Arseniev-Koehler"
+      ],
+      "publication_year": 2025,
+      "venue": "The Annual review of sociology",
+      "cited_by_count": 24,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "c816005920598200822bc7fe982f757a99b4f654",
+      "title": "Revolutionizing Harmonized System (HS) Code Search with Semantic Search and Word Embeddings: Empowering Trade Classifications",
+      "doi": "10.30564/fls.v7i10.10822",
+      "arxiv_id": null,
+      "abstract": "The Harmonized System (HS) code is a crucial component of global trade. It helps classify goods correctly so that taxes and duties can be applied fairly and consistently across countries. However, many current HS code search tools rely on exact keyword matches. This often causes problems like wrong results, confusion, delays, and frustration, especially for users who don't know the exact terms to search for. These mistakes can also lead to incorrect tax charges and trade issues. This study introduces a new and innovative approach to searching for HS codes. It uses semantic search and word embedding models, advanced tools from natural language processing (NLP), to understand the meaning behind what users are asking, even if they don't use the exact right words. This approach makes the search more accurate, faster, and much easier for people to use. The study includes real examples, testing, and comparisons with traditional methods to show how this new system works better. The results clearly show that it improves both speed and accuracy, helping customs officers, brokers, traders, and regulators do their jobs more efficiently and correctly. By reducing errors and making the process smoother, this new system offers a big step forward in trade technology. It shows how artificial intelligence can help make international trade more reliable, user-friendly, and ready for the future.",
+      "authors": [
+        "Supamas Sitisara",
+        "Supakpong Jinarat",
+        "Witchayut Ngamsaard",
+        "Nanthi Suthikarnnaruna"
+      ],
+      "publication_year": 2025,
+      "venue": "Forum for Linguistic Studies",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "3c7cba58204370597b320599d2a97e2584e57939",
+      "title": "Word Embeddings and Gender Stereotypes in Swedish and English",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Rasmus Pr\u00e9centh"
+      ],
+      "publication_year": 2019,
+      "venue": "",
+      "cited_by_count": 8,
+      "publication_types": []
+    },
+    {
+      "s2_id": "10c918f4aa4a83c9bf8bafc42891d39ff5537458",
+      "title": "Aspect-based sentiment analysis with enhanced aspect-sensitive word embeddings",
+      "doi": "10.1007/s10115-022-01688-3",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Yu-Si Qi",
+        "Xiao-Qing Zheng",
+        "Xuanjing Huang"
+      ],
+      "publication_year": 2022,
+      "venue": "Knowledge and Information Systems",
+      "cited_by_count": 12,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

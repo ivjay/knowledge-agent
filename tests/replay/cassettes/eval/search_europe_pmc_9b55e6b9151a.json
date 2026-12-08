@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do different reinforcement learning algorithms",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "DQN-driven multi-objective optimization for multi-skilled worker assignment and disassembly line balancing with human energy expenditure consideration.",
+      "doi": "10.1371/journal.pone.0352518",
+      "abstract": "Disassembly line balancing plays a crucial role in sustainable manufacturing, yet most existing studies either neglect worker energy consumption or rely on solution methods that struggle with the structural complexity of multi-objective disassembly systems. This study proposes a deep reinforcement learning-based framework for multi-objective disassembly line balancing that simultaneously optimizes profit, worker energy consumption, and line balance. A composite encoding scheme is developed to jointly represent task sequencing, disassembly line length, and worker arrangement, while a feasibility-preserving decoding mechanism ensures strict satisfaction of precedence and cycle-time constraints throughout the learning process. Based on this representation, a Deep Q-Network (DQN) is constructed with a compact state design integrating task processing time, positional weight, recycling value, and worker energy characteristics. In addition, a structured action space is designed to support both local and global solution adjustments, enabling efficient exploration of the discrete and highly constrained search space. Computational experiments on 80 extended instances derived from published DLBP benchmarks demonstrate the effectiveness of the proposed approach compared with representative heuristic, metaheuristic, and reinforcement learning methods. Compared with Double Deep Q-Network (DDQN) and Proximal Policy Optimization (PPO), the proposed DQN demonstrates superior optimization performance across all benchmark cases, achieving better convergence quality, solution diversity, and scalability.",
+      "authors": [
+        "Yang W",
+        "Han D",
+        "Li Z",
+        "Zheng C",
+        "Cheng L",
+        "Zhang L."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43112213",
+      "url": "https://europepmc.org/article/MED/43112213"
+    },
+    {
+      "title": "Deterministic dynamics of distributional multi-agent reinforcement learning.",
+      "doi": "10.1371/journal.pcbi.1014723",
+      "abstract": "Understanding how cognition shapes behavior across contexts remains a fundamental challenge for many disciplines. In particular, for the optimism heuristic-i.e., the tendency to overweight positive (relative to negative) information-knowledge remains fragmented, with models developed in specific domains in isolation. Here, we present a unifying computational framework by deriving the deterministic dynamics of distributional multi-agent reinforcement learning. Our approach discretizes return distributions through a finite set of neurons, consistent with recent empirical findings on distributional coding in the brain. We validate our framework by reproducing established results across three iconic domains spanning individual bandit choice under resource variability, social coordination, and risky choice. Beyond validation, we uncover novel interactions among optimism, return discretization, and temporal discounting. Specifically, we identify conditions under which return discretization generates choice hysteresis and, in extreme parameter regimes, inescapable perseveration. We further reveal \"individual dilemmas\": circumstances where agents gravitate toward suboptimal yet stable strategies, offering a mechanistic explanation for incoherent choice patterns. Our framework bridges neuroscience, psychology, and collective behavior, enabling empirically testable hypotheses about how cognitive biases propagate from individual cognition to social outcomes in complex environments.",
+      "authors": [
+        "Bergerot C",
+        "Romanczuk P",
+        "Barfuss W."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42777016",
+      "url": "https://europepmc.org/article/MED/42777016"
+    },
+    {
+      "title": "The impact of temporal resampling on the safety of clinical reinforcement learning: A simulated trial.",
+      "doi": "10.1371/journal.pdig.0001801",
+      "abstract": "Reinforcement learning (RL) is a type of artificial intelligence for making optimal choices. In healthcare, researchers generally use offline RL (ORL), where models are trained and evaluated from retrospective observational data. To accommodate naturally irregular clinical records, researchers often resample the data into uniform time intervals before training (known as binning). However, binning may create counterfactual trajectories that do not represent clinical practice. We first quantified these distortions in patients receiving continuous insulin infusions in the MIMIC-IV intensive care database. Binning reversed the apparent causal order for over 70% of paired glucose measurements and insulin adjustments within the same interval, and frequently masked significant dysglycaemic events and merged distinct treatment decisions together. We then conducted an in silico clinical trial using 30 virtual patients with type 1 diabetes from the FDA-approved UVA/Padova simulator. The simulator was modified to include stochastic intervals between decisions and used to generate a training dataset for offline RL. We trained three ORL algorithms on both the unprocessed dataset and equivalent datasets resampled at 10-minute, 2-hour, and 4-hour intervals. When deployed back into the simulated environment, temporal resampling was found to reduce model performance by up to 60% relative to unprocessed data, with 4-hour binning causing all agents to perform worse than the dataset's baseline. Retrospective evaluation on resampled data actively obscured this effect, predicting 1.5-3x better returns than agents achieved in practice. We recommend that future research in this area prioritises datasets with natural clinical timings between decisions, which may be a necessary step before these models can be safely deployed into patient care.",
+      "authors": [
+        "Frost T",
+        "Vaidya H",
+        "Harris S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42993771",
+      "url": "https://europepmc.org/article/MED/42993771"
+    }
+  ]
+}

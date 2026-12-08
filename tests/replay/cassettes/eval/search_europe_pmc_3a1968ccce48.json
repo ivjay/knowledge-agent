@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is batch normalization and why",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Isolating the Contributions of Resistance-Ratio Normalization and Humidity Fusion in a Minimal Three-Sensor Electronic Nose.",
+      "doi": "10.3390/s26206645",
+      "abstract": "Low-cost metal oxide semiconductor (MOS) electronic noses often combine resistance-ratio (R<sub>s</sub>/R<sub>0</sub>) normalization with a humidity transducer, both from the outset, so neither is measured. We isolate each on a three-sensor MQ array across nine pure headspaces. On one device the voltage-to-resistance step is monotone, so on 245 trials with per-trial clean-air baselines, the whole effect is the R<sub>0</sub> division: it cost a random forest 3.8 percentage points (seed-sweep interval 2.3-5.3) and linear models 8-9 points, possibly inflated by incomplete baseline recovery, and left the dominant error mode, a symmetric glycerol-water confusion, untouched. In-chamber humidity, from a channel withheld from the classifier, points to a physical rather than signal-conditioning origin. Admitting humidity as a fourth feature raises accuracy from 90.2 to 99.3% (450 trials, ten seeds, <i>p</i> < 10<sup>-8</sup>) and from 86.7 to 93.3% under a cross-day holdout; temperature and equivalent CO<sub>2</sub> (eCO<sub>2</sub>) do not. A leave-one-sensor-out test shows MQ-9 adds 0.89 \u00b1 0.63 points on three channels and nothing with humidity admitted, so two MOS channels and humidity suffice here. The contribution is the matched ablation, not the accuracy: we propose, for MOS arrays sampling aqueous preparations, adding a transducer for the interferent rather than transforming channels that cannot resolve it.",
+      "authors": [
+        "Nambi TH",
+        "Bhimireddy N",
+        "McElroy JP."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42944508",
+      "url": "https://europepmc.org/article/MED/42944508"
+    },
+    {
+      "title": "A Testable Framework for Mechanics-Conditioned Perturbation Models in Drug Discovery.",
+      "doi": "10.3390/bioengineering13111358",
+      "abstract": "Perturbation-predictive cell models are advancing quickly, yet they remain predominantly molecular, even though the mechanical state of cells and tissues-stiffness, viscoelasticity, geometry, and force generation-can alter therapeutic response. This review converts that observation into a testable program. It separates four claims that are routinely conflated and gives each its own baseline, estimand, design, and named refutation condition: whether auxiliary mechanical measurements improve prediction of treatment response beyond a complete non-mechanical baseline (H1); whether mechanics computed from images help as a representation rather than as added information (H2); whether experimentally controlled mechanical context modifies treatment effects, including once local drug exposure is held comparable (H3 and H3a); and whether mechanics-aware predictions improve preclinical prioritization decisions under a fixed budget (H4). Current evidence is graded against an explicit, reproducible rubric, and the two links the framework actually requires, mechanical conditioning of perturbation response and prospectively validated mechanics-aware decisions, are unpopulated. A worked pancreatic ductal adenocarcinoma program specifies donors, materials, gemcitabine exposure measurement, endpoints, simulation-based power, staged costs, and a blinded decision test, with a reduced-scope minimum implementation for groups that cannot execute the full design. The practical contribution for a bioengineering readership is a transferable specification checklist, covering measurement provenance, units of assignment and inference, leakage control, effect margins, and decision rules, to be completed before resources are committed. We conclude that mechanics should enter perturbation models as a hypothesis carrying a refutation condition, not as a default enrichment. Explicit limitations bound the work: the synthesis is targeted rather than systematic, the evidence grades were assigned by a single assessor, and the framework has not itself been executed.",
+      "authors": [
+        "Sta\u0144czak M",
+        "Niazi SK."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43088082",
+      "url": "https://europepmc.org/article/MED/43088082"
+    },
+    {
+      "title": "Public omics data reuse in gastric cancer: from discovery abundance to translational evidence.",
+      "doi": "10.3389/fonc.2026.1974260",
+      "abstract": "Public-omics data are now widely reused in gastric cancer bioinformatics. Resources such as The Cancer Genome Atlas stomach adenocarcinoma cohort (TCGA-STAD), the Gene Expression Omnibus (GEO), cBioPortal, proteogenomic cohorts, single-cell atlases, and spatial datasets make secondary analysis fast and inexpensive. They are used to study tumor biology, biomarkers, prognosis, therapy-response hypotheses, and tumor-microenvironment states. A major limitation in this literature is not data access. It is evidentiary dilution. Many studies reuse similar cohorts and analytical pipelines. They then produce additional gene lists or risk signatures without a corresponding improvement in independent validation, interpretation, or clinical relevance. This methodological narrative review synthesizes public-omics secondary analysis in gastric cancer from methodological, translational, and reproducibility-oriented perspectives, supported by reproducible PubMed database scans and public metadata checks conducted through 2026-06-30; both are descriptive signals and are not formal quality appraisals. The review has three aims. The first aim is to classify reusable public data resources and the recurring analytical workflows built on them. The second aim is to use prognostic modeling as a stress test for leakage, overfitting, weak validation, and overinterpreted clinical value. The third aim is to propose GC-PROVE, a five-domain appraisal framework covering problem anchoring, resource provenance, omics workflow transparency, validation hierarchy, and evidence restraint. Public-omics research is most useful when it produces auditable evidence, external validation, biological triangulation, and a clear clinical context.",
+      "authors": [
+        "Su S",
+        "Huang C",
+        "Yang B",
+        "Huang Y",
+        "Yang P",
+        "Liu A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43005429",
+      "url": "https://europepmc.org/article/MED/43005429"
+    }
+  ]
+}

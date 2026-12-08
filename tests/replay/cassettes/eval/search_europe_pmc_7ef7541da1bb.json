@@ -1,0 +1,58 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is BERT? Remember, you must",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "A Multi-layer Linguistic Profiling Framework for Emotion Recognition in Text: A Data-Driven Natural Language Processing (NLP) Study Using the Kaggle Emotions Dataset.",
+      "doi": "10.7759/cureus.115651",
+      "abstract": "Background Emotion recognition in text underpins a wide range of human-centered artificial intelligence (AI) applications, yet existing frameworks either prioritize accuracy at the expense of interpretability or analyze emotional language through a single lens.\u00a0This study developed and evaluated the Multi-layer Emotion Linguistic Profiling Framework (MELPF), a reproducible protocol integrating lexical, structural, and model-level interpretability analyses to characterize how emotional meaning is encoded in short text. Methods The Kaggle Emotions Dataset (16,000 training, 2,000 validations, and 2,000 test instances; six emotion categories) was used. The corpus exhibits pronounced class imbalance: joy (33.5%) and sadness (29.2%) dominate, while surprise is underrepresented (3.6%); in addition, all statistics were derived strictly from training instances to prevent data leakage. MELPF operates across five stages: preprocessing; lexical profiling (unigram/bigram distributions, term frequency-inverse document frequency {TF-IDF}, pointwise mutual information (PMI), and co-occurrence analysis); structural profiling (part-of-speech {POS} distribution and template identification); supervised classification using logistic regression, a linear support vector machine (SVM), random forest, a bidirectional long short-term memory (BiLSTM) network, and Bidirectional Encoder Representations from Transformers (BERT) (base-uncased variant); and cross-layer synthesis via feature-importance mapping and attention visualization. Results BERT achieved the highest macro-F1 (the macro-averaged F1 score, i.e., the harmonic mean of precision and recall; 0.92, accuracy 0.93), followed by BiLSTM (0.89), linear SVM (0.88), logistic regression (0.86), and random forest (0.81). Ablation confirmed that PMI-derived and POS-based features improved macro-F1 from 0.88 to 0.89 over the TF-IDF baseline. Lexical profiling identified category-discriminative unigrams and high-PMI bigrams, while structural profiling revealed a dominant first-person copular frame. Feature-importance scores and attention visualization confirmed alignment between salient tokens and model decisions. Conclusion MELPF offers a transparent, reproducible methodology for examining emotional meaning across multiple linguistic layers, bridging theoretical linguistics and applied NLP.",
+      "authors": [
+        "Bogdadi RS",
+        "De Guzman MM",
+        "Al Hasheem R",
+        "Alghani MBA."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42827957",
+      "url": "https://europepmc.org/article/MED/42827957"
+    },
+    {
+      "title": "From hot tub to high altitude: The makings of a human physiology field expedition and the next generation of physiologists.",
+      "doi": "10.1113/ep094074",
+      "abstract": null,
+      "authors": [
+        "Tymko MM",
+        "Smith KJ",
+        "Bain AR",
+        "Fernandes IA",
+        "Stacey BS."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42411012",
+      "url": "https://europepmc.org/article/MED/42411012"
+    },
+    {
+      "title": "Screening anxiety via contrastive autobiographical recall.",
+      "doi": "10.3389/fdgth.2026.1798100",
+      "abstract": "<h4>Introduction</h4>Language offers a low-burden and scalable pathway for digital anxiety screening, particularly in telehealth or repeated-monitoring settings where spontaneous speech may already be available. This study introduces a contrastive autobiographical recall framework that uses short positive and negative personal memories to capture within person affective shifts in language. By modelling how the same individual expresses emotionally distinct experiences, the proposed approach aims to identify anxiety-related linguistic patterns that may not be captured from a single static text representation.<h4>Methods</h4>A total of 156 participants completed a 5-7 minute spontaneous speech task involving positive and negative autobiographical memories. Anxiety status was defined using HAM-A scores, yielding non-anxious (<i>n</i>\u2009=\u2009101) and anxious (<i>n</i>\u2009=\u200955) groups. Transcripts were segmented using Qwen-2.5-7B-Instruct as a deterministic constrained extractor, preserving only verbatim positive and negative spans alongside the complete transcript. Positive, negative, and complete narratives were encoded with frozen BERT model and combined with a contrast vector capturing within-person affective shift. Performance was evaluated using a leakage-safe leave-one-out cross-validation pipeline.<h4>Results</h4>The proposed pipeline achieved 70% accuracy and 0.67 macro-F1 across leaveone-out folds, with stronger performance for non-anxious participants than anxious participants. Bootstrap confidence intervals were 0.62-0.77 for accuracy and 0.59-0.75 for macro-F1. Ablation analysis showed that the full composite representation provided the best balanced performance and strongest anxious-class detection. The method also outperformed BERT-based and lexicon-based baseline models.<h4>Discussion</h4>These findings suggest that short autobiographical speech can provide a useful complementary signal for digital anxiety screening when modelled with contextual embeddings and within-person affective contrast. Latent-space augmentation supported learning in this small cohort without altering participant-authored language. However, anxious-class sensitivity was moderate, and HAM-A labels should be interpreted as screening rather than diagnostic labels. Further validation in larger and more diverse clinical cohorts is needed.",
+      "authors": [
+        "Shahid SI",
+        "Tayarani Najaran MH",
+        "F\u00f6rster F",
+        "Steuber V."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42266821",
+      "url": "https://europepmc.org/article/MED/42266821"
+    }
+  ]
+}

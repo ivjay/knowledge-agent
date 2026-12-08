@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "state",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "State",
+      "abstract": "State most commonly refers to:State (polity), a centralized political organization that regulates law and society within a territory\nSovereign state, a sovereign polity in international law, commonly referred to as a country\nNation state, a state where the majority identify with a single nation \nConstituent state, a political subdivision of a state\nFederated state, constituent states part of a federation \nState of nature, a concept within philosophy that describes the way humans acted before forming societies or civilizations",
+      "url": "https://en.wikipedia.org/w/index.php?title=State&oldid=1384111197",
+      "revision": "1384111197",
+      "source": "wikipedia",
+      "word_count": 767,
+      "timestamp": "2026-11-06T17:22:25Z"
+    },
+    {
+      "title": "U.S. state",
+      "abstract": "In the United States, a state is a constituent political entity, of which there are 50. Bound together in a political union, each state holds governmental jurisdiction over a separate and defined geographic territory where it shares its sovereignty with the federal government. Due to this shared sovereignty, Americans are citizens both of the federal republic and of the state in which they reside. State citizenship and residency are flexible, and no government approval is required to move between states, except for persons restricted by certain types of court orders, such as paroled convicts and children of divorced spouses who share child custody.",
+      "url": "https://en.wikipedia.org/w/index.php?title=U.S._state&oldid=1388908718",
+      "revision": "1388908718",
+      "source": "wikipedia",
+      "word_count": 8188,
+      "timestamp": "2026-11-30T21:09:45Z"
+    },
+    {
+      "title": "Kerala",
+      "abstract": "Kerala, officially Keralam, is a state on the Malabar Coast of southern India. It was formed on 1 November 1956 under the States Reorganisation Act, which unified the country's Malayalam-speaking regions into a single state. Covering 38,863\u00a0km2 (15,005\u00a0sq\u00a0mi), Kerala is primarily a strip of coastal plains sandwiched by the Western Ghats and the Laccadive Sea, bound by Karnataka to the northeast, Tamil Nadu to the east, and the Lakshadweep islands in the western vicinity. With 33 million inhabitants according to the 2011 census, Kerala is the 13th-most populous state in India. Thiruvananthapuram is the capital city while the Kochi metropolitan area is the state's most populated region. Malayalam is the most widely spoken language and, alongside English, serves as an official language of the state.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kerala&oldid=1388106886",
+      "revision": "1388106886",
+      "source": "wikipedia",
+      "word_count": 29123,
+      "timestamp": "2026-11-26T16:53:58Z"
+    }
+  ]
+}

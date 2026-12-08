@@ -1,0 +1,52 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does contrastive learning work for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2506.09781v2",
+      "title": "On the Similarities of Embeddings in Contrastive Learning",
+      "doi": null,
+      "abstract": "Contrastive learning operates on a simple yet effective principle: Embeddings of positive pairs are pulled together, while those of negative pairs are pushed apart. In this paper, we propose a unified framework for understanding contrastive learning through the lens of cosine similarity, and present two key theoretical insights derived from this framework. First, in full-batch settings, we show that perfect alignment of positive pairs is unattainable when negative-pair similarities fall below a threshold, and this misalignment can be mitigated by incorporating within-view negative pairs into the objective. Second, in mini-batch settings, smaller batch sizes induce stronger separation among negative pairs in the embedding space, i.e., higher variance in their similarities, which in turn degrades the quality of learned representations compared to full-batch settings. To address this, we propose an auxiliary loss that reduces the variance of negative-pair similarities in mini-batch settings. Empirical results show that incorporating the proposed loss improves performance in small-batch settings.",
+      "authors": [
+        "Chungpa Lee",
+        "Sehee Lim",
+        "Kibok Lee",
+        "Jy-yong Sohn"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2506.09781v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1612.04108v1",
+      "title": "Corporate Disruption in the Science of Machine Learning",
+      "doi": null,
+      "abstract": "This MSc dissertation considers the effects of the current corporate interest on researchers in the field of machine learning. Situated within the field's cyclical history of academic, public and corporate interest, this dissertation investigates how current researchers view recent developments and negotiate their own research practices within an environment of increased commercial interest and funding. The original research consists of in-depth interviews with 12 machine learning researchers working in both academia and industry. Building on theory from science, technology and society studies, this dissertation problematizes the traditional narratives of the neoliberalization of academic research by allowing the researchers themselves to discuss how their career choices, working environments and interactions with others in the field have been affected by the reinvigorated corporate interest of recent years.",
+      "authors": [
+        "Sam Work"
+      ],
+      "publication_year": 2016,
+      "url": "http://arxiv.org/abs/1612.04108v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2208.14227v2",
+      "title": "CLUDA : Contrastive Learning in Unsupervised Domain Adaptation for Semantic Segmentation",
+      "doi": null,
+      "abstract": "In this work, we propose CLUDA, a simple, yet novel method for performing unsupervised domain adaptation (UDA) for semantic segmentation by incorporating contrastive losses into a student-teacher learning paradigm, that makes use of pseudo-labels generated from the target domain by the teacher network. More specifically, we extract a multi-level fused-feature map from the encoder, and apply contrastive loss across different classes and different domains, via source-target mixing of images. We consistently improve performance on various feature encoder architectures and for different domain adaptation datasets in semantic segmentation. Furthermore, we introduce a learned-weighted contrastive loss to improve upon on a state-of-the-art multi-resolution training approach in UDA. We produce state-of-the-art results on GTA $\\rightarrow$ Cityscapes (74.4 mIOU, +0.6) and Synthia $\\rightarrow$ Cityscapes (67.2 mIOU, +1.4) datasets. CLUDA effectively demonstrates contrastive learning in UDA as a generic method, which can be easily integrated into any existing UDA for semantic segmentation tasks. Please refer to the supplementary material for the details on implementation.",
+      "authors": [
+        "Midhun Vayyat",
+        "Jaswin Kasi",
+        "Anuraag Bhattacharya",
+        "Shuaib Ahmed",
+        "Rahul Tallamraju"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2208.14227v2",
+      "cited_by_count": 0
+    }
+  ]
+}

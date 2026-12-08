@@ -1,0 +1,66 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Who wrote the secret source code",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Designing a secure anonymous group-oriented key agreement protocol for the internet of medical things.",
+      "doi": "10.1038/s41598-026-57276-w",
+      "abstract": "Telemonitoring in the Internet of Medical Things (IoMT) requires secure and efficient authentication and key agreement protocols to ensure timely access to sensitive resources-such as patients' medical records-by authorized groups of physicians. Recently, Chen and Lee proposed an anonymous, group-oriented, time-bound key agreement protocol based on extended chaotic maps, claiming to achieve a high level of security. In this article, we are the first, to the best of our knowledge, to rigorously examine the actual security of this scheme by revealing critical vulnerabilities affecting seven of the eight stated security objectives in its design. Specifically, we demonstrate that the protocol is susceptible to replay, traceability, information disclosure, and impersonation attacks. As a consequence of the impersonation attack, when group members attempt to access a legitimate service provider, an adversary can successfully redirect them to a counterfeit one. Such an attack could have serious implications for patient care, as physicians might receive incorrect medical records purportedly associated with their patients. We implemented the Chen-Lee's protocol on a Raspberry Pi-based testbed and demonstrated several practical attacks, confirming its weaknesses in real-world scenarios. To mitigate these vulnerabilities, we propose modifications that address the identified flaws while preserving the overall structure of the original protocol. The communications and computation overhead of the proposed protocol is approximately 4% higher than that of the Chen-Lee protocol.",
+      "authors": [
+        "Safkhani M",
+        "Camara C",
+        "Bagheri N",
+        "Peris-Lopez P",
+        "Javadi A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42289541",
+      "url": "https://europepmc.org/article/MED/42289541"
+    },
+    {
+      "title": "PASTA-4-PHT: a pipeline for automated security and technical audits for the personal health train.",
+      "doi": "10.1186/s12911-026-03489-y",
+      "abstract": "BACKGROUND: With the introduction of data protection regulations, the need for innovative privacy-preserving approaches to process and analyse sensitive data has become apparent. One approach is the Personal Health Train (PHT) that brings analysis code to the data and conducts the data processing at the data premises. However, despite its demonstrated success in various studies, the execution of external code in sensitive environments, such as hospitals, introduces new research challenges because the interactions of the code with sensitive data are often incomprehensible and lack transparency. Such interactions introduce potential threats to data integrity and expand the attack surface, exposing the system to risks including code injection, supply chain software vulnerabilities, and unauthorised runtime network communication. RESULTS: To address this issue, this work discusses a Personal Health Train (PHT)-aligned security and audit pipeline inspired by DevSecOps principles, called Pipeline for Automated Security and Technical Audits for the Personal Health Train (PASTA-4-PHT). The automated pipeline incorporates multiple phases that detect vulnerabilities, such as unintentionally or intentionally introduced weaknesses in the code of the PHT, before its deployment. To thoroughly study its versatility, we evaluate PASTA-4-PHT in two ways. First, we deliberately introduce vulnerabilities into a PHT. Second, we apply our pipeline to five real-world PHTs, which have been utilised in real-world studies, to audit them for potential vulnerabilities. The controlled evaluation confirmed detection of all injected vulnerability types showing that the audit pipeline is effective. In the real-world audit of five Trains, the image analysis phase identified up to 35 critical vulnerabilities per Train, indicating that container images pose the most significant threat vector according to our evaluation. CONCLUSION: Our evaluation demonstrates that our designed pipeline successfully identifies potential vulnerabilities and can be applied to real-world studies. In compliance with the requirements of the General Data Protection Regulation (GDPR) for data management, documentation, and protection, our automated approach supports researchers using the PHT in their data-intensive work and reduces manual overhead. PASTA-4-PHT can be used as a decision-making tool to assess and document potential vulnerabilities in code for data processing. The associated artefacts of this article, along with the pipeline configuration, are available online for adaptation and reuse. Ultimately, our work contributes to an increased security and overall transparency of data processing activities within the PHT framework.",
+      "authors": [
+        "Welten S",
+        "Kindermann K",
+        "Polat A",
+        "G\u00f6rz M",
+        "Jugl M",
+        "Neumann L",
+        "Neumann A",
+        "Lohm\u00f6ller J",
+        "Pennekamp J",
+        "Decker S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "41992288",
+      "url": "https://europepmc.org/article/MED/41992288"
+    },
+    {
+      "title": "Clifti-GPT: privacy-preserving federated fine-tuning and transferable inference of foundation models on clinical single-cell data.",
+      "doi": "10.1186/s13040-026-00582-w",
+      "abstract": "Foundation models have demonstrated immense value for scRNA-seq analysis, but their fine-tuning or inference on heterogeneous, privacy-sensitive clinical cohorts is governed by strict data protection policies, which often prohibit centralization. We introduce Clifti-GPT, a privacy-preserving federated framework based on secure multi-party computation (SMPC) that enables collaborative model training and transferable inference, where zero-shot predictions are performed across decentralized clinical repositories by securely aggregating local statistics rather than transferring data embeddings, without sharing patient data, clinical-level statistics, or models. Built upon the scGPT foundation model, Clifti-GPT achieves performance within 4% of centralized scGPT baselines in accuracy, precision, recall, and macro-F1 for cell type classification and reference mapping across six datasets. Furthermore, it demonstrates rapid convergence in terms of communication rounds, reaching 99% of centralized performance on cell type classification in at most two federated rounds on two evaluated datasets, and scales robustly to 30 clients with less than 2% accuracy loss on a large-scale federated cell type classification setting. Our analysis shows that batch effects impact both Clifti-GPT and centralized baseline, while correction leads to similar results across evaluation metrics in heterogeneous settings for both models. Together, these results indicate that Clifti-GPT enables effective fine-tuning and application of single-cell foundation models across distributed clinical datasets in a manner that is GDPR-compatible by design and addresses real-world privacy and institutional data-governance requirements.",
+      "authors": [
+        "Bakhtiari M",
+        "Elkjaer ML",
+        "Can AO",
+        "Theis F",
+        "Oubounyt M",
+        "Baumbach J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42557585",
+      "url": "https://europepmc.org/article/MED/42557585"
+    }
+  ]
+}

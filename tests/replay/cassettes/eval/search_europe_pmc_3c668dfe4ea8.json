@@ -1,0 +1,62 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Are CNNs obsolete for computer vision",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Tensor enhanced chest cancer classification via CNN and Vision Transformer models.",
+      "doi": "10.1371/journal.pone.0348863",
+      "abstract": "Lung diseases, particularly lung cancer, remain a leading cause of mortality worldwide, accounting for approximately 1.8 million deaths annually. Early and accurate diagnosis is critical for improving patient outcomes. This study also introduces a unified platform for evaluating multiple convolutional neural network architectures and comparing them to a Vision Transformer model while utilizing a common tensor-based preprocessing pipeline for classifying lung cancer with CT/PET-CT imaging. To enhance model adaptability, all input images were initially converted into tensors prior to training, enabling implicit fine-tuning without altering the original architecture. The YOLOTransfer dataset, comprising diverse and annotated medical images, was used to benchmark model performance. Classical CNN models such as AlexNet, VGG-16, ResNet-50, DenseNet, and EfficientNet were compared against ViT in terms of accuracy, sensitivity, specificity, F1-score, and AUC-ROC. Among all models, ResNet-50 and EfficientNet achieved the highest accuracy, while the Vision Transformer showed competitive results in capturing complex global patterns. The findings highlight the complementary strengths of convolutional and transformer-based architectures for medical image analysis and demonstrate the feasibility of deep learning approaches for lung cancer detection.",
+      "authors": [
+        "Asim N",
+        "Sirshar M",
+        "Khan MZ",
+        "Ejaz S",
+        "Khalid S",
+        "Aljubayri I",
+        "Alahmadi A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42228733",
+      "url": "https://europepmc.org/article/MED/42228733"
+    },
+    {
+      "title": "Mammography datasets and artificial intelligence for breast cancer detection: challenges, bias, and future directions.",
+      "doi": "10.3389/frai.2026.1933770",
+      "abstract": "<h4>Background</h4>Breast cancer is still one of the main causes of death in women from cancer worldwide, and early detection is crucial. Mammography is the primary imaging modality for breast cancer screening and recent advances in artificial intelligence (AI) have significantly enhanced automated breast cancer detection. This review takes a data-centered approach, examining key characteristics of public datasets, the contributions of mammography data to AI for breast cancer detection, and the implications for clinical generalizability. This review, however, takes a data-centered approach, critically analyzing characteristics of publicly available mammography datasets, and the role of mammography data to the development, performance and clinical generalization of AI models for the detection of breast cancer. The datasets are compared on the following aspects: dataset size, quality of the annotations, imaging modality, clinical metadata, dataset accessibility and demographic diversity. Analysis reveals that the quality, diversity and representativeness of the data used are critical for the performance and generalizability of AI models, ranging from the traditional machine learning era to the current era of deep learning, transformer-based systems, multimodal learning, explainable AI and privacy-preserving learning.<h4>Conclusion</h4>The results show that, apart from the development of AI model architectures, it is a necessity to have standardized, diverse and clinically representative datasets to make further progress in AI-assisted mammography. The review emphasizes the importance of establishing a comprehensive benchmark dataset for mammography that is large and diverse to enhance reproducibility, to fairly evaluate models, and to develop strong, clinically viable AI systems for breast cancer detection.",
+      "authors": [
+        "Mohideen AK",
+        "Prakash PNS",
+        "Priyadharshini MK."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42979260",
+      "url": "https://europepmc.org/article/MED/42979260"
+    },
+    {
+      "title": "Computer Vision from Tea Cultivation to Quality Evaluation.",
+      "doi": "10.3390/foods15162864",
+      "abstract": "Existing reviews on AI in tea production are either agriculture-generic or limited to isolated tasks. This review thoroughly compares vision technologies (RGB, hyperspectral, near-infrared, thermal, Light Detection and Ranging (LiDAR), Unmanned Aerial Vehicle (UAV)) and establishes a task-oriented algorithm selection framework for the tea industry. For small-sample or near-linear problems, traditional machine learning (ML) (support vector machine (SVM); partial least squares regression (PLSR)) remains effective. For unstructured field tasks, deep learning achieves superior performance: pest detection accuracy exceeds 97%, tea bud detection reaches 96.8% with RGB images, and hyperspectral imaging predicts nitrogen content with R<sup>2</sup> > 0.90 and tea polyphenols with R<sup>2</sup> up to 0.925. Algorithm choice further differentiates by task granularity: lightweight convolutional neural networks (CNNs) balance speed and accuracy for edge deployment at 16 fps; You Only Look Once (YOLO) series detectors enable real-time localization on mobile platforms at 93.1% accuracy, 24 ms per target. No single algorithm dominates all tea tasks; selection is a trade-off among accuracy, speed, data availability, and computational constraints. These findings outline a structured analysis of the challenges and pathways for transitioning computer vision (CV) from laboratory research toward field-deployable tools.",
+      "authors": [
+        "Chen Z",
+        "Wang J",
+        "Sun Y",
+        "Pang J",
+        "Xin W",
+        "Zhang Q",
+        "Zhou J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42650558",
+      "url": "https://europepmc.org/article/MED/42650558"
+    }
+  ]
+}

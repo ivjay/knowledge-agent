@@ -1,0 +1,96 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How do transformers and CNNs compare",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3214243459",
+      "title": "Are Transformers More Robust Than CNNs?",
+      "doi": "10.48550/arxiv.2111.05464",
+      "abstract": "Transformer emerges as a powerful tool for visual recognition. In addition to demonstrating competitive performance on a broad range of visual benchmarks, recent works also argue that Transformers are much more robust than Convolutions Neural Networks (CNNs). Nonetheless, surprisingly, we find these conclusions are drawn from unfair experimental settings, where Transformers and CNNs are compared at different scales and are applied with distinct training frameworks. In this paper, we aim to provide the first fair & in-depth comparisons between Transformers and CNNs, focusing on robustness evaluations. With our unified training setup, we first challenge the previous belief that Transformers outshine CNNs when measuring adversarial robustness. More surprisingly, we find CNNs can easily be as robust as Transformers on defending against adversarial attacks, if they properly adopt Transformers' training recipes. While regarding generalization on out-of-distribution samples, we show pre-training on (external) large-scale datasets is not a fundamental request for enabling Transformers to achieve better performance than CNNs. Moreover, our ablations suggest such stronger generalization is largely benefited by the Transformer's self-attention-like architectures per se, rather than by other training setups. We hope this work can help the community better understand and benchmark the robustness of Transformers and CNNs. The code and models are publicly available at https://github.com/ytongbai/ViTs-vs-CNNs.",
+      "authors": [
+        "Yutong Bai",
+        "Jieru Mei",
+        "Alan Yuille",
+        "Cihang Xie"
+      ],
+      "publication_year": 2021,
+      "source": "neural information processing systems",
+      "cited_by_count": 372,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4387338457",
+      "title": "A survey of the vision transformers and their CNN-transformer based variants",
+      "doi": "10.1007/s10462-023-10595-0",
+      "abstract": null,
+      "authors": [
+        "Asifullah Khan",
+        "Zunaira Rauf",
+        "Anabia Sohail",
+        "Abdul Rehman Khan",
+        "Hifsa Asif",
+        "Aqsa Asif",
+        "Umair Farooq"
+      ],
+      "publication_year": 2023,
+      "source": "Artificial Intelligence Review",
+      "cited_by_count": 610,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3193873731",
+      "title": "Is it Time to Replace CNNs with Transformers for Medical Images?",
+      "doi": "10.48550/arxiv.2108.09038",
+      "abstract": "Convolutional Neural Networks (CNNs) have reigned for a decade as the de facto approach to automated medical image diagnosis. Recently, vision transformers (ViTs) have appeared as a competitive alternative to CNNs, yielding similar levels of performance while possessing several interesting properties that could prove beneficial for medical imaging tasks. In this work, we explore whether it is time to move to transformer-based models or if we should keep working with CNNs - can we trivially switch to transformers? If so, what are the advantages and drawbacks of switching to ViTs for medical image diagnosis? We consider these questions in a series of experiments on three mainstream medical image datasets. Our findings show that, while CNNs perform better when trained from scratch, off-the-shelf vision transformers using default hyperparameters are on par with CNNs when pretrained on ImageNet, and outperform their CNN counterparts when pretrained using self-supervision.",
+      "authors": [
+        "Christos Matsoukas",
+        "Johan Fredin Haslum",
+        "Magnus S\u00f6derberg",
+        "Kevin Smith"
+      ],
+      "publication_year": 2021,
+      "source": "arXiv",
+      "cited_by_count": 317,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4225871896",
+      "title": "How Do Vision Transformers Work?",
+      "doi": "10.48550/arxiv.2202.06709",
+      "abstract": "The success of multi-head self-attentions (MSAs) for computer vision is now indisputable. However, little is known about how MSAs work. We present fundamental explanations to help better understand the nature of MSAs. In particular, we demonstrate the following properties of MSAs and Vision Transformers (ViTs): (1) MSAs improve not only accuracy but also generalization by flattening the loss landscapes. Such improvement is primarily attributable to their data specificity, not long-range dependency. On the other hand, ViTs suffer from non-convex losses. Large datasets and loss landscape smoothing methods alleviate this problem; (2) MSAs and Convs exhibit opposite behaviors. For example, MSAs are low-pass filters, but Convs are high-pass filters. Therefore, MSAs and Convs are complementary; (3) Multi-stage neural networks behave like a series connection of small individual models. In addition, MSAs at the end of a stage play a key role in prediction. Based on these insights, we propose AlterNet, a model in which Conv blocks at the end of a stage are replaced with MSA blocks. AlterNet outperforms CNNs not only in large data regimes but also in small data regimes. The code is available at https://github.com/xxxnell/how-do-vits-work.",
+      "authors": [
+        "Namuk Park",
+        "Songkuk Kim"
+      ],
+      "publication_year": 2022,
+      "source": "International Conference on Learning Representations",
+      "cited_by_count": 917,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4306967787",
+      "title": "A survey: object detection methods from CNN to transformer",
+      "doi": "10.1007/s11042-022-13801-3",
+      "abstract": "Object detection is the most important problem in computer vision tasks. After AlexNet proposed, based on Convolutional Neural Network (CNN) methods have become mainstream in the computer vision field, many researches on neural networks and different transformations of algorithm structures have appeared. In order to achieve fast and accurate detection effects, it is necessary to jump out of the existing CNN framework and has great challenges. Transformer\u2019s relatively mature theoretical support and technological development in the field of Natural Language Processing have brought it into the researcher\u2019s sight, and it has been proved that Transformer\u2019s method can be used for computer vision tasks, and proved that it exceeds the existing CNN method in some tasks. In order to enable more researchers to better understand the development process of object detection methods, existing methods, different frameworks, challenging problems and development trends, paper introduced historical classic methods of object detection used CNN, discusses the highlights, advantages and disadvantages of these algorithms. By consulting a large amount of paper, the paper compared different CNN detection methods and Transformer detection methods. Vertically under fair conditions, 13 different detection methods that have a broad impact on the field and are the most mainstream and promising are selected for comparison. The comparative data gives us confidence in the development of Transformer and the convergence between different methods. It also presents the recent innovative approaches to using Transformer in computer vision tasks. In the end, the challenges, opportunities and future prospects of this field are summarized.",
+      "authors": [
+        "Ershat Arkin",
+        "Nurbiya Yadikar",
+        "Xuebin Xu",
+        "Alimjan Aysa",
+        "Kurban Ubul"
+      ],
+      "publication_year": 2022,
+      "source": "Multimedia Tools and Applications",
+      "cited_by_count": 281,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

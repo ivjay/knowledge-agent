@@ -1,0 +1,94 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is knowledge distillation in neural",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4226128336",
+      "title": "Federated Unlearning with Knowledge Distillation",
+      "doi": "10.48550/arxiv.2201.09441",
+      "abstract": "Federated Learning (FL) is designed to protect the data privacy of each client during the training process by transmitting only models instead of the original data. However, the trained model may memorize certain information about the training data. With the recent legislation on right to be forgotten, it is crucially essential for the FL model to possess the ability to forget what it has learned from each client. We propose a novel federated unlearning method to eliminate a client's contribution by subtracting the accumulated historical updates from the model and leveraging the knowledge distillation method to restore the model's performance without using any data from the clients. This method does not have any restrictions on the type of neural networks and does not rely on clients' participation, so it is practical and efficient in the FL system. We further introduce backdoor attacks in the training process to help evaluate the unlearning effect. Experiments on three canonical datasets demonstrate the effectiveness and efficiency of our method.",
+      "authors": [
+        "Wu Chen",
+        "Sencun Zhu",
+        "Prasenjit Mitra"
+      ],
+      "publication_year": 2022,
+      "source": "arXiv",
+      "cited_by_count": 231,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4225385394",
+      "title": "Spot-Adaptive Knowledge Distillation",
+      "doi": "10.1109/tip.2022.3170728",
+      "abstract": "Knowledge distillation (KD) has become a well established paradigm for compressing deep neural networks. The typical way of conducting knowledge distillation is to train the student network under the supervision of the teacher network to harness the knowledge at one or multiple spots (i.e., layers) in the teacher network. The distillation spots, once specified, will not change for all the training samples, throughout the whole distillation process. In this work, we argue that distillation spots should be adaptive to training samples and distillation epochs. We thus propose a new distillation strategy, termed spot-adaptive KD (SAKD), to adaptively determine the distillation spots in the teacher network per sample, at every training iteration during the whole distillation period. As SAKD actually focuses on \"where to distill\" instead of \"what to distill\" that is widely investigated by most existing works, it can be seamlessly integrated into existing distillation methods to further improve their performance. Extensive experiments with 10 state-of-the-art distillers are conducted to demonstrate the effectiveness of SAKD for improving their distillation performance, under both homogeneous and heterogeneous distillation settings. Code is available at https://github.com/zju-vipa/spot-adaptive-pytorch.",
+      "authors": [
+        "Jie Song",
+        "Ying Chen",
+        "Jingwen Ye",
+        "Mingli Song"
+      ],
+      "publication_year": 2022,
+      "source": "IEEE Transactions on Image Processing",
+      "cited_by_count": 124,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3034368386",
+      "title": "Knowledge Distillation: A Survey",
+      "doi": "10.1007/s11263-021-01453-z",
+      "abstract": null,
+      "authors": [
+        "Jianping Gou",
+        "Baosheng Yu",
+        "Stephen J. Maybank",
+        "Dacheng Tao"
+      ],
+      "publication_year": 2021,
+      "source": "International Journal of Computer Vision",
+      "cited_by_count": 5862,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4281560842",
+      "title": "Compressing Deep Graph Neural Networks via Adversarial Knowledge Distillation",
+      "doi": "10.1145/3534678.3539315",
+      "abstract": "Deep graph neural networks (GNNs) have been shown to be expressive for modeling graph-structured data. Nevertheless, the overstacked architecture of deep graph models makes it difficult to deploy and rapidly test on mobile or embedded systems. To compress over-stacked GNNs, knowledge distillation via a teacher-student architecture turns out to be an effective technique, where the key step is to measure the discrepancy between teacher and student networks with predefined distance functions. However, using the same distance for graphs of various structures may be unfit, and the optimal distance formulation is hard to determine. To tackle these problems, we propose a novel Adversarial Knowledge Distillation framework for graph models named GraphAKD, which adversarially trains a discriminator and a generator to adaptively detect and decrease the discrepancy. Specifically, noticing that the well-captured inter-node and inter-class correlations favor the success of deep GNNs, we propose to criticize the inherited knowledge from node-level and class-level views with a trainable discriminator. The discriminator distinguishes between teacher knowledge and what the student inherits, while the student GNN works as a generator and aims to fool the discriminator. Experiments on nodelevel and graph-level classification benchmarks demonstrate that GraphAKD improves the student performance by a large margin. The results imply that GraphAKD can precisely transfer knowledge from a complicated teacher GNN to a compact student GNN.",
+      "authors": [
+        "Huarui He",
+        "Jie Wang",
+        "Zhanqiu Zhang",
+        "Feng Wu"
+      ],
+      "publication_year": 2022,
+      "source": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+      "cited_by_count": 73,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4287645694",
+      "title": "Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation",
+      "doi": "10.48550/arxiv.2010.02666",
+      "abstract": "Retrieval and ranking models are the backbone of many applications such as web search, open domain QA, or text-based recommender systems. The latency of neural ranking models at query time is largely dependent on the architecture and deliberate choices by their designers to trade-off effectiveness for higher efficiency. This focus on low query latency of a rising number of efficient ranking architectures make them feasible for production deployment. In machine learning an increasingly common approach to close the effectiveness gap of more efficient models is to apply knowledge distillation from a large teacher model to a smaller student model. We find that different ranking architectures tend to produce output scores in different magnitudes. Based on this finding, we propose a cross-architecture training procedure with a margin focused loss (Margin-MSE), that adapts knowledge distillation to the varying score output distributions of different BERT and non-BERT passage ranking architectures. We apply the teachable information as additional fine-grained labels to existing training triples of the MSMARCO-Passage collection. We evaluate our procedure of distilling knowledge from state-of-the-art concatenated BERT models to four different efficient architectures (TK, ColBERT, PreTT, and a BERT CLS dot product model). We show that across our evaluated architectures our Margin-MSE knowledge distillation significantly improves re-ranking effectiveness without compromising their efficiency. Additionally, we show our general distillation method to improve nearest neighbor based index retrieval with the BERT dot product model, offering competitive results with specialized and much more costly training methods. To benefit the community, we publish the teacher-score training files in a ready-to-use package.",
+      "authors": [
+        "Sebastian Hofst\u00e4tter",
+        "Sophia Althammer",
+        "Schr\u00f6der, Michael",
+        "Mete Sertkan",
+        "Allan Hanbury"
+      ],
+      "publication_year": 2020,
+      "source": "arXiv",
+      "cited_by_count": 384,
+      "type": "preprint",
+      "is_retracted": false
+    }
+  ]
+}

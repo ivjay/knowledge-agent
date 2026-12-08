@@ -1,0 +1,38 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does dropout work? <script>alert('xss')</script>",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "CyberRoBERTa: A Lightweight Transformer-Based Language Model for IoT Intrusion Detection.",
+      "doi": "10.3390/s26196326",
+      "abstract": "With the accelerated proliferation of the Internet of Things (IoT) and its widespread use in sensitive areas such as healthcare, homes, and factories, security has become an increasingly critical concern. IoT remains one of the most challenging domains to secure, lacking the manageable scale, well-maintained software, and homogeneous environments of easily secured systems. Large language models (LLMs) have recently been applied to improve IoT security; however, most applications treat LLMs as \"off-the-shelf\" tools, creating a domain mismatch because model representations, tokenizers, and data collators are designed for natural language rather than network traffic. In this work, we present CyberRoBERTa, built specifically to test whether departing from off-the-shelf LLM components, through a domain-specific Unigram tokenizer and an IoT-specialized data collator, yields a genuine advantage for IoT intrusion detection. We instantiate this framework as a compact, 10.2-million-parameter model designed for fully self-contained, on-device operation. Using CICIoT2023, TON_IoT, and Edge-IIoTset, the model achieves a binary classification F1-score of 96% and a multiclass F1-score of 89.54%. We further validate these results in three ways: a comparison against a classical machine learning baseline shows comparable accuracy; isolating the tokenizer's contribution from pretraining scale shows its benefit holds under matched pretraining conditions; and evaluating class-imbalance interventions shows improved detection on the most data-scarce class.",
+      "authors": [
+        "Alhafi D",
+        "Alanazi F."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 1,
+      "pmid": "42884526",
+      "url": "https://europepmc.org/article/MED/42884526"
+    },
+    {
+      "title": "SentinelSphere: An AI-driven cybersecurity platform integrating real-time threat detection with security awareness education.",
+      "doi": "10.12688/openreseurope.22957.2",
+      "abstract": "<h4>Background</h4>The cybersecurity domain faces dual challenges: a global shortage of qualified professionals and persistent human-factor vulnerabilities contributing to the majority of security breaches. Traditional Security Information and Event Management (SIEM) systems generate excessive false positives causing analyst alert fatigue, while conventional awareness programmes demonstrate limited effectiveness in changing user behaviour. Integrated solutions addressing both technical detection and human-centric education are needed.<h4>Methods</h4>We developed SentinelSphere, an AI-driven platform combining machine learning-based threat detection with Large Language Model (LLM)-powered security training. The detection component employs an Enhanced Deep Neural Network trained on the CIC-IDS2017 and CIC-DDoS2019 benchmark datasets. To mitigate the substantial class imbalance present in these datasets (e.g. 168,186 benign samples versus 21 SQL injection samples), class weights inversely proportional to class frequencies were applied during training. The educational component utilises Microsoft's Phi-4 model (14 billion parameters) with quantisation techniques to enable deployment on standard hardware. System performance was optimised through Rust-based preprocessing and validated via pilot deployments across two workshops with a total of 79 stakeholders (3 professionals in maritime, educational and manufacturing sectors; 76 in an educational setting) in Greece.<h4>Results</h4>The Enhanced DNN achieved high detection accuracy with significant false positive reduction compared to baseline models, while maintaining strong recall for critical attack categories including DDoS, botnet, and brute force attacks. Rust optimisation delivered substantial speedup in both single-record and batch processing. Stakeholder validation revealed high satisfaction rates, with most participants achieving improved security concept comprehension post-training. The platform identified critical awareness gaps, particularly regarding data protection regulations and multi-factor authentication adoption.<h4>Conclusions</h4>SentinelSphere demonstrates that integrating intelligent threat detection with adaptive, LLM-powered security education shows strong potential to address both technical detection and human security awareness challenges, although longitudinal studies are required to validate sustained behavioural change. The resource-efficient design enables deployment in SME environments without enterprise-grade infrastructure, supporting comprehensive cyber resilience approaches within the European Union's regulatory framework.",
+      "authors": [
+        "Tantaroudas ND",
+        "Karachalios I",
+        "McCracken AJ."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42328292",
+      "url": "https://europepmc.org/article/MED/42328292"
+    }
+  ]
+}

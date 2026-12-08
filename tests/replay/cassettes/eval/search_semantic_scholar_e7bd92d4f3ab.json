@@ -1,0 +1,107 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What are generative adversarial networks?",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "db968604dea4d19667fe23d38bf255d8247f557d",
+      "title": "What are GANs?: Introducing Generative Adversarial Networks to Middle School Students",
+      "doi": "10.1609/aaai.v35i17.17821",
+      "arxiv_id": null,
+      "abstract": "Applications of Generative Machine Learning techniques such as Generative Adversarial Networks (GANs) are used to generate new instances of images, music, text, and videos. While GANs have now become commonplace on social media, a part of children\u2019s lives, and have considerable ethical implications, existing K-12 AI education curricula do not include generative AI. We present a new module, \u201cWhat are GANs?\u201d, that teaches middle school students how GANs work and how they can create media using GANs. We developed an online, team-based game to simulate how GANs work. Students also interacted with up to four web tools that apply GANs to generate media. This module was piloted with 72 middle school students in a series of online workshops. We provide insight into student usage, understanding, and attitudes towards this lesson. Finally, we give suggestions for integrating this lesson into AI education curricula.",
+      "authors": [
+        "S. Ali",
+        "Daniella DiPaola",
+        "C. Breazeal"
+      ],
+      "publication_year": 2021,
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "cited_by_count": 42,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "1c1378f262095a46584ef45ad5fbed981733d2b6",
+      "title": "Detection of unseen malware threats using generative adversarial networks and deep learning models",
+      "doi": "10.1038/s41598-025-18811-3",
+      "arxiv_id": null,
+      "abstract": "The fast advancement of malware makes it an urgent problem for cybersecurity, as perpetrators consistently devise obfuscation methods to avoid detection. Conventional malware detection methods falter against polymorphic and zero-day threats, requiring more resilient and adaptable strategies. This article presents a Generative Adversarial Network (GAN)-based augmentation framework for malware detection, utilizing Convolutional Neural Networks (CNNs) to categorize malware variants efficiently. Synthetic malware images were developed using the Malevis dataset through Vanilla GAN and 4-Vanilla GAN to augment the diversity of the training dataset and enhance detection efficacy. Experimental findings indicate that training convolutional neural networks on datasets enhanced by generative adversarial networks enhances classification accuracy, with the 4-Vanilla GAN method achieving the maximum performance. Essential evaluation criteria, such as accuracy, precision, recall, FID score, Inception Score, and Diversity Score, validate the effectiveness of GAN-based augmentation. This study highlights the capability of deep learning in enhancing malware detection against new threats. Using a simplified GAN model (Dummy Generator) to create realistic grayscale malware variants from binary executables is what makes this study innovative. Furthermore, a CNN-LSTM hybrid architecture is suggested in order to capture malware patterns\u2019 sequential and spatial properties. Even with a little amount of labelled data, this combination allows for efficient categorization. Our GAN-based strategy improves dataset variety in a malware-specific environment, in contrast to traditional augmentation techniques.",
+      "authors": [
+        "Chirag Joshi",
+        "Jashvant Kumar",
+        "Gaurav Kumawat"
+      ],
+      "publication_year": 2025,
+      "venue": "Scientific Reports",
+      "cited_by_count": 10,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "64162382659391e9dbf4c887012815356dde624a",
+      "title": "Generative adversarial networks in ophthalmology: what are these and how can they be used?",
+      "doi": "10.1097/ICU.0000000000000794",
+      "arxiv_id": null,
+      "abstract": "Purpose of review The development of deep learning (DL) systems requires a large amount of data, which may be limited by costs, protection of patient information and low prevalence of some conditions. Recent developments in artificial intelligence techniques have provided an innovative alternative to this challenge via the synthesis of biomedical images within a DL framework known as generative adversarial networks (GANs). This paper aims to introduce how GANs can be deployed for image synthesis in ophthalmology and to discuss the potential applications of GANs-produced images. Recent findings Image synthesis is the most relevant function of GANs to the medical field, and it has been widely used for generating \u2018new\u2019 medical images of various modalities. In ophthalmology, GANs have mainly been utilized for augmenting classification and predictive tasks, by synthesizing fundus images and optical coherence tomography images with and without pathologies such as age-related macular degeneration and diabetic retinopathy. Despite their ability to generate high-resolution images, the development of GANs remains data intensive, and there is a lack of consensus on how best to evaluate the outputs produced by GANs. Summary Although the problem of artificial biomedical data generation is of great interest, image synthesis by GANs represents an innovation with yet unclear relevance for ophthalmology.",
+      "authors": [
+        "Zhaoran Wang",
+        "Gilbert Lim",
+        "Wei-Yan Ng",
+        "P. Keane",
+        "J. Campbell",
+        "G. Tan",
+        "L. Schmetterer",
+        "T. Wong",
+        "Yong Liu",
+        "D. Ting"
+      ],
+      "publication_year": 2021,
+      "venue": "Current Opinion in Ophthalmology",
+      "cited_by_count": 25,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "5ae45e569c8227a081849f2e487364c29adaf2ee",
+      "title": "Generating Realistic Traffic Scenarios: A Deep Learning Approach Using Generative Adversarial Networks (GANs)",
+      "doi": "10.54941/ahfe1005927",
+      "arxiv_id": null,
+      "abstract": "Traffic simulations are crucial for testing systems and human behaviour in transportation research. This study investigates the potential efficacy of Unsupervised Recycle Generative Adversarial Networks (Recycle\u2013GANs) in generating realistic traffic videos by transforming daytime scenes into nighttime environments and vice-versa. By leveraging Unsupervised Recycle-GANs, we bridge the gap between data availability during day and night traffic scenarios, enhancing the robustness and applicability of deep learning algorithms for real-world applications. GPT-4V was provided with two sets of six different frames from each day and night time from the generated videos and queried whether the scenes were artificially created based on lightning, shadow behaviour, perspective, scale, texture, detail and presence of edge artefacts. The analysis of GPT-4V output did not reveal evidence of artificial manipulation, which supports the credibility and authenticity of the generated scenes. Furthermore, the generated transition videos were evaluated by 15 participants who rated their realism on a scale of 1 to 10, achieving a mean score of 7.21. Two persons identified the videos as deep-fake generated without pointing out what was fake in the video; they did mention that the traffic was generated.",
+      "authors": [
+        "Md Shadab Alam",
+        "Marieke H. Martens",
+        "Pavlo Bazilinskyy"
+      ],
+      "publication_year": 2025,
+      "venue": "AHFE International",
+      "cited_by_count": 4,
+      "publication_types": []
+    },
+    {
+      "s2_id": "97293c196d23c61fbad0fb401a98b4007e7c9e89",
+      "title": "Social Self-Attention Generative Adversarial Networks for Human Trajectory Prediction",
+      "doi": "10.1109/TAI.2023.3299899",
+      "arxiv_id": null,
+      "abstract": "Predicting accurate human future trajectories is of critical importance for self-driving vehicles if they are to navigate complex scenarios. Trajectories of humans are not only dependent on the humans themselves, but also the interactions with surrounding agents. Previous works mainly model interactions among agents by using a diversity of polymerization methods that integrate various learned agent states hit or miss. In this article, we propose social self-attention generative adversarial networks (Social SAGAN), which generate socially acceptable multimodal trajectory predictions. Social SAGAN incorporates a generator that predicts future trajectories of pedestrians, a discriminator that classifies trajectory predictions as real or fake, and a social self-attention mechanism that selectively refines the most interactive information and helps the overall model to capture what to pay attention to. Through extensive experiments, we demonstrate that our model achieves competitive prediction accuracy and computational complexity compared with previous state-of-the-art methods on all trajectory forecasting benchmarks.",
+      "authors": [
+        "Changzhi Yang",
+        "Hui-Hui Pan",
+        "Wei-Chao Sun",
+        "Hui-Jun Gao"
+      ],
+      "publication_year": 2024,
+      "venue": "IEEE Transactions on Artificial Intelligence",
+      "cited_by_count": 46,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

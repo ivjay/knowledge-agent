@@ -1,0 +1,100 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What are residual connections in deep",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "0bfb82840fbc05d1f5496a2cc21257a2a667da1a",
+      "title": "CBAR-UNet: A novel methodology for segmentation of cardiac magnetic resonance images using block attention-based deep residual neural network",
+      "doi": "10.1007/s11042-024-19432-0",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Rakesh Kumar",
+        "Meenu Gupta",
+        "Aman Agarwal",
+        "A. Nayyar"
+      ],
+      "publication_year": 2024,
+      "venue": "Multimedia tools and applications",
+      "cited_by_count": 8,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "081a6725e61c84a6d678c5c273aaf66a7d4f3514",
+      "title": "RAG-PaDiM: Residual Attention Guided PaDiM for Defects Segmentation in Railway Tracks",
+      "doi": "10.1007/s42835-022-01346-2",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "I. Kim",
+        "Y. Jeon",
+        "J. Kang",
+        "J. Gwak"
+      ],
+      "publication_year": 2022,
+      "venue": "Journal of Electrical Engineering and Technology",
+      "cited_by_count": 15,
+      "publication_types": []
+    },
+    {
+      "s2_id": "8d14ae21e382dc28d5c6ab9e2d1c7364c7f163c8",
+      "title": "Singular Value Perturbation and Deep Network Optimization",
+      "doi": "10.1007/s00365-022-09601-5",
+      "arxiv_id": "2203.03099",
+      "abstract": "We develop new theoretical results on matrix perturbation to shed light on the impact of architecture on the performance of a deep network. In particular, we explain analytically what deep learning practitioners have long observed empirically: the parameters of some deep architectures (e.g., residual networks, ResNets, and Dense networks, DenseNets) are easier to optimize than others (e.g., convolutional networks, ConvNets). Building on our earlier work connecting deep networks with continuous piecewise-affine splines, we develop an exact local linear representation of a deep network layer for a family of modern deep networks that includes ConvNets at one end of a spectrum and ResNets, DenseNets, and other networks with skip connections at the other. For regression and classification tasks that optimize the squared-error loss, we show that the optimization loss surface of a modern deep network is piecewise quadratic in the parameters, with local shape governed by the singular values of a matrix that is a function of the local linear representation. We develop new perturbation results for how the singular values of matrices of this sort behave as we add a fraction of the identity and multiply by certain diagonal matrices. A direct application of our perturbation results explains analytically why a network with skip connections (such as a ResNet or DenseNet) is easier to optimize than a ConvNet: thanks to its more stable singular values and smaller condition number, the local loss surface of such a network is less erratic, less eccentric, and features local minima that are more accommodating to gradient-based optimization. Our results also shed new light on the impact of different nonlinear activation functions on a deep network\u2019s singular values, regardless of its architecture.",
+      "authors": [
+        "R. Riedi",
+        "Randall Balestriero",
+        "Richard Baraniuk"
+      ],
+      "publication_year": 2022,
+      "venue": "Constructive approximation",
+      "cited_by_count": 15,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "e52147c6777ebe21002be922c610860b0e5a6738",
+      "title": "A new ensemble residual convolutional neural network for remaining useful life estimation.",
+      "doi": "10.3934/mbe.2019040",
+      "arxiv_id": null,
+      "abstract": "Remaining useful life (RUL) estimation is one of the most important component in prognostic health management (PHM) system in modern industry. It defined as the length from the current time to the end of the useful life. With the rapid development of the smart manufacturing, the data-driven RUL approaches have been widely investigated in both academic and engineering fields. Deep learning, which is a new paradigm in machine learning, has been applied in the RUL related fields, and has achieved remarkable results. However, classical deep learning algorithms also encounter the vanishing/exploding gradient problem found in artificial neural network with gradient-based learning methods and backpropagation. In this research, a new residual convolutional neural network (ResCNN) is proposed. ResCNN applies the residual block which skips several blocks of convolutional layers by using shortcut connections, and can help to overcome vanishing/exploding gradient problem. What's more, the ResCNN is enhanced by using the k-fold ensemble method. The proposed ensemble ResCNN is conducted on the C-MAPSS data provided by NASA. The results show that the proposed ensemble ResCNN has achieved significant improvement in both the mean and the standard deviation of the prediction RUL values. The proposed ensemble ResCNN has also compared with other famous machine learning and deep learning methods, including Multilayer Perceptron, Support Vector Machines, Deep Belief Networks, Long Short-Term Memory Model, Convolutional Neural Network and many other methods in literatures. The comparison results show that ensemble ResCNN achieved the start-of-the-art results, and outperform almost all of them.",
+      "authors": [
+        "Long Wen",
+        "Yan Dong",
+        "Liang Gao"
+      ],
+      "publication_year": 2019,
+      "venue": "Mathematical biosciences and engineering : MBE",
+      "cited_by_count": 71,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "788ed02e387c36f1a389bdc8ba4489b1f22912c2",
+      "title": "Facial UV map completion for pose-invariant face recognition: a novel adversarial approach based on coupled attention residual UNets",
+      "doi": "10.1186/s13673-020-00250-w",
+      "arxiv_id": "2011.00912",
+      "abstract": "Pose-invariant face recognition refers to the problem of identifying or verifying a person by analyzing face images captured from different poses. This problem is challenging due to the large variation of pose, illumination and facial expression. A promising approach to deal with pose variation is to fulfill incomplete UV maps extracted from in-the-wild faces, then attach the completed UV map to a fitted 3D mesh and finally generate different 2D faces of arbitrary poses. The synthesized faces increase the pose variation for training deep face recognition models and reduce the pose discrepancy during the testing phase. In this paper, we propose a novel generative model called Attention ResCUNet-GAN to improve the UV map completion. We enhance the original UV-GAN by using a couple of U-Nets. Particularly, the skip connections within each U-Net are boosted by attention gates. Meanwhile, the features from two U-Nets are fused with trainable scalar weights. The experiments on the popular benchmarks, including Multi-PIE, LFW, CPLWF and CFP datasets, show that the proposed method yields superior performance compared to other existing methods.",
+      "authors": [
+        "In Seop Na",
+        "Chung Tran",
+        "Dung Nguyen",
+        "S. Dinh"
+      ],
+      "publication_year": 2020,
+      "venue": "Hum. centric Comput. Inf. Sci.",
+      "cited_by_count": 13,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

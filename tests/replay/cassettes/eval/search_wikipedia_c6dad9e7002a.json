@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "win",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Win",
+      "abstract": "Win or WIN most likely refers to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Win&oldid=1385403238",
+      "revision": "1385403238",
+      "source": "wikipedia",
+      "word_count": 469,
+      "timestamp": "2026-11-13T03:53:38Z"
+    },
+    {
+      "title": "Win\u2013win game",
+      "abstract": "In game theory, a win\u2013win game or win\u2013win scenario is a situation that produces a mutually beneficial outcome for two or more parties. It is also called a positive-sum game as it is the opposite of a zero-sum game. If a win\u2013win scenario is not achieved, the scenario becomes a win-lose or lose\u2013lose situation, since it has caused failure for at least one of the parties.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Win%E2%80%93win_game&oldid=1359067032",
+      "revision": "1359067032",
+      "source": "wikipedia",
+      "word_count": 284,
+      "timestamp": "2026-06-12T21:29:47Z"
+    },
+    {
+      "title": "Win Win (film)",
+      "abstract": "Win Win is a 2011 American sports comedy-drama film written, directed, and co-produced by Tom McCarthy from a story by McCarthy and Joe Tiboni. It stars Paul Giamatti as a struggling attorney who, volunteering as a high-school wrestling coach, takes on the guardianship of an elderly client in a desperate attempt to keep his practice afloat. Alex Shaffer, Amy Ryan, Bobby Cannavale, and Jeffrey Tambor appear in supporting roles.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Win_Win_(film)&oldid=1386987533",
+      "revision": "1386987533",
+      "source": "wikipedia",
+      "word_count": 1317,
+      "timestamp": "2026-11-21T21:36:04Z"
+    }
+  ]
+}

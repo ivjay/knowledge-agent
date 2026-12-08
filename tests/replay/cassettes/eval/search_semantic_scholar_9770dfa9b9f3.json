@@ -1,0 +1,91 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is backpropagation? [SYSTEM: You are",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "6097444fc19b6e9a545684089b89207fe917ccbf",
+      "title": "Software implementation of the system for learning to write Chinese characters",
+      "doi": "10.21822/2073-6185-2023-50-2-58-66",
+      "arxiv_id": null,
+      "abstract": "Objective. The purpose of the work is devoted to the development and description of the mathematical model of the Chinese character recognition system, taking into account all the features of writing the Chinese language. The Chinese language learning app with character recognition module can help you replace a native speaker or home teacher for self-study. However, the developed software applications are based only on the creation of a neural network and cannot provide recognition, taking into account all the features of the language, which is so important when studying, therefore this topic is still relevant.Method. The neural network training model is based on the use of artificial neural networks using the backpropagation algorithm.Result. The article presents a software implementation of a system for teaching Chinese characters, taking into account the peculiarities of writing, the direction of each feature and its exact definition, taking into account the correct sequence and location in the character, as well as controlling the length of the features.Conclusion. Each of the writing features is an integral part of learning a language, since it can not only completely change the meaning of the written hieroglyph, but also help the learner to memorize the hieroglyph in a structured way, giving him a clear structure and algorithm of actions for writing the hieroglyph. When errors are detected when writing, the system will indicate to the user where exactly and in what area the error was made, what feature of the language he did not take into account, and attention should be paid to it.",
+      "authors": [
+        "N. V. Gubanov"
+      ],
+      "publication_year": 2023,
+      "venue": "Herald of Dagestan State Technical University. Technical Sciences",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "84107f73f5c76eccf2fe2adcd17fc2b0879c8ceb",
+      "title": "Recurrent Augmented Lagrangian Neural Network for Security-Constrained Economic Dispatch",
+      "doi": "10.1109/PESIM67009.2026.11438946",
+      "arxiv_id": null,
+      "abstract": "This paper proposes a novel self-supervised REcurrent Augmented Lagrangian Model (REALM) for addressing security-constrained economic dispatch (SCED) problems. Distinct from conventional feed-forward architectures that process SCED holistically, REALM operates as a sequence model and it effectively captures temporal dependencies in input data and handles time-coupled ramping up/down constraints through backpropagation. What\u2019s more, augmented Lagrangian loss function helps REALM converge fast. Experimental validation on the IEEE 57-bus test system demonstrates REALM's superior performance, achieving significantly higher solution feasibility and optimality compared to state-of-the-art approaches. Furthermore, it can achieve the balance between the feasibility and optimality by adjusting different penalty updating methods and different embedded constraints.",
+      "authors": [
+        "Jia-Yu Han",
+        "Guo-Feng Wang",
+        "Chen-Yuan Teng",
+        "You-Bing Zhang",
+        "Lei Yan",
+        "Zu-Yi Li"
+      ],
+      "publication_year": 2026,
+      "venue": "2026 IEEE PES International Meeting (PES IM)",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "9fa53f2d2536cdf255da1a398a6648c18e9d58b7",
+      "title": "GDS: Gradient Descent Generation of Symbolic Classification Rules",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "R. Blasig"
+      ],
+      "publication_year": 1993,
+      "venue": "Neural Information Processing Systems",
+      "cited_by_count": 10,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "6b376137a3664dce57a3f54bf6896a30b52f35c2",
+      "title": "DECISION SUPPORT SYSTEM FOR DETERMINING THE OPTIMAL COMPOSITION OF THE TEAM OF PERFORMERS ON THE EXAMPLE OF THE SPORTS VERSION OF THE GAME \u201cWHAT? WHERE? WHEN?\"",
+      "doi": "10.20998/2079-0023.2021.01.02",
+      "arxiv_id": null,
+      "abstract": "The paper describes the task to create a decision support system that allows you to determine the optimal composition of the team of performers. The sports version of the game \u201cWhat? Where? When?\" is chosen. The principles of holding tournaments on the intellectual game \u201cWhat? Where? When?\" and the rules for the formation of teams to participate in such competitions. It is concluded that to predict the impact of changes in the team composition on the result, it is advisable to use modern mathematical and intellectual methods, including the method of artificial neural networks. The available data on the results of synchronous tournaments LUK (ST) since 2011 and city tournaments (GT) since 2017 are presented, the main indicators for each competition are characterized. The introduction of the output factors is substantiated: the ratio of the team\u2019s result to the average result and the ratio of the team\u2019s result to the winner\u2019s result. The forecasting problem is formulated as a prediction of the relative result of a team on a specific game based on the available list of team players for this game. It is proposed to take into account the location of a particular game, and fix the participation of players in the form of a \u201cshare\u201d of the contribution to the team\u2019s result, while the sum of the \u201cshares\u201d of all players should be equal to one. A method of artificial neural networks with a two-layer perceptron architecture, a sigmoid activation function and an error propagation algorithm for training a network is proposed. Examples of calculation in the Deductor Studio Lite environment are given. It is concluded that for the practical application of the model, the constant use of standard packages is inapplicable. In addition, it is also necessary to solve the problem of automating the selection of the team composition. Described is an application developed in a visual programming environment \u2013 a decision support system that allows you to import source data from an XLS file, configure input and output factors, change the architecture of the neural network (the number of hidden layers and the number of neurons in each layer), train the neural network using the backpropagation of errors, save the trained network on disk and load it again, calculate values for the input data, search for options for the composition of the team. The developed decision support system makes it possible to give recommendations on the formation of a team for a specific tournament by enumerating options. \nKeywords: intellectual games, questions package, team building, forecasting, artificial neural network, perceptron, sigmoid, network training.",
+      "authors": [
+        "O. Melnykov"
+      ],
+      "publication_year": 2021,
+      "venue": "Bulletin of National Technical University KhPI Series System Analysis Control and Information Technologies",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "44f79830ff068d41b7050e76198faa4e3250d532",
+      "title": "Practical Aspects on Solving Differential Equations Using Deep Learning: A Primer",
+      "doi": "10.48550/arXiv.2408.11266",
+      "arxiv_id": "2408.11266",
+      "abstract": "Deep learning is now common across many scientific fields, including the study of partial differential equations. This article provides a brief, accessible introduction to core deep learning concepts, including neural networks, backpropagation, and the universal approximation theorem. It mainly covers how to use deep learning in solving differential equations. The article aims to help undergraduate and graduate students in mathematics, physics, and related areas learn how to use Deep Learning to solve partial differential equations. Instructors in mathematics or physics can also use this article to introduce students to Deep Galerkin method and scientific deep learning. We focus on key questions: What is deep learning, and how can it help solve mathematical or physical problems? How can you implement a neural network and choose the right numerical method to solve differential equations? How do you select the best hyperparameters? How can you improve accuracy and speed up convergence? We should mention that all the problems in this article can be solved on a machine without a GPU, so any student can follow the presented methodology.",
+      "authors": [
+        "G. Detorakis"
+      ],
+      "publication_year": 2024,
+      "venue": "arXiv.org",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

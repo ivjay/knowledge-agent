@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "support",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Support",
+      "abstract": "Support may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Support&oldid=1331116057",
+      "revision": "1331116057",
+      "source": "wikipedia",
+      "word_count": 229,
+      "timestamp": "2026-01-04T16:53:51Z"
+    },
+    {
+      "title": "Technical support",
+      "abstract": "Technical support, commonly shortened as tech support, is a form of customer service provided to assist users in resolving problems with products such as consumer electronics and software. Technical support is typically delivered through call centers, online chat, and email services. In addition, many companies operate online forums or discussion boards where customers can provide peer-to-peer assistance, a practice shown to reduce the workload and costs of formal support channels.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Technical_support&oldid=1388508331",
+      "revision": "1388508331",
+      "source": "wikipedia",
+      "word_count": 1937,
+      "timestamp": "2026-11-28T14:06:13Z"
+    },
+    {
+      "title": "Peer support",
+      "abstract": "Peer support occurs when people provide knowledge, experience, emotional, social or practical help to each other. It commonly refers to an initiative consisting of trained supporters, and can take a number of forms such as peer mentoring, reflective listening, or counseling. Peer support is also used to refer to initiatives where colleagues, members of self-help organizations and others meet, in person or online, as equals to give each other connection and support on a reciprocal basis.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Peer_support&oldid=1363236187",
+      "revision": "1363236187",
+      "source": "wikipedia",
+      "word_count": 6276,
+      "timestamp": "2026-07-08T22:29:04Z"
+    }
+  ]
+}

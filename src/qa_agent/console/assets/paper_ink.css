@@ -1,0 +1,452 @@
+/* ============================================================================
+   Paper & Ink: the global stylesheet of the QA Agent workbench
+   File: src/qa_agent/console/assets/paper_ink.css
+   DESIGN.md is the authority for every value; ui.py mirrors the tokens.
+
+   Injected once per script run by ui.inject_css() from app.py:
+       css = this file + (ui.NIGHT_TOKENS when st.context.theme.type is dark)
+   Never write a literal style tag, or any left angle bracket, in this file,
+   even in a comment: the browser-side sanitizer drops the whole block when
+   it sees an opening tag, and a closing tag would end the block early and
+   leak the rest as page text. inject_css() escapes any left angle bracket
+   defensively.
+
+   Scope. config.toml paints every large surface, widget, alert ink, table
+   and chart palette. This file styles our own .pi-* classes (rendered by
+   ui.py from html.escape()d data), a few verified data-testid hooks
+   (stMainBlockContainer, stHeading, stCaptionContainer, stMetric*,
+   stAlertContainer, stExpanderIcon*, stNavSectionHeader, stSidebarNavLink,
+   stSidebar), and stable .st-key-KEY classes. It never hides, swaps or
+   resizes a Streamlit widget or st.dataframe by viewport.
+
+   Rules carried here: no shadow for depth, no gradient, no blur, nothing
+   rotated, no one-sided border on a box, uppercase only inside stamps,
+   nothing under 0.8rem (12 px at the 15 px root), muted text at full
+   opacity in ink-soft.
+   ============================================================================ */
+
+/* ---- 1. Tokens: day ------------------------------------------------------ */
+:root {
+  --paper: #F6F1E7;
+  --manila: #ECE4D4;
+  --manila-deep: #E2D8C3;          /* non-text fills only */
+  --ink: #1E1A15;
+  --ink-press: #221E19;
+  --ink-soft: #6A6056;             /* 5.45:1 on paper, 4.86:1 on manila */
+  --ink-disabled: #8A8073;
+  --rule: rgba(128, 112, 88, 0.30);
+  --rule-strong: rgba(128, 112, 88, 0.55);
+  --rule-control: #93887A;         /* 3.09:1: control borders */
+  --link: #2A5A86;
+  --pencil: #C8502E;               /* marks and rules */
+  --pencil-text: #A33D1C;          /* pencil read as text, 5.75:1 */
+  --pencil-soft: rgba(200, 80, 46, 0.20);
+  --tier-1: #2E5E8C;
+  --tier-2: #6B4C93;
+  --tier-3: #9C4626;
+  --tier-bg: #6F665C;
+  --supported: #2A6F47;
+  --contradicted: #B33A26;
+  --not-found: #8F5A0E;
+  --pending: #6F665C;
+  --on-solid: #F6F1E7;             /* text on a solid semantic fill */
+  --focus: #221E19;
+  --tint: rgba(128, 112, 88, 0.09);   /* hover rows, quiet panels */
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "Fira Mono", ui-monospace, Consolas, monospace;
+
+  --fs-small: 0.8667rem;           /* 13 px */
+  --fs-label: 0.8rem;              /* 12 px: the floor */
+  --s-3xs: 0.25rem; --s-2xs: 0.5rem; --s-xs: 0.75rem; --s-sm: 1rem;
+  --s-md: 1.5rem; --s-lg: 2rem; --s-xl: 3rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The sidebar is ink in both themes: pin its tokens here so a stale
+   st.context.theme.type can never flip it. */
+[data-testid="stSidebar"] {
+  --paper: #1C1915; --manila: #2A2620; --manila-deep: #342F27;
+  --ink: #EDE5D6; --ink-soft: #9E978D;
+  --rule: rgba(237, 229, 214, 0.14); --rule-strong: rgba(237, 229, 214, 0.28);
+  --pencil: #E07A5A; --pencil-text: #E07A5A;
+  --tier-1: #7FA9D4; --tier-2: #B39AD6; --tier-3: #E08A66; --tier-bg: #A69B8D;
+  --supported: #6FBF8A; --contradicted: #E0735F; --not-found: #D9A441; --pending: #A69B8D;
+  --on-solid: #1C1915; --focus: #EDE5D6;
+  --tint: rgba(237, 229, 214, 0.07);
+}
+
+/* ---- 2. Browser surfaces ------------------------------------------------- */
+::selection { background: var(--pencil-soft); color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[data-testid="stSidebar"] :focus-visible { outline-color: var(--focus); }
+a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+code, kbd, samp, [data-testid="stCode"] { font-variant-ligatures: none; }
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li { max-width: 72ch; }
+/* Quotations are marked by italics, not a side bar. */
+[data-testid="stMarkdownContainer"] blockquote {
+  border: 0; margin-left: var(--s-md); padding: 0;
+  font-family: var(--serif); font-style: italic; color: var(--ink-soft);
+}
+
+/* ---- 3. Read pages: one centred measure ---------------------------------- */
+.st-key-pi-read { max-width: 48rem; width: 100%; margin-inline: auto; }
+.st-key-pi-read [data-testid="stMarkdownContainer"] p { max-width: 68ch; }
+
+/* ---- 4. Headings --------------------------------------------------------- */
+[data-testid="stHeading"] h1,
+[data-testid="stHeading"] h2,
+[data-testid="stHeading"] h3 { letter-spacing: -0.01em; font-optical-sizing: auto; text-wrap: balance; }
+[data-testid="stMainBlockContainer"] [data-testid="stHeading"] h1 {
+  line-height: 1.15; padding-bottom: var(--s-2xs); border-bottom: 3px double var(--rule-strong);
+}
+
+/* ---- 5. Small print: quieter by size, never by lightness ------------------ */
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p,
+[data-testid="stCaptionContainer"] * { color: var(--ink-soft); opacity: 1; }
+[data-testid="stCaptionContainer"] p { font-size: var(--fs-small); line-height: 1.45; }
+[data-testid="stCaptionContainer"] a { color: var(--link); }
+
+/* ---- 6. st.metric: the readout tile -------------------------------------- */
+[data-testid="stMetric"] { border-top: 2px solid var(--ink); padding: var(--s-2xs) 0; }
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 600;
+  letter-spacing: 0.02em; color: var(--ink-soft); text-transform: none;
+}
+[data-testid="stMetricValue"] {
+  font-family: var(--serif); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.01em;
+}
+[data-testid="stMetricDelta"] { font-size: var(--fs-small); }
+
+/* ---- 7. Alerts: a full 1 px border in the alert's own ink ---------------- */
+[data-testid="stAlertContainer"] { border: 1px solid currentColor; border-radius: 2px; }
+
+/* ---- 8. st.status icons take the verdict inks ---------------------------- */
+[data-testid="stExpanderIconSpinner"] { color: var(--tier-1); }
+[data-testid="stExpanderIconCheck"]   { color: var(--supported); }
+[data-testid="stExpanderIconError"]   { color: var(--contradicted); }
+
+/* ---- 9. Sidebar navigation ----------------------------------------------- */
+[data-testid="stNavSectionHeader"],
+[data-testid="stNavSectionHeader"] * {
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 600;
+  letter-spacing: 0.02em; text-transform: none; color: var(--ink-soft);
+}
+[data-testid="stNavSectionHeader"] { padding-top: var(--s-xs); cursor: pointer; }
+/* The section's collapse arrow is a Material Symbols glyph: keep its icon
+   font, or the ligature name ("expand_more") shows as text. */
+[data-testid="stNavSectionHeader"] [data-testid="stIconMaterial"] {
+  font-family: "Material Symbols Rounded", "Material Symbols Outlined", sans-serif;
+  font-size: 1.15rem; font-weight: 400; letter-spacing: normal; text-transform: none;
+  font-feature-settings: "liga"; line-height: 1;
+}
+[data-testid="stSidebarNavLink"] { position: relative; padding-left: 1rem; border-radius: 2px; transition: background-color 120ms var(--ease); }
+[data-testid="stSidebarNavLink"]:hover { background: var(--tint); }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: var(--manila); }
+[data-testid="stSidebarNavLink"][aria-current="page"] span { font-weight: 600; }
+[data-testid="stSidebarNavLink"][aria-current="page"]::before {
+  content: ""; position: absolute; left: 0.4rem; top: 50%;
+  width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--pencil);
+}
+
+/* ---- 10. Title row and state chip --------------------------------------- */
+.pi-header { margin: 0 0 var(--s-sm); }
+.pi-titlerow {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: var(--s-2xs) var(--s-sm); padding-bottom: var(--s-2xs); border-bottom: 3px double var(--rule-strong);
+}
+.pi-header h1 {
+  margin: 0; padding: 0; min-width: 0; font-family: var(--serif); font-weight: 400;
+  font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink);
+  font-optical-sizing: auto; text-wrap: balance;
+}
+.pi-deck {
+  display: block; margin: var(--s-2xs) 0 0; max-width: 72ch; font-family: var(--serif);
+  font-style: italic; font-size: 1.0667rem; line-height: 1.4; color: var(--ink-soft);
+}
+.pi-chip {
+  display: inline-block; white-space: nowrap; padding: 0.1rem var(--s-2xs);
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em; line-height: 1.3;
+  color: var(--pencil-text); background: var(--paper); border: 1px solid var(--pencil); border-radius: 2px;
+}
+.pi-chip.killed { color: var(--on-solid); background: var(--contradicted); border-color: var(--contradicted); }
+/* Today's Claude budget is used: the run falls back to the free models. */
+.pi-chip.low { color: var(--not-found); border-color: var(--not-found); }
+
+/* ---- 11. Masthead (Demo only) -------------------------------------------- */
+.pi-masthead { margin: 0 0 var(--s-sm); }
+.pi-masthead .pi-title {
+  margin: 0; padding-bottom: var(--s-2xs); border-bottom: 3px double var(--rule-strong);
+  font-family: var(--serif); font-weight: 500; font-size: 2.25rem; line-height: 1.05;
+  letter-spacing: -0.015em; color: var(--ink); font-optical-sizing: auto;
+}
+.pi-masthead .pi-sub { margin: var(--s-2xs) 0 0; max-width: 68ch; font-family: var(--sans); font-size: var(--fs-small); line-height: 1.45; color: var(--ink-soft); }
+
+/* ---- 12. Section head ---------------------------------------------------- */
+.pi-section {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3xs) var(--s-sm);
+  margin: var(--s-lg) 0 var(--s-2xs); padding-top: var(--s-2xs); border-top: 1px solid var(--rule-strong);
+}
+.pi-section h2 {
+  margin: 0; padding: 0; font-family: var(--serif); font-weight: 500; font-size: 1.25rem;
+  line-height: 1.2; letter-spacing: -0.01em; color: var(--ink);
+}
+.pi-section .pi-cap { font-family: var(--sans); font-size: var(--fs-small); line-height: 1.45; color: var(--ink-soft); }
+
+/* ---- 13. Empty state ----------------------------------------------------- */
+.pi-empty { max-width: 60ch; margin: var(--s-sm) 0; padding: var(--s-sm) var(--s-sm); border: 1px dashed var(--rule-strong); border-radius: 2px; font-family: var(--sans); color: var(--ink-soft); }
+.pi-empty .pi-empty-t { display: block; margin-bottom: var(--s-3xs); font-family: var(--serif); font-size: 1.25rem; line-height: 1.2; color: var(--ink); }
+.pi-empty .pi-empty-h { display: block; font-size: var(--fs-small); line-height: 1.5; }
+
+/* ---- 14. Provenance stamp and tier pill ---------------------------------- */
+.pi-prov { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-3xs) var(--s-2xs); }
+.pi-src { font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-soft); }
+.pi-stamp {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.1rem;
+  padding: var(--s-3xs) var(--s-2xs); border: 2px solid currentColor; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--paper), inset 0 0 0 2px currentColor;   /* the double rule: line work */
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; line-height: 1.15;
+  letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  color: var(--tier-bg); background: var(--paper);
+}
+.pi-stamp .pi-stamp-l { display: inline-flex; align-items: center; gap: 0.4rem; }
+.pi-stamp small { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.06em; }
+.pi-sig { display: inline-flex; align-items: flex-end; gap: 2px; height: 9px; }
+.pi-sig i { display: block; width: 3px; border-radius: 1px; background: currentColor; opacity: 0.3; }
+.pi-sig i:nth-child(1) { height: 3px; }
+.pi-sig i:nth-child(2) { height: 6px; }
+.pi-sig i:nth-child(3) { height: 9px; }
+.pi-stamp.t1 { color: var(--on-solid); background: var(--tier-1); border-color: var(--tier-1);
+               box-shadow: inset 0 0 0 1px var(--tier-1), inset 0 0 0 2px var(--on-solid); }
+.pi-stamp.t1 .pi-sig i { opacity: 1; }
+.pi-stamp.t2 { color: var(--tier-2); }
+.pi-stamp.t2 .pi-sig i:nth-child(-n+2) { opacity: 1; }
+.pi-stamp.t3 { color: var(--tier-3); border-style: dashed; box-shadow: none; }
+.pi-stamp.t3 .pi-sig i:nth-child(1) { opacity: 1; }
+.pi-stamp.bg { color: var(--tier-bg); border-style: dotted; box-shadow: none; }
+/* The compact pill: one line, dense lists, on paper only. */
+.pi-stamp.compact {
+  flex-direction: row; align-items: center; gap: 0.4rem; padding: 0.1rem var(--s-2xs);
+  border-width: 1px; border-radius: 999px; box-shadow: none; background: var(--paper);
+}
+.pi-stamp.compact.t1 { color: var(--tier-1); background: var(--paper); border-color: var(--tier-1); }
+
+/* ---- 15. Verdict mark ---------------------------------------------------- */
+.pi-mark {
+  display: inline-flex; align-items: baseline; gap: 0.3rem; white-space: nowrap;
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em; text-transform: none;
+}
+.pi-mark::before { font-family: var(--mono); font-size: 0.9rem; font-weight: 700; line-height: 1; }
+.pi-mark.supported    { color: var(--supported); }    .pi-mark.supported::before    { content: "\2713"; }
+.pi-mark.contradicted { color: var(--contradicted); } .pi-mark.contradicted::before { content: "\2715"; }
+.pi-mark.not_found    { color: var(--not-found); }    .pi-mark.not_found::before    { content: "?"; }
+.pi-mark.pending      { color: var(--pending); }      .pi-mark.pending::before      { content: "\2026"; }
+
+/* ---- 16. Claims ledger --------------------------------------------------- */
+.pi-ledger-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3xs) var(--s-sm);
+  margin: var(--s-xs) 0 var(--s-3xs); font-family: var(--sans); font-size: var(--fs-label); font-weight: 600;
+  letter-spacing: 0.02em; color: var(--ink-soft);
+}
+.pi-ledger-head .pi-tally { font-weight: 400; font-size: var(--fs-small); color: var(--ink-soft); }
+.pi-ledger { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-family: var(--sans); font-size: 1rem; }
+.pi-ledger th {
+  padding: var(--s-2xs); text-align: left; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em;
+  text-transform: none; color: var(--ink-soft); border-bottom: 1px solid var(--rule-strong);
+}
+.pi-ledger td { padding: var(--s-2xs); vertical-align: top; border-bottom: 1px solid var(--rule); min-width: 0; overflow-wrap: anywhere; }
+.pi-ledger tr:hover td { background: var(--tint); }
+.pi-ledger .n, .pi-claim .n { width: 2.4rem; font-family: var(--mono); font-size: var(--fs-label); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.pi-ledger .claim, .pi-claim .claim { font-family: var(--serif); font-size: 1rem; line-height: 1.4; color: var(--ink); }
+.pi-ledger .ev, .pi-claim .ev { font-family: var(--serif); font-style: italic; font-size: 0.9333rem; line-height: 1.4; color: var(--ink-soft); }
+.pi-ledger .ev.none span.pi-none, .pi-claim .ev.none span.pi-none {
+  display: inline-block; padding: 0.1rem var(--s-2xs); border: 1px dashed var(--not-found); border-radius: 2px;
+  font-family: var(--sans); font-style: normal; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em; color: var(--not-found);
+}
+.pi-claim {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: var(--s-3xs) var(--s-xs);
+  padding: var(--s-2xs) 0; border-bottom: 1px solid var(--rule); font-family: var(--sans);
+}
+.pi-claim:first-of-type { border-top: 2px solid var(--ink); }
+.pi-claim .ev { grid-column: 2 / -1; }
+
+/* ---- 17. Reference list -------------------------------------------------- */
+.pi-ref {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: var(--s-3xs) var(--s-2xs);
+  padding: var(--s-2xs) 0; border-top: 1px solid var(--rule); font-family: var(--sans); scroll-margin-top: 4rem;
+}
+.pi-ref:last-child { border-bottom: 1px solid var(--rule); }
+.pi-ref:target { background: var(--tint); }
+.pi-ref .pi-ref-n { font-family: var(--mono); font-size: var(--fs-label); color: var(--ink-soft); padding-top: 0.2rem; }
+.pi-ref .pi-ref-t { font-family: var(--serif); font-size: 1rem; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.pi-ref .pi-ref-m {
+  grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3xs) var(--s-xs);
+  min-width: 0; font-size: var(--fs-small); color: var(--ink-soft);
+}
+.pi-ref .pi-ref-m > span { white-space: nowrap; }
+
+/* ---- 18. Passage card ---------------------------------------------------- */
+.pi-passage {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3xs) var(--s-sm);
+  padding: var(--s-xs) 0; border-top: 1px solid var(--rule); font-family: var(--sans);
+}
+.pi-passage:last-of-type { border-bottom: 1px solid var(--rule); }
+.pi-passage .pi-passage-h { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3xs) var(--s-2xs); min-width: 0; font-size: var(--fs-small); color: var(--ink-soft); }
+.pi-passage .pi-passage-t { grid-column: 1; font-family: var(--serif); font-size: 1rem; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.pi-passage .pi-score { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: var(--mono); font-size: var(--fs-label); line-height: 1.4; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pi-passage .pi-score small { display: block; font-family: var(--sans); font-size: var(--fs-label); color: var(--ink-soft); }
+.pi-passage .pi-q { grid-column: 1 / -1; margin: var(--s-3xs) 0 0; font-family: var(--serif); font-style: italic; font-size: 0.9333rem; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+.pi-passage.used { background: var(--tint); }
+
+/* ---- 19. Identifier chip ------------------------------------------------- */
+.pi-id {
+  display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom;
+  padding: 0.1rem 0.4rem; border-radius: 2px; background: var(--manila); color: var(--ink);
+  font-family: var(--mono); font-size: var(--fs-label); line-height: 1.4; font-variant-ligatures: none; text-decoration: none;
+}
+.pi-id .pi-kind { margin-right: 0.35rem; font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; color: var(--ink-soft); }
+a.pi-id { text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 0.18em; }
+a.pi-id:hover { text-decoration-color: var(--ink); }
+
+/* ---- 20. Pipeline rail --------------------------------------------------- */
+/* Five stops: plan, retrieve, draft, verify, final check (ui.STAGES). */
+.pi-rail { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: var(--s-2xs) 0 var(--s-sm); padding: 0; list-style: none; font-family: var(--sans); }
+.pi-rail::before { content: ""; position: absolute; top: 9px; left: calc(100% / 10); right: calc(100% / 10); border-top: 1px solid var(--rule-strong); }
+.pi-stop { position: relative; min-width: 0; padding: 1.4rem 0.2rem 0; text-align: center; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em; color: var(--ink-soft); }
+.pi-stop::before {
+  content: ""; position: absolute; top: 3px; left: 50%; width: 13px; height: 13px; margin-left: -6.5px;
+  box-sizing: border-box; border-radius: 50%; border: 2px solid var(--rule-control); background: var(--paper);
+}
+.pi-stop .pi-sub { display: block; margin-top: 0.1rem; font-size: var(--fs-label); font-weight: 400; letter-spacing: 0; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pi-stop.done { color: var(--ink); }
+.pi-stop.done::before { background: var(--ink); border-color: var(--ink); }
+.pi-stop.active { color: var(--tier-1); }
+.pi-stop.active::before { border-color: var(--tier-1); animation: pi-pulse 1.4s ease-out infinite; }
+.pi-stop.verified { color: var(--supported); }
+.pi-stop.verified::before { background: var(--supported); border-color: var(--supported); }
+.pi-stop.failed { color: var(--contradicted); }
+.pi-stop.failed::before { background: var(--contradicted); border-color: var(--contradicted); }
+.pi-stop.skipped::before { border-style: dashed; }
+.pi-stop.locked::before { border-style: dashed; border-radius: 2px; }
+@keyframes pi-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tier-1) 40%, transparent); }
+  100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--tier-1) 0%, transparent); }
+}
+
+/* ---- 21. Readout tiles --------------------------------------------------- */
+.pi-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-2xs) var(--s-sm); margin: var(--s-2xs) 0 var(--s-sm); }
+/* Answer review's right pane is narrow: its four readouts share one row. */
+.st-key-review_readouts .pi-readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pi-readout { min-width: 0; border-top: 2px solid var(--ink); padding: var(--s-2xs) 0; font-family: var(--sans); color: var(--ink); }
+.pi-readout .pi-label { display: block; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em; line-height: 1.3; color: var(--ink-soft); }
+.pi-readout .pi-value { display: block; font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums lining-nums; }
+.pi-readout .pi-gate { display: block; margin-top: 0.15rem; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-soft); }
+.pi-readout .pi-gauge { position: relative; display: block; height: 3px; margin-top: var(--s-2xs); background: var(--rule); }
+.pi-readout .pi-gauge > i { position: absolute; left: 0; top: 0; bottom: 0; background: currentColor; }
+.pi-readout .pi-gauge > b { position: absolute; top: -3px; width: 2px; height: 9px; margin-left: -1px; background: var(--ink); }
+.pi-readout.pass .pi-value, .pi-readout.pass .pi-gauge { color: var(--supported); }
+.pi-readout.fail .pi-value, .pi-readout.fail .pi-gauge { color: var(--contradicted); }
+.pi-unmeasured { margin: calc(-1 * var(--s-2xs)) 0 var(--s-sm); font-family: var(--sans); font-size: var(--fs-small); line-height: 1.45; color: var(--ink-soft); }
+
+/* ---- 22. Aside (Learn) --------------------------------------------------- */
+.pi-aside { max-width: 60ch; margin: var(--s-sm) 0 var(--s-sm) var(--s-md); padding: 0; border: 0; font-family: var(--serif); font-style: italic; font-size: 1rem; line-height: 1.45; color: var(--ink); }
+.pi-aside .pi-by { display: block; margin-top: var(--s-3xs); font-family: var(--sans); font-style: normal; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em; color: var(--ink-soft); }
+.pi-aside .pi-by .pi-not-ev { color: var(--pencil-text); }
+
+/* ---- 23. Verdict seal (Demo) --------------------------------------------- */
+.pi-seal {
+  display: inline-grid; place-content: center; justify-items: center; gap: 0.15rem;
+  box-sizing: border-box; width: 7.5rem; min-height: 7.5rem; padding: var(--s-xs);
+  border-radius: 50%; border: 3px double currentColor; text-align: center; font-family: var(--sans);
+}
+.pi-seal .pi-seal-w { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+.pi-seal .pi-seal-l { font-size: var(--fs-small); line-height: 1.3; color: var(--ink-soft); }
+.pi-seal.verified  { color: var(--supported); }
+.pi-seal.abstained { color: var(--not-found); }
+.pi-seal.failed    { color: var(--contradicted); }
+.pi-animate .pi-seal { animation: pi-set-down 200ms var(--ease) both; }
+@keyframes pi-set-down { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+
+/* ---- 24. Demo answer block ----------------------------------------------- */
+.pi-answer { margin: var(--s-sm) 0; }
+.pi-verdict { display: flex; align-items: center; gap: var(--s-sm) var(--s-md); flex-wrap: wrap; margin-bottom: var(--s-sm); }
+.pi-verdict .pi-verdict-s { flex: 1 1 16rem; min-width: 0; margin: 0; font-family: var(--serif); font-size: 1.1333rem; line-height: 1.45; color: var(--ink); }
+.pi-replay {
+  display: inline-block; margin-bottom: var(--s-2xs); padding: 0.1rem var(--s-2xs); border: 1px dashed var(--pending); border-radius: 2px;
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em; color: var(--pending);
+}
+.pi-prose { max-width: 68ch; font-family: var(--serif); font-size: 1.1333rem; line-height: 1.55; color: var(--ink); }
+.pi-prose p { margin: 0 0 var(--s-sm); }
+.pi-prose a.pi-cite { font-family: var(--mono); font-size: var(--fs-label); text-decoration: none; color: var(--link); white-space: nowrap; }
+.pi-prose a.pi-cite:hover { text-decoration: underline; }
+.pi-searched { margin: 0 0 var(--s-sm); font-family: var(--sans); font-size: var(--fs-small); line-height: 1.45; color: var(--ink-soft); }
+/* What the final check found, one Small line between the answer and its sources. */
+.pi-checkline { max-width: 48rem; margin: calc(-1 * var(--s-2xs)) 0 var(--s-sm); font-family: var(--sans); font-size: var(--fs-small); line-height: 1.45; color: var(--ink-soft); }
+
+/* ---- 25. Run line and notes ---------------------------------------------- */
+/* The run's id chip, status mark, time and origin on one wrapping line. */
+.pi-run-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3xs) var(--s-2xs); margin: 0 0 var(--s-2xs); font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-soft); }
+/* A person's note or a retrieval note: one plain paragraph in Small. */
+.pi-note { max-width: 68ch; margin: 0 0 var(--s-xs); font-family: var(--sans); font-size: var(--fs-small); line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+
+/* ---- 26. Budget plate (Monitor) ------------------------------------------ */
+.pi-lock {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3xs) var(--s-sm); align-items: baseline;
+  max-width: 32rem; margin: var(--s-2xs) 0 var(--s-sm); padding: var(--s-xs) var(--s-sm);
+  border: 1px solid var(--rule-strong); border-radius: 2px; font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-soft);
+}
+.pi-lock b { min-width: 0; overflow-wrap: anywhere; font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; color: var(--ink); }
+.pi-lock .pi-rule { grid-column: 1 / -1; margin-top: var(--s-2xs); padding-top: var(--s-2xs); border-top: 1px solid var(--rule); }
+/* Hatching appears only in the killed state, around a contradicted border. */
+.pi-lock.killed {
+  border-color: var(--contradicted);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--contradicted) 12%, transparent) 0 6px, transparent 6px 12px);
+}
+.pi-lock.killed b.state { color: var(--contradicted); font-weight: 700; }
+.pi-lock b.spend { font-family: var(--serif); font-size: 1.1333rem; font-variant-numeric: tabular-nums lining-nums; }
+/* Today's spend (ink) and calls in flight (pencil) against the cap. */
+.pi-meter { display: flex; height: 6px; margin-bottom: var(--s-2xs); background: var(--rule); border-radius: 1px; overflow: hidden; }
+.pi-meter i { display: block; height: 100%; background: var(--ink); }
+.pi-meter i.flight { background: var(--pencil); }
+
+/* ---- 27. Retired helpers keep a quiet look ------------------------------- */
+.pi-mix { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3xs) var(--s-2xs); margin: var(--s-2xs) 0 var(--s-sm); font-family: var(--sans); font-size: var(--fs-small); color: var(--ink-soft); }
+.pi-mix .pi-n { font-family: var(--mono); font-size: var(--fs-label); color: var(--ink); }
+
+/* ---- 28. 900 px: rail sub-lines would collide ---------------------------- */
+@media (max-width: 900px) {
+  .pi-rail:not(.read) .pi-stop .pi-sub { display: none; }
+}
+
+/* ---- 29. Phone (640 px and under) ---------------------------------------- */
+@media (max-width: 640px) {
+  .pi-header h1, [data-testid="stHeading"] h1 { font-size: 1.5rem; }
+  .pi-masthead .pi-title { font-size: 1.75rem; }
+  [class*="st-key-"] button { min-height: 44px; }
+  .pi-rail { display: block; }
+  .pi-rail::before { display: none; }
+  .pi-stop { margin-left: 6px; padding: var(--s-3xs) 0 var(--s-3xs) 1.4rem; text-align: left; border-left: 1px solid var(--rule-strong); }
+  .pi-stop::before { left: -7px; top: 0.4rem; margin-left: 0; }
+  .pi-stop .pi-sub, .pi-rail:not(.read) .pi-stop .pi-sub { display: inline; margin-left: var(--s-2xs); }
+  .pi-ledger, .pi-ledger tbody { display: block; }
+  .pi-ledger thead { display: none; }
+  .pi-ledger tr { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: var(--s-3xs) 0; }
+  .pi-ledger td { display: block; border-bottom: 0; padding: var(--s-3xs) var(--s-2xs); }
+  .pi-ledger .n { grid-row: 1 / span 3; width: auto; }
+  .pi-ledger td:not(.n) { grid-column: 2; }
+  .pi-passage { grid-template-columns: minmax(0, 1fr); }
+  .pi-passage .pi-score { grid-column: 1; grid-row: auto; text-align: left; }
+  .pi-seal { width: 6.5rem; min-height: 6.5rem; padding: var(--s-2xs); }
+  .pi-readouts, .st-key-review_readouts .pi-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pi-aside { margin-left: var(--s-sm); }
+}
+
+/* ---- 30. Reduced motion: all of it off ----------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pi-animate .pi-seal, .pi-stop.active::before { animation: none; }
+  [data-testid="stSidebarNavLink"] { transition: none; }
+}

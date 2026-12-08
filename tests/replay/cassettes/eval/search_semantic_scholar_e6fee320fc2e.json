@@ -1,0 +1,169 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "Is reinforcement learning from human feedback",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "0286b2736a114198b25fb5553c671c33aed5d477",
+      "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
+      "doi": "10.48550/arXiv.2204.05862",
+      "arxiv_id": "2204.05862",
+      "abstract": "We apply preference modeling and reinforcement learning from human feedback (RLHF) to \ufb01netune language models to act as helpful and harmless assistants. We \ufb01nd this alignment training improves performance on almost all NLP evaluations, and is fully compatible with training for specialized skills such as python coding and summarization. We explore an iterated online mode of training, where preference models and RL policies are updated on a weekly cadence with fresh human feedback data, ef\ufb01ciently improving our datasets and models. Finally, we investigate the robustness of RLHF training, and identify a roughly linear relation between the RL reward and the square root of the KL divergence between the policy and its initialization. Alongside our main results, we perform peripheral analyses on calibration, competing objectives, and the use of OOD detection, compare our models with human writers, and provide samples from our models using prompts appearing in recent related work. Figure These plots show that PM accuracy decreases as we focus exclusively on comparisons between pairs of samples with high score. We have normalized all preference models to have the same mean score on a held-out dataset so that they\u2019re directly comparable, and then plotted accuracy for the comparisons where both samples have scores above a speci\ufb01c threshold.",
+      "authors": [
+        "Yuntao Bai",
+        "Andy Jones",
+        "Kamal Ndousse",
+        "Amanda Askell",
+        "Anna Chen",
+        "Nova DasSarma",
+        "Dawn Drain",
+        "Stanislav Fort",
+        "Deep Ganguli",
+        "T. Henighan",
+        "Nicholas Joseph",
+        "Saurav Kadavath",
+        "John Kernion",
+        "Tom Conerly",
+        "Sheer El Showk",
+        "Nelson Elhage",
+        "Zac Hatfield-Dodds",
+        "Danny Hernandez",
+        "Tristan Hume",
+        "Scott Johnston",
+        "S. Kravec",
+        "Liane Lovitt",
+        "Neel Nanda",
+        "Catherine Olsson",
+        "D. Amodei",
+        "Tom B. Brown",
+        "Jack Clark",
+        "Sam McCandlish",
+        "Chris Olah",
+        "Benjamin Mann",
+        "Jared Kaplan"
+      ],
+      "publication_year": 2022,
+      "venue": "arXiv.org",
+      "cited_by_count": 4554,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "0f7308fbcae43d22813f70c334c2425df0b1cce1",
+      "title": "Safe RLHF: Safe Reinforcement Learning from Human Feedback",
+      "doi": "10.48550/arXiv.2310.12773",
+      "arxiv_id": "2310.12773",
+      "abstract": "With the development of large language models (LLMs), striking a balance between the performance and safety of AI systems has never been more critical. However, the inherent tension between the objectives of helpfulness and harmlessness presents a significant challenge during LLM training. To address this issue, we propose Safe Reinforcement Learning from Human Feedback (Safe RLHF), a novel algorithm for human value alignment. Safe RLHF explicitly decouples human preferences regarding helpfulness and harmlessness, effectively avoiding the crowdworkers' confusion about the tension and allowing us to train separate reward and cost models. We formalize the safety concern of LLMs as an optimization task of maximizing the reward function while satisfying specified cost constraints. Leveraging the Lagrangian method to solve this constrained problem, Safe RLHF dynamically adjusts the balance between the two objectives during fine-tuning. Through a three-round fine-tuning using Safe RLHF, we demonstrate a superior ability to mitigate harmful responses while enhancing model performance compared to existing value-aligned algorithms. Experimentally, we fine-tuned the Alpaca-7B using Safe RLHF and aligned it with collected human preferences, significantly improving its helpfulness and harmlessness according to human evaluations.",
+      "authors": [
+        "Josef Dai",
+        "Xue-Hai Pan",
+        "Ruiyang Sun",
+        "Jia-Ming Ji",
+        "Xin-Bo Xu",
+        "Mickel Liu",
+        "Yi-Zhou Wang",
+        "Yao-Dong Yang"
+      ],
+      "publication_year": 2023,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 832,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "6eb46737bf0ef916a7f906ec6a8da82a45ffb623",
+      "title": "Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback",
+      "doi": null,
+      "arxiv_id": "2307.15217",
+      "abstract": "Reinforcement learning from human feedback (RLHF) is a technique for training AI systems to align with human goals. RLHF has emerged as the central method used to finetune state-of-the-art large language models (LLMs). Despite this popularity, there has been relatively little public work systematizing its flaws. In this paper, we (1) survey open problems and fundamental limitations of RLHF and related methods; (2) overview techniques to understand, improve, and complement RLHF in practice; and (3) propose auditing and disclosure standards to improve societal oversight of RLHF systems. Our work emphasizes the limitations of RLHF and highlights the importance of a multi-faceted approach to the development of safer AI systems.",
+      "authors": [
+        "Stephen Casper",
+        "Xander Davies",
+        "Claudia Shi",
+        "T. Gilbert",
+        "J'er'emy Scheurer",
+        "Javier Rando",
+        "Rachel Freedman",
+        "Tomasz Korbak",
+        "David Lindner",
+        "Pedro J Freire",
+        "Tony Wang",
+        "Samuel Marks",
+        "Charbel-Rapha\u00ebl S\u00e9gerie",
+        "Micah Carroll",
+        "Andi Peng",
+        "Phillip J. K. Christoffersen",
+        "Mehul Damani",
+        "Stewart Slocum",
+        "Usman Anwar",
+        "Anand Siththaranjan",
+        "Max Nadeau",
+        "Eric J. Michaud",
+        "J. Pfau",
+        "D. Krasheninnikov",
+        "Xin Chen",
+        "Lauro Langosco",
+        "Peter Hase",
+        "Erdem Biyik",
+        "A. Dragan",
+        "D. Krueger",
+        "Dorsa Sadigh",
+        "Dylan Hadfield-Menell"
+      ],
+      "publication_year": 2023,
+      "venue": "Trans. Mach. Learn. Res.",
+      "cited_by_count": 1046,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "600ff4c4ae9fc506c86673c5ecce4fa90803e987",
+      "title": "RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback",
+      "doi": null,
+      "arxiv_id": "2309.00267",
+      "abstract": "Reinforcement learning from human feedback (RLHF) has proven effective in aligning large language models (LLMs) with human preferences, but gathering high-quality preference labels is expensive. RL from AI Feedback (RLAIF), introduced in Bai et al., offers a promising alternative that trains the reward model (RM) on preferences generated by an off-the-shelf LLM. Across the tasks of summarization, helpful dialogue generation, and harmless dialogue generation, we show that RLAIF achieves comparable performance to RLHF. Furthermore, we take a step towards\"self-improvement\"by demonstrating that RLAIF can outperform a supervised fine-tuned baseline even when the AI labeler is the same size as the policy, or even the exact same checkpoint as the initial policy. Finally, we introduce direct-RLAIF (d-RLAIF) - a technique that circumvents RM training by obtaining rewards directly from an off-the-shelf LLM during RL, which achieves superior performance to canonical RLAIF. Our results suggest that RLAIF can achieve performance on-par with using human feedback, offering a potential solution to the scalability limitations of RLHF.",
+      "authors": [
+        "Harrison Lee",
+        "Samrat Phatale",
+        "H. Mansoor",
+        "Thomas Mesnard",
+        "Johan Ferret",
+        "Kellie Lu",
+        "Colton Bishop",
+        "Ethan Hall",
+        "Victor Carbune",
+        "Abhinav Rastogi",
+        "Sushant Prakash"
+      ],
+      "publication_year": 2023,
+      "venue": "International Conference on Machine Learning",
+      "cited_by_count": 799,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "18dc78d3f247f75aafca5422fe540f20b3cd455d",
+      "title": "Reinforcement Learning from Human Feedback",
+      "doi": "10.48550/arXiv.2504.12501",
+      "arxiv_id": "2504.12501",
+      "abstract": "Reinforcement learning from human feedback (RLHF) has become a crucial tool to build the latest machine learning systems at scale. The field grew around the core methods of RLHF into today's broader suite of post-training techniques. In this book, we give a comprehensive introduction to the core methods for post-training models for people with some level of quantitative background, organized around the canonical RLHF recipe. The book starts with what RLHF does and why it was created, with seminal technical milestones in its young history and a primer on reinforcement learning context needed to understand the book. The core of the book details every optimization stage in using RLHF, from starting with instruction tuning to training a reward model and finally all of rejection sampling, reinforcement learning, on-policy distillation, and direct alignment algorithms. The book also discusses broader topics, such as the origins of RLHF -- both in recent literature and in a convergence of disparate fields of science in economics, philosophy, and optimal control. The book concludes with advanced topics -- understudied or emerging research questions in synthetic data, tool-use, character training, and evaluation -- and open questions for the field. The book is released with a variety of companion resources, including a codebase, a library to compare model completions from within post-training stages, and an educational course, to be a one-stop shop for learning all foundational concepts for post-training language models.",
+      "authors": [
+        "Nathan Lambert"
+      ],
+      "publication_year": 2025,
+      "venue": "arXiv.org",
+      "cited_by_count": 133,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

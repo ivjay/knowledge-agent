@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "exact",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Exact",
+      "abstract": "Exact may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Exact&oldid=1092354062",
+      "revision": "1092354062",
+      "source": "wikipedia",
+      "word_count": 141,
+      "timestamp": "2022-06-09T19:54:38Z"
+    },
+    {
+      "title": "Exact sciences",
+      "abstract": "The exact sciences or quantitative sciences, sometimes called the exact mathematical sciences, are those sciences \"which admit of absolute precision in their results\"; especially the mathematical sciences. Examples of the exact sciences are mathematics, optics, astronomy, and physics, which many philosophers from Ren\u00e9 Descartes, Gottfried Leibniz, and Immanuel Kant to the logical positivists took as paradigms of rational and objective knowledge. These sciences have been practiced in many cultures from antiquity to modern times. Given their ties to mathematics, the exact sciences are characterized by accurate quantitative expression, precise predictions and/or rigorous methods of testing hypotheses involving quantifiable predictions and measurements.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Exact_sciences&oldid=1359552460",
+      "revision": "1359552460",
+      "source": "wikipedia",
+      "word_count": 806,
+      "timestamp": "2026-06-15T22:36:58Z"
+    },
+    {
+      "title": "Exact sequence",
+      "abstract": "In mathematics, an exact sequence is a sequence of morphisms between objects such that the image of one morphism equals the kernel of the next.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Exact_sequence&oldid=1386531420",
+      "revision": "1386531420",
+      "source": "wikipedia",
+      "word_count": 2222,
+      "timestamp": "2026-11-19T01:33:25Z"
+    }
+  ]
+}

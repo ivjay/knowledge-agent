@@ -1,0 +1,91 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What approaches exist for making deep",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2964292098",
+      "title": "Making Deep Neural Networks Robust to Label Noise: A Loss Correction Approach",
+      "doi": "10.1109/cvpr.2017.240",
+      "abstract": "We present a theoretically grounded approach to train deep neural networks, including recurrent networks, subject to class-dependent label noise. We propose two procedures for loss correction that are agnostic to both application domain and network architecture. They simply amount to at most a matrix inversion and multiplication, provided that we know the probability of each class being corrupted into another. We further show how one can estimate these probabilities, adapting a recent technique for noise estimation to the multi-class setting, and thus providing an end-to-end framework. Extensive experiments on MNIST, IMDB, CIFAR-10, CIFAR-100 and a large scale dataset of clothing images employing a diversity of architectures - stacking dense, convolutional, pooling, dropout, batch normalization, word embedding, LSTM and residual layers - demonstrate the noise robustness of our proposals. Incidentally, we also prove that, when ReLU is the only non-linearity, the loss curvature is immune to class-dependent label noise.",
+      "authors": [
+        "Giorgio Patrini",
+        "Alessandro Rozza",
+        "Aditya Krishna Menon",
+        "Richard Nock",
+        "Lizhen Qu"
+      ],
+      "publication_year": 2017,
+      "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "cited_by_count": 2073,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2533540300",
+      "title": "What Is Shared Decision Making? (and What It Is Not)",
+      "doi": "10.1111/acem.13065",
+      "abstract": "Both the practice of medicine and the expectations of patients regarding their care are changing. A point of confluence is in the need for medicine to be more patient centered, and in the need for patients to be more involved in their care.(1,2) This confluence is particularly pertinent when more than one reasonable approach is available to manage the patient's situation, and when those approaches differ in ways that matter to patients.(3) In shared decision-making (SDM), clinicians and patients work together to understand the patient's situation and to determine how best to address it. Emergency medicine is not exempt from these trends. In this paper we seek to define SDM and its role in contemporary healthcare. Our goal is to set the stage for the active exploration of SDM in the care of patients in the emergency department. This article is protected by copyright. All rights reserved",
+      "authors": [
+        "Marleen Kunneman",
+        "V\u00edctor M. Montori",
+        "Ana Casta\u00f1eda-Guarderas",
+        "Erik P. Hess"
+      ],
+      "publication_year": 2016,
+      "source": "Academic Emergency Medicine",
+      "cited_by_count": 169,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2740765036",
+      "title": "Deep Semantic Role Labeling: What Works and What\u2019s Next",
+      "doi": "10.18653/v1/p17-1044",
+      "abstract": "We introduce a new deep learning model for semantic role labeling (SRL) that significantly improves the state of the art, along with detailed analyses to reveal its strengths and limitations. We use a deep highway BiLSTM architecture with constrained decoding, while observing a number of recent best practices for initialization and regularization. Our 8-layer ensemble model achieves 83.2 F1 on theCoNLL 2005 test set and 83.4 F1 on CoNLL 2012, roughly a 10% relative error reduction over the previous state of the art. Extensive empirical analysis of these gains show that (1) deep models excel at recovering long-distance dependencies but can still make surprisingly obvious errors, and (2) that there is still room for syntactic parsers to improve these results.",
+      "authors": [
+        "Luheng He",
+        "Kenton Lee",
+        "Mike Lewis",
+        "Luke Zettlemoyer"
+      ],
+      "publication_year": 2017,
+      "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "cited_by_count": 529,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2914019150",
+      "title": "What are the limits of deep learning?",
+      "doi": "10.1073/pnas.1821594116",
+      "abstract": "What are the limits of deep learning? The much-ballyhooed artificial intelligence approach boasts impressive feats but still falls short of human brainpower. Researchers are determined to figure out what's missing.",
+      "authors": [
+        "M. Mitchell Waldrop"
+      ],
+      "publication_year": 2019,
+      "source": "Proceedings of the National Academy of Sciences",
+      "cited_by_count": 117,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2231200678",
+      "title": "Coping with the Wickedness of Public Policy Problems: Approaches for Decision Making under Deep Uncertainty",
+      "doi": "10.1061/(asce)wr.1943-5452.0000626",
+      "abstract": "In many planning problems, planners face major challenges in coping with uncertain and changing physical conditions, and rapid unpredictable socioeconomic development. How should society prepare itself for this confluence of uncertainty? Given the presence of irreducible uncertainties, there is no straightforward answer to this question. Effective decisions must be made under unavoidable uncertainty (Dessai et al. 2009; Lempert et al. 2003). In recent years, this has been labeled as decision making under deep uncertainty. Deep uncertainty means that the various parties to a decision do not know or cannot agree on the system and its boundaries; the outcomes of interest and their relative importance; the prior probability distribution for uncertain inputs to the system (Lempert et al. 2003; Walker et al. 2013); or decisions are made over time in dynamic interaction with the system and cannot be considered independently (Haasnoot et al. 2013a, b; Hallegatte et al. 2012). From a decision analytic point of view, this implies that there are a large number of plausible alternative models, alternative sets of weights to assign to the different outcomes of interest, different sets of inputs for the uncertain model parameters, and different (sequences of) candidate solutions (Kwakkel et al. 2010). Decision making under deep uncertainty is a particular type of wicked problem (Rittel and Webber 1973). Wicked problems are problems characterized by the involvement of a variety of stakeholders and decision makers with conflicting values and diverging ideas for solutions (Churchman 1967). What makes wicked problems especially pernicious is that even the problem formulation itself is contested (Rittel and Webber 1973). System analytic approaches presuppose a separation between the problem formulation and the solution. In wicked problem situations this distinction breaks down. Solutions and problem formulation are intertwined with each other. Depending on how a problem is framed, alternative solutions come to the fore; and, vice versa, depending on the available or preferred solutions, the problem can be framed differently. Even if there is agreement on the difference between observed and desired outcomes, rival explanations for the existence of this difference are available, and, hence, different solutions can be preferred. An additional factor adding to the wickedness is that decision makers can ill afford to be wrong. The consequences of any decision on wicked problems can be profound, difficult if not impossible to reverse, and result in lock-ins for future decision making. Planning and decision making in wicked problem situations should, therefore, be understood as an argumentative process: in which the problem formulation, a shared understanding of system functioning and how this gives rise to the problem, and the set of promising solutions, emerge gradually through debate among the involved decision makers and stakeholders (Dewulf et al. 2005). When even the problem formulation itself is uncertain and contested, planning and decision making requires an iterative approach that facilitates learning across alternative framings of the problem, and learning about stakeholder preferences and trade-offs, all in pursuit of a collaborative process of discovering what is possible (Herman et al. 2015). Modeling and optimization can play a role in facilitating this learning. They can help in discovering a set of possible actions that is worth closer inspection, and make the trade-offs among these actions more transparent (Liebman 1976; Reed and Kasprzyk 2009). Under the moniker of decision making under deep uncertainty, a variety of new approaches and tools are being put forward. Emerging approaches include (multiobjective) robust decision making (Kasprzyk et al. 2013; Lempert et al. 2006), info-gap decision theory (Ben Haim 2001), dynamic adaptive policy pathways (Haasnoot et al. 2013a, b), and decision scaling (Brown et al. 2012). A common feature of these approaches is that they are exploratory model-based strategies for designing adaptive and robust plans or policies. Although these frameworks are used in a wide variety of applications, they have been most commonly applied in the water domain, in which climate change and social change are key concerns that affect the long-term viability of current management plans and strategies. Liebman (1976) recognized that water resources planning problems are wicked problems in which modeling, simulation, and optimization cannot be straightforwardly applied. In recent years, this observation has been reiterated (Herman et al. 2015; Lund 2012; Reed and Kasprzyk 2009). If decision making under deep uncertainty is a particular type of wicked problem, to what extent do the recent methodological advances address some of the key aspects of what makes wicked problems wicked? To answer this question, the authors look at two exemplary approaches for supporting decision making under deep uncertainty: (multiobjective) robust decision making and dynamic adaptive policy pathways. This article first briefly outlines each approach, and then discusses some of the ongoing scientific work aimed at integrating the two approaches. This sets the stage for a critical discussion of these approaches and how they touch on the key concerns of supporting decision making in wicked problem situations.",
+      "authors": [
+        "Jan  H. Kwakkel",
+        "Warren E. Walker",
+        "Marjolijn Haasnoot"
+      ],
+      "publication_year": 2016,
+      "source": "Journal of Water Resources Planning and Management",
+      "cited_by_count": 264,
+      "type": "editorial",
+      "is_retracted": false
+    }
+  ]
+}

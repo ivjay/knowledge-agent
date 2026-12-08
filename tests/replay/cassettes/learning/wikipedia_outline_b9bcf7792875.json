@@ -1,0 +1,69 @@
+{
+  "tool_name": "wikipedia_outline",
+  "arguments": {
+    "query": "TCP congestion control",
+    "max_links": 20
+  },
+  "response": {
+    "title": "TCP congestion control",
+    "extract": "Transmission Control Protocol (TCP) uses one of several congestion control algorithms that include various aspects of an additive increase/multiplicative decrease (AIMD) scheme, along with other schemes including slow start and a congestion window (CWND), to achieve congestion avoidance. The TCP congestion-avoidance algorithm is the primary basis for congestion control in the Internet.",
+    "revision": 1388638366,
+    "url": "https://en.wikipedia.org/w/index.php?title=TCP_congestion_control&oldid=1388638366",
+    "links": [
+      {
+        "title": "Transmission Control Protocol",
+        "extract": "The Transmission Control Protocol (TCP) is one of the main protocols of the Internet protocol suite, providing reliable, ordered, and error-checked delivery of a stream of octets (bytes) between applications running on hosts communicating via an IP network. It originated in the initial network implementation in which it complemented the Internet Protocol (IP).",
+        "revision": 1389641026,
+        "url": "https://en.wikipedia.org/w/index.php?title=Transmission_Control_Protocol&oldid=1389641026"
+      },
+      {
+        "title": "Network congestion",
+        "extract": "Network congestion in computer networking and queueing theory is the reduced quality of service that occurs when a network node or link is carrying or processing more load than its capacity. Typical effects include queueing delay, packet loss or the blocking of new connections.",
+        "revision": 1388146599,
+        "url": "https://en.wikipedia.org/w/index.php?title=Network_congestion&oldid=1388146599"
+      },
+      {
+        "title": "Additive increase/multiplicative decrease",
+        "extract": "The additive-increase/multiplicative-decrease (AIMD) algorithm is a feedback control algorithm best known for its use in TCP congestion control. AIMD combines linear growth of the congestion window when there is no congestion with an exponential reduction when congestion is detected.",
+        "revision": 1340219627,
+        "url": "https://en.wikipedia.org/w/index.php?title=Additive_increase%2Fmultiplicative_decrease&oldid=1340219627"
+      },
+      {
+        "title": "End-to-end principle",
+        "extract": "The end-to-end (E2E) principle is a design principle in computer networking that requires application-specific features (such as reliability and security) to be implemented in the communicating end nodes of the network, instead of in the network itself. Intermediary nodes (such as gateways and routers) that exist to establish the network may still implement these features to improve efficiency but do not guarantee end-to-end functionality.",
+        "revision": 1385686947,
+        "url": "https://en.wikipedia.org/w/index.php?title=End-to-end_principle&oldid=1385686947"
+      },
+      {
+        "title": "Host (network)",
+        "extract": "A network host is a computer or other device connected to a computer network. A host may work as a server offering information resources, services, and applications to users or other hosts on the network.",
+        "revision": 1377462604,
+        "url": "https://en.wikipedia.org/w/index.php?title=Host_(network)&oldid=1377462604"
+      },
+      {
+        "title": "Protocol stack",
+        "extract": "The protocol stack or network stack is an implementation of a computer networking protocol suite or protocol family. Some of these terms are used interchangeably, but strictly speaking, the suite is the definition of the communication protocols, and the stack is the software implementation of them.",
+        "revision": 1389825803,
+        "url": "https://en.wikipedia.org/w/index.php?title=Protocol_stack&oldid=1389825803"
+      },
+      {
+        "title": "Operating system",
+        "extract": "An operating system (OS) is system software that manages computer hardware and software resources and provides common services for computer programs. Time-sharing operating systems schedule tasks for efficient use of the system and may also include accounting software for cost allocation of processor time, mass storage, peripherals, and other resources.",
+        "revision": 1388160139,
+        "url": "https://en.wikipedia.org/w/index.php?title=Operating_system&oldid=1388160139"
+      },
+      {
+        "title": "Internet",
+        "extract": "The internet (or Internet) is the global system of interconnected computer networks that uses the internet protocol suite (TCP/IP) to communicate between networks and devices. It is a network of networks that comprises private, public, academic, business, and government networks of local to global scope, linked by electronic, wireless, and optical networking technologies.",
+        "revision": 1388732617,
+        "url": "https://en.wikipedia.org/w/index.php?title=Internet&oldid=1388732617"
+      },
+      {
+        "title": "Sliding window protocol",
+        "extract": "A sliding window protocol is a feature of packet-based data transmission protocols. Sliding window protocols are used where reliable in-order delivery of packets is required, such as in the data link layer (OSI layer 2) as well as in the Transmission Control Protocol (i.e., TCP windowing).",
+        "revision": 1379094839,
+        "url": "https://en.wikipedia.org/w/index.php?title=Sliding_window_protocol&oldid=1379094839"
+      }
+    ]
+  }
+}

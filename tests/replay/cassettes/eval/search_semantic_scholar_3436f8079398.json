@@ -1,0 +1,99 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is the current state of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "4a663cccffbc2a41a801378a74f4a97a31e9b802",
+      "title": "Oral microbiota and cancer \u2013 what is the current state of knowledge?",
+      "doi": "10.12775/qs.2026.77.76054",
+      "arxiv_id": null,
+      "abstract": "Cancer is one of the leading causes of death worldwide, and increasing evidence suggests that bacteria and the human microbiome may contribute to its development. The oral microbiome is one of the most diverse microbial communities in the body and may influence both local and systemic diseases. This review summarizes current knowledge on the relationship between oral microbiome dysbiosis and cancer, focusing on possible mechanisms, risk factors, and diagnostic potential. A structured literature review was performed using major scientific databases, including studies published between 2000 and 2026. The available evidence shows that oral microbiome alterations are associated with several types of cancer, particularly oral, digestive tract, and hematological cancers. Further research is needed to clarify whether these changes contribute directly to cancer development and whether oral microbiome assessment could be useful for cancer prevention, screening, or treatment.",
+      "authors": [
+        "J. Rudzki",
+        "Zuzanna Kata",
+        "Joanna Brzoza",
+        "\u0141ukasz Dylewicz",
+        "Kinga Bylica",
+        "Wojciech Warmuz",
+        "Ewa Wystalska",
+        "Kacper Solarz",
+        "Natalia Czo\u0142pi\u0144ska",
+        "Jakub Andrzejewicz"
+      ],
+      "publication_year": 2026,
+      "venue": "Quality in Sport",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "9912ec67e640805a6227bf6656cb228995d0b8cd",
+      "title": "Advances in pharmacotherapy for myelofibrosis: what is the current state of play?",
+      "doi": "10.1080/14656566.2024.2354461",
+      "arxiv_id": null,
+      "abstract": "ABSTRACT Introduction The introduction of the first JAK inhibitor (JAKi) ruxolitinib 10\u2009years ago represented a pivotal advancement in myelofibrosis (MF) treatment, mostly in terms of spleen and symptoms response. Nowadays three more JAKi, fedratinib, pacritinib, and momelotinib, are available for both ruxolitinib-resistant and na\u00efve patients. Moreover, many drugs are currently being investigated, both alone and in combination with JAKi. Areas covered In this review we discuss the long-term data of ruxolitinib and more recent evidence coming from clinical trials of fedratinib, pacritinib, and momelotinib, used as first- or second-line MF therapy. More, focus is set on data from non-JAKi drugs, such as the quite extensively studied BET-inhibitors (pelabresib) and BCL-inhibitors (navitoclax), novel target therapies, and drugs aimed to improve anemia, still representing a major determinant of reduced survival in MF. Expert opinion It\u2019s now evident that JAKi monotherapy, though clinically effective, is rarely able to change MF natural history; novel drugs are promising but long-term data are inevitably lacking. We feel that soon MF treatment will require clinicians to select the most appropriate JAKi inhibitor, based on patient characteristics, associating either front-line or in case of early suboptimal response, non-JAKi drugs with the aim to pursue disease modification.",
+      "authors": [
+        "M. Tiribelli",
+        "G. Morelli",
+        "M. Bonifacio"
+      ],
+      "publication_year": 2024,
+      "venue": "Expert Opinion on Pharmacotherapy",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "e0ae8a919715b970a82e42be7302f33d089db181",
+      "title": "Strategic Management Accounting \u2013 What Is the Current State of the Concept ?",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Ana Juras"
+      ],
+      "publication_year": 2014,
+      "venue": "",
+      "cited_by_count": 21,
+      "publication_types": []
+    },
+    {
+      "s2_id": "da83e00f47269c01177be61bc727bf6bfa51bb2e",
+      "title": "What is the current state of Web Accessibility?",
+      "doi": "10.1109/WSE.2006.23",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "J. Bailey",
+        "E. Burd"
+      ],
+      "publication_year": 2006,
+      "venue": "Symposium on Web Systems Evolution",
+      "cited_by_count": 11,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "65563c6aad7561d55a10499237f75f05fecc15ec",
+      "title": "WHAT IS THE CURRENT STATE OF KAZAKHSTAN'S EMIGRATION PROBLEM?",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "\u0416\u0443\u043c\u0430\u0433\u0430\u0437\u0438\u0435\u0432\u0430 \u041c\u0430\u0445\u0430\u0431\u0431\u0430\u0442 \u0416\u0430\u0441\u0443\u043b\u0430\u043d\u049b\u044b\u0437\u044b"
+      ],
+      "publication_year": null,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    }
+  ]
+}

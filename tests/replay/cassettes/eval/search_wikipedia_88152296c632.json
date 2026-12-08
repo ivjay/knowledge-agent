@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "generative",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Generative AI",
+      "abstract": "Generative artificial intelligence (GenAI) is a subfield of artificial intelligence (AI) that uses generative models to generate text, images, videos, audio, computer code or other forms of digital data. These models are created by using machine learning to encode underlying patterns and structures in their training data, and then are used to generate new data in response to input, which often takes the form of natural language prompts.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generative_AI&oldid=1389389778",
+      "revision": "1389389778",
+      "source": "wikipedia",
+      "word_count": 13870,
+      "timestamp": "2026-12-03T11:09:54Z"
+    },
+    {
+      "title": "Generative",
+      "abstract": "Generative may refer to:Generative art, art that has been created using an autonomous system that is frequently, but not necessarily, implemented using a computer\nGenerative design, form finding process that can mimic nature\u2019s evolutionary approach to design\nGenerative music, music that is ever-different and changing, and that is created by a system",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generative&oldid=1364683567",
+      "revision": "1364683567",
+      "source": "wikipedia",
+      "word_count": 283,
+      "timestamp": "2026-07-17T23:21:22Z"
+    },
+    {
+      "title": "Generative art",
+      "abstract": "Generative art is post-conceptual art that has been created with the use of an autonomous system. An autonomous system in this context is generally one that is non-human and can independently determine features of an artwork that would otherwise require decisions made directly by the artist. In some cases the human creator may claim that the generative system represents their own artistic idea, and in others that the system takes on the role of the creator.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generative_art&oldid=1384829545",
+      "revision": "1384829545",
+      "source": "wikipedia",
+      "word_count": 4367,
+      "timestamp": "2026-11-10T06:18:55Z"
+    }
+  ]
+}

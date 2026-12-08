@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "gans",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Gans",
+      "abstract": "Gans may refer to:Gans, Oklahoma, town\nGans, Pennsylvania, community\nGans, Gironde, commune of the Gironde department, France",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gans&oldid=1002107746",
+      "revision": "1002107746",
+      "source": "wikipedia",
+      "word_count": 69,
+      "timestamp": "2021-01-22T22:15:48Z"
+    },
+    {
+      "title": "Gans (surname)",
+      "abstract": "\n\nGans is a Dutch and German noun meaning \"goose\". It is also a surname. Notable people with the surname include:Bird Stein Gans (1868\u20131944), American educator involved in parent education\nBob Gans (1887\u20131959), American slot-machine magnate and philanthropist\nBruce Gans, American physiatrist\nCarl Gans (1923\u20132009), Jewish German-American zoologist and herpetologist\nChristophe Gans, French film director\nCurtis Gans (1937\u20132015), American political activist and voting expert\nDanny Gans (1956\u20132009), American singer and comedian\nDavid Gans (1541\u20131613), Jewish German-Czech mathematician, historian and astronomer\nDavid Gans (musician), American musician, songwriter and music journalist\nDonovan Gans, American football player\nEduard Gans (1797\u20131839), Jewish German jurist\nEric Gans, American literary scholar and professor\nHerbert J. Gans (1927\u20132025), American sociologist\nJoachim Gans, 16th-century Jewish Czech mining expert, first Jew to live in North America\nJoe Gans (1874\u20131910), American boxer\nJos\u00e9 Moreno Gans (1897\u20131976), Spanish composer\nJoshua Gans, Australian economist\nJudy Gans (1886\u20131949), American baseball player\nJulius J. Gans (1896\u20131973), American lawyer, politician, and judge\nLothar Gans, German football player\nLudwig Aaron Gans (1794\u20131871), German industrialist\nMitchell Gans, American legal scholar\n\u00d3scar Gans (1903\u20131965), Cuban attorney and politician\nPanama Joe Gans (1896\u20131983), Barbadian boxer\nPaula Gans (1883\u20131941), Czech painter\nPeter Gans, Dutch football referee\nRichard Gans, founder of the Spanish type foundry Fundici\u00f2n Richard Gans\nRichard Gans (1880\u20131954), Jewish German physicist\nRon Gans (1931\u20132010), American voice-over artist and character actor\nSharon Gans (1935\u20132021), American actress\nSolomon Philip Gans (1788\u20131843), German jurist\nStedman Gans, South African rugby player\nHans Gans - German name of Jan Hus",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gans_(surname)&oldid=1318613320",
+      "revision": "1318613320",
+      "source": "wikipedia",
+      "word_count": 358,
+      "timestamp": "2025-10-24T23:19:46Z"
+    },
+    {
+      "title": "Christophe Gans",
+      "abstract": "Christophe Gans is a French film director, producer, and screenwriter who specializes in horror and fantasy movies.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Christophe_Gans&oldid=1381817649",
+      "revision": "1381817649",
+      "source": "wikipedia",
+      "word_count": 680,
+      "timestamp": "2026-10-25T00:13:17Z"
+    }
+  ]
+}

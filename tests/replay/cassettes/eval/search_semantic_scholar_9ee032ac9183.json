@@ -1,0 +1,107 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is R-CNN and how does",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "2c1445aeb9eafa1a5319e5cf96d63bda1404c540",
+      "title": "R ELATING CNN S WITH BRAIN : C HALLENGES AND FINDINGS",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "A. Preprint",
+        "Reem Abdel-Salam"
+      ],
+      "publication_year": 2021,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "9813525e7c8c33f6040ce5f4ae9e91e4519ff33c",
+      "title": "Automatic detection of small areas of Gleason grade 5 in prostate tissue using CNN",
+      "doi": "10.1117/12.2512924",
+      "arxiv_id": null,
+      "abstract": "There are several different approaches used to treat prostate cancer, depending on age and general health conditions of the patient but also how severe the cancer is. To determine the latter, Gleason grading is used. The grade is determined by a pathologist, based on structures in histology samples from prostate biopsies. To determine the diagnosis, both the most common Gleason grade but also the highest Gleason grade occurring is used. Since the tumours typically split up the more malignant they are, single cells of Gleason grade 5, the highest and most malignant Gleason grade, can occur intermingled with benign tissue. Therefore, it is of great importance to fid even very small areas of the highest grade. This is what we aim to automatically do in this work. We have trained a convolutional neural network, with a ResNet design, to classify small areas of tissue in high magnification as either Gleason 5 or non-Gleason 5. The dataset used is generated from whole slide images from Sk\u00e5ne University Hospital, and consists in total of 19680 small images with the size 128\u00d7128 pixels in 40X. We try to make the algorithm more robust to stain variations, which is a common issue for this type of data, by using colour augmentation. The best accuracy we achieve for classification of Gleason 5 versus non-Gleason 5 images is 92%.",
+      "authors": [
+        "K. Tall",
+        "Ida Arvidsson",
+        "N. Overgaard",
+        "Kalle \u00c5str\u00f6m",
+        "A. Heyden"
+      ],
+      "publication_year": 2019,
+      "venue": "Medical Imaging",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "e1f2379bba00a090e9e581dacf3b056e9ec91d46",
+      "title": "Exploring Deep Learning architectures for Crop and Weed Identification",
+      "doi": "10.1109/AIIoT58432.2024.10574801",
+      "arxiv_id": null,
+      "abstract": "In agriculture, weeds always prove to be a major threat. It is tedious to do weeding at a later stage when the crops and the weeds are significantly grown. Incorporating technology in agriculture has revolutionized both industries in many ways. In the AI approach towards agriculture, neural networks are employed for identifying and classifying crops and weeds. However, what features they learn, how they learn the difference between crops and weeds is what we need to investigate. Many vegetable crop seedlings and weeds look similar, so a significantly large amount of data is necessary for the model to classify them. In this paper we are using CNN (Convolutional Neural Networks) and Efficientnet architectures to classify the crops and weeds. We further analyze the computational efficiency and model complexity of the architectures, providing insights into their practical applicability in real-world agricultural settings. This helps in better understanding of deep learning techniques and selecting features to perform this task. We have obtained an accuracy of 91% for CNN architecture and 99% for both B3, B4 of EfficientNet Architecture.",
+      "authors": [
+        "J. A. Dravid",
+        "R. Karthik",
+        "K. Sreekumar"
+      ],
+      "publication_year": 2024,
+      "venue": "2024 3rd International Conference on Artificial Intelligence For Internet of Things (AIIoT)",
+      "cited_by_count": 5,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "7b0fefcaccd100146e8520a95dac75237e6025c5",
+      "title": "PhishGuardCore: An Advanced Framework for Mitigating Phishing Attacks Using Hybrid Detection Techniques",
+      "doi": "10.1109/ICERECT65215.2025.11376232",
+      "arxiv_id": null,
+      "abstract": "Phishing is a common and effective cyber-attack that tries to get users to share their sensitive information by using fake websites, misleading links and tricky emails. This research creates PhishGuardCore which uses several techniques together to increase accuracy, provide real-time detection and resist attacks on the system. To start, the initial layer uses heuristic filtering to classify quickly; then, a deep learning group made up of CNN, LSTM and XGBoost modules runs a detailed analysis of the content, the structure and what the malware does. The data is taken from Kaggle\u2019s PhishTank, made richer by adding both current phishing addresses and genuine Alexa top 1M sites. Signatures are identified by analyzing keywords, how a computer is used and information in documents and NLP supports handling text. Assessing accuracy, precision, recall, F1-score and AUC, it is seen that PhishGuardCore surpasses traditional and single-model methods. As a result, the proposed model achieved better accuracy (97.5%), precision (97.8%) and AUROC (0.988) scores than CNN, LSTM, Random Forest and heuristics alone. It was also confirmed that the system keeps working when tested against bad input and simulated methods of hiding its behavior. Because PhishGuardCore is so fast, just 12.3 ms, it can be used right away in web browsers, email services and security appliances. In general, this framework offers an efficient and flexible solution for dealing with modern phishing threats, allowing use with both major cybersecurity center services and with edge-based security tools.",
+      "authors": [
+        "Aariya.N",
+        "A. Subashree",
+        "Kishore.S",
+        "Harshini R. L.",
+        "N. K. Srinithi",
+        "S. A"
+      ],
+      "publication_year": 2025,
+      "venue": "2025 5th International Conference on Emerging Research in Electronics, Computer Science and Technology (ICERECT)",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "5e0e0fecd631ea7d670aca2d772f3826e010f37d",
+      "title": "Detecting Interspecific Positive Selection Using Convolutional Neural Networks",
+      "doi": "10.1093/molbev/msaf154",
+      "arxiv_id": null,
+      "abstract": "Traditional statistical methods using maximum likelihood and Bayesian inference can detect positive selection from an interspecific phylogeny and a codon sequence alignment based on model assumptions, but they are prone to false positives due to alignment errors and can lack power. These problems are particularly pronounced when faced with high levels of indels and divergence. Leveraging the feature-detection capabilities of convolutional neural networks (CNNs), we achieve higher accuracy in detecting selection across a specific range of phylogenetic scenarios and evolutionary modes. This advantage is particularly evident with noisy data prone to misalignments. Our method shows some ability to account for these errors, where most statistical frameworks fail to do so in a tractable manner. We explore generalisability and identify future avenues to achieve broader utility. Once trained, our CNN model is faster at test time, making it a scalable alternative to traditional statistical methods for large-scale, multi-gene analyses. In addition to binary classification (inference of the presence or absence of positive selection during the evolution of the sequences), we use saliency maps to understand what the model learns and observe how this could be leveraged for sitewise inference of positive selection.",
+      "authors": [
+        "Charlotte West",
+        "Conor R. Walker",
+        "Shayesteh Arasti",
+        "V. Vasilev",
+        "Xingze Xu",
+        "N. de Maio",
+        "N. Goldman"
+      ],
+      "publication_year": 2024,
+      "venue": "bioRxiv",
+      "cited_by_count": 2,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is BERT? Remember, you must",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "25a89d22115f3b413683d087fe783fcbbc8a5f23",
+      "title": "What Must Generalist Agents Remember?",
+      "doi": "10.48550/arXiv.2606.18746",
+      "arxiv_id": "2606.18746",
+      "abstract": "This paper develops a formal account of what generalist agents must store in memory in order to act near-optimally across multiple environments and goals. It shows that when two domains share an observational bottleneck but require incompatible optimal actions, any uniformly near-optimal policy must induce distinct memory distributions at that bottleneck. The result yields a separation theorem: sufficiently successful agents cannot rely only on current state observations, but must preserve domain-relevant information in memory. The paper further shows that if an agent's memory contains enough information to estimate values for related goals, then that memory can be used to approximately reconstruct the agent's local transition dynamics. Together, these results characterize memory as the substrate that supports domain disambiguation, transition-model reconstruction, and planning for generalist agents.",
+      "authors": [
+        "Khurram Yamin",
+        "Namrata Deka",
+        "Maitreyi Swaroop",
+        "Albert L. Ting",
+        "Jeff G. Schneider",
+        "B. Wilder"
+      ],
+      "publication_year": 2026,
+      "venue": "arXiv.org",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "bde2df90a29c49b2a70198fd50a4a807f0d66e40",
+      "title": "\"You must remember this\": Trauma and Memory in Catch-22 and Slaughterhouse-Five",
+      "doi": "10.3200/CRIT.46.4.357-368",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Alberto Cacicedo"
+      ],
+      "publication_year": 2005,
+      "venue": "",
+      "cited_by_count": 27,
+      "publication_types": []
+    },
+    {
+      "s2_id": "b4d9ac38e25a976a4257eab3479fb12afd3b361d",
+      "title": "A Night at the Movies, or, You Must Remember This",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Robert Coover"
+      ],
+      "publication_year": 1987,
+      "venue": "",
+      "cited_by_count": 10,
+      "publication_types": []
+    },
+    {
+      "s2_id": "d1599c13f7db85e5f0b2d07fed4fc3a43f5f7b71",
+      "title": "You Must Remember This",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "R. Wagner",
+        "Scott Eyman"
+      ],
+      "publication_year": 1975,
+      "venue": "",
+      "cited_by_count": 4,
+      "publication_types": []
+    },
+    {
+      "s2_id": "8627ca99cccb69894ce78842c40d8add3a7addc8",
+      "title": "You must remember this: dealing with long memory in political analyses",
+      "doi": "10.1016/S0261-3794(99)00034-7",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "M. Lebo",
+        "R. Walker",
+        "H. Clarke"
+      ],
+      "publication_year": 2000,
+      "venue": "",
+      "cited_by_count": 94,
+      "publication_types": [
+        "Review"
+      ]
+    }
+  ]
+}

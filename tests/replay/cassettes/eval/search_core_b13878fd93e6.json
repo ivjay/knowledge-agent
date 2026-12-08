@@ -1,0 +1,44 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does deep Q-learning play Atari",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Navigating Classic Atari Games with Deep Learning",
+      "doi": "10.31979/etd.tn3d-v35q",
+      "abstract": "Games for the Atari 2600 console provide great environments for testing reinforcement learning algorithms. In reinforcement learning algorithms, an agent typically learns about its environment via the delivery of periodic rewards. Deep Q-Learning, a variant of Q-Learning, utilizes neural networks which train a Q-function to predict the highest future reward given an input state and action. Deep Q-learning has shown great results in training agents to play Atari 2600 games like Space Invaders and Breakout. However, Deep Q-Learning has historically struggled with learning how to play games with greater emphasis on exploration and delayed rewards, like Ms. PacMan. In this project, we train a neural network that learns control policies for Ms. PacMan. We experiment with various methods to boost Q-agent performance. Through our novel training method, Frame-Diff, we are able to not only optimize, but beat, known benchmarks for reinforcement learning agents for Ms. PacMan by up to 50%",
+      "authors": [
+        "Singh, Ayan Abhiranya"
+      ],
+      "publication_year": 2023,
+      "download_url": "https://core.ac.uk/download/571486611.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Learning To Play Atari Games Using Dueling Q-Learning and Hebbian Plasticity",
+      "doi": null,
+      "abstract": "In this work, an advanced deep reinforcement learning architecture is used to\ntrain neural network agents playing atari games. Given only the raw game\npixels, action space, and reward information, the system can train agents to\nplay any Atari game. At first, this system uses advanced techniques like deep\nQ-networks and dueling Q-networks to train efficient agents, the same\ntechniques used by DeepMind to train agents that beat human players in Atari\ngames. As an extension, plastic neural networks are used as agents, and their\nfeasibility is analyzed in this scenario. The plasticity implementation was\nbased on backpropagation and the Hebbian update rule. Plastic neural networks\nhave excellent features like lifelong learning after the initial training,\nwhich makes them highly suitable in adaptive learning environments. As a new\nanalysis of plasticity in this context, this work might provide valuable\ninsights and direction for future works",
+      "authors": [
+        "Salehin, Md Ashfaq"
+      ],
+      "publication_year": 2024,
+      "download_url": "https://core.ac.uk/download/629800685.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Performing Deep Recurrent Double Q-Learning for Atari Games",
+      "doi": "10.1109/la-cci47412.2019.9036763",
+      "abstract": "International audienceCurrently, many applications in Machine Learning are based on define new models to extract more information about data, In this case Deep Reinforcement Learning with the most common application in video games like Atari, Mario, and others causes an impact in how to computers can learning by himself with only information called rewards obtained from any action. There is a lot of algorithms modeled and implemented based on Deep Recurrent Q-Learning proposed by DeepMind used in AlphaZero and Go. In this document, We proposed Deep Recurrent Double Q-Learning which is an implementation of Deep Reinforcement Learning using Double Q-Learning algorithms and Recurrent Networks like LSTM and DRQN",
+      "authors": [
+        "Moreno-Vera F.",
+        "Felipe Moreno-Vera",
+        "Moreno-Vera, Felipe"
+      ],
+      "publication_year": 2019,
+      "download_url": "https://core.ac.uk/download/334848034.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

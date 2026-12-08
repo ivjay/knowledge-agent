@@ -1,0 +1,55 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does the Adam optimizer adapt",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Explainable Multimodal Deep Learning for Skin Lesion Diagnosis Using Hybrid Adam-GWO.",
+      "doi": "10.3390/bioengineering13111252",
+      "abstract": "Early and accurate skin cancer diagnosis is critical for improving patient outcomes, yet current deep learning classifiers often suffer from limited convergence stability, underutilize patient-level metadata, and lack traceable diagnostic reasoning. To overcome these challenges, this study presents an explainable multimodal deep learning framework optimized via a hybrid Adam-Gray Wolf Optimization (Adam-GWO) strategy. The framework integrates dermoscopic image representations with structured patient metadata (age, sex, anatomical site) through feature-level fusion. The hybrid optimizer combines Adam mini-batch gradient updates with epoch-wise GWO validation-guided swarm exploration for dynamic feature mask gating and hyperparameter tuning. Explainability is established using Grad-CAM++ visual localization maps alongside SHAP metadata feature attributions. To prevent data leakage, evaluation was conducted using group-stratified splits (70% training, 15% validation, 15% testing) based on patient and lesion identifiers across five fixed random seeds on the HAM10000 and SIIM-ISIC 2020 benchmark datasets. Across VGG16, ResNet-50, InceptionV3, and Vision Transformer (ViT-B/16) backbones, the proposed Adam-GWO strategy consistently outperformed baseline optimizers and alternative hybrid methods. On SIIM-ISIC 2020, InceptionV3 with Adam-GWO achieved 89.4 \u00b1 0.6% classification accuracy and 0.945 \u00b1 0.007 AUC, outperforming image-only (87.1%, 0.920 AUC) and metadata-only (72.0%, 0.776 AUC) baselines. On HAM10000, ViT-B/16 achieved 94.0 \u00b1 0.5% accuracy and 0.973 \u00b1 0.004 AUC. Computational profiling indicated a modest training overhead of 9.7-10.7% per epoch, while embedded feature selection reduced single-image real-time inference latency to 11.8 ms/image. Overall, the proposed framework demonstrates a robust balance of predictive performance, empirical reproducibility, computational efficiency, and clinical interpretability.",
+      "authors": [
+        "Aly M",
+        "Alotaibi NM."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43087977",
+      "url": "https://europepmc.org/article/MED/43087977"
+    },
+    {
+      "title": "LGH-Transformer: A Hybrid CNN-Transformer Model for Multi-Class Bladder Tissue Classification from Cystoscopic Images.",
+      "doi": "10.3390/ijms27198929",
+      "abstract": "Automated analysis of cystoscopic images may support consistent characterization of bladder tissue patterns, but reported performance is highly sensitive to patient composition, data partitioning, and evaluation methodology. Objective: This study provides an exploratory comparison of convolutional neural networks, Transformer-based models, and a proposed Local-Global Hybrid Transformer (LGH-Transformer) for four-class bladder tissue image classification. The dataset comprised 1754 frames and used the publicly released 1257/308/189 training-validation-held-out test split. The annotation-defined held-out test composition was HGC = 74, LGC = 53, NST = 37, and NTL = 25 (<i>n</i> = 189). Images were resized to 224 \u00d7 224 pixels, normalized, and augmented only in the training subset. Adam and RMSprop were evaluated. Accuracy and macro-averaged precision, recall, and F1-score were calculated from the integer-count evaluation matrices. The highest held-out accuracy, 187/189 (0.9894), was reached by seven model-optimizer configurations: DenseNet201-RMSprop, XCiT Medium 24 P16-Adam, ConvNeXt Base-Adam, CoAtNet-Adam, ConvNeXt Base-RMSprop, CoAtNet-RMSprop, and the proposed LGH-Transformer-RMSprop; MobileNet-Adam and Xcep-tion-RMSprop each yielded 185/189 (0.9788), and LGH-Transformer-Adam yielded 186/189 (0.9841). On a 189-frame test set, differences in one to two frames do not establish statistical superiority, so these configurations are reported as a top-accuracy tier rather than as a ranked superiority claim. Within this tier, the LGH-Transformer had the smallest computational footprint (\u224818.2 M parameters and \u22484.1 GFLOPs, versus 20.0-88.6 M parameters and 4.3-16.2 GFLOPs for the other top-tier models). Component-wise ablation experiments showed accuracy decreases of 0.0106, 0.0053, and 0.0053 after removing the CNN tokenizer, local attention, and global attention, respectively. The LGH-Transformer reaches the top accuracy tier of this 18-architecture benchmark at the lowest parameter and FLOP budget within that tier, supporting an internally consistent, efficiency-oriented comparison within the available cohort. The absence of task-aligned external validation and the small number of held-out patients require the findings to be interpreted as exploratory internal validation rather than evidence of clinical generalizability.",
+      "authors": [
+        "Kurt HA",
+        "K\u0131l\u0131\u00e7arslan S",
+        "\u00c7i\u00e7ekliyurt MM",
+        "Kili\u00e7arslan S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42884171",
+      "url": "https://europepmc.org/article/MED/42884171"
+    },
+    {
+      "title": "Liquid neural networks for adaptive DDoS detection in IoT and SDN environments.",
+      "doi": "10.1038/s41598-026-67535-5",
+      "abstract": "DDoS attacks continue to threaten Internet of Things (IoT) and Software Defined Networking (SDN) systems, where network traffic is highly dynamic and changes rapidly over time. Most machine learning and deep learning-based detection models assume stable traffic distributions and therefore struggle when attackers vary packet rates, flow intervals, and traffic intensities to avoid detection. Liquid Neural Networks (LNNs) offer a more suitable approach because they operate in continuous time and can adjust their internal states in response to time varying inputs. This study explores the use of LNNs for adaptive DDoS detection in IoT and SDN environments and evaluates their ability to model evolving and adversarial traffic patterns. The proposed framework uses three stacked liquid time constant layers combined with a multi head attention mechanism to learn both short term and long-term temporal dependencies in network flows. Three recent datasets, CICIoT2023, SNT SDN2025, and IoT23, were preprocessed through cleaning, normalization, and consistent feature scaling. The model was trained with the Adam optimizer and evaluated using accuracy, precision, recall, false positive rate, and false negative rate. Robustness was assessed using a multiple input multiple output adversarial testing approach based on the Momentum Iterative Method, which generates subtle perturbations to simulate real evasion attempts. The results show that the LNN based model achieves high performance on all datasets, with a maximum accuracy of 99.96% and significantly lower false positive and false negative rates compared with all baseline models including multilayer perceptron (MLP), LSTM, GRU, and CNN-LSTM. Under adversarial conditions, the LNN model retains more than 90% accuracy, while the strongest baseline CNN-LSTM drops to a maximum of 84.95%. These findings indicate that LNNs effectively capture the temporal variability present in DDoS traffic and generalize well across diverse attack scenarios. Overall, the results demonstrate that continuous time adaptive computation enables LNNs to provide robust, efficient, and temporally aware DDoS detection suitable for practical deployment in IoT and SDN environments.",
+      "authors": [
+        "Raza M",
+        "Sattar MA",
+        "Jahangir Z",
+        "Billah M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42618583",
+      "url": "https://europepmc.org/article/MED/42618583"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does the Vision Transformer process",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2206.10552v2",
+      "title": "Vicinity Vision Transformer",
+      "doi": null,
+      "abstract": "Vision transformers have shown great success on numerous computer vision tasks. However, its central component, softmax attention, prohibits vision transformers from scaling up to high-resolution images, due to both the computational complexity and memory footprint being quadratic. Although linear attention was introduced in natural language processing (NLP) tasks to mitigate a similar issue, directly applying existing linear attention to vision transformers may not lead to satisfactory results. We investigate this problem and find that computer vision tasks focus more on local information compared with NLP tasks. Based on this observation, we present a Vicinity Attention that introduces a locality bias to vision transformers with linear complexity. Specifically, for each image patch, we adjust its attention weight based on its 2D Manhattan distance measured by its neighbouring patches. In this case, the neighbouring patches will receive stronger attention than far-away patches. Moreover, since our Vicinity Attention requires the token length to be much larger than the feature dimension to show its efficiency advantages, we further propose a new Vicinity Vision Transformer (VVT) structure to reduce the feature dimension without degenerating the accuracy. We perform extensive experiments on the CIFAR100, ImageNet1K, and ADE20K datasets to validate the effectiveness of our method. Our method has a slower growth rate of GFlops than previous transformer-based and convolution-based networks when the input resolution increases. In particular, our approach achieves state-of-the-art image classification accuracy with 50% fewer parameters than previous methods.",
+      "authors": [
+        "Weixuan Sun",
+        "Zhen Qin",
+        "Hui Deng",
+        "Jianyuan Wang",
+        "Yi Zhang",
+        "Kaihao Zhang",
+        "Nick Barnes",
+        "Stan Birchfield",
+        "Lingpeng Kong",
+        "Yiran Zhong"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2206.10552v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2108.01390v5",
+      "title": "Evo-ViT: Slow-Fast Token Evolution for Dynamic Vision Transformer",
+      "doi": null,
+      "abstract": "Vision transformers (ViTs) have recently received explosive popularity, but the huge computational cost is still a severe issue. Since the computation complexity of ViT is quadratic with respect to the input sequence length, a mainstream paradigm for computation reduction is to reduce the number of tokens. Existing designs include structured spatial compression that uses a progressive shrinking pyramid to reduce the computations of large feature maps, and unstructured token pruning that dynamically drops redundant tokens. However, the limitation of existing token pruning lies in two folds: 1) the incomplete spatial structure caused by pruning is not compatible with structured spatial compression that is commonly used in modern deep-narrow transformers; 2) it usually requires a time-consuming pre-training procedure. To tackle the limitations and expand the applicable scenario of token pruning, we present Evo-ViT, a self-motivated slow-fast token evolution approach for vision transformers. Specifically, we conduct unstructured instance-wise token selection by taking advantage of the simple and effective global class attention that is native to vision transformers. Then, we propose to update the selected informative tokens and uninformative tokens with different computation paths, namely, slow-fast updating. Since slow-fast updating mechanism maintains the spatial structure and information flow, Evo-ViT can accelerate vanilla transformers of both flat and deep-narrow structures from the very beginning of the training process. Experimental results demonstrate that our method significantly reduces the computational cost of vision transformers while maintaining comparable performance on image classification.",
+      "authors": [
+        "Yifan Xu",
+        "Zhijie Zhang",
+        "Mengdan Zhang",
+        "Kekai Sheng",
+        "Ke Li",
+        "Weiming Dong",
+        "Liqing Zhang",
+        "Changsheng Xu",
+        "Xing Sun"
+      ],
+      "publication_year": 2021,
+      "url": "http://arxiv.org/abs/2108.01390v5",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1409.1484v3",
+      "title": "The Evolution of First Person Vision Methods: A Survey",
+      "doi": "10.1109/TCSVT.2015.2409731",
+      "abstract": "The emergence of new wearable technologies such as action cameras and smart-glasses has increased the interest of computer vision scientists in the First Person perspective. Nowadays, this field is attracting attention and investments of companies aiming to develop commercial devices with First Person Vision recording capabilities. Due to this interest, an increasing demand of methods to process these videos, possibly in real-time, is expected. Current approaches present a particular combinations of different image features and quantitative methods to accomplish specific objectives like object detection, activity recognition, user machine interaction and so on. This paper summarizes the evolution of the state of the art in First Person Vision video analysis between 1997 and 2014, highlighting, among others, most commonly used features, methods, challenges and opportunities within the field.",
+      "authors": [
+        "Alejandro Betancourt",
+        "Pietro Morerio",
+        "Carlo S. Regazzoni",
+        "Matthias Rauterberg"
+      ],
+      "publication_year": 2014,
+      "url": "http://arxiv.org/abs/1409.1484v3",
+      "cited_by_count": 0
+    }
+  ]
+}

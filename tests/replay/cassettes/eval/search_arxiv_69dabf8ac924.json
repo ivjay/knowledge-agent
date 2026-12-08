@@ -1,0 +1,52 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How do support vector machines use",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1303.1152v2",
+      "title": "An Equivalence between the Lasso and Support Vector Machines",
+      "doi": null,
+      "abstract": "We investigate the relation of two fundamental tools in machine learning and signal processing, that is the support vector machine (SVM) for classification, and the Lasso technique used in regression. We show that the resulting optimization problems are equivalent, in the following sense. Given any instance of an $\\ell_2$-loss soft-margin (or hard-margin) SVM, we construct a Lasso instance having the same optimal solutions, and vice versa.   As a consequence, many existing optimization algorithms for both SVMs and Lasso can also be applied to the respective other problem instances. Also, the equivalence allows for many known theoretical insights for SVM and Lasso to be translated between the two settings. One such implication gives a simple kernelized version of the Lasso, analogous to the kernels used in the SVM setting. Another consequence is that the sparsity of a Lasso solution is equal to the number of support vectors for the corresponding SVM instance, and that one can use screening rules to prune the set of support vectors. Furthermore, we can relate sublinear time algorithms for the two problems, and give a new such algorithm variant for the Lasso. We also study the regularization paths for both methods.",
+      "authors": [
+        "Martin Jaggi"
+      ],
+      "publication_year": 2013,
+      "url": "http://arxiv.org/abs/1303.1152v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "cs/0504086v1",
+      "title": "Componentwise Least Squares Support Vector Machines",
+      "doi": null,
+      "abstract": "This chapter describes componentwise Least Squares Support Vector Machines (LS-SVMs) for the estimation of additive models consisting of a sum of nonlinear components. The primal-dual derivations characterizing LS-SVMs for the estimation of the additive model result in a single set of linear equations with size growing in the number of data-points. The derivation is elaborated for the classification as well as the regression case. Furthermore, different techniques are proposed to discover structure in the data by looking for sparse components in the model based on dedicated regularization schemes on the one hand and fusion of the componentwise LS-SVMs training with a validation criterion on the other hand. (keywords: LS-SVMs, additive models, regularization, structure detection)",
+      "authors": [
+        "Kristiaan Pelckmans",
+        "Ivan Goethals",
+        "Jos De Brabanter",
+        "Johan A. K. Suykens",
+        "Bart De Moor"
+      ],
+      "publication_year": 2005,
+      "url": "http://arxiv.org/abs/cs/0504086v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1604.04337v1",
+      "title": "Facial expression recognition based on local region specific features and support vector machines",
+      "doi": "10.1007/s11042-016-3418-y",
+      "abstract": "Facial expressions are one of the most powerful, natural and immediate means for human being to communicate their emotions and intensions. Recognition of facial expression has many applications including human-computer interaction, cognitive science, human emotion analysis, personality development etc. In this paper, we propose a new method for the recognition of facial expressions from single image frame that uses combination of appearance and geometric features with support vector machines classification. In general, appearance features for the recognition of facial expressions are computed by dividing face region into regular grid (holistic representation). But, in this paper we extracted region specific appearance features by dividing the whole face region into domain specific local regions. Geometric features are also extracted from corresponding domain specific regions. In addition, important local regions are determined by using incremental search approach which results in the reduction of feature dimension and improvement in recognition accuracy. The results of facial expressions recognition using features from domain specific regions are also compared with the results obtained using holistic representation. The performance of the proposed facial expression recognition system has been validated on publicly available extended Cohn-Kanade (CK+) facial expression data sets.",
+      "authors": [
+        "Deepak Ghimire",
+        "Sunghwan Jeong",
+        "Joonwhoan Lee",
+        "Sang Hyun Park"
+      ],
+      "publication_year": 2016,
+      "url": "http://arxiv.org/abs/1604.04337v1",
+      "cited_by_count": 0
+    }
+  ]
+}

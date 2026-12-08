@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikiversity",
+    "query": "dynamic programming",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Dynamic programming",
+      "url": "https://en.wikiversity.org/wiki/Dynamic_programming",
+      "snippet": "the IEEE. The word \"programming\" in \"dynamic programming\" has no particular connection to computer programming at all. A program is, instead, the plan",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Python Programming",
+      "url": "https://en.wikiversity.org/wiki/Python_Programming",
+      "snippet": "interpreted, dynamic programming language. Python supports many programming paradigms, including object-oriented, functional, and procedural programming. Its",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Python",
+      "url": "https://en.wikiversity.org/wiki/Python",
+      "snippet": "Python is a widely used high-level, general-purpose, interpreted, dynamic programming language. Its design philosophy emphasizes code readability, and",
+      "project": "wikiversity"
+    }
+  ]
+}

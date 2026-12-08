@@ -1,0 +1,9 @@
+# Topics whose learning-server calls are recorded for replay
+# (evals/record_learning_cassettes.py). One topic per line; "#" starts a
+# comment. Each topic costs two OpenAlex units when recorded.
+gradient descent
+attention mechanism
+B-tree
+TCP congestion control
+hash table
+dynamic programming

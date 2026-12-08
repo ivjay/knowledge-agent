@@ -1,470 +1,429 @@
-"""Review page: approve, edit, or reject drafted posts.
+"""Answer review page: a human verdict on each answer the agent gave.
 
-Shows KPI metrics, post-state distribution, claims with verdict badges,
-source-tier breakdown, and approve/edit/reject/publish actions per post.
+A two-pane page (st.columns([2, 3]); on a phone the list comes first):
+
+- Left: "Show" switches between Waiting (answered runs with no verdict yet,
+  newest first: store.list_review_queue, the same definition as the nav
+  count and Monitor's count) and Reviewed (the newest verdict per run:
+  store.list_answer_reviews). Eval runs are left out of both unless
+  "Include eval runs" is on; a link to an eval run turns it on. The list
+  is a compact dataframe (Question pinned; Age and Origin in Waiting;
+  Verdict, Reviewed and Origin in Reviewed). Selecting a row is the only
+  way to pick a run: it stores ``review_idx`` and syncs ``?run=``.
+  Previous and Next step through the list.
+- Right: the question and run line, the answer (``view.answer``: what
+  passed the final check; an old run of the retired post pipeline shows
+  the draft its verify step kept) with each [n] linked to its passage,
+  the readouts (faithfulness, relevance, completeness, all cited), then
+  the verdict: Correct / Partly correct / Wrong, a note and Save. Under
+  it the claims ledger, the passages the answer cites and the hand-off
+  links. A run that gave no answer says why and offers no verdict.
+
+Save calls access.require_owner, then store.add_answer_review with the
+answer as the reviewer saw it, and moves on: in Waiting the next answer
+slides into ``review_idx`` (clamped to the list), so marking a queue is
+pick, note, Save, repeat. A run reviewed again keeps its older verdicts as
+history; the newest counts (evals: human_answer_accuracy).
+
+Moving the highlight from Python follows DESIGN.md (Tables): the row index
+lives in ``st.session_state.review_idx`` and a nonce in the dataframe's key
+is bumped, so the new widget starts on that row through
+``selection_default``. Answer, note and source text reach HTML only
+through the escaping ui helpers.
 """
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+from typing import Any
+
 import pandas as pd
-import plotly.express as px
 import streamlit as st
 
-from qa_agent.evidence.store import EvidenceStore
-from qa_agent.evidence.tiers import tier_label
+from qa_agent.console import access, runs, ui
+from qa_agent.console._pages.analyze import origin_label, status_label, table_height
+from qa_agent.evidence.runview import RunView, load_run
+from qa_agent.evidence.store import ANSWER_VERDICTS, EVAL_ORIGIN, REVIEW_ORIGINS, EvidenceStore
+from qa_agent.nodes.final_check import FINAL_COMPLETENESS_GATE
+from qa_agent.nodes.verify import FAITHFULNESS_GATE
 
-# ---------------------------------------------------------------------------
-# Colour palettes (consistent with monitor / analyze pages)
-# ---------------------------------------------------------------------------
+REVIEWER = "owner"
+# The plan's relevance target; relevance is a model judgement, not a gate.
+RELEVANCE_TARGET = 0.85
 
-_POST_STATE_COLOURS = {
-    "drafted": "#3498db",
-    "approved": "#2ecc71",
-    "published": "#9b59b6",
-    "rejected": "#e74c3c",
-}
-
-_VERDICT_COLOURS = {
-    "supported": "#2ecc71",
-    "contradicted": "#e74c3c",
-    "not_found": "#f39c12",
-    "pending": "#95a5a6",
-}
-
-_TIER_COLOURS = {
-    "Peer-reviewed": "#2ecc71",
-    "Fact-check": "#3498db",
-    "Preprint": "#f39c12",
-    "Background": "#95a5a6",
-}
+LIST_KEY = "review_list"
+INCLUDE_EVAL_KEY = "review_include_eval"
+IDX_KEY = "review_idx"
+NONCE_KEY = "review_nonce"
+FLASH_KEY = "review_flash"
+NOTICE_KEY = "review_notice"
+VIEWS = ("waiting", "reviewed")
+QUEUE_ROWS = 8  # rows shown before the list scrolls
+_LIMIT = 10_000
+VERDICT_LABELS = ui.REVIEW_LABELS
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-def _all_posts(store: EvidenceStore) -> list[dict]:
-    """Fetch every post across all runs."""
-    conn = store._conn
-    rows = conn.execute("SELECT * FROM posts ORDER BY rowid").fetchall()
-    return [dict(r) for r in rows]
+def verdict_key(run_id: str) -> str:
+    return f"review_verdict_{run_id}"
 
 
-def _posts_for_run(store: EvidenceStore, run_id: str) -> list[dict]:
-    """Fetch posts for a specific run."""
-    conn = store._conn
-    rows = conn.execute(
-        "SELECT * FROM posts WHERE run_id = ? ORDER BY rowid", (run_id,)
-    ).fetchall()
-    return [dict(r) for r in rows]
+def note_key(run_id: str) -> str:
+    return f"review_note_{run_id}"
 
 
-def _publish_dry_run(store: EvidenceStore, post_id: str) -> dict:
-    """Call the publisher logic for a dry-run publish.
-
-    Mirrors the publisher server's ``_publish_dry_run`` but invoked
-    directly so the console does not need a running MCP server.
-    """
-    from qa_agent.config import get_settings
-
-    settings = get_settings()
-
-    # Respect kill switch
-    if settings.control.kill_switch:
-        return {"published": False, "reason": "Kill switch is active"}
-
-    post = store.get_post(post_id)
-    if not post:
-        return {"published": False, "reason": f"Post {post_id} not found"}
-
-    if post["state"] != "approved":
-        return {
-            "published": False,
-            "reason": f"Post is in '{post['state']}' state, not 'approved'.",
-        }
-
-    # Daily cap check
-    from datetime import datetime, timezone
-
-    today = datetime.now(timezone.utc).date().isoformat()
-    conn = store._conn
-    published_today = conn.execute(
-        "SELECT COUNT(*) as cnt FROM posts WHERE state = 'published' AND published_at LIKE ?",
-        (f"{today}%",),
-    ).fetchone()["cnt"]
-
-    if published_today >= settings.control.daily_post_cap:
-        return {
-            "published": False,
-            "reason": f"Daily cap ({settings.control.daily_post_cap}) reached",
-        }
-
-    store.update_post_state(post_id, "published")
-    return {
-        "published": True,
-        "target": "dry_run",
-        "post_text": post["text"],
-        "note": "Dry run: post logged but not sent.",
-    }
+def save_key(run_id: str) -> str:
+    return f"review_save_{run_id}"
 
 
-# ---------------------------------------------------------------------------
-# Chart builders
-# ---------------------------------------------------------------------------
+# --- data ---------------------------------------------------------------------------
 
-def _chart_post_state_distribution(all_posts: list[dict]) -> None:
-    """Donut chart of post states across all runs."""
-    if not all_posts:
-        st.info("No posts recorded yet.")
+
+def _include_eval() -> bool:
+    return bool(st.session_state.get(INCLUDE_EVAL_KEY))
+
+
+def _waiting(store: EvidenceStore) -> list[dict]:
+    """Answered runs without a verdict (runs rows, newest first)."""
+    return store.list_review_queue(include_eval=_include_eval(), limit=_LIMIT)
+
+
+def _reviewed(store: EvidenceStore) -> list[dict]:
+    """The verdict that counts per run (newest review first)."""
+    origins = REVIEW_ORIGINS + ((EVAL_ORIGIN,) if _include_eval() else ())
+    return store.list_answer_reviews(origin=origins, limit=_LIMIT)
+
+
+def _ids(rows: list[dict], view: str) -> list[str]:
+    return [str(r["id"] if view == "waiting" else r["run_id"]) for r in rows]
+
+
+def _age(started_at: Any, now: datetime) -> str:
+    """"12 min", "3 h", "2 d" since the run started; "—" without a time."""
+    try:
+        started = datetime.fromisoformat(str(started_at))
+    except ValueError:
+        return "—"
+    if started.tzinfo is None:
+        started = started.replace(tzinfo=timezone.utc)
+    minutes = max(0, int((now - started).total_seconds() // 60))
+    if minutes < 60:
+        return f"{minutes} min"
+    if minutes < 48 * 60:
+        return f"{minutes // 60} h"
+    return f"{minutes // (24 * 60)} d"
+
+
+def _short(text: str, limit: int) -> str:
+    text = " ".join(str(text).split())
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def _bump() -> None:
+    st.session_state[NONCE_KEY] = int(st.session_state.get(NONCE_KEY, 0)) + 1
+
+
+def _show(run_ids: list[str], idx: int) -> None:
+    """Make row ``idx`` of the list current and move the highlight to it."""
+    if not run_ids:
+        return
+    idx = max(0, min(idx, len(run_ids) - 1))
+    st.session_state[IDX_KEY] = idx
+    runs.set_current_run(run_ids[idx])
+    _bump()
+
+
+# --- the save action (a callback: the state changes before the page renders) -------
+
+
+def _flash(run_id: str, kind: str, text: str) -> None:
+    st.session_state[FLASH_KEY] = {"run_id": run_id, "kind": kind, "text": text}
+
+
+def _save(run_id: str, view: str) -> None:
+    try:
+        access.require_owner("Saving an answer review")
+    except access.OwnerRequired as exc:
+        _flash(run_id, "error", str(exc))
+        return
+    verdict = st.session_state.get(verdict_key(run_id))
+    if verdict not in ANSWER_VERDICTS:
+        _flash(run_id, "error", "Pick a verdict first: Correct, Partly correct or Wrong.")
+        return
+    store = runs.resources().store
+    shown = load_run(store, run_id)
+    answer = (shown.answer if shown is not None else None) or ""
+    if not answer:
+        _flash(run_id, "error", "This run gave no answer, so there is nothing to mark.")
+        return
+    note = str(st.session_state.get(note_key(run_id)) or "").strip()
+    store.add_answer_review(run_id, str(verdict), note=note, reviewer=REVIEWER, answer_text=answer)
+    for key in (verdict_key(run_id), note_key(run_id)):
+        st.session_state.pop(key, None)
+    st.session_state[NOTICE_KEY] = f"{VERDICT_LABELS[str(verdict)]}: {_short(shown.question or '', 60)}"
+    if view == "waiting":
+        # Advance: the next answer slides into review_idx (clamped to the list).
+        queue = _ids(_waiting(store), "waiting")
+        if queue:
+            _show(queue, int(st.session_state.get(IDX_KEY, 0)))
+        else:
+            _bump()
+    else:
+        # A new verdict moves the run to the top of Reviewed: follow it.
+        reviewed = _ids(_reviewed(store), "reviewed")
+        if run_id in reviewed:
+            _show(reviewed, reviewed.index(run_id))
+
+
+def _view_changed() -> None:
+    st.session_state[IDX_KEY] = 0
+    st.session_state["review_view_changed"] = True
+
+
+# --- left pane: the list ------------------------------------------------------------
+
+
+def _selected_rows(key: str) -> list[int] | None:
+    state = st.session_state.get(key)
+    if state is None:
+        return None
+    try:
+        return list(state.selection.rows)
+    except AttributeError:
+        return list((state or {}).get("selection", {}).get("rows", []))
+
+
+def _sync(run_ids: list[str]) -> str | None:
+    """Settle which run the pane shows and which row is highlighted.
+
+    A row the user picked wins; then the current run (``?run=``) when it is
+    in the list; a run opened by a link that is not in the list is shown
+    with no row highlighted. Bumps the nonce whenever the highlight the
+    widget holds differs from the row shown."""
+    nonce = int(st.session_state.setdefault(NONCE_KEY, 0))
+    key = f"review_list_{nonce}"
+    picked = _selected_rows(key)
+    idx = int(st.session_state.setdefault(IDX_KEY, 0))
+    if st.session_state.pop("review_view_changed", False) and run_ids:
+        _show(run_ids, 0)
+        return run_ids[0]
+    current = runs.current_run_id()
+    if picked and 0 <= picked[0] < len(run_ids) and (picked[0] != idx or run_ids[picked[0]] != current):
+        st.session_state[IDX_KEY] = picked[0]
+        runs.set_current_run(run_ids[picked[0]])
+        return run_ids[picked[0]]
+    if current is None and run_ids:
+        _show(run_ids, idx)
+        return run_ids[max(0, min(idx, len(run_ids) - 1))]
+    if current in run_ids:
+        want = run_ids.index(current) if not (0 <= idx < len(run_ids) and run_ids[idx] == current) else idx
+        st.session_state[IDX_KEY] = want
+        if picked is not None and picked != [want]:
+            _bump()
+    elif picked:
+        _bump()  # a run outside the list: no row highlighted
+    return current
+
+
+def _list(rows: list[dict], view: str) -> None:
+    if not rows:
+        if view == "waiting":
+            ui.empty_state("No answers waiting",
+                           "Every answered run has a verdict. New answers from the Ask page wait here.")
+        else:
+            ui.empty_state("No verdicts yet", "Mark a waiting answer to see it here.")
+        return
+    now = datetime.now(timezone.utc)
+    data: dict[str, list] = {"Question": [r.get("question") or "" for r in rows]}
+    if view == "waiting":
+        data["Age"] = [_age(r.get("started_at"), now) for r in rows]
+    else:
+        data["Verdict"] = [VERDICT_LABELS.get(r.get("verdict") or "", "—") for r in rows]
+        data["Reviewed"] = [ui.fmt_time(r.get("created_at")) for r in rows]
+    data["Origin"] = [origin_label(r.get("origin")) for r in rows]
+    current = runs.current_run_id()
+    ids = _ids(rows, view)
+    idx = int(st.session_state.get(IDX_KEY, 0))
+    highlight = [idx] if current in ids and 0 <= idx < len(ids) and ids[idx] == current else []
+    nonce = int(st.session_state.get(NONCE_KEY, 0))
+    st.dataframe(
+        pd.DataFrame(data),
+        hide_index=True,
+        row_height=35, height=table_height(len(rows), QUEUE_ROWS),
+        key=f"review_list_{nonce}",
+        on_select="rerun",
+        selection_mode="single-row",
+        selection_default={"selection": {"rows": highlight}},
+        alt=f"{len(rows)} answers {'waiting for a verdict' if view == 'waiting' else 'with a verdict'}; "
+            "select one to open it",
+        column_config={
+            "Question": st.column_config.TextColumn("Question", width=190),
+            "Age": st.column_config.TextColumn("Age", width="small", help="Time since the run started."),
+            "Verdict": st.column_config.TextColumn("Verdict", width="small",
+                                                   help="The newest verdict; older ones stay as history."),
+            "Reviewed": st.column_config.TextColumn("Reviewed", width="medium",
+                                                    help="When the newest verdict was saved (UTC)."),
+            "Origin": st.column_config.TextColumn("Origin", width="small"),
+        },
+    )
+    at = highlight[0] if highlight else -1
+    with st.container(horizontal=True):
+        st.button("Previous", key="review_prev", icon=":material/arrow_upward:", disabled=at <= 0,
+                  on_click=_show, args=(ids, at - 1))
+        st.button("Next", key="review_next", icon=":material/arrow_downward:",
+                  disabled=at >= len(ids) - 1, on_click=_show, args=(ids, at + 1))
+
+
+# --- right pane: one run ------------------------------------------------------------
+
+
+def _number(value: Any) -> float | None:
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def _readouts(view: RunView) -> None:
+    ver = view.verification or {}
+    check = view.final_check or {}
+    checked = bool(check) and not check.get("skipped")
+    faith, rel = _number(ver.get("faithfulness")), _number(ver.get("relevance_score"))
+    if rel is None and checked:
+        rel = _number(check.get("relevance_score"))
+    completeness = _number(check.get("completeness")) if checked else None
+    no_verify = "no verify step recorded"
+    no_check = "no final check recorded" if not checked else "the plan named no concepts"
+    # One row of four in the narrow pane (paper_ink.css: .st-key-review_readouts).
+    with st.container(key="review_readouts"):
+        ui.gate_readouts([
+            {"label": "Faithfulness", "value": faith, "gate": FAITHFULNESS_GATE, "fmt": ".2f",
+             "note": None if faith is not None else no_verify},
+            {"label": "Relevance", "value": rel, "gate": RELEVANCE_TARGET, "fmt": ".2f",
+             "note": f"target ≥ {RELEVANCE_TARGET:.2f}" if rel is not None else no_verify},
+            {"label": "Completeness", "value": completeness, "gate": FINAL_COMPLETENESS_GATE, "fmt": ".2f",
+             "note": f"gate ≥ {FINAL_COMPLETENESS_GATE:.2f}" if completeness is not None else no_check},
+            {"label": "All cited", "value": (1.0 if check.get("all_cited") else 0.0) if checked else None,
+             "gate": 1.0, "fmt": lambda v: "Yes" if float(v) >= 1 else "No",
+             "note": "every sentence" if checked else "no final check recorded"},
+        ], unmeasured_label="Not recorded for this run")
+
+
+def _show_flash(run_id: str) -> None:
+    flash = st.session_state.get(FLASH_KEY)
+    if not flash or flash.get("run_id") != run_id:
+        return
+    st.session_state.pop(FLASH_KEY, None)
+    if flash["kind"] == "error":
+        st.error(flash["text"], title="Not saved", icon=":material/error:")
+    else:
+        st.info(flash["text"], icon=":material/info:")
+
+
+def _last_verdict(review: dict) -> None:
+    who = review.get("reviewer") or "unknown"
+    when = ui.fmt_time(review.get("created_at")) if review.get("created_at") else "time not recorded"
+    verdict = str(review.get("verdict") or "")
+    label = f"Marked {VERDICT_LABELS.get(verdict, verdict).lower()} by {who} · {when}"
+    note = str(review.get("note") or "").strip()
+    note_html = f'<p class="pi-note">{ui._esc(note)}</p>' if note else ""
+    st.html(f'<div class="pi-run-meta">{ui.review_mark(verdict, label)}</div>{note_html}')
+
+
+def _verdict_form(view: RunView, list_view: str) -> None:
+    rid = view.run_id
+    ui.section("Your verdict", caption="Is the answer right, judged as a whole? The note says why.")
+    if view.review:
+        _last_verdict(view.review)
+    st.segmented_control(
+        "Verdict", list(ANSWER_VERDICTS), format_func=VERDICT_LABELS.get, key=verdict_key(rid),
+        help="Correct counts 1, partly correct 0.5 and wrong 0 in human answer accuracy.",
+    )
+    st.text_area("Note", key=note_key(rid), height=90, max_chars=2000,
+                 placeholder="What is right, missing or wrong (optional)")
+    waiting = list_view == "waiting" and not view.review
+    st.button("Save and next" if waiting else "Save verdict", key=save_key(rid), type="primary",
+              icon=":material/check:", on_click=_save, args=(rid, list_view))
+    _show_flash(rid)
+
+
+def _passages(view: RunView, numbering: dict[str, int]) -> None:
+    cited = sorted((p for p in view.passages if p.id in numbering), key=lambda p: numbering[p.id])
+    if not cited:
+        return
+    ui.section(f"Passages the answer cites · {len(cited):,}",
+               caption="Each [n] in the answer links to its passage here.")
+    st.html("".join(ui.reference(numbering[p.id], render=False, **runs.reference_args(p)) for p in cited))
+
+
+def _run(store: EvidenceStore, run_id: str, list_view: str) -> None:
+    view = load_run(store, run_id)
+    if view is None:
+        ui.empty_state("Run not found", "The run may have been removed. Pick another answer from the list.")
+        return
+    ui.section(view.question or "(no question)")
+    status = view.effective_status
+    meta = [ui.ident(view.run_id, "run"), runs.status_badge(status, view.origin),
+            f"<span>{ui._esc(ui.fmt_time(view.run.get('started_at')))}</span>",
+            f"<span>{ui._esc(origin_label(view.origin))}</span>"]
+    st.html('<div class="pi-run-meta">' + " · ".join(meta) + "</div>")
+
+    answer = view.answer or ""
+    if not answer:
+        reason = view.status_reason or f"The run ended as {status_label(status, view.origin).lower()}."
+        ui.empty_state("No answer to review", reason)
+        if view.review:
+            _last_verdict(view.review)
+        runs.handoff_links(view)
         return
 
-    state_counts: dict[str, int] = {}
-    for p in all_posts:
-        s = p["state"]
-        state_counts[s] = state_counts.get(s, 0) + 1
+    cited = [p for p in view.passages if p.cited]
+    numbering = runs.citation_numbering(answer, cited)
+    ui.prose(runs.renumber_citations(answer, numbering))
+    pruned = (view.final_check or {}).get("pruned") or []
+    if pruned:
+        st.caption(f"The final check removed {ui.fmt_count(len(pruned), 'sentence')} before this answer was "
+                   "stored.")
+    _readouts(view)
+    _verdict_form(view, list_view)
+    ui.verdict_ledger(runs.ledger_rows(view.claims, numbering), title="Claims")
+    _passages(view, numbering)
+    st.caption(runs.models_line(view))
+    runs.handoff_links(view)
 
-    df = pd.DataFrame(
-        [{"State": k, "Count": v} for k, v in state_counts.items()]
-    )
-    colour_map = {s: _POST_STATE_COLOURS.get(s, "#95a5a6") for s in df["State"]}
-    fig = px.pie(
-        df,
-        names="State",
-        values="Count",
-        hole=0.45,
-        color="State",
-        color_discrete_map=colour_map,
-        title="Post State Distribution",
-    )
-    fig.update_traces(textposition="inside", textinfo="label+percent+value")
-    fig.update_layout(
-        margin=dict(l=20, r=20, t=50, b=20),
-        height=350,
-        showlegend=True,
-    )
-    st.plotly_chart(fig, use_container_width=True)
-
-
-def _chart_source_tier_breakdown(passages: list[dict]) -> None:
-    """Bar chart of passage counts by source tier for a single run."""
-    if not passages:
-        st.info("No passages for this run.")
-        return
-
-    tier_counts: dict[str, int] = {}
-    for p in passages:
-        label = tier_label(p["tier"])
-        tier_counts[label] = tier_counts.get(label, 0) + 1
-
-    tier_df = pd.DataFrame(
-        [{"Tier": k, "Passages": v} for k, v in tier_counts.items()]
-    )
-    tier_order = ["Peer-reviewed", "Fact-check", "Preprint", "Background"]
-    tier_df["Tier"] = pd.Categorical(
-        tier_df["Tier"], categories=tier_order, ordered=True
-    )
-    tier_df = tier_df.sort_values("Tier").dropna(subset=["Tier"])
-
-    fig = px.bar(
-        tier_df,
-        x="Tier",
-        y="Passages",
-        color="Tier",
-        color_discrete_map=_TIER_COLOURS,
-        text="Passages",
-        title="Source Tier Breakdown",
-    )
-    fig.update_traces(textposition="outside")
-    fig.update_layout(
-        showlegend=False,
-        margin=dict(t=50, b=40, l=40, r=20),
-        height=350,
-    )
-    st.plotly_chart(fig, use_container_width=True)
-
-
-# ---------------------------------------------------------------------------
-# Main render
-# ---------------------------------------------------------------------------
 
 def render() -> None:
-    st.title("Review")
-    st.caption(
-        "Review drafted posts. Approve, edit, or reject each post. "
-        "Only approved posts can be published."
-    )
+    ui.page_header("Answer review", deck="Mark each answer correct, partly correct or wrong, with a note.")
+    store = runs.resources().store
+    current = runs.current_run_id()
+    if INCLUDE_EVAL_KEY not in st.session_state:
+        # A link to an eval run shows eval runs.
+        run = store.get_run(current) if current else None
+        st.session_state[INCLUDE_EVAL_KEY] = bool(run) and run.get("origin") == EVAL_ORIGIN
+    waiting, reviewed = _waiting(store), _reviewed(store)
+    lists = {"waiting": waiting, "reviewed": reviewed}
 
-    try:
-        store = EvidenceStore()
-    except Exception as e:
-        st.error(f"Could not load store: {e}")
-        return
+    if LIST_KEY not in st.session_state:
+        # A link to a reviewed run opens the Reviewed list.
+        st.session_state[LIST_KEY] = (
+            "reviewed" if current and current in _ids(reviewed, "reviewed")
+            and current not in _ids(waiting, "waiting") else "waiting"
+        )
+    labels = {"waiting": f"Waiting · {len(waiting):,}", "reviewed": f"Reviewed · {len(reviewed):,}"}
+    eval_waiting = store.count_review_queue(eval_only=True)
+    with st.container(horizontal=True, vertical_alignment="center", gap="medium"):
+        view = st.segmented_control("Show", list(VIEWS), key=LIST_KEY, required=True,
+                                    format_func=labels.get, on_change=_view_changed) or "waiting"
+        st.toggle(f"Include eval runs · {eval_waiting:,}", key=INCLUDE_EVAL_KEY, on_change=_view_changed,
+                  help="Answers from eval runs are left out by default. The count is how many wait.")
+    rows = lists[view]
+    run_id = _sync(_ids(rows, view))
 
-    # ------------------------------------------------------------------
-    # KPI metrics row
-    # ------------------------------------------------------------------
-    all_posts = _all_posts(store)
-    total_posts = len(all_posts)
-    state_counts: dict[str, int] = {}
-    for p in all_posts:
-        s = p["state"]
-        state_counts[s] = state_counts.get(s, 0) + 1
+    notice = st.session_state.pop(NOTICE_KEY, None)
+    if notice:
+        st.toast(f"Saved · {notice}", icon=":material/task_alt:")
 
-    st.subheader("Overview")
-    k1, k2, k3, k4, k5 = st.columns(5)
-    with k1:
-        st.metric("Total Posts", total_posts)
-    with k2:
-        st.metric("Drafted", state_counts.get("drafted", 0))
-    with k3:
-        st.metric("Approved", state_counts.get("approved", 0))
-    with k4:
-        st.metric("Rejected", state_counts.get("rejected", 0))
-    with k5:
-        st.metric("Published", state_counts.get("published", 0))
-
-    st.divider()
-
-    # ------------------------------------------------------------------
-    # Post state pie chart
-    # ------------------------------------------------------------------
-    _chart_post_state_distribution(all_posts)
-
-    st.divider()
-
-    # ------------------------------------------------------------------
-    # Select a run to review
-    # ------------------------------------------------------------------
-    runs = store.list_runs(limit=100)
-    runs_with_posts = []
-    for r in runs:
-        if r["status"] in ("verified", "drafted", "failed_verification"):
-            runs_with_posts.append(r)
-
-    if not runs_with_posts:
-        st.info("No runs with posts to review.")
-        return
-
-    st.subheader("Select Run")
-    run_options = {
-        f"{r['id']} | {r['question'][:40]} | {r['status']}": r["id"]
-        for r in runs_with_posts
-    }
-    selected = st.selectbox("Select run", list(run_options.keys()))
-    if not selected:
-        return
-    run_id = run_options[selected]
-    run = store.get_run(run_id)
-
-    # Show question and status
-    st.markdown(
-        f"**Question:** {run['question']}  \n"
-        f"**Status:** `{run['status']}`  |  **Mode:** `{run.get('mode', '-')}`"
-    )
-
-    st.divider()
-
-    # ------------------------------------------------------------------
-    # Source tier breakdown chart for this run
-    # ------------------------------------------------------------------
-    passages = store.get_passages(run_id)
-
-    chart_left, chart_right = st.columns(2)
-    with chart_left:
-        _chart_source_tier_breakdown(passages)
-    with chart_right:
-        # Passages detail table
-        if passages:
-            st.markdown(f"**Passages ({len(passages)})**")
-            p_rows = []
-            for p in passages:
-                p_rows.append({
-                    "Title": p["title"][:60],
-                    "Tier": tier_label(p["tier"]),
-                    "Source": p["source"],
-                    "Year": p.get("year") or "-",
-                    "Cited By": p.get("cited_by_count", 0),
-                })
-            p_df = pd.DataFrame(p_rows)
-            st.dataframe(
-                p_df,
-                use_container_width=True,
-                hide_index=True,
-                column_config={
-                    "Title": st.column_config.TextColumn("Title", width="large"),
-                    "Tier": st.column_config.TextColumn("Tier", width="small"),
-                    "Source": st.column_config.TextColumn("Source", width="small"),
-                    "Year": st.column_config.TextColumn("Year", width="small"),
-                    "Cited By": st.column_config.NumberColumn("Cited By", width="small"),
-                },
-            )
+    left, right = st.columns([2, 3], gap="large")
+    with left:
+        _list(rows, view)
+    with right:
+        if run_id:
+            _run(store, run_id, view)
         else:
-            st.info("No passages for this run.")
-
-    st.divider()
-
-    # ------------------------------------------------------------------
-    # Claims table with coloured verdict badges
-    # ------------------------------------------------------------------
-    claims = store.get_claims(run_id)
-    if claims:
-        st.subheader(f"Claims ({len(claims)})")
-
-        claim_rows = []
-        for c in claims:
-            verdict = c["verdict"]
-            colour = _VERDICT_COLOURS.get(verdict, "#95a5a6")
-            # Build a styled badge for the verdict
-            badge = f":{_verdict_st_colour(verdict)}[{verdict.upper()}]"
-            claim_rows.append({
-                "Claim": c["text"][:120],
-                "Verdict": verdict,
-                "Evidence": (c.get("evidence_span") or "")[:120],
-            })
-
-        claim_df = pd.DataFrame(claim_rows)
-
-        # Display as a styled dataframe
-        def _colour_verdict(val: str) -> str:
-            cmap = {
-                "supported": "background-color: #d5f5e3; color: #1e8449;",
-                "contradicted": "background-color: #fadbd8; color: #922b21;",
-                "not_found": "background-color: #fdebd0; color: #b9770e;",
-                "pending": "background-color: #eaecee; color: #566573;",
-            }
-            return cmap.get(val, "")
-
-        styled = claim_df.style.applymap(
-            _colour_verdict, subset=["Verdict"]
-        )
-        st.dataframe(
-            styled,
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                "Claim": st.column_config.TextColumn("Claim", width="large"),
-                "Verdict": st.column_config.TextColumn("Verdict", width="small"),
-                "Evidence": st.column_config.TextColumn("Evidence Span", width="medium"),
-            },
-        )
-
-        # Verdict summary in coloured markdown below the table
-        for c in claims:
-            verdict = c["verdict"]
-            colour = _verdict_st_colour(verdict)
-            st.markdown(
-                f":{colour}[{verdict.upper()}] {c['text'][:100]}"
-            )
-            if c.get("evidence_span"):
-                st.caption(f"Evidence: {c['evidence_span'][:100]}")
-    else:
-        st.info("No claims for this run.")
-
-    st.divider()
-
-    # ------------------------------------------------------------------
-    # Posts: display, approve/edit/reject/publish
-    # ------------------------------------------------------------------
-    posts = _posts_for_run(store, run_id)
-    if not posts:
-        st.info("No posts generated for this run.")
-        return
-
-    st.subheader("Posts")
-    for post in posts:
-        state = post["state"]
-        state_colour = _POST_STATE_COLOURS.get(state, "#95a5a6")
-
-        # Header with coloured state badge
-        st.markdown(
-            f"### Post `{post['id'][:8]}`  &mdash;  "
-            f":{_state_st_colour(state)}[{state.upper()}]"
-        )
-        st.info(post["text"])
-
-        # -- Drafted: Approve / Reject / Edit --------------------------------
-        if state == "drafted":
-            col1, col2, col3 = st.columns(3)
-            with col1:
-                if st.button(
-                    "Approve",
-                    key=f"approve_{post['id']}",
-                    type="primary",
-                ):
-                    store.update_post_state(post["id"], "approved", approver="human")
-                    st.success("Post approved!")
-                    st.rerun()
-            with col2:
-                if st.button("Reject", key=f"reject_{post['id']}"):
-                    store.update_post_state(post["id"], "rejected", approver="human")
-                    st.warning("Post rejected.")
-                    st.rerun()
-            with col3:
-                edit_text = st.text_area(
-                    "Edit text",
-                    value=post["text"],
-                    key=f"edit_{post['id']}",
-                    height=100,
-                )
-                if st.button("Save edit", key=f"save_{post['id']}"):
-                    conn = store._conn
-                    conn.execute(
-                        "UPDATE posts SET text = ? WHERE id = ?",
-                        (edit_text, post["id"]),
-                    )
-                    conn.commit()
-                    st.success("Post text updated.")
-                    st.rerun()
-
-        # -- Approved: show approver + Publish (dry run) button ---------------
-        elif state == "approved":
-            st.success(f"Approved by {post.get('approver', 'unknown')}")
-            if st.button(
-                "Publish (dry run)",
-                key=f"publish_{post['id']}",
-                type="primary",
-            ):
-                result = _publish_dry_run(store, post["id"])
-                if result.get("published"):
-                    st.success(
-                        f"Published (dry run)! {result.get('note', '')}"
-                    )
-                else:
-                    st.error(
-                        f"Publish failed: {result.get('reason', 'unknown error')}"
-                    )
-                st.rerun()
-
-        # -- Rejected ---------------------------------------------------------
-        elif state == "rejected":
-            st.error(f"Rejected by {post.get('approver', 'unknown')}")
-
-        # -- Published --------------------------------------------------------
-        elif state == "published":
-            st.success(f"Published at {post.get('published_at', 'unknown')}")
-
-        st.markdown("---")
-
-
-# ---------------------------------------------------------------------------
-# Tiny helpers for Streamlit colour names
-# ---------------------------------------------------------------------------
-
-def _verdict_st_colour(verdict: str) -> str:
-    """Map a verdict string to a Streamlit colour name."""
-    return {
-        "supported": "green",
-        "contradicted": "red",
-        "not_found": "orange",
-        "pending": "gray",
-    }.get(verdict, "gray")
-
-
-def _state_st_colour(state: str) -> str:
-    """Map a post state string to a Streamlit colour name."""
-    return {
-        "drafted": "blue",
-        "approved": "green",
-        "published": "violet",
-        "rejected": "red",
-    }.get(state, "gray")
+            ui.empty_state("No answer open", "Select an answer in the list to review it.")

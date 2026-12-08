@@ -1,0 +1,93 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does dropout work? <script>alert('xss')</script>",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "c096523ef62f5392fc56c6e6fe8d3b7d389cb967",
+      "title": "XSSpecter: An Automated Framework for End-to-End Blind XSS Detection and Reporting",
+      "doi": "10.1109/SCSE70081.2026.11499908",
+      "arxiv_id": null,
+      "abstract": "Blind Cross-Site Scripting (XSS) vulnerabilities present a significant challenge as they evade traditional scanners due to their out-of-band execution, where attackers do not receive immediate feedback. In this work, we present XSSpecter, an end-toend automated framework designed for the comprehensive detection and reporting of blind XSS vulnerabilities. XSSpecter integrates a Python-based command-line interface (CLI) for intelligent crawling and payload injection, and a Node.js-based web application featuring a callback listener, forensic data capture, and a Vue.js dashboard for alert management and reporting. The entire system is containerized using Docker for simplified deployment and consistent operation. XSSpecter automates uniquely tagged JavaScript payload generation, injection into forms, URL parameters, and headers, listens for out-of-band callbacks, captures extensive forensic artifacts (DOM snapshots, screenshots, environment metadata), and delivers alerts via multiple channels (email, Discord, Slack, Telegram) alongside structured reports. Evaluation in controlled environments demonstrated a 100% detection rate for triggered payloads under favorable execution conditions with a mean callback latency of approximately 650ms, and real-world application led to the discovery of previously unknown blind XSS vulnerabilities. Compared to existing tools like XSS Hunter and ezXSS, XSSpecter offers a fully automated workflow from scanning to reporting. Key contributions include a modular, containerized software stack that integrates CLI and web components for comprehensive blind XSS testing, a robust callback handling system with detailed forensic data capture, and a systematic reporting mechanism, demonstrating a scalable solution for modern web application security assessments.",
+      "authors": [
+        "Isira Ruwanpathirana",
+        "C. Disanayake",
+        "S. Jayasinghe"
+      ],
+      "publication_year": 2026,
+      "venue": "International Conference on Soft Computing and Software Engineering",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "d9f93ee037dd621365c4ce5ded68b7af2682b260",
+      "title": "WWXSS: Systematic Study, and Large-Scale Measurement of Cross-Site Scripting (XSS) in Web Workers Contexts",
+      "doi": "10.1109/EuroSP63326.2025.00026",
+      "arxiv_id": null,
+      "abstract": "With the increasing prevalence of progressive web applications, web workers have found themselves in the spotlight. Indeed, workers have drastically changed the attack surface of the Web. For instance, prior work has demonstrated unique flaws enabled by service workers, e.g., their computation, persistence, and caching capabilities or their ability to process in the background web push messages and synchronization with the backend. Regarding XSS (cross-site scripting), its treatment in web worker contexts by various Web stakeholders is hugely unsatisfactory and insufficient. Content injection attacks are still primarily framed from the perspective of webpages, including the defense mechanisms [53]. In this work, we undertake the first comprehensive security analysis of content injection attacks in all web workers, focusing on XSS. To do so, we start by defining a transparent threat model, considering that workers are dedicated to code execution but lack a DOM, meaning that the ways attackers infect them differ from web pages. Then, we devise a rigorous methodology we applied to a large-scale dataset of 4,757,077 workers collected from 56,945,781 websites in the wild. As a result, through extensive manual vetting, we confirmed different server and client XSS flavors in at least 89,945 workers affecting 31,619 sites. These vulnerabilities can be attributed to 131 unique frameworks/codebases. We reported our findings to the affected vendors. Many of them acknowledged the issue, and at the time of this writing, the problem has been fixed for at least 82.3% of the vulnerable workers. From a defensive side, we engaged in an extensive discussion with proposals. We demonstrated how to extend the Content Security Policy and the importScripts function implementations to allow the expression and support of finer-grained policies like nonces and hashes, which we believe can help thwart most of the workers\u2019 XSS attacks discussed in this work. We submitted our proposal to the W3C Web Application Security Working Group, reinstating a discontinued discussion on extending nonces and hashes to JavaScript APIs and web workers.",
+      "authors": [
+        "Doli\u00e9re Francis Som\u00e9"
+      ],
+      "publication_year": 2025,
+      "venue": "European Symposium on Security and Privacy",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "04c31620eb3602aa6e12528ad77486307c3b7ea8",
+      "title": "Website Penetration Analysis Against XSS Attacks using Payload Method",
+      "doi": "10.35970/jinita.v6i1.2225",
+      "arxiv_id": null,
+      "abstract": "This research aims to analyze the effectiveness of various penetration testing methods in identifying and mitigating XSS (Cross-Site Scripting) vulnerabilities in web applications. XSS is a type of web security attack that takes advantage of weaknesses in web applications to insert malicious code into web pages displayed to users. This attack can steal user data, take over user sessions, or spread malware. This research uses a penetration testing method with a black-box approach, where the researcher does not know the construction of the system being tested. Tests were conducted on 10 random websites, including 5 open-source websites and 5 commercial websites. The test results show that the payload method used is effective in exploiting XSS vulnerabilities on some websites. Of the 10 websites tested, 6 of them were successfully exploited using different payload methods. This research highlights the importance of using open-source penetration testing tools in detecting and addressing security vulnerabilities in web applications. These tools are easy to implement, supported by extensive documentation, and have a strong community. This research also emphasizes the importance of a deep understanding of how penetration testing tools work to identify and address security vulnerabilities. To address XSS vulnerabilities, this research recommends good programming techniques such as programming language updates, use of OOP (Object-Oriented Programming), MVC (Model-View-Controller) concepts, and use of frameworks. Further research can be done to develop and test new payload methods, explore the use of other penetration testing tools, and test security vulnerabilities in other types of web applications.",
+      "authors": [
+        "Luthfi Arian Nugraha"
+      ],
+      "publication_year": 2024,
+      "venue": "Journal of Innovation Information Technology and Application (JINITA)",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "dcb70a27c508c303f70e764051b90fbc019af952",
+      "title": "Ontology for Cross-Site-Scripting (XSS) Attack in Cybersecurity",
+      "doi": "10.3390/JCP1020018",
+      "arxiv_id": null,
+      "abstract": "In this work, we tackle a frequent problem that frequently occurs in the cybersecurity field which is the exploitation of websites by XSS attacks, which are nowadays considered a complicated attack. These types of attacks aim to execute malicious scripts in a web browser of the client by including code in a legitimate web page. A serious matter is when a website accepts the \u201cuser-input\u201d option. Attackers can exploit the web application (if vulnerable), and then steal sensitive data (session cookies, passwords, credit cards, etc.) from the server and/or from the client. However, the difficulty of the exploitation varies from website to website. Our focus is on the usage of ontology in cybersecurity against XSS attacks, on the importance of the ontology, and its core meaning for cybersecurity. We explain how a vulnerable website can be exploited, and how different JavaScript payloads can be used to detect vulnerabilities. We also enumerate some tools to use for an efficient analysis. We present detailed reasoning on what can be done to improve the security of a website in order to resist attacks, and we provide supportive examples. Then, we apply an ontology model against XSS attacks to strengthen the protection of a web application. However, we note that the existence of ontology does not improve the security itself, but it has to be properly used and should require a maximum of security layers to be taken into account.",
+      "authors": [
+        "Jean Rosemond Dora",
+        "Karol Nemoga"
+      ],
+      "publication_year": 2021,
+      "venue": "Journal of Cybersecurity and Privacy",
+      "cited_by_count": 18,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "7b9f2477dce1435f698b4dfa605c1551e5b08a4e",
+      "title": "Cybersecurity AI: Hacking the AI Hackers via Prompt Injection",
+      "doi": "10.48550/arXiv.2508.21669",
+      "arxiv_id": "2508.21669",
+      "abstract": "We demonstrate how AI-powered cybersecurity tools can be turned against themselves through prompt injection attacks. Prompt injection is reminiscent of cross-site scripting (XSS): malicious text is hidden within seemingly trusted content, and when the system processes it, that text is transformed into unintended instructions. When AI agents designed to find and exploit vulnerabilities interact with malicious web servers, carefully crafted reponses can hijack their execution flow, potentially granting attackers system access. We present proof-of-concept exploits against the Cybersecurity AI (CAI) framework and its CLI tool, and detail our mitigations against such attacks in a multi-layered defense implementation. Our findings indicate that prompt injection is a recurring and systemic issue in LLM-based architectures, one that will require dedicated work to address, much as the security community has had to do with XSS in traditional web applications.",
+      "authors": [
+        "V\u00edctor Mayoral Vilches",
+        "Per Mannermaa Rynning"
+      ],
+      "publication_year": 2025,
+      "venue": "arXiv.org",
+      "cited_by_count": 9,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

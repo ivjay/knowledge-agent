@@ -2,6 +2,16 @@
 
 Nov 21, 2026 · @BijayAcharya
 
+> **Product change, Dec 6, 2026 (owner decision, final).** This is a pure
+> question-answering agent. There are no social posts: compose, approve and
+> publish are removed, and the publisher server is gone. The pipeline is
+> plan -> retrieve -> draft -> verify -> final_check -> answer (see
+> Architecture). Claude Opus 5.5 is the primary model for every call, with
+> Gemini (draft-type calls) and Groq (verify-type calls) as fallbacks and a
+> $3 daily cap. A human marks each answer correct, partly correct or wrong
+> on the Answer review page. Sections below that still describe posts,
+> approval or publishing are the original plan and are superseded.
+
 ## Summary
 
 We build one agent that takes a question, retrieves evidence from free scholarly and fact-check sources, writes an answer in which every claim cites a stored passage, verifies each claim, and publishes a short post only after a human approves it. A test environment records every step, replays saved runs, and scores each change against a fixed question set.
@@ -18,24 +28,26 @@ The main decisions:
 
 ## Architecture
 
-The agent is a fixed six-step pipeline, with verification and human approval as the two gates before anything is published.
+The agent is a fixed five-step pipeline, with claim verification and a final answer check as the two gates before an answer is given.
 
-**Nothing is posted without verification and human approval**
+**No answer is given without claim verification and the final answer check**
 
 ```
 Test environment: every step is traced, replayable and scored
 
-Plan        -> Retrieve    -> Draft        -> Verify      -> Approve     -> Publish
-search terms   fetch, index   cite passages   check claims   human gate    dry run first
+Plan        -> Retrieve    -> Draft        -> Verify          -> Final check       -> Answer
+search terms   fetch, index   cite passages   check claims,      the whole answer:    stored, then
+                                              one rewrite,       contradictions,      marked by a
+                                              pruning            citations, coverage  human
 ```
 
 **Source servers (MCP):** scholar, factcheck, discovery, OpenAlex, Crossref, Europe PMC
 
-**Evidence store:** SQLite passages and claims, Chroma search index
+**Evidence store:** SQLite runs, passages, claims and answer reviews, Chroma search index
 
-**Publisher server (MCP):** refuses unapproved posts, dry run, Bluesky, then X
+**Models:** Claude Opus 5.5 first for every call (capped at $3 a day); Gemini 3.5 Flash is the fallback for draft-type calls and GPT-OSS-120B via Groq for verify-type calls; MockModel offline.
 
-The agent is the pipeline in the top row. RAG is the Retrieve and Draft pair working over the evidence store. MCP servers are the two outer boxes below: the agent reaches every source and the publisher only through them. A failed verification sends the draft back once for a rewrite, then the run abstains.
+The agent is the pipeline in the top row. RAG is the Retrieve and Draft pair working over the evidence store. The agent reaches every source only through the MCP servers. A failed verification sends the draft back once for a rewrite; if that still fails, unsupported sentences are pruned and the rest re-checked, else the run abstains. The final check then judges the answer as a whole: no sentence may contradict a cited passage, every sentence must cite one, the plan's concepts must be covered (completeness at least 0.5) and the answer must be relevant. It may prune sentences once and judge the pruned answer again; a failed check abstains with the reason. A passed answer is stored on the run and waits on the Answer review page, where a human marks it correct, partly correct or wrong with a note.
 
 ## Workbench modules
 
@@ -221,7 +233,7 @@ A post is published only if every claim in it is supported by a stored passage f
 5. **Tier rule (code).** A factual claim needs one tier-1 passage or two independent tier-2 passages. A claim backed only by a preprint is labelled as such. A published fact-check verdict of false blocks the claim.
 6. **Relevance check (model).** The answer must address the question that was asked.
 7. **Post check.** Steps 2 to 5 run again on the short post text, because compression is where meaning drifts.
-8. **Outcome.** A pass goes to the approval queue. A fail gets one rewrite with the failed claims listed. A second fail ends in an abstention with the reason logged.
+8. **Outcome.** A pass goes to the approval queue. A fail gets one rewrite with the failed claims listed. If the rewrite still fails, the unsupported sentences are removed and the rest is checked again: the answer goes on only if at least 3 claims or 60% of them remain, every remaining claim is supported, and the answer is still relevant. Otherwise the run abstains with the reason logged. (Decided by the owner on 2026-12-06: keep this pruning step.)
 
 The score is the standard claim-based faithfulness formula, supported claims divided by total claims (Ragas faithfulness). The gate for a post is 1.0.
 

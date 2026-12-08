@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "chemical",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Substance (chemistry)",
+      "abstract": "In chemistry, a substance is a unique form of matter with constant chemical composition and characteristic properties. Chemical substances may take the form of a single element or chemical compounds. If two or more chemical substances can be combined without reacting, they may form a chemical mixture. If a mixture is separated to isolate one chemical substance to a desired degree, the resulting substance is said to be chemically pure.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Substance_(chemistry)&oldid=1389335982",
+      "revision": "1389335982",
+      "source": "wikipedia",
+      "word_count": 3484,
+      "timestamp": "2026-12-03T03:28:40Z"
+    },
+    {
+      "title": "Chemical element",
+      "abstract": "A chemical element is a species of atom defined by its number of protons. The number of protons is called the atomic number of that element. For example, oxygen has an atomic number of 8: each oxygen atom has 8 protons in its nucleus. Atoms of the same element can have different numbers of neutrons in their nuclei, known as isotopes of the element. Atoms of one element can be transformed into atoms of a different element in nuclear reactions, which change an atom's atomic number. Almost all baryonic matter in the universe is composed of elements.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chemical_element&oldid=1386316367",
+      "revision": "1386316367",
+      "source": "wikipedia",
+      "word_count": 14325,
+      "timestamp": "2026-11-17T22:10:09Z"
+    },
+    {
+      "title": "Chemical reaction",
+      "abstract": "A chemical reaction is a process that leads to the chemical transformation of one set of chemical substances to another.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chemical_reaction&oldid=1387590552",
+      "revision": "1387590552",
+      "source": "wikipedia",
+      "word_count": 7758,
+      "timestamp": "2026-11-24T18:28:58Z"
+    }
+  ]
+}

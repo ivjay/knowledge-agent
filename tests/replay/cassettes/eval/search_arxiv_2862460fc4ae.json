@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What are word embeddings and how",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1603.07695v1",
+      "title": "Part-of-Speech Relevance Weights for Learning Word Embeddings",
+      "doi": null,
+      "abstract": "This paper proposes a model to learn word embeddings with weighted contexts based on part-of-speech (POS) relevance weights. POS is a fundamental element in natural language. However, state-of-the-art word embedding models fail to consider it. This paper proposes to use position-dependent POS relevance weighting matrices to model the inherent syntactic relationship among words within a context window. We utilize the POS relevance weights to model each word-context pairs during the word embedding training process. The model proposed in this paper paper jointly optimizes word vectors and the POS relevance matrices. Experiments conducted on popular word analogy and word similarity tasks all demonstrated the effectiveness of the proposed method.",
+      "authors": [
+        "Quan Liu",
+        "Zhen-Hua Ling",
+        "Hui Jiang",
+        "Yu Hu"
+      ],
+      "publication_year": 2016,
+      "url": "http://arxiv.org/abs/1603.07695v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2010.16228v2",
+      "title": "\"Thy algorithm shalt not bear false witness\": An Evaluation of Multiclass Debiasing Methods on Word Embeddings",
+      "doi": null,
+      "abstract": "With the vast development and employment of artificial intelligence applications, research into the fairness of these algorithms has been increased. Specifically, in the natural language processing domain, it has been shown that social biases persist in word embeddings and are thus in danger of amplifying these biases when used. As an example of social bias, religious biases are shown to persist in word embeddings and the need for its removal is highlighted. This paper investigates the state-of-the-art multiclass debiasing techniques: Hard debiasing, SoftWEAT debiasing and Conceptor debiasing. It evaluates their performance when removing religious bias on a common basis by quantifying bias removal via the Word Embedding Association Test (WEAT), Mean Average Cosine Similarity (MAC) and the Relative Negative Sentiment Bias (RNSB). By investigating the religious bias removal on three widely used word embeddings, namely: Word2Vec, GloVe, and ConceptNet, it is shown that the preferred method is ConceptorDebiasing. Specifically, this technique manages to decrease the measured religious bias on average by 82,42%, 96,78% and 54,76% for the three word embedding sets respectively.",
+      "authors": [
+        "Thalea Schlender",
+        "Gerasimos Spanakis"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2010.16228v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2404.00500v2",
+      "title": "The Shape of Word Embeddings: Quantifying Non-Isometry With Topological Data Analysis",
+      "doi": "10.18653/v1/2024.findings-emnlp.705",
+      "abstract": "Word embeddings represent language vocabularies as clouds of $d$-dimensional points. We investigate how information is conveyed by the general shape of these clouds, instead of representing the semantic meaning of each token. Specifically, we use the notion of persistent homology from topological data analysis (TDA) to measure the distances between language pairs from the shape of their unlabeled embeddings. These distances quantify the degree of non-isometry of the embeddings. To distinguish whether these differences are random training errors or capture real information about the languages, we use the computed distance matrices to construct language phylogenetic trees over 81 Indo-European languages. Careful evaluation shows that our reconstructed trees exhibit strong and statistically-significant similarities to the reference.",
+      "authors": [
+        "Ond\u0159ej Draganov",
+        "Steven Skiena"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2404.00500v2",
+      "cited_by_count": 0
+    }
+  ]
+}

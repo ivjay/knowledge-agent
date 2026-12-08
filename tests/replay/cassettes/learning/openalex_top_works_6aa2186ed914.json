@@ -1,0 +1,64 @@
+{
+  "tool_name": "openalex_top_works",
+  "arguments": {
+    "topic_ids": [
+      "T11714",
+      "T11605",
+      "T10042"
+    ],
+    "per_topic": 2
+  },
+  "response": {
+    "T11714": [
+      {
+        "id": "W3135367836",
+        "title": "Learning Transferable Visual Models From Natural Language Supervision",
+        "doi": "10.48550/arxiv.2103.00020",
+        "year": 2021,
+        "cited_by_count": 66534,
+        "topic_id": "T11714",
+        "url": "https://doi.org/10.48550/arxiv.2103.00020"
+      },
+      {
+        "id": "W4327810158",
+        "title": "GPT-4 Technical Report",
+        "doi": "10.48550/arxiv.2303.08774",
+        "year": 2023,
+        "cited_by_count": 58167,
+        "topic_id": "T11714",
+        "url": "https://doi.org/10.48550/arxiv.2303.08774"
+      }
+    ],
+    "T11605": [
+      {
+        "id": "W2128272608",
+        "title": "A model of saliency-based visual attention for rapid scene analysis",
+        "doi": "10.1109/34.730558",
+        "year": 1998,
+        "cited_by_count": 12286,
+        "topic_id": "T11605",
+        "url": "https://doi.org/10.1109/34.730558"
+      }
+    ],
+    "T10042": [
+      {
+        "id": "W2124517301",
+        "title": "The Unity and Diversity of Executive Functions and Their Contributions to Complex \u201cFrontal Lobe\u201d Tasks: A Latent Variable Analysis",
+        "doi": "10.1006/cogp.1999.0734",
+        "year": 2000,
+        "cited_by_count": 20756,
+        "topic_id": "T10042",
+        "url": "https://doi.org/10.1006/cogp.1999.0734"
+      },
+      {
+        "id": "W4211081781",
+        "title": "Executive Functions",
+        "doi": "10.1146/annurev-psych-113011-143750",
+        "year": 2012,
+        "cited_by_count": 20168,
+        "topic_id": "T10042",
+        "url": "https://doi.org/10.1146/annurev-psych-113011-143750"
+      }
+    ]
+  }
+}

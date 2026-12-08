@@ -1,0 +1,63 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How have natural language pre-training methods",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Transformer models in genomics: from sequence analysis to population genetics and biodiversity.",
+      "doi": "10.1093/bib/bbag628",
+      "abstract": "Modern genomics and artificial intelligence converge at a breakthrough point with the emergence of transformer-based large language models for genomic analysis. This review examines how transformer-based models have advanced genomic sequence analysis through novel tokenization strategies, self-attention mechanisms, and pre-training/fine-tuning paradigms. Unlike prior broad surveys, we focus on three sub-areas of genomics where transformer architectures have had a substantive impact: sequence-level analysis, population-level genetics, including genetic imputation and genome-wide association analysis, and biodiversity research, while addressing challenges like genome-scale computational demands, training biases, and interpreting attention in biological contexts. Looking forward, we outline how emerging foundation models, multi-modal integration, and biologically informed attention mechanisms could transform our understanding of genome function, providing a roadmap for leveraging genome language models to decode genome complexity and advance functional and population-level genomics.",
+      "authors": [
+        "Farooq I",
+        "Atito S",
+        "Prokopenko I",
+        "Awais M",
+        "Demirkan A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43035902",
+      "url": "https://europepmc.org/article/MED/43035902"
+    },
+    {
+      "title": "Language-based affect assessments capture experiment-induced changes beyond rating scales.",
+      "doi": "10.3758/s13428-026-03200-z",
+      "abstract": "Language-based assessments (LBAs) have shown strong convergent and criterion validity cross-sectionally and longitudinally. However, no study has tested whether LBAs of affect can capture experiment-induced changes (i.e., causal validity). In this randomized mixed-design experiment, participants (N = 892) completed a mood induction procedure comprising different conditions (church, shopping mall, and park) using physical locations (N = 153) and online video clips (N = 739). Participants reported their pre- and post-induction affect through open-ended responses and ratings (i.e., the Positive and Negative Affect Schedule; PANAS). Using large language models and machine learning, we compared how accurately PANAS and language responses classified the experimental conditions. The LBA derived from the language responses exhibited significantly higher accuracy compared to the PANAS scores in classifying the conditions in both the training set (cross-validated AUC = .74 vs. .63), the online holdout set (AUC = .76 vs. .70), and the offline holdout set (AUC = .67 vs. .53). Apart from showing higher predictive accuracy, we assessed LBAs of specific affective dimensions (valence, arousal, and basic emotions). These analyses revealed that positive valence was most strongly expressed in the park condition, while anger was particularly elevated in the mall condition. We also visualized language differences across conditions, showing more calm and peaceful expressions in the park condition and more tired and bored expressions in the mall condition. These findings support the causal validity of language-based affect assessments and their ability to provide insights into affective states. We discuss the potential of using LBA in experimental psychological research.",
+      "authors": [
+        "B\u00e5ng O",
+        "Gu Z",
+        "Nilsson AH",
+        "Eijsbroek VC",
+        "Wiebel C",
+        "Ganesan AV",
+        "Kjell K",
+        "Schwartz HA",
+        "Kjell ONE."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42980974",
+      "url": "https://europepmc.org/article/MED/42980974"
+    },
+    {
+      "title": "Text Psychometrics: Assessing psychological constructs in text using natural language processing.",
+      "doi": "10.1371/journal.pdig.0001757",
+      "abstract": "Large language models (LLMs) have revolutionized natural language processing (NLP). Yet when used to assess psychological constructs in text, they are generally not evaluated for the types of validity, reliability, and standardization typically expected from traditional questionnaires with rating scales. This study bridges that gap by proposing a framework for evaluating the psychometric properties of NLP-based psychological assessments (including LLMs-based ones), an area of research we refer to as Text Psychometrics. We first review different NLP methods, compare their ability to address key challenges in psychological research such as explainability, and outline ways of evaluating them on many desirable psychometric properties. Our goal is to describe most psychometric properties that may be of interest, especially for psychology and NLP researchers who are less familiar with psychometrics or psychometricians who are less familiar with NLP. We then illustrate the tradeoffs of different NLP methods through two empirical studies. Study 1 classifies thousands of crisis counseling conversations and Reddit posts into different types of mental health issues and introduces a novel method to evaluate text models for content validity-the extent to which a test captures the full range of expressions of a single construct. Study 2 examines prospective criterion validity by estimating how 49 known suicide risk factors predict imminent risk in crisis counseling conversations. We find that mentioning lethal means for suicide, the police, depressed mood, and anxiety in text as well as the texter writing more than the counselor characterize the conversations that end up needing an emergency service intervention for imminent suicide risk, which showcases the interpretability of the method that was used. In sum, NLP studies in psychology often rely on only a few validation metrics; here, we demonstrate the need for broader psychometric evaluation and, as a step towards Text Psychometrics, provide practical examples and future directions that can help researchers evaluate these models.",
+      "authors": [
+        "Low DM",
+        "Mair P",
+        "Nock MK",
+        "Ghosh SS."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43019512",
+      "url": "https://europepmc.org/article/MED/43019512"
+    }
+  ]
+}

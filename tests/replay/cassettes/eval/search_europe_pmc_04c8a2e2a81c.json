@@ -1,0 +1,55 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What are the differences between GANs,",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Generative Adversarial Networks for Omics Data: An Overview and Future Directions for Livestock Applications.",
+      "doi": "10.1002/age.70226",
+      "abstract": "Generative adversarial networks (GANs) are artificial intelligence models designed to generate novel data that is indistinguishable from real data. Originally developed to generate images to complement existing datasets and create more diverse samples, GAN-based data can enhance downstream analysis for machine learning and deep learning applications. GAN-based approaches are also versatile and suitable for augmenting omics data, improving downstream analyses such as genotype prediction, biomarker detection, and protein de novo design. In addition, GANs can preserve and reconstruct genomic regions under selective pressure, increase sample sizes from underrepresented groups, and mitigate class imbalance effects in genomic analyses, transcriptomics, and single-cell omics. Recent work also demonstrates that GAN-generated data can support privacy-preserving data sharing and the design of novel biological sequences and proteins. This literature review presents the foundational concepts of GANs, explores diverse applications across omics fields, and highlights novel opportunities for applying GAN approaches in livestock genomics.",
+      "authors": [
+        "Vargas EC",
+        "Bresolin T."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42946016",
+      "url": "https://europepmc.org/article/MED/42946016"
+    },
+    {
+      "title": "Intersectional stereotypes: How age and race shape perceptions of women in the United States.",
+      "doi": "10.1371/journal.pone.0361210",
+      "abstract": "This study examined the influence of older age and race (White/Black/Arab) on stereotypes of women. To evaluate whether age and race shape stereotype content for an intersectional group relative to its superordinate racial or superordinate older age identities, 525 Amazon Mechanical Turk participants were asked to list up to five words or short phrases that most people associated with these target groups. Overall, the study found stronger support for a distinctiveness hypothesis, whereby the most distinct identity of an individual's intersectional identity influenced their associated characteristics. For example, because being White is common in the United States, old White women had more stereotypes in common with their old superordinate identity than their White identity. This suggests that the nation's population characteristics may be predictive of the stereotypes associated with different intersectional groups. Overall, this research reveals the complex interplay between stereotypes of age and race for women, underscoring the need to acknowledge intersectional identities and cultural norms. Such insights can enhance our pursuit of inclusive and accurate societal perceptions.",
+      "authors": [
+        "Gans H",
+        "Bergstrom VNZ",
+        "Thakkar D",
+        "Chasteen AL."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42932289",
+      "url": "https://europepmc.org/article/MED/42932289"
+    },
+    {
+      "title": "Physics-informed, Generative Adversarial Design of Funicular Shells",
+      "doi": "10.21203/rs.3.rs-11011145/v1",
+      "abstract": "<title>Abstract</title>  <p>Shell-shaped structures are fundamental in the fields of architecture and engineering, owing to their aesthetic appeal and structural efficiency. However, a fundamental challenge has remained unresolved ever since Robert Hooke discovered the catenary arch in 1675: it is not known whether the concept of a funicular polygon can be generalised to three-dimensional structures. Generative Adversarial Networks (GANs) have shown remarkable success in generating realistic data samples matching the distribution of the training data and have been shown to produce highly convincing synthetic images. This work proposes a physics-informed generative adversarial framework for the design of funicular shell structures. The approach employs a modified Deep Convolutional Generative Adversarial architecture physically guided by an auxiliary discriminator to generate realistic and structurally efficient shell geometries. Specifically, the model is constrained by the membrane factor to penalize geometries dominated by bending. An additional discriminator is also employed allowing the model to deal with more complex structures. Results show that the developed model is stable and capable of generating physically optimal, previously unseen, funicular shells with smooth forms and high membrane factor distributions.</p>",
+      "authors": [
+        "Louren\u00e7o R",
+        "Alfaro I",
+        "Moya B",
+        "Cueto E."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

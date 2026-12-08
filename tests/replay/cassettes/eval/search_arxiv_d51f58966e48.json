@@ -1,0 +1,48 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What is BERT and how is",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2002.12327v3",
+      "title": "A Primer in BERTology: What we know about how BERT works",
+      "doi": null,
+      "abstract": "Transformer-based models have pushed state of the art in many areas of NLP, but our understanding of what is behind their success is still limited. This paper is the first survey of over 150 studies of the popular BERT model. We review the current state of knowledge about how BERT works, what kind of information it learns and how it is represented, common modifications to its training objectives and architecture, the overparameterization issue and approaches to compression. We then outline directions for future research.",
+      "authors": [
+        "Anna Rogers",
+        "Olga Kovaleva",
+        "Anna Rumshisky"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2002.12327v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2310.16422v1",
+      "title": "Topological Complexity Related To Multi-Valued Functions",
+      "doi": null,
+      "abstract": "In this paper, we deal with the robot motion planning problem in multi-valued function theory. We first enrich the multi-homotopy studies by introducing a multi-homotopy lifting property and a multi-fibration. Then we compute both a topological multi-complexity and a Lusternik-Schnirelmann multi-category of a space or a multi-fibration.",
+      "authors": [
+        "Melih \u0130s"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2310.16422v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2403.05835v1",
+      "title": "Discrete Topological Complexities of Simplical Maps",
+      "doi": null,
+      "abstract": "In this study, we delve into the discrete TC of surjective simplicial fibrations, aiming to unravel the interplay between topological complexity, discrete geometric structures, and computational efficiency. Moreover, we examine the properties of the discrete TC number in higher dimensions and its relationship with scat. We also touch on the basic properties of the notion of higher contiguity distance, and show that it is possible to consider discrete TC computations in a simpler sense.",
+      "authors": [
+        "Melih \u0130s",
+        "\u0130smet Karaca"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2403.05835v1",
+      "cited_by_count": 0
+    }
+  ]
+}

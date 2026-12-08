@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "many",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Many",
+      "abstract": "Many (/\u02c8m\u025bni/) may refer to:grammatically plural in number\nan English quantifier used with count nouns indicating a large but indefinite number of; at any rate, more than a fewPlace namesMany, Moselle, a commune of the Moselle department in France\nM\u00e1ny, a village in Hungary\nMany, Louisiana, a town in the United States\nMany, Masovian Voivodeship, east-central Poland",
+      "url": "https://en.wikipedia.org/w/index.php?title=Many&oldid=1374423985",
+      "revision": "1374423985",
+      "source": "wikipedia",
+      "word_count": 116,
+      "timestamp": "2026-09-12T00:14:17Z"
+    },
+    {
+      "title": "The Will of the Many",
+      "abstract": "The Will of the Many is an epic fantasy novel written by Australian author James Islington and published by Saga Press in 2023. It is the first book in The Hierarchy series, with a second book, The Strength of the Few, published on 11 November 2025.",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Will_of_the_Many&oldid=1384493638",
+      "revision": "1384493638",
+      "source": "wikipedia",
+      "word_count": 1730,
+      "timestamp": "2026-11-08T14:19:18Z"
+    },
+    {
+      "title": "Many-to-many",
+      "abstract": "Many-to-many communication occurs when information is shared between groups. Members of a group receive information from multiple senders.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Many-to-many&oldid=1352981659",
+      "revision": "1352981659",
+      "source": "wikipedia",
+      "word_count": 168,
+      "timestamp": "2026-05-07T12:36:45Z"
+    }
+  ]
+}

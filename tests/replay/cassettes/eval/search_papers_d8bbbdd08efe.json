@@ -1,0 +1,98 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "Are CNNs obsolete for computer vision",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4311331149",
+      "title": "Pediatric radius torus fractures in x-rays\u2014how computer vision could render lateral projections obsolete",
+      "doi": "10.3389/fped.2022.1005099",
+      "abstract": "It is an indisputable dogma in extremity radiography to acquire x-ray studies in at least two complementary projections, which is also true for distal radius fractures in children. However, there is cautious hope that computer vision could enable breaking with this tradition in minor injuries, clinically lacking malalignment. We trained three different state-of-the-art convolutional neural networks (CNNs) on a dataset of 2,474 images: 1,237 images were posteroanterior (PA) pediatric wrist radiographs containing isolated distal radius torus fractures, and 1,237 images were normal controls without fractures. The task was to classify images into fractured and non-fractured. In total, 200 previously unseen images (100 per class) served as test set. CNN predictions reached area under the curves (AUCs) up to 98% [95% confidence interval (CI) 96.6%-99.5%], consistently exceeding human expert ratings (mean AUC 93.5%, 95% CI 89.9%-97.2%). Following training on larger data sets CNNs might be able to effectively rule out the presence of a distal radius fracture, enabling to consider foregoing the yet inevitable lateral projection in children. Built into the radiography workflow, such an algorithm could contribute to radiation hygiene and patient comfort.",
+      "authors": [
+        "Michael Janisch",
+        "Georg Apfaltrer",
+        "Franko Hr\u017ei\u0107",
+        "Christoph Castellani",
+        "Barbara Mittl",
+        "Georg Singer",
+        "Franz Lindbichler",
+        "Alexander Pilhatsch",
+        "Erich Sorantin",
+        "Sebastian Tschauner"
+      ],
+      "publication_year": 2022,
+      "source": "Frontiers in Pediatrics",
+      "cited_by_count": 20,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7222192543",
+      "title": "Modern Techniques in Computer Vision",
+      "doi": "10.48175/ijarsct-38889",
+      "abstract": "Computer vision enables computer systems to extract useful meaning from images and video. Recent advances in artificial intelligence, particularly deep learning, have improved the ability of machines to recognise objects, interpret scenes, and identify visual patterns. This paper presents a structured review of AI techniques used in computer vision, with emphasis on convolutional neural networks (CNNs), their main processing stages, practical applications, and continuing limitations. It explains why manually designed visual features can be unreliable when images vary in lighting, scale, viewpoint, or background, and how learned representations help address these problems. Applications in healthcare, transportation, astronomy, and industrial inspection are discussed alongside concerns involving data quality, bias, privacy, explainability, and computational cost. The paper is a conceptual review based on established literature and does not claim a new experiment or measured performance result. It concludes that responsible deployment requires not only accurate models, but also representative data, careful evaluation, human oversight, and monitoring after deployment",
+      "authors": [
+        "Kanthali Harshada, Mr. A. A. Dalvi, Prof. J. R. Mahajan",
+        "A. A. Dalvi",
+        "J. R. Mahajan"
+      ],
+      "publication_year": 2026,
+      "source": "International Journal of Advanced Research in Science Communication and Technology",
+      "cited_by_count": 0,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7215077723",
+      "title": "Introduction to Computer Vision",
+      "doi": "10.48550/arxiv.2609.39627",
+      "abstract": "This book presents a code-first introduction to computer vision, spanning classical 2D image processing, classical 3D vision, and deep learning. Organized as 44 short chapters across three parts, the book builds each topic from first principles: image arithmetic and morphology; convolution, pyramids, and frequency-domain filtering; feature detection, optical flow, and stereo; projective geometry, camera calibration, and structure from motion; and the full arc of modern deep learning, from a single neuron through convolutional networks, backpropagation, classic architectures, transfer learning, object detection, and semantic and instance segmentation, concluding with engineering considerations like mixed-precision and parallel training. Every technique is implemented directly in Python and NumPy or PyTorch and checked numerically against the corresponding OpenCV or PyTorch library function, so readers see not just the mathematics but its concrete behavior on real and synthetic data. The material was distilled with AI assistance from freely available online course notes, condensing extensive working code into concise mathematical exposition while preserving verified, reproducible results throughout. It is intended as a self-contained reference for students and practitioners who want to understand computer vision algorithms and their Python implementations.",
+      "authors": [
+        "Stan T. Birchfield"
+      ],
+      "publication_year": 2026,
+      "source": "arXiv",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2982580633",
+      "title": "Advances in Computer Vision: Proceedings of the 2019 Computer Vision Conference (CVC), Volume 1",
+      "doi": "10.1007/978-3-030-17795-9",
+      "abstract": null,
+      "authors": [
+        "Niall O\u2019Mahony",
+        "Sean Campbell",
+        "Anderson Carvalho",
+        "Suman Harapanahalli",
+        "Gustavo Velasco-Hernandez",
+        "Lenka Krp\u00e1lkov\u00e1",
+        "Daniel Riordan",
+        "Joseph L. Walsh"
+      ],
+      "publication_year": 2019,
+      "source": "Advances in intelligent systems and computing",
+      "cited_by_count": 92,
+      "type": "book",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4323667857",
+      "title": "Computer Vision Applications in Intelligent Transportation Systems: A Survey",
+      "doi": "10.3390/s23062938",
+      "abstract": "As technology continues to develop, computer vision (CV) applications are becoming increasingly widespread in the intelligent transportation systems (ITS) context. These applications are developed to improve the efficiency of transportation systems, increase their level of intelligence, and enhance traffic safety. Advances in CV play an important role in solving problems in the fields of traffic monitoring and control, incident detection and management, road usage pricing, and road condition monitoring, among many others, by providing more effective methods. This survey examines CV applications in the literature, the machine learning and deep learning methods used in ITS applications, the applicability of computer vision applications in ITS contexts, the advantages these technologies offer and the difficulties they present, and future research areas and trends, with the goal of increasing the effectiveness, efficiency, and safety level of ITS. The present review, which brings together research from various sources, aims to show how computer vision techniques can help transportation systems to become smarter by presenting a holistic picture of the literature on different CV applications in the ITS context.",
+      "authors": [
+        "Esma Dilek",
+        "Murat Dener"
+      ],
+      "publication_year": 2023,
+      "source": "Sensors",
+      "cited_by_count": 250,
+      "type": "review",
+      "is_retracted": false
+    }
+  ]
+}

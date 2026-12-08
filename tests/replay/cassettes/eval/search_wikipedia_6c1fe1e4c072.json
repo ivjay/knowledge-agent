@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "p",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "P",
+      "abstract": "P is the sixteenth letter of the Latin alphabet, used in the modern English alphabet, the alphabets of other western European languages and others worldwide. Its name in English is pee, plural pees.",
+      "url": "https://en.wikipedia.org/w/index.php?title=P&oldid=1389759767",
+      "revision": "1389759767",
+      "source": "wikipedia",
+      "word_count": 886,
+      "timestamp": "2026-12-05T14:01:38Z"
+    },
+    {
+      "title": "Material conditional",
+      "abstract": "The material conditional is a binary operation commonly used in logic. When the conditional symbol is interpreted as material implication, a formula is true unless is true and is false.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Material_conditional&oldid=1388826389",
+      "revision": "1388826389",
+      "source": "wikipedia",
+      "word_count": 2088,
+      "timestamp": "2026-11-30T08:25:40Z"
+    },
+    {
+      "title": "Fraktur",
+      "abstract": "Fraktur is a book hand of the Latin alphabet and any of several blackletter typefaces derived from this hand. It is designed such that the beginnings and ends of the individual strokes that make up each letter will be clearly visible, and often emphasized; in this way it is often contrasted with the curves of the Antiqua (common) typefaces where the letters are designed to flow and strokes connect together in a continuous fashion. The word \"Fraktur\" derives from Latin fr\u0101ct\u016bra, built from fr\u0101ctus, passive participle of frangere, which is also the root for the English word \"fracture\". In non-professional contexts, the term \"Fraktur\" is sometimes misused to refer to all blackletter typefaces\u00a0\u2013 while Fraktur typefaces do fall under that category, not all blackletter typefaces exhibit the Fraktur characteristics described above.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fraktur&oldid=1386400243",
+      "revision": "1386400243",
+      "source": "wikipedia",
+      "word_count": 2189,
+      "timestamp": "2026-11-18T08:53:51Z"
+    }
+  ]
+}

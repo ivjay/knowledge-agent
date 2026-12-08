@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "trained",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Training",
+      "abstract": "Training is teaching, or developing in oneself or others, any skills and knowledge or fitness that relate to specific useful competencies. Training has specific goals of improving one's capability, capacity, productivity and performance. It forms the core of apprenticeships and provides the backbone of content at institutes of technology. In addition to the basic training required for a trade, occupation or profession, training may continue beyond initial competence to maintain, upgrade and update skills throughout working life. People within some professions and occupations may refer to this sort of training as professional development. Training also refers to the development of physical fitness related to a specific competence, such as sport, martial arts, military applications and some other occupations. Training methods of all types can be improved by setting specific, time-based, and difficult goals. This allows for the progressive mastery of a topic with a measured outcome.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Training&oldid=1384035456",
+      "revision": "1384035456",
+      "source": "wikipedia",
+      "word_count": 1536,
+      "timestamp": "2026-11-06T06:57:55Z"
+    },
+    {
+      "title": "Generative pre-trained transformer",
+      "abstract": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generative_pre-trained_transformer&oldid=1388896214",
+      "revision": "1388896214",
+      "source": "wikipedia",
+      "word_count": 3748,
+      "timestamp": "2026-11-30T19:36:44Z"
+    },
+    {
+      "title": "Train",
+      "abstract": "A train is a series of connected vehicles that run along a railway track and transport people or freight. Trains are typically pulled or pushed by locomotives, though some are self-propelled, such as multiple units or railcars. Passengers and cargo are carried in railroad cars, also known as wagons or carriages. Trains are designed to a certain gauge, or distance between rails. Most trains operate on steel tracks with steel wheels, the low friction of which makes them more efficient than other forms of transport. Many countries use rail transport.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Train&oldid=1389730165",
+      "revision": "1389730165",
+      "source": "wikipedia",
+      "word_count": 6817,
+      "timestamp": "2026-12-05T08:35:48Z"
+    }
+  ]
+}

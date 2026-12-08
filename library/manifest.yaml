@@ -1,9 +1,19 @@
 # Learning Library Manifest
-# Each resource is ingested one at a time. Chunk counts are measured after ingestion.
-# Licences are confirmed at ingestion, not assumed.
+# Each resource is ingested one at a time (python -m qa_agent.library.ingest).
+# Chunk counts are measured after ingestion. Licences are confirmed at
+# ingestion by fetching licence_url, not assumed.
+#
+# Fields: id, name, url (landing page), type (course|book|notes), topic,
+# licence, licence_url, description, level (1 = beginner .. 5 = researcher),
+# prerequisites (ids of resources to finish first), content_urls (optional,
+# at most 25 explicit HTML or PDF pages; the landing page is fetched when the
+# list is empty). Content URLs were taken from each site's own index page
+# (2026-12-03); OCW PDF links were resolved from their resource pages. The
+# "# measured" line above each resource is the result of the live run.
 
 resources:
   # --- Open Courses ---
+  # measured 2026-12-03: 314 chunks, status ingested, licence confirmed: yes
   - id: mit-6006-intro-algorithms
     name: "MIT 6.006 Introduction to Algorithms"
     url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
@@ -12,7 +22,31 @@ resources:
     licence: "CC BY-NC-SA 4.0"
     licence_url: "https://ocw.mit.edu/terms/"
     description: "Foundational algorithms and data structures from MIT OpenCourseWare."
+    level: 2
+    prerequisites: [harvard-cs50-intro-cs]
+    content_urls:
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6d1ae5278d02bbecb5c4428928b24194_MIT6_006S20_lec3.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/78a3c3444de1ff837f81e52991c24a86_MIT6_006S20_lec5.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/376714cc85c6c784d90eec9c575ec027_MIT6_006S20_lec6.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/a2c80596cf4a2b5fbc854afdd2f23dcb_MIT6_006S20_lec7.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/d819e7f4568aced8d5b59e03db6c7b67_MIT6_006S20_lec13.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7d7d5c35490f41b7b037cafbda7019ad_MIT6_006S20_lec14.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/9eb3e9a51a7b5b60b0f67c2277f8b0ee_MIT6_006S20_lec15.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/mit6_006s20_lec18.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/fda666a4db1dc65b3d71be08115502bd_MIT6_006S20_lec19.pdf"
+      - "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa4f264093faf990054cc4820553bb46_MIT6_006S20_lec20.pdf"
 
+  # measured 2026-12-03: 55 chunks, status ingested, licence confirmed: yes
   - id: mit-6034-artificial-intelligence
     name: "MIT 6.034 Artificial Intelligence"
     url: "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/"
@@ -21,7 +55,14 @@ resources:
     licence: "CC BY-NC-SA 4.0"
     licence_url: "https://ocw.mit.edu/terms/"
     description: "Classic AI course covering search, constraints, learning, and inference."
+    level: 3
+    prerequisites: [mit-6006-intro-algorithms]
+    content_urls:
+      - "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/fcd808125be09dd585ec3ec01c46726d_MIT6_034F10_netmath.pdf"
+      - "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/c12a7a6a32ad7497b815b6b93b6d5c00_MIT6_034F10_svm.pdf"
+      - "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/3e6200ca84af05d95712045abedce9e9_MIT6_034F10_bayes.pdf"
 
+  # measured 2026-12-03: 1204 chunks, status ingested, licence confirmed: no
   - id: stanford-cs229-machine-learning
     name: "Stanford CS229 Machine Learning"
     url: "https://cs229.stanford.edu/"
@@ -30,7 +71,14 @@ resources:
     licence: "Public course materials"
     licence_url: "https://cs229.stanford.edu/"
     description: "Andrew Ng's foundational ML course covering supervised, unsupervised, and reinforcement learning."
+    level: 4
+    prerequisites: [mit-6006-intro-algorithms]
+    content_urls:
+      - "https://cs229.stanford.edu/main_notes.pdf"
+      - "https://cs229.stanford.edu/section/cs229-linalg.pdf"
+      - "https://cs229.stanford.edu/section/cs229-prob.pdf"
 
+  # measured 2026-12-03: 659 chunks, status ingested, licence confirmed: yes
   - id: harvard-cs50-intro-cs
     name: "Harvard CS50 Introduction to Computer Science"
     url: "https://cs50.harvard.edu/x/"
@@ -39,17 +87,44 @@ resources:
     licence: "CC BY-NC-SA 4.0"
     licence_url: "https://cs50.harvard.edu/x/license/"
     description: "Harvard's intro CS course covering C, Python, SQL, web, and more."
+    level: 1
+    prerequisites: []
+    content_urls:
+      - "https://cs50.harvard.edu/x/notes/0/"
+      - "https://cs50.harvard.edu/x/notes/1/"
+      - "https://cs50.harvard.edu/x/notes/2/"
+      - "https://cs50.harvard.edu/x/notes/3/"
+      - "https://cs50.harvard.edu/x/notes/4/"
+      - "https://cs50.harvard.edu/x/notes/5/"
+      - "https://cs50.harvard.edu/x/notes/6/"
+      - "https://cs50.harvard.edu/x/notes/7/"
+      - "https://cs50.harvard.edu/x/notes/8/"
+      - "https://cs50.harvard.edu/x/notes/9/"
+      - "https://cs50.harvard.edu/x/notes/10/"
+      - "https://cs50.harvard.edu/x/notes/ai/"
 
+  # measured 2026-12-03: 342 chunks, status ingested, licence confirmed: yes
   - id: mit-6s191-deep-learning
     name: "MIT 6.S191 Introduction to Deep Learning"
     url: "http://introtodeeplearning.com/"
     type: course
     topic: deep_learning
-    licence: "CC BY-NC-SA 4.0"
+    licence: "MIT"   # the site states: "copyrighted and licensed under the MIT license"
     licence_url: "http://introtodeeplearning.com/"
     description: "MIT's intensive intro to deep learning methods with TensorFlow."
+    level: 3
+    prerequisites: [neural-networks-and-deep-learning]
+    # The 2026 slide PDFs are rasterised images with no text layer (checked
+    # 2026-12-03), so the lab notebooks (markdown + code cells) are ingested.
+    content_urls:
+      - "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab1/PT_Part1_Intro.ipynb"
+      - "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab1/PT_Part2_Music_Generation.ipynb"
+      - "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab2/PT_Part1_MNIST.ipynb"
+      - "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab2/PT_Part2_Debiasing.ipynb"
+      - "https://raw.githubusercontent.com/MITDeepLearning/introtodeeplearning/master/lab3/LLM_Finetuning.ipynb"
 
   # --- Free Books and Guides ---
+  # measured 2026-12-03: 1878 chunks, status ingested, licence confirmed: yes
   - id: dive-into-deep-learning
     name: "Dive into Deep Learning"
     url: "https://d2l.ai/"
@@ -58,16 +133,56 @@ resources:
     licence: "CC BY-SA 4.0"
     licence_url: "https://d2l.ai/"
     description: "Interactive deep learning textbook with code, math, and discussions. By Aston Zhang et al."
+    level: 4
+    prerequisites: [neural-networks-and-deep-learning, python-data-science-handbook]
+    content_urls:
+      - "https://d2l.ai/chapter_introduction/index.html"
+      - "https://d2l.ai/chapter_linear-regression/linear-regression.html"
+      - "https://d2l.ai/chapter_linear-regression/generalization.html"
+      - "https://d2l.ai/chapter_linear-regression/weight-decay.html"
+      - "https://d2l.ai/chapter_linear-classification/softmax-regression.html"
+      - "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html"
+      - "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html"
+      - "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html"
+      - "https://d2l.ai/chapter_multilayer-perceptrons/dropout.html"
+      - "https://d2l.ai/chapter_convolutional-neural-networks/why-conv.html"
+      - "https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html"
+      - "https://d2l.ai/chapter_convolutional-modern/resnet.html"
+      - "https://d2l.ai/chapter_convolutional-modern/batch-norm.html"
+      - "https://d2l.ai/chapter_attention/queries-keys-values.html"
+      - "https://d2l.ai/chapter_attention/multihead-attention.html"
+      - "https://d2l.ai/chapter_optimization/gd.html"
+      - "https://d2l.ai/chapter_optimization/sgd.html"
+      - "https://d2l.ai/chapter_optimization/adam.html"
 
+  # measured 2026-12-03: 222 chunks, status ingested, licence confirmed: no
   - id: fast-ai-practical-deep-learning
     name: "Practical Deep Learning for Coders"
     url: "https://course.fast.ai/"
     type: book
     topic: deep_learning
-    licence: "Apache 2.0"
-    licence_url: "https://github.com/fastai/fastbook/blob/master/LICENSE"
+    # The fastbook LICENSE (checked 2026-12-03) is GPL v3 for code only and
+    # says the prose is not covered; no licence for the course text was found.
+    licence: "Not stated for the course text (fastbook code: GPL 3.0)"
+    licence_url: "https://raw.githubusercontent.com/fastai/fastbook/master/LICENSE"
     description: "Jeremy Howard's top-down approach to deep learning with fastai and PyTorch."
+    level: 3
+    prerequisites: [python-data-science-handbook]
+    content_urls:
+      - "https://course.fast.ai/Lessons/Summaries/lesson1.html"
+      - "https://course.fast.ai/Lessons/Summaries/lesson2.html"
+      - "https://course.fast.ai/Lessons/Summaries/lesson3.html"
+      - "https://course.fast.ai/Lessons/Summaries/lesson4.html"
+      - "https://course.fast.ai/Lessons/Summaries/lesson5.html"
+      - "https://course.fast.ai/Lessons/Summaries/lesson6.html"
+      - "https://course.fast.ai/Lessons/Summaries/lesson7.html"
+      - "https://course.fast.ai/Lessons/Summaries/lesson8.html"
+      - "https://course.fast.ai/Lessons/lesson1.html"
+      - "https://course.fast.ai/Lessons/lesson2.html"
+      - "https://course.fast.ai/Lessons/lesson3.html"
+      - "https://course.fast.ai/Lessons/lesson4.html"
 
+  # measured 2026-12-03: 2 chunks, status ingested, licence confirmed: no
   - id: ml-yearning-andrew-ng
     name: "Machine Learning Yearning"
     url: "https://info.deeplearning.ai/machine-learning-yearning-book"
@@ -76,16 +191,45 @@ resources:
     licence: "Free distribution by author"
     licence_url: "https://info.deeplearning.ai/machine-learning-yearning-book"
     description: "Andrew Ng's guide to structuring ML projects. Practical strategy, not theory."
+    level: 2
+    prerequisites: []
+    # The book itself is sent by email after a sign-up form, so only the
+    # landing page (a summary of what the book covers) can be ingested.
+    content_urls:
+      - "https://info.deeplearning.ai/machine-learning-yearning-book"
 
+  # measured 2026-12-03: 630 chunks, status ingested, licence confirmed: yes
   - id: python-data-science-handbook
     name: "Python Data Science Handbook"
     url: "https://jakevdp.github.io/PythonDataScienceHandbook/"
     type: book
     topic: software_development
     licence: "CC BY-NC-ND 3.0"
-    licence_url: "https://github.com/jakevdp/PythonDataScienceHandbook/blob/master/LICENSE-TEXT"
+    licence_url: "https://raw.githubusercontent.com/jakevdp/PythonDataScienceHandbook/master/LICENSE-TEXT"
     description: "Jake VanderPlas's guide to NumPy, Pandas, Matplotlib, and Scikit-Learn."
+    level: 2
+    prerequisites: [harvard-cs50-intro-cs]
+    content_urls:
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/02.00-introduction-to-numpy.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/02.01-understanding-data-types.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/02.02-the-basics-of-numpy-arrays.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/02.03-computation-on-arrays-ufuncs.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/02.05-computation-on-arrays-broadcasting.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/03.01-introducing-pandas-objects.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/03.08-aggregation-and-grouping.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/04.00-introduction-to-matplotlib.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.01-what-is-machine-learning.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.02-introducing-scikit-learn.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.03-hyperparameters-and-model-validation.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.04-feature-engineering.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.05-naive-bayes.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.06-linear-regression.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.07-support-vector-machines.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.08-random-forests.html"
+      - "https://jakevdp.github.io/PythonDataScienceHandbook/05.09-principal-component-analysis.html"
 
+  # measured 2026-12-03: 0 chunks, status failed, licence confirmed: no (author took the book down; see content_urls)
   - id: neural-networks-and-deep-learning
     name: "Neural Networks and Deep Learning"
     url: "http://neuralnetworksanddeeplearning.com/"
@@ -94,6 +238,15 @@ resources:
     licence: "CC BY-NC 3.0"
     licence_url: "http://neuralnetworksanddeeplearning.com/about.html"
     description: "Michael Nielsen's free online book explaining neural network fundamentals from first principles."
+    level: 3
+    prerequisites: [python-data-science-handbook]
+    # 2026-12-03: every chapter page now reads "This book has been taken down.
+    # A note from the author is here." The author withdrew the book, so it is
+    # not ingested (the page is below MIN_PAGE_CHARS and the resource stays
+    # "failed"). One url is kept so a re-run notices if the book returns;
+    # the owner should replace this resource.
+    content_urls:
+      - "http://neuralnetworksanddeeplearning.com/chap1.html"
 
 # Topics: ai_ml, deep_learning, software_development, web_development,
 #          multimedia, hardware, iot, robotics

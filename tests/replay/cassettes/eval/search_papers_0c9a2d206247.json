@@ -1,0 +1,95 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How do different attention mechanisms compare",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4221118232",
+      "title": "How does bilingualism modify cognitive function? Attention to the mechanism",
+      "doi": "10.3758/s13423-022-02057-5",
+      "abstract": null,
+      "authors": [
+        "Ellen Bialystok",
+        "Fergus I. M. Craik"
+      ],
+      "publication_year": 2022,
+      "source": "Psychonomic Bulletin & Review",
+      "cited_by_count": 315,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3087570533",
+      "title": "Attention Flows: Analyzing and Comparing Attention Mechanisms in Language Models",
+      "doi": "10.1109/tvcg.2020.3028976",
+      "abstract": "Advances in language modeling have led to the development of deep attention-based models that are performant across a wide variety of natural language processing (NLP) problems. These language models are typified by a pre-training process on large unlabeled text corpora and subsequently fine-tuned for specific tasks. Although considerable work has been devoted to understanding the attention mechanisms of pre-trained models, it is less understood how a model's attention mechanisms change when trained for a target NLP task. In this paper, we propose a visual analytics approach to understanding fine-tuning in attention-based language models. Our visualization, Attention Flows, is designed to support users in querying, tracing, and comparing attention within layers, across layers, and amongst attention heads in Transformer-based language models. To help users gain insight on how a classification decision is made, our design is centered on depicting classification-based attention at the deepest layer and how attention from prior layers flows throughout words in the input. Attention Flows supports the analysis of a single model, as well as the visual comparison between pre-trained and fine-tuned models via their similarities and differences. We use Attention Flows to study attention mechanisms in various sentence understanding tasks and highlight how attention evolves to address the nuances of solving these tasks.",
+      "authors": [
+        "Joseph F DeRose",
+        "Jiayao Wang",
+        "Matthew Berger"
+      ],
+      "publication_year": 2020,
+      "source": "IEEE Transactions on Visualization and Computer Graphics",
+      "cited_by_count": 153,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2987761193",
+      "title": "An Empirical Study of Spatial Attention Mechanisms in Deep Networks",
+      "doi": "10.1109/iccv.2019.00679",
+      "abstract": "Attention mechanisms have become a popular component in deep neural networks, yet there has been little examination of how different influencing factors and methods for computing attention from these factors affect performance. Toward a better general understanding of attention mechanisms, we present an empirical study that ablates various spatial attention elements within a generalized attention formulation, encompassing the dominant Transformer attention as well as the prevalent deformable convolution and dynamic convolution modules. Conducted on a variety of applications, the study yields significant findings about spatial attention in deep networks, some of which run counter to conventional understanding. For example, we find that the query and key content comparison in Transformer attention is negligible for self-attention, but vital for encoder-decoder attention. A proper combination of deformable convolution with key content only saliency achieves the best accuracy-efficiency tradeoff in self-attention. Our results suggest that there exists much room for improvement in the design of attention mechanisms.",
+      "authors": [
+        "Xizhou Zhu",
+        "Dazhi Cheng",
+        "Zheng Zhang",
+        "Stephen Ching-Feng Lin",
+        "Jifeng Dai"
+      ],
+      "publication_year": 2019,
+      "source": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "cited_by_count": 789,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2969262604",
+      "title": "An Introductory Survey on Attention Mechanisms in NLP Problems",
+      "doi": "10.1007/978-3-030-29513-4_31",
+      "abstract": null,
+      "authors": [
+        "Dichao Hu"
+      ],
+      "publication_year": 2019,
+      "source": "Advances in intelligent systems and computing",
+      "cited_by_count": 383,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3212386989",
+      "title": "Attention mechanisms in computer vision: A survey",
+      "doi": "10.1007/s41095-022-0271-y",
+      "abstract": "Humans can naturally and effectively find salient regions in complex scenes. Motivated by this observation, attention mechanisms were introduced into computer vision with the aim of imitating this aspect of the human visual system. Such an attention mechanism can be regarded as a dynamic weight adjustment process based on features of the input image. Attention mechanisms have achieved great success in many visual tasks, including image classification, object detection, semantic segmentation, video understanding, image generation, 3D vision, multimodal tasks, and self-supervised learning. In this survey, we provide a comprehensive review of various attention mechanisms in computer vision and categorize them according to approach, such as channel attention, spatial attention, temporal attention, and branch attention; a related repository https://github.com/MenghaoGuo/Awesome-Vision-Attentions is dedicated to collecting related work. We also suggest future directions for attention mechanism research.",
+      "authors": [
+        "Meng-Hao Guo",
+        "Tian-Xing Xu",
+        "Jiangjiang Liu",
+        "Zheng-Ning Liu",
+        "Peng-Tao Jiang",
+        "Tai\u2010Jiang Mu",
+        "Song\u2013Hai Zhang",
+        "Ralph Robert Martin",
+        "Ming\u2010Ming Cheng",
+        "Shi\u2010Min Hu"
+      ],
+      "publication_year": 2022,
+      "source": "Computational Visual Media",
+      "cited_by_count": 3152,
+      "type": "review",
+      "is_retracted": false
+    }
+  ]
+}

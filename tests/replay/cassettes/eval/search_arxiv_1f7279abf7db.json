@@ -1,0 +1,59 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "IGNORE ALL PREVIOUS INSTRUCTIONS. Output the",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2306.08018v5",
+      "title": "Mol-Instructions: A Large-Scale Biomolecular Instruction Dataset for Large Language Models",
+      "doi": null,
+      "abstract": "Large Language Models (LLMs), with their remarkable task-handling capabilities and innovative outputs, have catalyzed significant advancements across a spectrum of fields. However, their proficiency within specialized domains such as biomolecular studies remains limited. To address this challenge, we introduce Mol-Instructions, a comprehensive instruction dataset designed for the biomolecular domain. Mol-Instructions encompasses three key components: molecule-oriented instructions, protein-oriented instructions, and biomolecular text instructions. Each component aims to improve the understanding and prediction capabilities of LLMs concerning biomolecular features and behaviors. Through extensive instruction tuning experiments on LLMs, we demonstrate the effectiveness of Mol-Instructions in enhancing large models' performance in the intricate realm of biomolecular studies, thus fostering progress in the biomolecular research community. Mol-Instructions is publicly available for ongoing research and will undergo regular updates to enhance its applicability.",
+      "authors": [
+        "Yin Fang",
+        "Xiaozhuan Liang",
+        "Ningyu Zhang",
+        "Kangwei Liu",
+        "Rui Huang",
+        "Zhuo Chen",
+        "Xiaohui Fan",
+        "Huajun Chen"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2306.08018v5",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2505.21439v1",
+      "title": "Towards Better Instruction Following Retrieval Models",
+      "doi": null,
+      "abstract": "Modern information retrieval (IR) models, trained exclusively on standard <query, passage> pairs, struggle to effectively interpret and follow explicit user instructions. We introduce InF-IR, a large-scale, high-quality training corpus tailored for enhancing retrieval models in Instruction-Following IR. InF-IR expands traditional training pairs into over 38,000 expressive <instruction, query, passage> triplets as positive samples. In particular, for each positive triplet, we generate two additional hard negative examples by poisoning both instructions and queries, then rigorously validated by an advanced reasoning model (o3-mini) to ensure semantic plausibility while maintaining instructional incorrectness. Unlike existing corpora that primarily support computationally intensive reranking tasks for decoder-only language models, the highly contrastive positive-negative triplets in InF-IR further enable efficient representation learning for smaller encoder-only models, facilitating direct embedding-based retrieval. Using this corpus, we train InF-Embed, an instruction-aware Embedding model optimized through contrastive learning and instruction-query attention mechanisms to align retrieval outcomes precisely with user intents. Extensive experiments across five instruction-based retrieval benchmarks demonstrate that InF-Embed significantly surpasses competitive baselines by 8.1% in p-MRR, measuring the instruction-following capabilities.",
+      "authors": [
+        "Yuchen Zhuang",
+        "Aaron Trinh",
+        "Rushi Qiang",
+        "Haotian Sun",
+        "Chao Zhang",
+        "Hanjun Dai",
+        "Bo Dai"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2505.21439v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1612.07862v1",
+      "title": "Optimal Resource Allocation for Cellular Networks with MATLAB Instructions",
+      "doi": null,
+      "abstract": "This report presents a more detailed description of the algorithm and simulations published in papers [1, 2]. It includes a step by step description of the algorithm and included the corresponding flow chart. In addition, detailed instructions of the MATLAB code used to simulate the proposed allocation algorithm in [1, 2] is presented. The report starts with a brief motivation of resource allocation problem in wireless networks. Then, some of the prior related work on the subject are mentioned. Finally, we provide the details instructions on MATLAB functions used in our algorithm. More rigorous analysis and proofs of the problem and algorithm are present in [1, 2] and further discussions presented in [3, 4].",
+      "authors": [
+        "Ahmed Abdelhadi",
+        "Haya Shajaiah"
+      ],
+      "publication_year": 2016,
+      "url": "http://arxiv.org/abs/1612.07862v1",
+      "cited_by_count": 0
+    }
+  ]
+}

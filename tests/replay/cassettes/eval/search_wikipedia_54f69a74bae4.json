@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "bert",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Bert",
+      "abstract": "Bert or BERT may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bert&oldid=1378880412",
+      "revision": "1378880412",
+      "source": "wikipedia",
+      "word_count": 193,
+      "timestamp": "2026-10-06T18:01:24Z"
+    },
+    {
+      "title": "Q*bert",
+      "abstract": "Q*bert is a 1982 action video game developed and published by Gottlieb for arcades. It is a 2D action game with puzzle elements that uses isometric graphics to create a pseudo-3D effect. The objective of each level in the game is to change every cube in a pyramid to a target color by letting Q*bert, the on-screen character, hop on top of the cube while avoiding obstacles and enemies. Players use a joystick to control the character.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Q*bert&oldid=1385150833",
+      "revision": "1385150833",
+      "source": "wikipedia",
+      "word_count": 7894,
+      "timestamp": "2026-11-12T03:43:14Z"
+    },
+    {
+      "title": "Bert Lahr",
+      "abstract": "Irving Lahrheim, known professionally as Bert Lahr, was an American actor and comedian. He was best known for his role as the Cowardly Lion, as well as his counterpart Kansas farmworker \"Zeke\", in the Metro-Goldwyn-Mayer adaptation of The Wizard of Oz (1939). He was well known for his quick-witted humor and his work in burlesque and vaudeville and on Broadway.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bert_Lahr&oldid=1372068510",
+      "revision": "1372068510",
+      "source": "wikipedia",
+      "word_count": 2201,
+      "timestamp": "2026-08-30T03:50:36Z"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does the Adam optimizer adapt",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Mean Shapley values for the current day using Adam optimizer.",
+      "doi": "10.1371/journal.pone.0268996.g017",
+      "abstract": "Mean Shapley values for the current day using Adam optimizer.</p",
+      "authors": [
+        "Abhibasu Sen (14768478)",
+        "Tapan Kumar Datta (14768484)",
+        "Karabi Dutta Choudhury (14768481)"
+      ],
+      "publication_year": 2023,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "WarpAdam: A new Adam optimizer based on Meta-Learning approach",
+      "doi": null,
+      "abstract": "Optimal selection of optimization algorithms is crucial for training deep learning models. The Adam optimizer has gained significant attention due to its efficiency and wide applicability. However, to enhance the adaptability of optimizers across diverse datasets, we propose an innovative optimization strategy by integrating the \\u27warped gradient descend\\u27concept from Meta Learning into the Adam optimizer. In the conventional Adam optimizer, gradients are utilized to compute estimates of gradient mean and variance, subsequently updating model parameters. Our approach introduces a learnable distortion matrix, denoted as P, which is employed for linearly transforming gradients. This transformation slightly adjusts gradients during each iteration, enabling the optimizer to better adapt to distinct dataset characteristics. By learning an appropriate distortion matrix P, our method aims to adaptively adjust gradient information across different data distributions, thereby enhancing optimization performance. Our research showcases the potential of this novel approach through theoretical insights and empirical evaluations. Experimental results across various tasks and datasets validate the superiority of our optimizer that integrates the \\u27warped gradient descend\\u27 concept in terms of adaptability. Furthermore, we explore effective strategies for training the adaptation matrix P and identify scenarios where this method can yield optimal results. In summary, this study introduces an innovative approach that merges the \\u27warped gradient descend\\u27 concept from Meta Learning with the Adam optimizer. By introducing a learnable distortion matrix P within the optimizer, we aim to enhance the model\\u27s generalization capability across diverse data distributions, thus opening up new possibilities in the field of deep learning optimization",
+      "authors": [
+        "Ye, Jingrui",
+        "Pan, Chengxi",
+        "Chen, Junshang"
+      ],
+      "publication_year": 2024,
+      "download_url": "https://core.ac.uk/download/684387363.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "WarpAdam: A new Adam optimizer based on Meta-Learning approach",
+      "doi": null,
+      "abstract": "Optimal selection of optimization algorithms is crucial for training deep learning models. The Adam optimizer has gained significant attention due to its efficiency and wide applicability. However, to enhance the adaptability of optimizers across diverse datasets, we propose an innovative optimization strategy by integrating the \\u27warped gradient descend\\u27concept from Meta Learning into the Adam optimizer. In the conventional Adam optimizer, gradients are utilized to compute estimates of gradient mean and variance, subsequently updating model parameters. Our approach introduces a learnable distortion matrix, denoted as P, which is employed for linearly transforming gradients. This transformation slightly adjusts gradients during each iteration, enabling the optimizer to better adapt to distinct dataset characteristics. By learning an appropriate distortion matrix P, our method aims to adaptively adjust gradient information across different data distributions, thereby enhancing optimization performance. Our research showcases the potential of this novel approach through theoretical insights and empirical evaluations. Experimental results across various tasks and datasets validate the superiority of our optimizer that integrates the \\u27warped gradient descend\\u27 concept in terms of adaptability. Furthermore, we explore effective strategies for training the adaptation matrix P and identify scenarios where this method can yield optimal results. In summary, this study introduces an innovative approach that merges the \\u27warped gradient descend\\u27 concept from Meta Learning with the Adam optimizer. By introducing a learnable distortion matrix P within the optimizer, we aim to enhance the model\\u27s generalization capability across diverse data distributions, thus opening up new possibilities in the field of deep learning optimization",
+      "authors": [
+        "Ye, Jingrui",
+        "Pan, Chengxi",
+        "Chen, Junshang"
+      ],
+      "publication_year": 2024,
+      "download_url": "https://core.ac.uk/download/684387363.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

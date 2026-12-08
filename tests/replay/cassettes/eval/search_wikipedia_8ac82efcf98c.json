@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "adam",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Adam",
+      "abstract": "Adam is the name given in Genesis 1\u20135 to the first human. Adam is the first human being aware of God, and features as such in various belief systems.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Adam&oldid=1386491628",
+      "revision": "1386491628",
+      "source": "wikipedia",
+      "word_count": 5676,
+      "timestamp": "2026-11-18T21:20:31Z"
+    },
+    {
+      "title": "Adam (disambiguation)",
+      "abstract": "Adam is a holy figure in the Abrahamic religions who is seen as the first human created by God.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Adam_(disambiguation)&oldid=1386632462",
+      "revision": "1386632462",
+      "source": "wikipedia",
+      "word_count": 626,
+      "timestamp": "2026-11-19T16:31:25Z"
+    },
+    {
+      "title": "Adam Driver",
+      "abstract": "Adam Douglas Driver is an American actor. His breakout performance as Adam Sackler in the HBO television series Girls (2012\u20132017) earned him three consecutive Primetime Emmy nominations. Driver played supporting roles in Lincoln (2012), Frances Ha (2012), Inside Llewyn Davis (2013), and While We're Young (2014), before gaining more extensive recognition for his portrayal of Kylo Ren in the Star Wars sequel trilogy (2015\u20132019).",
+      "url": "https://en.wikipedia.org/w/index.php?title=Adam_Driver&oldid=1389876722",
+      "revision": "1389876722",
+      "source": "wikipedia",
+      "word_count": 5701,
+      "timestamp": "2026-12-06T06:23:59Z"
+    }
+  ]
+}

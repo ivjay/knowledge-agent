@@ -1,0 +1,81 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is the complete theory of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W1979014949",
+      "title": "What makes a theory physically ?complete??",
+      "doi": "10.1007/bf00736011",
+      "abstract": null,
+      "authors": [
+        "Andrew Elby",
+        "Harvey R. Brown",
+        "Sara Foster"
+      ],
+      "publication_year": 1993,
+      "source": "Foundations of Physics",
+      "cited_by_count": 15,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7140034383",
+      "title": "What an Observer Can and Cannot Know: A Complete Introduction to the Effective Field Theory of Information Reconstruction (EFIR)",
+      "doi": "10.5281/zenodo.19160149",
+      "abstract": "This document introduces the EFIR framework, explaining its purpose, problem-solving utility, and practical application without requiring a deep dive into the formal proofs of the technical companion papers. The content is organized into three distinct layers: Conceptual Layer (Sections 1\u20132): A non-mathematical introduction using analogies to build intuitive understanding. Structural Layer (Sections 3\u20134): An overview of core mathematical objects, where every formula is accompanied by plain-language explanations. Analytical Layer (Sections 5\u20138): A discussion on applications, limitations, and future research directions. While the first layer provides a complete overview of the central idea, the second layer offers its precise mathematical expression, with every symbol clearly defined within the text.",
+      "authors": [
+        "Marco Galli"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1968599719",
+      "title": "On the category of models of a complete theory",
+      "doi": "10.2307/2273140",
+      "abstract": "Let T be a countable complete theory and C(T) the category whose objects are the models of T and morphisms are the elementary maps. The main object of this paper will be the study of C(T). The idea that a better understanding of the category may give us model theoretic information about T is quite natural: The (semi) group of automorphisms (endomorphisms) of a given structure is often a powerful tool for studying this structure. But certainly, one of the very first questions to be answered is: \u201cto what extent does this category C(T) determine T?\u201d There is some obvious limitation: for example let T0 be the theory of infinite sets (in a language containing only =) and T1 the theory, in the language ( =, U(\u03bd0),f(\u03bd0)) stating that: (1) U is infinite. (2)f is a bijective map from U onto its complement. It is quite easy to see that C(T0) is equivalent to C(T1). But, in this case, T0 and T1 can be \u201cinterpreted\u201d each in the other. To make this notion of interpretation precise, we shall associate with each theory T a category, loosely denoted by T, defined as follows: (1) The objects are the formulas in the given language. (2) The morphisms from into are the formulas such that (i.e. f defines a map from \u03d5 into \u03d5; two morphisms defining the same map in all models of T should be identified).",
+      "authors": [
+        "Daniel Lascar"
+      ],
+      "publication_year": 1982,
+      "source": "Journal of Symbolic Logic",
+      "cited_by_count": 94,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2051308890",
+      "title": "Models of complete theories",
+      "doi": "10.1090/s0002-9904-1963-10903-9",
+      "abstract": "The semantical concepts, such as satisfaction, truth, and model, form the subject matter of a field known as the theory of models. I am going to discuss today several related recent developments in this field. They all lie in one particular area which is indicated by the title and which will be described more fully in a moment. However, some introductory and side remarks I shall make may also serve to indicate to those unfamiliar with the theory of models at least what some of the other areas of the field are. Perhaps the earliest result in the theory of models, dating from 1915, is the theorem of Lowenheim and Skolem: Any infinite algebraic system has a denumerable subsystem having the same true (elementary) sentences. Before discussing this theorem further, we must define the notions involved in it. By an algebraic system is meant a system 21 = (| 2i|, R%, Rf, \u2022 \u2022 \u2022 ) formed by a nonempty set |2i| and finitely or denumerably many relations R$, Rf, \u2022 \u2022 \u2022 among the elements of 2t, each R% having a finite number pw of places. Thus, for example, an ordered group is a system (Gt (of Lp), taking p0 = 2, is",
+      "authors": [
+        "Robert L. Vaught"
+      ],
+      "publication_year": 1963,
+      "source": "Bulletin of the American Mathematical Society",
+      "cited_by_count": 34,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2160331299",
+      "title": "Completeness in the theory of types",
+      "doi": "10.2307/2266967",
+      "abstract": "The first order functional calculus was proved complete by G\u00f6del in 1930. Roughly speaking, this proof demonstrates that each formula of the calculus is a formal theorem which becomes a true sentence under every one of a certain intended class of interpretations of the formal system. For the functional calculus of second order, in which predicate variables may be bound, a very different kind of result is known: no matter what (recursive) set of axioms are chosen, the system will contain a formula which is valid but not a formal theorem. This follows from results of G\u00f6del concerning systems containing a theory of natural numbers, because a finite categorical set of axioms for the positive integers can be formulated within a second order calculus to which a functional constant has been added. By a valid formula of the second order calculus is meant one which expresses a true proposition whenever the individual variables are interpreted as ranging over an (arbitrary) domain of elements while the functional variables of degree n range over all sets of ordered n-tuples of individuals. Under this definition of validity, we must conclude from G\u00f6del's results that the calculus is essentially incomplete. It happens, however, that there is a wider class of models which furnish an interpretation for the symbolism of the calculus consistent with the usual axioms and formal rules of inference. Roughly, these models consist of an arbitrary domain of individuals, as before, but now an arbitrary class of sets of ordered n-tuples of individuals as the range for functional variables of degree n. If we redefine the notion of valid formula to mean one which expresses a true proposition with respect to every one of these models, we can then prove that the usual axiom system for the second order calculus is complete: a formula is valid if and only if it is a formal theorem.",
+      "authors": [
+        "Leon Henkin"
+      ],
+      "publication_year": 1950,
+      "source": "Journal of Symbolic Logic",
+      "cited_by_count": 944,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

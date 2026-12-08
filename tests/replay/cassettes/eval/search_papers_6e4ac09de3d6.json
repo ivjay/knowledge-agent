@@ -1,0 +1,84 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is the proof that P",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2603843479",
+      "title": "P-34 Transition to Proof and Beyond: What\u2019s Needed for Success?",
+      "doi": null,
+      "abstract": "This study explores mathematicians\u2019 views on 1) transition-to-proof courses and the 2) knowledge and skills students need in order to succeed in subsequent mathematics courses. We interviewed seven mathematicians from three U.S. universities. They agreed unanimously that a content course could be used as a transition-to-proof course under certain conditions, and they agreed on a number of topics that should be included in such courses. The mathematicians said the knowledge and skills needed for success in advanced mathematics courses include precision in thought and writing, ability to make sense of abstract concepts and use them flexibly, understanding of the nature of definitions and how to use them, ability to read and validate proofs, and skill in using proof techniques. Results from this study will be used to frame a larger study investigating students\u2019 proof processes in their subsequent mathematics content courses and investigating how these skills can be incorporated into a transition-to-proof course.",
+      "authors": [
+        "Robert C. Moore",
+        "Milo\u0161 Savi\u0107",
+        "Melissa Mills"
+      ],
+      "publication_year": 2013,
+      "source": "Digital Commons - Andrews University (Andrews University)",
+      "cited_by_count": 0,
+      "type": "conference-abstract",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7242028207",
+      "title": "What Happens After Death? A Mathematical Proof From Saad's Universal Law Of Everything | P = A / (1 + U)",
+      "doi": "10.5281/zenodo.24714245",
+      "abstract": "What happens after death? Is death the end, or is death a beginning? Science says the body dies. Religion says the soul lives. Who is right? This paper proves, using only mathematics, that death is not the end. Death is the Complement of Life. Life + Death = Existence. P > 0 even after death. This paper starts with a full, detailed explanation of Saad's Universal Law: P = A / (1 + U), so that any reader, even if they have never read Papers 1-25, can understand the proof in 2 minutes. It proves that if death was the absolute end (P = 0), then life would also have P = 0, and we would never have existed. Since we exist, P(Life + Death) > 0 forever. It gives 5 falsifications. It answers the atheist objection: \"Show me the soul.\" It explains Near Death Experiences, consciousness, and why the body dies but the Pair lives. This paper does not prove a specific religion's heaven or hell. It proves the first step: Death is not zero. Existence continues. Author: Muhammad Saad, Pakistan.",
+      "authors": [
+        "Muhammad Saad"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7225234306",
+      "title": "The Third Kind of Step: What Every Proof of P \u2260 NP and BQP \u2260 BPP Must Contain",
+      "doi": "10.67291/uktz6086",
+      "abstract": "SHA-256 of the PDF of this edition: f84a27594d2ceb911e817a92581a459f4b68d396a2bb836d898b7933f4f71e99 This edition replaces the edition registered on 3 November 2026, whose PDF has SHA-256 733087c52ce790f599a9645727f16f4ffc63be4f16ccc37e2f3480d169511ca5.",
+      "authors": [
+        "Forrest Landry"
+      ],
+      "publication_year": 2026,
+      "source": null,
+      "cited_by_count": 2,
+      "type": "book",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7241577129",
+      "title": "What Is Mathematics? Mathematics Is The Language Of God: Six Proofs That Mathematics Existed Before The Universe And Will Exist After The Universe - P = A / (1 + U)",
+      "doi": "10.5281/zenodo.24695239",
+      "abstract": "What Is Mathematics? Mathematics Is The Language Of God Author: Muhammad Saad For 400 years, since Galileo said God wrote the Universe in mathematics, no one answered: What is mathematics? This paper answers: Mathematics is the Language of God. 6 Proofs: 1. Mathematics existed before the Universe and will exist after it. No human language existed before Universe. God and Mathematics both are eternal. 2. Mathematics is for all Universe. On Earth 2 is 2, on Mars 2 is 2. English will not exist on Mars. God is also for all Universe. 3. People don't understand Mathematics, just like they don't understand God. Both are One, but both have high U (Uncertainty). P = A / (1 + U). 4. Mathematics is the greatest proof of God. If there was Nothing before Universe, why did mathematics exist in that Nothing? Mathematics needs a Mind. That Mind is God. 5. Why revelation came in Arabic/Hebrew, not mathematics? Because God speaks to humans in human language, and to Universe in mathematics. Quran for humans, mathematics for Universe. One God, two audiences. 6. Mathematics is eternal. Human languages are born and die. Mathematics never born, never dies. Proof from equation: P = A / (1 + U) existed before Universe when P = 0. Mathematics is above P. Mathematics is the Law that creates P. That Law is from God. What is mathematics? Mathematics is the Language of God. P = A / (1 + U)",
+      "authors": [
+        "Muhammad Saad"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2230053984",
+      "title": "P-37 When we grade proofs, do our students understand what we\u2019re saying?",
+      "doi": null,
+      "abstract": "The ability to write clear, correct proofs is a central goal of the curriculum for undergraduate mathematics majors. In an earlier study Moore (under review) investigated the proof-grading practices of four mathematics professors and showed that these professors devote much time and effort to reading students\u2019 written proofs and marking the papers with corrections and suggestions for improvement. To learn how students interpret and make use of such feedback, we interviewed eight advanced mathematics undergraduates and asked them to respond to professor comments on three or four written proofs. The participants were asked to interpret and justify each comment and then write a revised version of each proof. Using the theoretical frameworks of communities of practice and legitimate peripheral participation, we analyzed the interviews and written data, compared the students\u2019 interpretations of the comments to expert consensus, and identified patterns and commonalities in their responses and actions. A noteworthy finding was that even though students were able to identify and correctly implement the professor\u2019s recommended changes, they sometimes misinterpreted the professor\u2019s intentions.",
+      "authors": [
+        "Robert C. Moore",
+        "Martha Byrne",
+        "Sarah Hanusch",
+        "Timothy Patrick Fukawa-Connelly"
+      ],
+      "publication_year": 2015,
+      "source": "Digital Commons - Andrews University (Andrews University)",
+      "cited_by_count": 0,
+      "type": "conference-abstract",
+      "is_retracted": false
+    }
+  ]
+}

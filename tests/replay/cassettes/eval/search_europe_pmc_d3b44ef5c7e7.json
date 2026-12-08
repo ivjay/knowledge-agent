@@ -1,0 +1,49 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is the proof that P",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Three Dimensions from a Recognition Requirement.",
+      "doi": "10.3390/e28111256",
+      "abstract": "A recognizer with at least two independent binary tests, changing one test at a time, has 2b states. Its shortest closed run through every state traces a circle. The question is whether a second recognizer can trace a disjoint loop for which the class is nonzero in the integral first homology of the complement. On a closed, connected, orientable, and smooth manifold with vanishing first integral homology, such a loop exists exactly when the ambient dimension is three. Closedness is important because the open plane already admits such a record. When one test is assigned to each ambient dimension, there are eight states and the run has eight steps; then, the substrate is an integral homology 3-sphere and the record is the linking number. Identifying this substrate with observed physical space remains as future work. The proof uses classical Alexander-Lefschetz duality.",
+      "authors": [
+        "Pardo-Guerra S",
+        "Washburn J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43088656",
+      "url": "https://europepmc.org/article/MED/43088656"
+    },
+    {
+      "title": "Paul Hertz' contribution to proof theory: normal-form results for deductions.",
+      "doi": "10.1007/s00407-026-00377-9",
+      "abstract": "Amongst the most central results in proof theory are normal-form results for deductions. Such results were first presented, not by David Hilbert, who first formulated the idea of a mathematical theory of mathematical proofs (in 1904), but by Paul Hertz (in 1922). Hertz' work (and relationship to Hilbert) has not received the attention it deserves. I discuss both in detail, as well as the theoretical role normal-form results play within proof theory. An unpublished manuscript by Heinrich Behmann commenting on Hertz' work is published (with translation) as an appendix.",
+      "authors": [
+        "Bodner M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42812505",
+      "url": "https://europepmc.org/article/MED/42812505"
+    },
+    {
+      "title": "Stronger Bounds for Weak Epsilon-Nets in Higher Dimensions.",
+      "doi": "10.1007/s00454-026-00878-y",
+      "abstract": "Given a finite point set <i>P</i> in Rd , and \u03f5>0 we say that N\u2286Rd is a weak \u03f5 -net if it pierces every convex set <i>K</i> with |K\u2229P|\u2265\u03f5|P| . We show that for any finite point set in dimension d\u22653 , and any \u03f5>0 , one can construct a weak \u03f5 -net whose cardinality is O\u22171\u03f52.558 in dimension d=3 , and o1\u03f5d-1/2 in all dimensions d\u22654 . (In the sequel, the O\u2217(x) notation hides multiplicative factors that are bounded by x\u03b3 , for arbitrary small \u03b3>0 , whereas the O~(x) -notation hides multiplicative factors that are polylogarithmic in <i>x</i>.) To be precise, our weak \u03f5 -net has cardinality O1\u03f5\u03b1d+\u03b3 for any \u03b3>0 , with \u03b1d=2.558ifd=33.48ifd=4d+d2-2d/2ifd\u22655. This is the first significant improvement of the bound of O~1\u03f5d that was obtained in 1993 by Chazelle, Edelsbrunner, Grigni, Guibas, Sharir, and Welzl for general point sets in dimension d\u22653 .",
+      "authors": [
+        "Rubin N."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43031731",
+      "url": "https://europepmc.org/article/MED/43031731"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "r-cnn",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Region-based convolutional neural network",
+      "abstract": "Region-based convolutional neural networks (R-CNN) are a family of machine learning models for computer vision, and specifically object detection and localization. The original goal of R-CNN was to take an input image and produce a set of bounding boxes as output, where each bounding box contains an object and also the category of the object. In general, R-CNN architectures perform selective search over feature maps outputted by a CNN.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Region-based_convolutional_neural_network&oldid=1383274961",
+      "revision": "1383274961",
+      "source": "wikipedia",
+      "word_count": 1091,
+      "timestamp": "2026-11-01T21:45:15Z"
+    },
+    {
+      "title": "Object detection",
+      "abstract": "Object detection is a computer technology related to computer vision and image processing that deals with detecting instances of semantic objects of a certain class in digital images and videos. Well-researched domains of object detection include face detection and pedestrian detection. Object detection has applications in many areas of computer vision, including image retrieval and video surveillance.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Object_detection&oldid=1385954532",
+      "revision": "1385954532",
+      "source": "wikipedia",
+      "word_count": 1753,
+      "timestamp": "2026-11-16T03:03:52Z"
+    },
+    {
+      "title": "You Only Look Once",
+      "abstract": "You Only Look Once (YOLO) is a series of real-time object detection systems based on convolutional neural networks. First introduced by Joseph Redmon et al. in 2015, YOLO has undergone several iterations and improvements, becoming one of the most popular object detection frameworks.",
+      "url": "https://en.wikipedia.org/w/index.php?title=You_Only_Look_Once&oldid=1388602079",
+      "revision": "1388602079",
+      "source": "wikipedia",
+      "word_count": 1163,
+      "timestamp": "2026-11-29T00:16:46Z"
+    }
+  ]
+}

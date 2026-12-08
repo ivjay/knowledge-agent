@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "number",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Number",
+      "abstract": "A number is a mathematical object used to count, measure, order and label. The most basic examples are the natural numbers: 1, 2, 3, 4, 5, and so forth. Individual numbers can be represented in spoken or written language with number words, or with dedicated symbols called numerals; for example, \"eleven\" is a number word and \"11\" is the corresponding numeral. As only a limited list of symbols can be memorized, a numeral system is used to represent any number in an organized way. The most common representation is the Hindu\u2013Arabic numeral system, a decimal system which can display any non-negative integer using a combination of ten Arabic numeral symbols called digits. Numerals can be used for counting, for labelling, for ordering, and for codes. In common usage, however, a numeral is not clearly distinguished from the number that it represents.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Number&oldid=1387886440",
+      "revision": "1387886440",
+      "source": "wikipedia",
+      "word_count": 11345,
+      "timestamp": "2026-11-25T21:50:22Z"
+    },
+    {
+      "title": "Prime number",
+      "abstract": "A prime number is a natural number greater than 1 that is not a product of two smaller natural numbers. A natural number greater than 1 that is not prime is called a composite number. For example, 5 is prime because the only ways of writing it as a product, 1 \u00d7 5 or 5 \u00d7 1, involve 5 itself. However, 4 is composite because it is a product (2\u00a0\u00d7\u00a02) in which both numbers are smaller than 4. Primes are central in number theory because of the fundamental theorem of arithmetic: every natural number greater than 1 is either a prime itself or can be factorized as a product of primes that is unique up to their order.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Prime_number&oldid=1389647489",
+      "revision": "1389647489",
+      "source": "wikipedia",
+      "word_count": 13529,
+      "timestamp": "2026-12-04T22:34:49Z"
+    },
+    {
+      "title": "20 (number)",
+      "abstract": "20 (twenty) is the natural number following 19 and preceding 21. A group of twenty units is sometimes referred to as a score.",
+      "url": "https://en.wikipedia.org/w/index.php?title=20_(number)&oldid=1388564430",
+      "revision": "1388564430",
+      "source": "wikipedia",
+      "word_count": 642,
+      "timestamp": "2026-11-28T20:36:39Z"
+    }
+  ]
+}

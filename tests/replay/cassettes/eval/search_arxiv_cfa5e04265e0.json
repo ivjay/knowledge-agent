@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does dropout prevent overfitting in",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2002.12915v3",
+      "title": "The Implicit and Explicit Regularization Effects of Dropout",
+      "doi": null,
+      "abstract": "Dropout is a widely-used regularization technique, often required to obtain state-of-the-art for a number of architectures. This work demonstrates that dropout introduces two distinct but entangled regularization effects: an explicit effect (also studied in prior work) which occurs since dropout modifies the expected training objective, and, perhaps surprisingly, an additional implicit effect from the stochasticity in the dropout training update. This implicit regularization effect is analogous to the effect of stochasticity in small mini-batch stochastic gradient descent. We disentangle these two effects through controlled experiments. We then derive analytic simplifications which characterize each effect in terms of the derivatives of the model and the loss, for deep neural networks. We demonstrate these simplified, analytic regularizers accurately capture the important aspects of dropout, showing they faithfully replace dropout in practice.",
+      "authors": [
+        "Colin Wei",
+        "Sham Kakade",
+        "Tengyu Ma"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2002.12915v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1711.00066v4",
+      "title": "Fraternal Dropout",
+      "doi": null,
+      "abstract": "Recurrent neural networks (RNNs) are important class of architectures among neural networks useful for language modeling and sequential prediction. However, optimizing RNNs is known to be harder compared to feed-forward neural networks. A number of techniques have been proposed in literature to address this problem. In this paper we propose a simple technique called fraternal dropout that takes advantage of dropout to achieve this goal. Specifically, we propose to train two identical copies of an RNN (that share parameters) with different dropout masks while minimizing the difference between their (pre-softmax) predictions. In this way our regularization encourages the representations of RNNs to be invariant to dropout mask, thus being robust. We show that our regularization term is upper bounded by the expectation-linear dropout objective which has been shown to address the gap due to the difference between the train and inference phases of dropout. We evaluate our model and achieve state-of-the-art results in sequence modeling tasks on two benchmark datasets - Penn Treebank and Wikitext-2. We also show that our approach leads to performance improvement by a significant margin in image captioning (Microsoft COCO) and semi-supervised (CIFAR-10) tasks.",
+      "authors": [
+        "Konrad Zolna",
+        "Devansh Arpit",
+        "Dendi Suhubdy",
+        "Yoshua Bengio"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1711.00066v4",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2002.02247v2",
+      "title": "Almost Sure Convergence of Dropout Algorithms for Neural Networks",
+      "doi": null,
+      "abstract": "We investigate the convergence and convergence rate of stochastic training algorithms for Neural Networks (NNs) that have been inspired by Dropout (Hinton et al., 2012). With the goal of avoiding overfitting during training of NNs, dropout algorithms consist in practice of multiplying the weight matrices of a NN componentwise by independently drawn random matrices with $\\{0, 1 \\}$-valued entries during each iteration of Stochastic Gradient Descent (SGD). This paper presents a probability theoretical proof that for fully-connected NNs with differentiable, polynomially bounded activation functions, if we project the weights onto a compact set when using a dropout algorithm, then the weights of the NN converge to a unique stationary point of a projected system of Ordinary Differential Equations (ODEs). After this general convergence guarantee, we go on to investigate the convergence rate of dropout. Firstly, we obtain generic sample complexity bounds for finding $\u03b5$-stationary points of smooth nonconvex functions using SGD with dropout that explicitly depend on the dropout probability. Secondly, we obtain an upper bound on the rate of convergence of Gradient Descent (GD) on the limiting ODEs of dropout algorithms for NNs with the shape of arborescences of arbitrary depth and with linear activation functions. The latter bound shows that for an algorithm such as Dropout or Dropconnect (Wan et al., 2013), the convergence rate can be impaired exponentially by the depth of the arborescence. In contrast, we experimentally observe no such dependence for wide NNs with just a few dropout layers. We also provide a heuristic argument for this observation. Our results suggest that there is a change of scale of the effect of the dropout probability in the convergence rate that depends on the relative size of the width of the NN compared to its depth.",
+      "authors": [
+        "Albert Senen-Cerda",
+        "Jaron Sanders"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2002.02247v2",
+      "cited_by_count": 0
+    }
+  ]
+}

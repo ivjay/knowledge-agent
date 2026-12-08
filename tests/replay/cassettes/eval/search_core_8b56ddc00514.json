@@ -1,0 +1,64 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does sequence-to-sequence learning work for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Visuospatial Sequence Learning without Seeing",
+      "doi": "10.1371/journal.pone.0011906",
+      "abstract": "Background: The ability to detect and integrate associations between unrelated items that are close in space and time is a key feature of human learning and memory. Learning sequential associations between non-adjacent visual stimuli (higher-order visuospatial dependencies) can occur either with or without awareness (explicit vs. implicit learning) of the products of learning. Existing behavioural and neurocognitive studies of explicit and implicit sequence learning, however, are based on conscious access to the sequence of target locations and, typically, on conditions where the locations for orienting, or motor, responses coincide with the locations of the target sequence. Methodology/Principal findings: Dichoptic stimuli were presented on a novel sequence learning task using a mirror stereoscope to mask the eye-of-origin of visual input from conscious awareness. We demonstrate that conscious access to the sequence of target locations and responses that coincide with structure of the target sequence are dispensable features when learning higher-order visuospatial sequence on a recognition test, even though the trained and untrained recognition sequences were identical when viewed at a conscious binocular level, and differed only at the level of the masked sequential associations. Conclusions/significance: These results demonstrate that unconscious processing can support perceptual learning of higher-order sequential associations through interocular integration of retinotopic-based codes stemming from monocular eye-of-origin information. Furthermore, unlike other forms of perceptual associative learning, visuospatial attention did not need to be directed to the locations of the target sequence. More generally, the results pose a challenge to neural models of learning to account for a previously unknown capacity of the human visual system to support the detection, learning and recognition of higher-order sequential associations where observers are unable to see the target sequence or perform responses that coincide with the structure of the target sequence",
+      "authors": [
+        "Kennard Christopher",
+        "Rosenthal Clive R.",
+        "Soto David",
+        "Clive R Rosenthal",
+        "David Soto",
+        "Christopher Kennard",
+        "Clive R. Rosenthal",
+        "Kennard, Christopher",
+        "Soto, David",
+        "Rosenthal, Clive R."
+      ],
+      "publication_year": 2010,
+      "download_url": "https://core.ac.uk/download/8436518.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Sequence-to-Sequence Learning-Based Conversion of Pseudo-Code to Source Code Using Neural Translation Approach",
+      "doi": null,
+      "abstract": "Sequence-to-Sequence Learning-Based Conversion of Pseudo-Code to Source Code Using Neural Translation Approac",
+      "authors": [
+        "KM Hossen (18855346)",
+        "L Islam (17806367)",
+        "M Arefin (18855343)",
+        "Md Ashraf Uddin (14681605)",
+        "UK Acharjee (18849820)",
+        "MN Uddin (9883901)"
+      ],
+      "publication_year": 2022,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Working Memory and Its Relation to Deterministic Sequence Learning",
+      "doi": "10.1371/journal.pone.0056166",
+      "abstract": "Is there a relation between working memory (WM) and incidental sequence learning? Nearly all of the earlier investigations in the role of WM capacity (WMC) in sequence learning suggest no correlations in incidental learning conditions. However, the theoretical view of WM and operationalization of WMC made strong progress in recent years. The current study related performance in a coordination and transformation task to sequence knowledge in a four-choice incidental deterministic serial reaction time (SRT) task and a subsequent free generation task. The response-to-stimulus interval (RSI) was varied between 0 ms and 300 ms. Our results show correlations between WMC and error rates in condition RSI 0 ms. For condition RSI 300 ms we found relations between WMC and sequence knowledge in the SRT task as well as between WMC and generation task performance. Theoretical implications of these findings for ongoing processes during sequence learning and retrieval of sequence knowledge are discussed",
+      "authors": [
+        "Pierre Sachse",
+        "Marco R Furtner",
+        "Furtner Marco R.",
+        "Sachse Pierre",
+        "Markus Martini",
+        "Martini Markus",
+        "Martini, Markus",
+        "Furtner, Marco R.",
+        "Sachse, Pierre"
+      ],
+      "publication_year": 2013,
+      "download_url": "https://core.ac.uk/download/18866860.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

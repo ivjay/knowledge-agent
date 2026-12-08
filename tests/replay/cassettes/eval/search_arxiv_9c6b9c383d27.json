@@ -1,0 +1,58 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How do different regularization techniques compare:",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2604.05267v1",
+      "title": "Do Domain-specific Experts exist in MoE-based LLMs?",
+      "doi": null,
+      "abstract": "In the era of Large Language Models (LLMs), the Mixture of Experts (MoE) architecture has emerged as an effective approach for training extremely large models with improved computational efficiency. This success builds upon extensive prior research aimed at enhancing expert specialization in MoE-based LLMs. However, the nature of such specializations and how they can be systematically interpreted remain open research challenges. In this work, we investigate this gap by posing a fundamental question: \\textit{Do domain-specific experts exist in MoE-based LLMs?} To answer the question, we evaluate ten advanced MoE-based LLMs ranging from 3.8B to 120B parameters and provide empirical evidence for the existence of domain-specific experts. Building on this finding, we propose \\textbf{Domain Steering Mixture of Experts (DSMoE)}, a training-free framework that introduces zero additional inference cost and outperforms both well-trained MoE-based LLMs and strong baselines, including Supervised Fine-Tuning (SFT). Experiments on four advanced open-source MoE-based LLMs across both target and non-target domains demonstrate that our method achieves strong performance and robust generalization without increasing inference cost or requiring additional retraining. Our implementation is publicly available at https://github.com/giangdip2410/Domain-specific-Experts.",
+      "authors": [
+        "Giang Do",
+        "Hung Le",
+        "Truyen Tran"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2604.05267v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2609.05245v1",
+      "title": "Do LLMs Exhibit Coherent Knowledge Structures in Mathematical Reasoning? A Perspective from Knowledge Space Theory",
+      "doi": null,
+      "abstract": "Human knowledge is inherently structured and interdependent: mastery of a concept requires prior mastery of its prerequisites, a principle formalized by Knowledge Space Theory (KST). While LLMs achieve strong performance on complex reasoning tasks, it remains unclear whether they exhibit coherent, human-like knowledge structure. We introduce a KST-grounded framework for evaluating LLM knowledge structure in mathematical reasoning, using it as a normative framework to analyze whether LLM behavior adheres to principled knowledge dependencies. Evaluating eight open- and closed-source LLMs against real human learners, we find that (1) LLMs do not adhere to human knowledge structure -- they frequently violate knowledge dependencies and fail to leverage related knowledge provided in context to improve performance on dependent questions; (2) LLMs do not share a consistent knowledge structure among themselves, as reflected by low overlap in their knowledge distributions. Furthermore, these structural deficiencies remain largely invisible to accuracy-based and LLM-as-judge evaluations. Together, our results provide behavioral evidence that current LLMs knowledge does not follow a human-like structure.",
+      "authors": [
+        "Peng Cui",
+        "Heejin Do",
+        "Mrinmaya Sachan"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2609.05245v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2605.05348v2",
+      "title": "How Do Novice Describers Edit AI Drafts? The Role of Draft Quality in Audio Description Authoring",
+      "doi": null,
+      "abstract": "Audio description (AD) narrates visual elements in video for blind and low-vision audiences. Recent work has shown that giving novice describers an AI-generated draft to start from helps produce higher-quality AD and lowers the barrier to entry. What remains an open question is how draft quality shapes the editing process. We investigate this through GenAD, an AD generation pipeline that incorporates accessibility guidelines and contextual video information, and RefineAD, an editing interface for human revisions. Human-AI contributions are measured across text, timing, and delivery. In a within-subjects study, we compared authoring from scratch against editing AI drafts of varying quality. GenAD drafts cut completion time by more than half and significantly reduced cognitive load. In contrast, baseline drafts generated from simple, unguided prompts offered only modest benefits, pointing to a minimum quality threshold for effectiveness. Qualitative findings suggest this threshold is content-dependent; as visual complexity increases, so does the quality needed from AI drafts. We propose this as a design principle: effective AI assistance should clear a quality threshold suited to the target content, rather than simply be present.",
+      "authors": [
+        "Lana Do",
+        "Shasta Ihorn",
+        "Charity M. Pitcher-Cooper",
+        "Sanjay Mirani",
+        "Gio Jung",
+        "Hyunjoo Shim",
+        "Zhenzhen Qin",
+        "Kien T. Nguyen",
+        "Vassilis Athitsos",
+        "Ilmi Yoon"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2605.05348v2",
+      "cited_by_count": 0
+    }
+  ]
+}

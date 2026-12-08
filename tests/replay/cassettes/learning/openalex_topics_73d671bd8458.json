@@ -1,0 +1,119 @@
+{
+  "tool_name": "openalex_topics",
+  "arguments": {
+    "query": "dynamic programming",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "id": "T12794",
+      "name": "Adaptive Dynamic Programming Control",
+      "description": "This cluster of papers focuses on the application of Adaptive Dynamic Programming and Reinforcement Learning techniques to solve optimal control problems in continuous-time nonlinear systems. It explores the use of neural networks, policy iteration, actor-critic algorithms, and $H_{infty}$ control for online learning and feedback control in various domains such as robotics, energy management, and multi-agent systems.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/adaptive-dynamic-programming', 'display_name': 'adaptive dynamic programming', 'score': 0.6576}",
+        "{'id': 'https://openalex.org/keywords/policy-iteration', 'display_name': 'policy iteration', 'score': 0.4377}",
+        "{'id': 'https://openalex.org/keywords/approximate-dynamic-programming', 'display_name': 'approximate dynamic programming', 'score': 0.2575}",
+        "{'id': 'https://openalex.org/keywords/value-iteration', 'display_name': 'value iteration', 'score': 0.2536}",
+        "{'id': 'https://openalex.org/keywords/unknown-dynamics', 'display_name': 'unknown dynamics', 'score': 0.2156}",
+        "{'id': 'https://openalex.org/keywords/critic-neural-network', 'display_name': 'critic neural network', 'score': 0.8237}",
+        "{'id': 'https://openalex.org/keywords/optimal-tracking-control', 'display_name': 'optimal tracking control', 'score': 0.4949}",
+        "{'id': 'https://openalex.org/keywords/integral-reinforcement-learning', 'display_name': 'integral reinforcement learning', 'score': 0.7446}",
+        "{'id': 'https://openalex.org/keywords/hamilton-jacobi-isaacs-equation', 'display_name': 'Hamilton-Jacobi-Isaacs equation', 'score': 0.3601}",
+        "{'id': 'https://openalex.org/keywords/nonlinear-continuous-time-systems', 'display_name': 'continuous-time nonlinear systems', 'score': 0.2178}"
+      ],
+      "subfield": "Control and Systems Engineering",
+      "field": "Engineering",
+      "domain": "Physical Sciences",
+      "works_count": 12871,
+      "url": "https://openalex.org/T12794"
+    },
+    {
+      "id": "T10567",
+      "name": "Vehicle Routing Optimization Methods",
+      "description": "This cluster of papers focuses on the Vehicle Routing Problem (VRP) and its variants, including topics such as heuristic algorithms, tabu search, dynamic programming, metaheuristics, time windows, large-scale optimization, green logistics, multi-depot routing, and hybrid algorithms. The research covers a wide range of optimization techniques and applications in transportation and logistics.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/vehicle-routing-problem', 'display_name': 'vehicle routing', 'score': 0.7273}",
+        "{'id': 'https://openalex.org/keywords/time-windows', 'display_name': 'time windows', 'score': 0.5661}",
+        "{'id': 'https://openalex.org/keywords/traveling-salesman-problem', 'display_name': 'traveling salesman problem', 'score': 0.2302}",
+        "{'id': 'https://openalex.org/keywords/route-optimization', 'display_name': 'route optimization', 'score': 0.2159}",
+        "{'id': 'https://openalex.org/keywords/capacitated-vehicle-routing-problem', 'display_name': 'capacitated vehicle routing problem', 'score': 0.8681}",
+        "{'id': 'https://openalex.org/keywords/transportation-cost-minimization', 'display_name': 'transportation cost minimization', 'score': 0.3034}",
+        "{'id': 'https://openalex.org/keywords/vehicle-routing-problem-with-time-windows', 'display_name': 'vehicle routing problem with time windows', 'score': 0.8896}",
+        "{'id': 'https://openalex.org/keywords/vehicle-scheduling', 'display_name': 'vehicle scheduling', 'score': 0.4106}",
+        "{'id': 'https://openalex.org/keywords/vehicle-capacity-constraints', 'display_name': 'vehicle capacity constraints', 'score': 0.838}",
+        "{'id': 'https://openalex.org/keywords/vehicle-routing-optimization', 'display_name': 'vehicle routing optimization', 'score': 0.7327}"
+      ],
+      "subfield": "Industrial and Manufacturing Engineering",
+      "field": "Engineering",
+      "domain": "Physical Sciences",
+      "works_count": 63939,
+      "url": "https://openalex.org/T10567"
+    },
+    {
+      "id": "T10743",
+      "name": "Software Testing and Debugging Techniques",
+      "description": "This cluster of papers encompasses a wide range of advancements in automated software testing techniques, including topics such as software fault localization, mutation testing, search-based testing, symbolic execution, test case prioritization, dynamic test generation, program repair, model-based testing, and fuzzing.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/software-testing', 'display_name': 'software testing', 'score': 0.497}",
+        "{'id': 'https://openalex.org/keywords/test-automation', 'display_name': 'test automation', 'score': 0.4748}",
+        "{'id': 'https://openalex.org/keywords/test-case-generation', 'display_name': 'test case generation', 'score': 0.6128}",
+        "{'id': 'https://openalex.org/keywords/model-based-testing', 'display_name': 'model-based testing', 'score': 0.7017}",
+        "{'id': 'https://openalex.org/keywords/regression-testing', 'display_name': 'regression testing', 'score': 0.6836}",
+        "{'id': 'https://openalex.org/keywords/mutation-testing', 'display_name': 'mutation testing', 'score': 0.7547}",
+        "{'id': 'https://openalex.org/keywords/software-quality-assurance', 'display_name': 'software quality assurance', 'score': 0.2762}",
+        "{'id': 'https://openalex.org/keywords/test-data-generation', 'display_name': 'test data generation', 'score': 0.7599}",
+        "{'id': 'https://openalex.org/keywords/unit-testing', 'display_name': 'unit testing', 'score': 0.4459}",
+        "{'id': 'https://openalex.org/keywords/bug-finding', 'display_name': 'bug detection', 'score': 0.6237}"
+      ],
+      "subfield": "Software",
+      "field": "Computer Science",
+      "domain": "Physical Sciences",
+      "works_count": 107595,
+      "url": "https://openalex.org/T10743"
+    },
+    {
+      "id": "T10904",
+      "name": "Embedded Systems Design Techniques",
+      "description": "This cluster of papers focuses on advances in reconfigurable computing systems and design methods, including topics such as high-level synthesis, system-level design, FPGA architectures, multiprocessor SoCs, dynamic reconfiguration, hardware/software codesign, dataflow programming languages, and platform-based design.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/fpga', 'display_name': 'FPGA', 'score': 0.232}",
+        "{'id': 'https://openalex.org/keywords/high-level-synthesis', 'display_name': 'high-level synthesis', 'score': 0.7484}",
+        "{'id': 'https://openalex.org/keywords/hardware-software-co-design', 'display_name': 'hardware-software co-design', 'score': 0.4935}",
+        "{'id': 'https://openalex.org/keywords/system-on-chip', 'display_name': 'system-on-chip', 'score': 0.2756}",
+        "{'id': 'https://openalex.org/keywords/reconfigurable-computing', 'display_name': 'reconfigurable computing', 'score': 0.6229}",
+        "{'id': 'https://openalex.org/keywords/hardware-description-languages', 'display_name': 'hardware description languages', 'score': 0.4338}",
+        "{'id': 'https://openalex.org/keywords/design-space-exploration', 'display_name': 'design space exploration', 'score': 0.25}",
+        "{'id': 'https://openalex.org/keywords/hardware-acceleration', 'display_name': 'hardware acceleration', 'score': 0.256}",
+        "{'id': 'https://openalex.org/keywords/reconfigurable-hardware', 'display_name': 'reconfigurable hardware', 'score': 0.3561}",
+        "{'id': 'https://openalex.org/keywords/systemc', 'display_name': 'SystemC', 'score': 0.7481}"
+      ],
+      "subfield": "Hardware and Architecture",
+      "field": "Computer Science",
+      "domain": "Physical Sciences",
+      "works_count": 107030,
+      "url": "https://openalex.org/T10904"
+    },
+    {
+      "id": "T10639",
+      "name": "Advanced Software Engineering Methodologies",
+      "description": "This cluster of papers focuses on autonomic computing, self-adaptive systems, and their related concepts such as software architecture, aspect-oriented programming, requirements engineering, feature models, variability management, middleware, and dynamic software product lines. The papers cover topics like modeling and reasoning support for early-phase requirements engineering, architecture-based self-adaptation, automated analysis of feature models, and the challenges in automotive software engineering.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/software-architecture', 'display_name': 'software architecture', 'score': 0.2708}",
+        "{'id': 'https://openalex.org/keywords/software-reuse', 'display_name': 'software reuse', 'score': 0.423}",
+        "{'id': 'https://openalex.org/keywords/software-product-lines', 'display_name': 'software product lines', 'score': 0.7354}",
+        "{'id': 'https://openalex.org/keywords/aspect-oriented-programming', 'display_name': 'aspect-oriented programming', 'score': 0.6567}",
+        "{'id': 'https://openalex.org/keywords/component-based-software-engineering', 'display_name': 'component-based software engineering', 'score': 0.5657}",
+        "{'id': 'https://openalex.org/keywords/software-components', 'display_name': 'software components', 'score': 0.3222}",
+        "{'id': 'https://openalex.org/keywords/software-evolution', 'display_name': 'software evolution', 'score': 0.2197}",
+        "{'id': 'https://openalex.org/keywords/self-adaptive-systems', 'display_name': 'self-adaptive systems', 'score': 0.4609}",
+        "{'id': 'https://openalex.org/keywords/crosscutting-concerns', 'display_name': 'crosscutting concerns', 'score': 0.7441}",
+        "{'id': 'https://openalex.org/keywords/corba', 'display_name': 'CORBA', 'score': 0.2332}"
+      ],
+      "subfield": "Software",
+      "field": "Computer Science",
+      "domain": "Physical Sciences",
+      "works_count": 104388,
+      "url": "https://openalex.org/T10639"
+    }
+  ]
+}

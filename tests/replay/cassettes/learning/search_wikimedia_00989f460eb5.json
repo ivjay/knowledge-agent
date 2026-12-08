@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikibooks",
+    "query": "B-tree",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Algorithm Implementation/Trees/B+ tree",
+      "url": "https://en.wikibooks.org/wiki/Algorithm_Implementation/Trees/B%2B_tree",
+      "snippet": "In computer science, a B+ tree is a type of tree data structure. It represents sorted data in a way that allows for efficient insertion and removal of",
+      "project": "wikibooks"
+    },
+    {
+      "title": "Data Structures/Trees",
+      "url": "https://en.wikibooks.org/wiki/Data_Structures/Trees",
+      "snippet": "Trees - Min & Max Heaps - Graphs Hash Tables - Sets - Tradeoffs A tree is a non-empty set with an element that is designated as the root of the tree while",
+      "project": "wikibooks"
+    },
+    {
+      "title": "A-level Computing/AQA/Paper 1/Fundamentals of algorithms/Tree traversal",
+      "url": "https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_algorithms/Tree_traversal",
+      "snippet": "children. For the example tree at the start of this chapter, two possible breadth-first traversals are F B G A D I C E H and F G B I D A H E C. In the second",
+      "project": "wikibooks"
+    }
+  ]
+}

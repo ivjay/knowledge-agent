@@ -1,0 +1,79 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "Who will win the 2030 Nobel",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3012958710",
+      "title": "Development of Lithium-Ion Batteries Wins Nobel Prize",
+      "doi": "10.1016/j.eng.2020.03.010",
+      "abstract": "We now live in a rechargeable world built on lithium (Li)-ion batteries (LIBs). In October 2019, three scientists/engineers who played pivotal roles in the development of LIB were each honoured with a one-third share of the Nobel Prize in Chemistry (Fig. 1) [1]. The LIB story began in the 1970s with M. Stanley Whittingham, now at Binghamton University, State University of New York, who discovered a hugely energy-rich material-titanium disulfide-that he used to create a novel cathode in a lithium battery. The battery, in which positively charged lithium ions moved back and forth between the electrodes during its charge/discharge cycle, had a potential of over two volts, but its anode contained highly reactive metallic lithium and therefore had a tendency to explode. The next chapter features John B. Goodenough, now with the University of Texas at Austin, who at age 97 is the oldest recipient of a Nobel Prize in history. He predicted that a metal oxide would provide greater potential than a metal sulfide, and in 1980 showed that a lithium battery with a cobalt oxide cathode could hit four volts. The story was completed by Akira Yoshino, now at Meijo University in Nagoya, Japan. In 1985, he removed reactive lithium from the anode and used petroleum coke instead, creating a safer, commercially-viable LIB.Now ubiquitous, LIBs powered the boom in portable devices, most notably cell phones and laptops, and made possible the ongoing revolution in electric vehicles (EVs). But the story goes on.A relentless drive for improved performance is powering research on novel Li chemistries and battery configurations. Today's LIB technology has matured for four decades, and it is getting increasingly difficult to squeeze out more performance. Changes in battery technology are also being driven by environmental and ethical impacts of battery production, which have come into sharper focus. Research on competing solid-state battery technologies is active as well. At the start of 2020, Dr. Mahdokht Shaibani, a research fellow in the Department of Mechanical and Aerospace Engineering at Monash University in Victoria, Australia, and colleagues made headlines with a breakthrough in lithium-sulfur batteries [2].A sulfur-based cathode can store considerably more energy than those used in conventional LIBs, but it undergoes a large volume change (about 78%) during use as it takes in and releases lithium. This causes sulfur electrodes to disintegrate with use, rapidly losing capacity.",
+      "authors": [
+        "Sean O'Neill"
+      ],
+      "publication_year": 2020,
+      "source": "Engineering",
+      "cited_by_count": 12,
+      "type": "other",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3015684174",
+      "title": "Who Deserves the Nobel Peace Prize? : A qualitative study on interpreting criteria",
+      "doi": null,
+      "abstract": "The ability to identify, distinguish and explain discourses in written and spoken language is a greatly important epistemological consideration in modern thinking across humanities and social sciences (Shabani & Dogolsara, 2015). This study aims to decipher how well the original criteria, provided by Alfred Nobel in his testament, remains intact in the Norwegian Nobel Committee\u2019s deliberation process, by studying laureation cases from the past 50 years- revealing discursive themes, trends, patterns and shifts in the committee's interpretation of said criteria. The study discloses, despite heavy regulations and rules of secrecy to uphold, that more can be said about how considerably little the criteria contributes to the prize-awarding body\u2019s decisions, which ultimately changes the lives of peace builders all over the world. Their choice of Nobel Peace Prize winners simultaneously contributes to individuals\u2019 understandings of peace embodiment, and works as a timestamp for observing peace definitions. Discourse analysis aims to understand a certain perspective, beyond literal definitions of linguistic expressions, moving into intention and interpretation- which are the utmost central methodological and analytical considerations of this thesis. Mainstream peace research and theories are quite sprawled in regard to which concepts should be included under the term peace, moreover, definitions are time-bound and reflect an occurrence-and-response system in which events affecting the equilibrium between conflict and peace steer theorists in what they prioritise, in order to understand this phenomenon over a time spectrum.",
+      "authors": [
+        "Vanessa \u00d6stensen"
+      ],
+      "publication_year": 2019,
+      "source": "DiVA (Linnaeus University)",
+      "cited_by_count": 0,
+      "type": "dissertation",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3208457197",
+      "title": "Who Wins? The Political Economy of Sovereign Debt Restructuring",
+      "doi": null,
+      "abstract": "Throughout history, sovereigns have borrowed from banks, bondholders, other countries, and international institutions to fund their policy objectives. Without international laws to enforce the lending promise, many have puzzled over why lenders lend and why borrowers repay. However, few have asked what happens after default breaks the lending contract. How do borrowers and lenders negotiate a new contract? Who bears the distributive consequences of a broken commitment? I analyze the debt restructuring process as a bargaining game over the size of creditor concessions, or \"haircuts,\" which vary from zero to reductions in payments above 80%. I argue that governments' political will to repay their foreign debt is private information for which the political leadership has incentives to misrepresent. Not only do governments have incentives to plead distress to lenders, they have reasons to hide their economic distress from voters who will punish the government for financial mismanagement. Governments that are unwilling to pay, however, can convey their ``type\" by publicly signaling their distress and invoking political punishment. I build on this political economy model to derive and test several hypotheses in four empirical chapters. Using both quantitative and qualitative evidence alongside original data on creditor characteristics, I find that public declarations of debt distress do indeed elicit higher creditor concessions, but only where the action is politically costly. I also offer an extension of the model to investigate how creditor heterogeneity effects governments' preferences for costly signaling. Disperse groups of creditors are more difficult to coordinate and governments are more willing to use costly signaling as the number of creditors increases. My findings provide important insights into debt restructuring specifically and the role of domestic politics in international negotiations generally. By introducing new variation to the processes and outcomes of debt restructuring, I lay new groundwork for analyzing how debt crises are resolved. I also demonstrate that leaders can strategically induce political costs born in equilibrium, in order to win concessions from their international negotiating partners. Leaders go public not because of appeals to transparency or democratic idealism, but because electoral constraints can be strategically leveraged to win favorable outcomes.",
+      "authors": [
+        "Lauren L. Ferry"
+      ],
+      "publication_year": 2019,
+      "source": "eScholarship (California Digital Library)",
+      "cited_by_count": 0,
+      "type": "dissertation",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4313471754",
+      "title": "NOBEL PRIZES : 2022 CHEMISTRY",
+      "doi": "10.36094/sc.v86.2020.nobel_prize_chemistry.chakrabarty.432",
+      "abstract": null,
+      "authors": [
+        "Manas Chakrabarty"
+      ],
+      "publication_year": 2022,
+      "source": "Science and Culture",
+      "cited_by_count": 1,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4313472685",
+      "title": "NOBEL PRIZES : 2022 PEACE",
+      "doi": "10.36094/sc.v86.2020.nobel_prize_peace.chatterjee.441",
+      "abstract": null,
+      "authors": [
+        "SABYASACHI CHATTERJEE"
+      ],
+      "publication_year": 2022,
+      "source": "Science and Culture",
+      "cited_by_count": 0,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

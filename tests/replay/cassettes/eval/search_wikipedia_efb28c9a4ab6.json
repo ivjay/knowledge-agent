@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "system",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "System",
+      "abstract": "A system is a group of interacting or interrelated elements that act according to a set of rules or set of constraints to form a unified whole. A system, surrounded and influenced by its environment, is described by its boundaries, structure and purpose and is expressed in its functioning. Systems are the subjects of study of systems theory, systems engineering, and other systems sciences.",
+      "url": "https://en.wikipedia.org/w/index.php?title=System&oldid=1389051686",
+      "revision": "1389051686",
+      "source": "wikipedia",
+      "word_count": 3323,
+      "timestamp": "2026-12-01T14:45:28Z"
+    },
+    {
+      "title": "The System",
+      "abstract": "The System may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_System&oldid=1382403430",
+      "revision": "1382403430",
+      "source": "wikipedia",
+      "word_count": 252,
+      "timestamp": "2026-10-28T14:50:43Z"
+    },
+    {
+      "title": "System of systems",
+      "abstract": "The term system of systems refers to a collection of task-oriented or dedicated systems that pool their resources and capabilities together to create a new, more complex system which offers more functionality and performance than simply the sum of the constituent systems. Currently, systems of systems is a critical research discipline for which frames of reference, thought processes, quantitative analysis, tools, and design methods are incomplete. referred to system of systems engineering.",
+      "url": "https://en.wikipedia.org/w/index.php?title=System_of_systems&oldid=1389051129",
+      "revision": "1389051129",
+      "source": "wikipedia",
+      "word_count": 3166,
+      "timestamp": "2026-12-01T14:39:34Z"
+    }
+  ]
+}

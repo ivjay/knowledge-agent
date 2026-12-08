@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "generation",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Generation",
+      "abstract": "A generation is all of the individuals born and living at about the same time, regarded collectively. It also is \"the average period, generally considered to be about 20\u201330 years, during which children are born and grow up, become adults, and begin to have children.\" In kinship, generation is a structural term, designating the parent\u2013child relationship. In biology, generation also means biogenesis, reproduction, and procreation.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generation&oldid=1389549968",
+      "revision": "1389549968",
+      "source": "wikipedia",
+      "word_count": 8364,
+      "timestamp": "2026-12-04T10:09:32Z"
+    },
+    {
+      "title": "Generation Z",
+      "abstract": "Generation Z, often shortened to Gen Z and informally known as Zoomers, is the demographic cohort succeeding Millennials and preceding Generation Alpha. Researchers and popular media use the mid-to-late 1990s as starting birth years and the early 2010s as ending birth years, with the generation typically being defined as people born from 1997 to 2012. Most members of Generation Z are the children of younger Baby Boomers, Generation X and older Millennials, and it is predicted that they will predominantly be the parents of members of Generation Beta and, to a lesser extent, Generation Alpha.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generation_Z&oldid=1389451699",
+      "revision": "1389451699",
+      "source": "wikipedia",
+      "word_count": 25967,
+      "timestamp": "2026-12-03T20:23:20Z"
+    },
+    {
+      "title": "Generation X",
+      "abstract": "Generation X, often shortened to Gen X, is the demographic cohort following the baby boomers and preceding millennials. Researchers and popular media often use the mid-1960s as its starting birth years and the late 1970s to early 1980s as its ending birth years, with the generation generally defined as people born from 1965 to 1980. By this definition and U.S. census data, there are 65.2 million Gen Xers in the United States as of 2019. Most Gen Xers are the children of the Silent Generation and older baby boomers, and many are the parents of millennials and Generation Z, and to a lesser extent, older Generation Alpha.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generation_X&oldid=1389493421",
+      "revision": "1389493421",
+      "source": "wikipedia",
+      "word_count": 15930,
+      "timestamp": "2026-12-04T01:21:17Z"
+    }
+  ]
+}

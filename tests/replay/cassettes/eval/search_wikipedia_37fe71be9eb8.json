@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "adversarial",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Adversary",
+      "abstract": "An adversary is generally considered to be a person, group, or force that opposes and/or attacks.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Adversary&oldid=1315804740",
+      "revision": "1315804740",
+      "source": "wikipedia",
+      "word_count": 179,
+      "timestamp": "2025-10-08T19:19:19Z"
+    },
+    {
+      "title": "Adversarial system",
+      "abstract": "The adversarial system, also called adversary system, accusatorial system, or accusatory system, is a legal framework in which two opposing parties present their evidence, arguments, and witnesses before a neutral adjudicator who decides the outcome of the proceedings. Within this system, attorneys investigate evidence and zealously advocate for their clients, while the judge operates as a neutral stakeholder who manages the legal proceedings.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Adversarial_system&oldid=1389156136",
+      "revision": "1389156136",
+      "source": "wikipedia",
+      "word_count": 2524,
+      "timestamp": "2026-12-02T02:57:51Z"
+    },
+    {
+      "title": "Adversarial machine learning",
+      "abstract": "Adversarial machine learning is the study of the attacks on machine learning algorithms, and of the defenses against such attacks.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Adversarial_machine_learning&oldid=1387153295",
+      "revision": "1387153295",
+      "source": "wikipedia",
+      "word_count": 9145,
+      "timestamp": "2026-11-22T20:22:35Z"
+    }
+  ]
+}

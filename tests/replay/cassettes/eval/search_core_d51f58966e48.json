@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What is BERT and how is",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "A Primer in BERTology: What We Know About How BERT Works",
+      "doi": "10.1162/tacl_a_00349",
+      "abstract": "Transformer-based models have pushed state of the art in many areas of NLP, but our understanding of what is behind their success is still limited. This paper is the first survey of over 150 studies of the popular BERT model. We review the current state of knowledge about how BERT works, what kind of information it learns and how it is represented, common modifications to its training objectives and architecture, the overparameterization issue, and approaches to compression. We then outline directions for future research",
+      "authors": [
+        "Rumshisky, Anna",
+        "Rogers, Anna",
+        "Anna Rogers",
+        "Kovaleva, Olga",
+        "Olga Kovaleva",
+        "Anna Rumshisky"
+      ],
+      "publication_year": 2020,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Bag of Lies: Robustness in Continuous Pre-training BERT",
+      "doi": "10.5281/zenodo.15055492",
+      "abstract": "Abstract: This is the dataset accompanying the paper \"Bag of Lies: Robustness in Continuous Pre-training BERT\".\\ua0 In this work, we evaluate to what extent entity knowledge about COVID-19 can be learned by BERT through continous pre-training, and how robust this process is. The two files in this dataset (small: litcov200 and large: litcov10K) are used to continue pre-training BERT. There are three variants in each file: \"LitCovid original\", which are texts extracted from the LitCovid repositor; \"LitCovid falsified\", which are texts in which the truthfulness of the original is reversed using GPT-4Turbo; and \"LitCovid paraphrased\", in which the original texts are paraphrased using GPT-4Turbo",
+      "authors": [
+        "Daelemans, Walter",
+        "Gevers, Ine"
+      ],
+      "publication_year": 2025,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "BERT is to NLP what AlexNet is to CV: Can Pre-Trained Language Models Identify Analogies?",
+      "doi": null,
+      "abstract": "Analogies play a central role in human commonsense reasoning. The ability to\nrecognize analogies such as \"eye is to seeing what ear is to hearing\",\nsometimes referred to as analogical proportions, shape how we structure\nknowledge and understand language. Surprisingly, however, the task of\nidentifying such analogies has not yet received much attention in the language\nmodel era. In this paper, we analyze the capabilities of transformer-based\nlanguage models on this unsupervised task, using benchmarks obtained from\neducational settings, as well as more commonly used datasets. We find that\noff-the-shelf language models can identify analogies to a certain extent, but\nstruggle with abstract and complex relations, and results are highly sensitive\nto model architecture and hyperparameters. Overall the best results were\nobtained with GPT-2 and RoBERTa, while configurations using BERT were not able\nto outperform word embedding models. Our results raise important questions for\nfuture work about how, and to what extent, pre-trained language models capture\nknowledge about abstract semantic relations.Comment: Accepted by ACL 2021 main conferenc",
+      "authors": [
+        "Ushio, Asahi",
+        "Espinosa-Anke, Luis",
+        "Schockaert, Steven",
+        "Camacho-Collados, Jose"
+      ],
+      "publication_year": 2022,
+      "download_url": "https://core.ac.uk/download/429531688.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

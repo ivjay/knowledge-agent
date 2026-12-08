@@ -1,0 +1,89 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is a mixture of experts",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W7241960925",
+      "title": "Experts as Evidence: What Stabilising an Overloaded Mixture-of-Experts Reveals (Overdrive)",
+      "doi": "10.5281/zenodo.24713477",
+      "abstract": "A frozen Mixture-of-Experts model can be asked, at inference time, to use many more experts per token than it was trained with. The weighted combination was never calibrated for that: the output gets diluted and the text breaks. This paper gives a one-parameter concentration law for the combination weights, gamma = log_kbase(k), which equals 1 at the native count and grows sub-linearly beyond it. No training, no weight change. With 128 experts per token against a native 8, the law keeps 20 of 20 exact-answer items and 8 of 8 long answers coherent, where uncorrected overload gives 11 of 20 and a hard repetition loop. Measured on the real router weights and expert outputs, the damage is dilution: for one layer the landing point of the output moves by 0.69 of the native step at 64 experts without correction and by 0.28 under the measured law (median values; a single ninth expert moves it by 0.12). The claims of the paper stop there: the breakage, its mechanism, the law that holds, and its scope, a guarantee of stability and not of quality. What follows are precursor designs under exploration, whose figures are given as obtained, on small samples, and are not claimed. The measurements then show what the native combination is: vectors that compensate one another. From layer 11 on, the combined step of a layer covers a positive share of the remaining path at 90 to 99 % of positions, yet a native expert taken alone goes the way of the rest of the path in only 33 to 41 % of cases at the middle layers. Read instead as pieces of evidence, with no training, seventeen measurements taken on one expert are worth 3.3 to 4.0 independent ones, and the position of the input relative to the expert's keys predicts its relevance better than the router weight does for the added experts (rank correlation 0.12 against 0.08; not established for the native experts, 0.18 against 0.15). Together the two do better than the router weight alone in both cases (0.14 and 0.20). These figures come from offline measurements on a single text. Limits are stated. No capability gain is established. On 90 AIME problems, under a budget of 12,000 reasoning tokens that nearly all the errors come from reaching, counting the experts as evidence at the native count gives 75 and 72 correct answers against 74 for the native model, whose second run gives 75; at 16 experts, one run per arm, the law alone gives 68 and the count in canonical form by pair 78. No rule that uses the key reading to choose or to reweight the experts has shown a gain so far, and the engine does not apply it while generating. Retraining the router, the step this work points to, is estimated to need a card of the order of 80 GB and was not done. Measured on one model, Ornith-1.5-35B (40 layers, 256 experts per layer, 8 used per token), on one consumer graphics card (RTX 4070, 12 GB). The implementation lives in a research build of llama.cpp that has not been released. The deposit holds the reference paper in English and French, the same content in the order the work was done, plain-language explainers in French and English (\"Quarante cartes, un tr\u00e9sor\" / \"Forty maps, one treasure\"), and a sources archive.",
+      "authors": [
+        "Vincent Mathieu Malet"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4404990817",
+      "title": "Mixture of Experts in Image Classification: What's the Sweet Spot?",
+      "doi": "10.48550/arxiv.2411.18322",
+      "abstract": "Mixture-of-Experts (MoE) models have shown promising potential for parameter-efficient scaling across domains. However, their application to image classification remains limited, often requiring billion-scale datasets to be competitive. In this work, we explore the integration of MoE layers into image classification architectures using open datasets. We conduct a systematic analysis across different MoE configurations and model scales. We find that moderate parameter activation per sample provides the best trade-off between performance and efficiency. However, as the number of activated parameters increases, the benefits of MoE diminish. Our analysis yields several practical insights for vision MoE design. First, MoE layers most effectively strengthen tiny and mid-sized models, while gains taper off for large-capacity networks and do not redefine state-of-the-art ImageNet performance. Second, a Last-2 placement heuristic offers the most robust cross-architecture choice, with Every-2 slightly better for Vision Transform (ViT), and both remaining effective as data and model scale increase. Third, larger datasets (e.g., ImageNet-21k) allow more experts, up to 16, for ConvNeXt to be utilized effectively without changing placement, as increased data reduces overfitting and promotes broader expert specialization. Finally, a simple linear router performs best, suggesting that additional routing complexity yields no consistent benefit.",
+      "authors": [
+        "Mathurin Videau",
+        "Alessandro Leite",
+        "Marc Schoenauer",
+        "Olivier Teytaud"
+      ],
+      "publication_year": 2025,
+      "source": "Transactions on machine learning research",
+      "cited_by_count": 17,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7240032425",
+      "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+      "doi": "10.48550/arxiv.2611.34821",
+      "abstract": "Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing. We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters. First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last. A non-revisit control retains all the gain. Most comes from network shape, and the rest from residual scale. We prove this scale acts as a lower learning rate on revisited layers. This helps under AdamW's uneven layer step sizes, but disappears under Muon, which keeps them nearly equal. Second, beyond matched budgets, we evaluate revisit by adding compute at fixed parameters. One extra visit gains more than doubling the experts. Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon. Overall, gains come from network shape, the optimizer and added compute, which a standard MoE can adopt. Accordingly, we propose LoopTitan-Base as a stronger MoE baseline. Under Muon, it matches the strongest looped recipe without revisit or residual scale. We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control). Our experiment record is public as GitHub issues, with predictions pre-registered and the full exploration history kept. This is our Phase 1 technical report, laying the foundation for follow-up studies.",
+      "authors": [
+        "Zichen Tian",
+        "Yudong Lu",
+        "Xuansheng Wu",
+        "Na Zou",
+        "Xia Hu",
+        "Guanchu Wang",
+        "Qianru Sun"
+      ],
+      "publication_year": 2026,
+      "source": "arXiv",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4415334864",
+      "title": "Bayesian Mixture-of-Experts: Towards Making LLMs Know What They Don't Know",
+      "doi": "10.48550/arxiv.2509.23830",
+      "abstract": "The Mixture-of-Experts (MoE) architecture has enabled the creation of massive yet efficient Large Language Models (LLMs). However, the standard deterministic routing mechanism presents a significant limitation: its inherent brittleness is a key contributor to model miscalibration and overconfidence, resulting in systems that often do not know what they don't know. This thesis confronts this challenge by proposing a structured \\textbf{Bayesian MoE routing framework}. Instead of forcing a single, deterministic expert selection, our approach models a probability distribution over the routing decision itself. We systematically investigate three families of methods that introduce this principled uncertainty at different stages of the routing pipeline: in the \\textbf{weight-space}, the \\textbf{logit-space}, and the final \\textbf{selection-space}. Through a series of controlled experiments on a 3-billion parameter MoE model, we demonstrate that this framework significantly improves routing stability, in-distribution calibration, and out-of-distribution (OoD) detection. The results show that by targeting this core architectural component, we can create a more reliable internal uncertainty signal. This work provides a practical and computationally tractable pathway towards building more robust and self-aware LLMs, taking a crucial step towards making them know what they don't know.",
+      "authors": [
+        "Albus Yizhuo Li"
+      ],
+      "publication_year": 2025,
+      "source": "arXiv",
+      "cited_by_count": 1,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7201976300",
+      "title": "Mixture of Experts Scaling Laws: What MoE Architectures Mean for 2025-2026 Model Development",
+      "doi": "10.5281/zenodo.21850092",
+      "abstract": "Research article: Mixture of Experts Scaling Laws: What MoE Architectures Mean for 2025-2026 Model Development",
+      "authors": [
+        "Oleh Ivchenko",
+        "Iryna Ivchenko"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    }
+  ]
+}

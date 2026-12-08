@@ -1,0 +1,47 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is the backpropagation algorithm?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Persistent memory through triple-loop consolidation under stochastic unit turnover.",
+      "doi": "10.3389/fncom.2026.1845213",
+      "abstract": "Dissipative cognitive architectures maintain computation through continuous energy expenditure, where units that exhaust their energy are stochastically replaced with fresh random state. This creates a fundamental challenge: how can persistent, context-specific memory survive when all learnable state is periodically destroyed? Existing memory mechanisms-including elastic weight consolidation, synaptic intelligence, and surprise-driven gating-rely on gradient computation and are inapplicable to dissipative systems that do not perform it. We introduce <i>Deep Memory</i> (DM), a backpropagation-free persistent memory mechanism operating through a triple-loop consolidation cycle: (1) <i>recording</i> of expert-specific content centroids during active computation, (2) <i>seeding</i> of replaced units with stored representations, and (3) <i>stabilization</i> through continuous re-entry that counteracts dissipative drift. We demonstrate that discrete expert routing via Mixture-of-Experts (MoE) gating is required, in the regimes tested, for DM functionality, preventing the centroid convergence that would render stored memories identical. Across 972 simulation runs spanning thirteen experimental blocks, we establish: (i) removing stable context-expert binding removes structural specialization (MI = 1.10 vs. 0.001 under binding destruction; <i>n</i> = 91); (ii) DM achieves persistent representation quality <i>R</i> = 0.984 compared to 0.385 without memory (<i>n</i> = 16); (iii) continuous seeding reconstructs representations after interference (<i>R</i> <sub>recon</sub> = 0.978; one-shot seeding fails; <i>n</i> = 30); (iv) the mechanism operates within a well-characterized (<i>K</i>, \u03c1) envelope with identifiable degradation boundaries (<i>n</i> = 350); (v) a factorial ablation isolates recording \u00d7 seeding as the minimal critical dyad (<i>n</i> = 40); and (vi) six confirmatory experiments-including single-factor causal ablation, mediation analysis, and comparison with associative and reservoir baselines (Hopfield, ESN) under matched turnover-validate what the mechanism requires and how it compares with those baselines (<i>n</i> = 370). Results (ii)-(v) rest on pilot-scale seed counts (4-5 seeds per condition); at these counts no paired non-parametric test can reach <i>p</i> < 0.05 whatever the effect size, so we report them as estimates of effect size and direction rather than as confirmatory tests. Within these limits, DM is a falsifiable, bounded mechanism for persistent memory in backpropagation-free cognitive systems. Its relation to hippocampal consolidation is a functional analogy only: DM shares the premise of a store held apart from the computing substrate, but assigns the fast and slow roles in the opposite direction to complementary learning systems theory.",
+      "authors": [
+        "Lou J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43047485",
+      "url": "https://europepmc.org/article/MED/43047485"
+    },
+    {
+      "title": "Deep learning without weight symmetry.",
+      "doi": "10.1093/pnasnexus/pgag321",
+      "abstract": "Backpropagation (BP), a foundational algorithm for training artificial neural networks, predominates in contemporary deep learning. Although highly successful, it is widely considered biologically implausible, because it relies on precise symmetry between feedforward and feedback weights to accurately propagate gradient signals that assign credit. The so-called weight transport problem concerns how biological brains learn to align feedforward and feedback paths while avoiding the nonbiological transport of feedforward weights into feedback weights. To address this, several credit assignment algorithms, such as feedback alignment and the Kolen-Pollack rule, have been proposed. While they can achieve the desired weight alignment, these algorithms imply that if a neuron sends a feedforward synapse to another neuron, it should also receive an identical or at least partially correlated feedback synapse from the latter neuron, thereby forming a bidirectional symmetric connection. However, experimental studies of cortical connectivity do not support the widespread prevalence of such symmetric connections, and in fact report many unidirectional connections, thus imposing a biological constraint on credit assignment. We refer to the failure of existing algorithms to satisfy this constraint as the weight symmetry problem. To address this challenge of biological constraints on connectivity, we introduce the product feedback alignment (PFA) algorithm. We demonstrate that PFA can eliminate explicit weight symmetry entirely while closely approximating BP and achieving comparable performance in deep convolutional networks. Our results offer an approach to solve the longstanding problem of credit assignment in the brain, leading to more biologically plausible learning in deep networks compared to previous methods.",
+      "authors": [
+        "Ji-An L",
+        "Benna MK."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42871597",
+      "url": "https://europepmc.org/article/MED/42871597"
+    },
+    {
+      "title": "Designing a dual-layered neural network for fractional order dynamics of heart disease model",
+      "doi": null,
+      "abstract": null,
+      "authors": [],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

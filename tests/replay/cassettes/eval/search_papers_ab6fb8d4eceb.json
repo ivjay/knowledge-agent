@@ -1,0 +1,106 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What optimizers are most commonly used",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2611780367",
+      "title": "Using the multiphase optimization strategy (MOST) to optimize an HIV care continuum intervention for vulnerable populations: a study protocol",
+      "doi": "10.1186/s12889-017-4279-7",
+      "abstract": "BACKGROUND: More than half of persons living with HIV (PLWH) in the United States are insufficiently engaged in HIV primary care and not taking antiretroviral therapy (ART), mainly African Americans/Blacks and Hispanics. In the proposed project, a potent and innovative research methodology, the multiphase optimization strategy (MOST), will be employed to develop a highly efficacious, efficient, scalable, and cost-effective intervention to increase engagement along the HIV care continuum. Whereas randomized controlled trials are valuable for evaluating the efficacy of multi-component interventions as a package, they are not designed to evaluate which specific components contribute to efficacy. MOST, a pioneering, engineering-inspired framework, addresses this problem through highly efficient randomized experimentation to assess the performance of individual intervention components and their interactions. We propose to use MOST to engineer an intervention to increase engagement along the HIV care continuum for African American/Black and Hispanic PLWH not well engaged in care and not taking ART. Further, the intervention will be optimized for cost-effectiveness. A similar set of multi-level factors impede both HIV care and ART initiation for African American/Black and Hispanic PLWH, primary among them individual- (e.g., substance use, distrust, fear), social- (e.g., stigma), and structural-level barriers (e.g., difficulties accessing ancillary services). Guided by a multi-level social cognitive theory, and using the motivational interviewing approach, the study will evaluate five distinct culturally based intervention components (i.e., counseling sessions, pre-adherence preparation, support groups, peer mentorship, and patient navigation), each designed to address a specific barrier to HIV care and ART initiation. These components are well-grounded in the empirical literature and were found acceptable, feasible, and promising with respect to efficacy in a preliminary study. METHODS/DESIGN: Study aims are: 1) using a highly efficient fractional factorial experimental design, identify which of five intervention components contribute meaningfully to improvement in HIV viral suppression, and secondary outcomes of ART adherence and engagement in HIV primary care; 2) identify mediators and moderators of intervention component efficacy; and 3) using a mathematical modeling approach, build the most cost-effective and efficient intervention package from the efficacious components. A heterogeneous sample of African American/Black and Hispanic PLWH (with respect to age, substance use, and sexual minority status) will be recruited with a proven hybrid sampling method using targeted sampling in community settings and peer recruitment (N = 512). DISCUSSION: This is the first study to apply the MOST framework in the field of HIV prevention and treatment. This innovative study will produce a culturally based HIV care continuum intervention for the nation's most vulnerable PLWH, optimized for cost-effectiveness, and with exceptional levels of efficacy, efficiency, and scalability. TRIAL REGISTRATION: ClinicalTrials.gov, NCT02801747 , Registered June 8, 2016.",
+      "authors": [
+        "Marya Viorst Gwadz",
+        "Linda M. Collins",
+        "Charles M. Cleland",
+        "Noelle R. Leonard",
+        "Leo Wilton",
+        "Monica Gandhi",
+        "Ronald Scott Braithwaite",
+        "David C. Perlman",
+        "Alexandra H. Kutnick",
+        "Amanda S. Ritchie"
+      ],
+      "publication_year": 2017,
+      "source": "BMC Public Health",
+      "cited_by_count": 77,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2116440749",
+      "title": "The Multiphase Optimization Strategy for Engineering Effective Tobacco Use Interventions",
+      "doi": "10.1007/s12160-010-9253-x",
+      "abstract": "The multiphase optimization strategy (MOST) is a new methodological approach for building, optimizing, and evaluating multicomponent interventions. Conceptually rooted in engineering, MOST emphasizes efficiency and careful management of resources to move intervention science forward steadily and incrementally. MOST can be used to guide the evaluation of research evidence, develop an optimal intervention (the best set of intervention components), and enhance the translation of research findings, particularly type II translation. This article uses an ongoing study to illustrate the application of MOST in the evaluation of diverse intervention components derived from the phase-based framework reviewed in the companion article by Baker et al. (Ann Behav Med, in press, 2011). The article also discusses considerations, challenges, and potential benefits associated with using MOST and similar principled approaches to improving intervention efficacy, effectiveness, and cost-effectiveness. The applicability of this methodology may extend beyond smoking cessation to the development of behavioral interventions for other chronic health challenges.",
+      "authors": [
+        "Linda M. Collins",
+        "Timothy B. Baker",
+        "Robin J. Mermelstein",
+        "Megan E. Piper",
+        "Douglas E. Jorenby",
+        "Stevens S. Smith",
+        "Bruce A. Christiansen",
+        "Tanya R. Schlam",
+        "Jessica W. Cook",
+        "Michael C. Fiore"
+      ],
+      "publication_year": 2010,
+      "source": "Annals of Behavioral Medicine",
+      "cited_by_count": 316,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4399922957",
+      "title": "Optimization of implementation strategies using the Multiphase Optimization STratgey (MOST) framework: Practical guidance using the factorial design",
+      "doi": "10.1093/tbm/ibae035",
+      "abstract": "The Multiphase Optimization STrategy (MOST) is a framework that uses three phases-preparation, optimization, and evaluation-to develop multicomponent interventions that achieve intervention EASE by strategically balancing Effectiveness, Affordability, Scalability, and Efficiency. In implementation science, optimization of the intervention requires focus on the implementation strategies-things that we do to deliver the intervention-and implementation outcomes. MOST has been primarily used to optimize the components of the intervention related to behavioral or health outcomes. However, innovative opportunities to optimize discrete (i.e. single strategy) and multifaceted (i.e. multiple strategies) implementation strategies exist and can be done independently, or in conjunction with, intervention optimization. This article details four scenarios where the MOST framework and the factorial design can be used in the optimization of implementation strategies: (i) the development of new multifaceted implementation strategies; (ii) evaluating interactions between program components and a discrete or multifaceted implementation strategies; (iii) evaluating the independent effects of several discrete strategies that have been previously evaluated as a multifaceted implementation strategy; and (iv) modification of a discrete or multifaceted implementation strategy for the local context. We supply hypothetical school-based physical activity examples to illustrate these four scenarios, and we provide hypothetical data that can help readers make informed decisions derived from their trial data. This manuscript offers a blueprint for implementation scientists such that not only is the field using MOST to optimize the effectiveness of an intervention on a behavioral or health outcome, but also that the implementation of that intervention is optimized.",
+      "authors": [
+        "Jacob Szeszulski",
+        "Kate Guastaferro"
+      ],
+      "publication_year": 2024,
+      "source": "Translational Behavioral Medicine",
+      "cited_by_count": 18,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2983839179",
+      "title": "CYP2C19 polymorphism in relation to the pharmacotherapy optimization of commonly used drugs",
+      "doi": "10.31083/ph.2018.8689",
+      "abstract": "Purpose: The CYP2C19 isoenzyme plays an important role in the efficacy and safe use of many drugs. The aim of this review is to demonstrate how CYP2C19 mutations influence everyday patient treatment, leading to adverse drug reactions or therapy failure in many common diseases. Methods: A PubMed literature search was performed on clinical publications evaluating the impact of CYP2C19 on pharmacotherapy outcome. Main fields of medicine with strong outcome dependency on the CYP2C19 genotype were selected. We also focused on clinical recommendations for the use of drugs referring to CYP2C19 polymorphism. Results: The fields of medicine where clinical outcome particularly depends on CYP2C19 polymorphism are gastroenterology, cardiology, psychiatry, mycology and oncology. CYP2C19 is involved in proton pump inhibitors metabolism, thus it can influence reflux therapy, ulcer prevention and Helicobacter pylori eradication treatment. The CYP2C19 enzyme plays also a vital role in the two bioactivation steps of clopidogrel leading to lower (CYP2C19*17 carriers) or higher (CYP2C19*2 carriers) risk of major adverse cardiovascular events. It affects the antidepressant treatment and methadone replacement therapy as well as voriconazole prophylaxis. The presence of a *2 allele is associated with longer relapse-free time or better survival, and the *17 allele with more favorable outcomes in breast cancer patients treated with tamoxifen. Conclusions: Knowledge of the CYP2C19 polymorphism could positively affect individual treatment and lead to better patient outcomes in many cases. The introduction of pharmacogenetic testing into medical practice would be a good way to minimize negative outcomes of therapy, and to reduce unnecessary medical costs.",
+      "authors": [
+        "Beata Sienkiewicz-Oleszkiewicz",
+        "Anna Wiela\u2212Hoje\u0144ska"
+      ],
+      "publication_year": 2018,
+      "source": "Die Pharmazie",
+      "cited_by_count": 41,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2995066147",
+      "title": "Using the Multiphase Optimization Strategy (MOST) framework to test intervention delivery strategies: a study protocol",
+      "doi": "10.1186/s13063-019-3853-y",
+      "abstract": "BACKGROUND: Delivery of behavioral interventions is complex, as the majority of interventions consist of multiple components used either simultaneously, sequentially, or both. The importance of clearly delineating delivery strategies within these complex interventions-and furthermore understanding the impact of each strategy on effectiveness-has recently emerged as an important facet of intervention research. Yet, few methodologies exist to prospectively test the effectiveness of delivery strategies and how they impact implementation. In the current paper, we describe a study protocol for a large randomized controlled trial in which we will use the Multiphase Optimization Strategy (MOST), a novel framework developed to optimize interventions, i.e., to test the effectiveness of intervention delivery strategies using a factorial design. We apply this framework to delivery of Family Navigation (FN), an evidence-based care management strategy designed to reduce disparities and improve access to behavioral health services, and test four components related to its implementation. METHODS/DESIGN: The MOST framework contains three distinct phases: Preparation, Optimization, and Evaluation. The Preparation phase for this study occurred previously. The current study consists of the Optimization and Evaluation phases. Children aged 3-to-12 years old who are detected as \"at-risk\" for behavioral health disorders (n = 304) at a large, urban federally qualified community health center will be referred to a Family Partner-a bicultural, bilingual member of the community with training in behavioral health and systems navigation-who will perform FN. Families will then be randomized to one of 16 possible combinations of FN delivery strategies (2 \u00d7 2 \u00d7 2\u00d7 2 factorial design). The primary outcome measure will be achieving a family-centered goal related to behavioral health services within 90 days of randomization. Implementation data on the fidelity, acceptability, feasibility, and cost of each strategy will also be collected. Results from the primary and secondary outcomes will be reviewed by our team of stakeholders to optimize FN delivery for implementation and dissemination based on effectiveness, efficiency, and cost. DISCUSSION: In this protocol paper, we describe how the MOST framework can be used to improve intervention delivery. These methods will be useful for future studies testing intervention delivery strategies and their impact on implementation. TRIAL REGISTRATION: ClinicalTrials.gov, NCT03569449. Registered on 26 June 2018.",
+      "authors": [
+        "Sarabeth Broder\u2010Fingert",
+        "Jocelyn Kuhn",
+        "Radley Christopher Sheldrick",
+        "Andrea Chu",
+        "Lisa R. Fortuna",
+        "Megan Jordan",
+        "Dana Rubin",
+        "Emily Feinberg"
+      ],
+      "publication_year": 2019,
+      "source": "Trials",
+      "cited_by_count": 40,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

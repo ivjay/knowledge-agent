@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "optimizer",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Mathematical optimization",
+      "abstract": "Mathematical optimization or mathematical programming is the selection of a best element, with regard to some criteria, from some set of available alternatives. It is generally divided into two subfields: discrete optimization and continuous optimization. Optimization problems arise in all quantitative disciplines from computer science and engineering to operations research and economics, and the development of solution methods has been of interest in mathematics for centuries.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972",
+      "revision": "1388470972",
+      "source": "wikipedia",
+      "word_count": 6039,
+      "timestamp": "2026-11-28T08:55:20Z"
+    },
+    {
+      "title": "Gurobi Optimizer",
+      "abstract": "Gurobi Optimizer is a prescriptive analytics platform and a decision-making technology developed by Gurobi Optimization, LLC. The Gurobi Optimizer is a solver, since it uses mathematical optimization to calculate the answer to a problem.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gurobi_Optimizer&oldid=1377017576",
+      "revision": "1377017576",
+      "source": "wikipedia",
+      "word_count": 487,
+      "timestamp": "2026-09-27T13:22:37Z"
+    },
+    {
+      "title": "Binary optimizer",
+      "abstract": "A binary optimizer, also known as an object code optimizer, takes a program's object code or machine code either from a linked executable binary file, or from live program memory, and produces sections of optimized code, invoked through either redirection or code replacement, that is functionally equivalent yet more performant. Program speedup is a common optimization goal. Some are intended to modernize old binaries to take better advantage of updated hardware, while others lean heavily on profile-guided optimization and interprocedural optimization to deliver performance gains. Some utilize run-time mechanisms to introspectively improve performance using techniques similar to JIT compilers.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Binary_optimizer&oldid=1340772990",
+      "revision": "1340772990",
+      "source": "wikipedia",
+      "word_count": 2149,
+      "timestamp": "2026-02-27T16:00:05Z"
+    }
+  ]
+}

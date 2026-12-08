@@ -1,0 +1,90 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How does dropout prevent overfitting in",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4310229338",
+      "title": "Overfitting in quantum machine learning and entangling dropout",
+      "doi": "10.1007/s42484-022-00087-9",
+      "abstract": null,
+      "authors": [
+        "Masahiro Kobayashi",
+        "Kouhei Nakaji",
+        "Naoki Yamamoto"
+      ],
+      "publication_year": 2022,
+      "source": "Quantum Machine Intelligence",
+      "cited_by_count": 56,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4413237296",
+      "title": "LoRA dropout as a sparsity regularizer for overfitting reduction",
+      "doi": "10.1016/j.knosys.2025.114241",
+      "abstract": null,
+      "authors": [
+        "Yang Lin",
+        "Xinyu Ma",
+        "Xu Chu",
+        "Yujie Jin",
+        "Zhibang Yang",
+        "Yasha Wang"
+      ],
+      "publication_year": 2025,
+      "source": "Knowledge-Based Systems",
+      "cited_by_count": 92,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4324378719",
+      "title": "A Dropout Optimization Algorithm to Prevent Overfitting in Machine Learning",
+      "doi": "10.38007/ml.2023.040103",
+      "abstract": "In the computer field, data encryption has always been a hot research topic, and TreScriptic algorithm has become the object of attention and research because of its simple parameters, clear classification and other advantages. This paper mainly introduces the web server which is built based on different models and has good performance, does not affect the system performance, has strong portability, and can be widely used in most occasions. This paper proposes a genetic NSBP neural network based on evolutionary algorithm, which is over fitting multi-dimensional and has global optimization characteristics. In this algorithm, parameters are regarded as input variables rather than directly interacting with output samples. Then this paper designs the Dropout optimization algorithm process and tests the performance. The test results show that the performance of the Dropout optimization algorithm based on machine learning to prevent over fitting takes about 5 seconds to process data, and the time to prevent over fitting is at least 3 seconds. This method can improve the biological signal processing effect of the over fitting.",
+      "authors": [],
+      "publication_year": 2023,
+      "source": "Machine Learning Theory and Practice",
+      "cited_by_count": 3,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4389526726",
+      "title": "A General Approach to Dropout in Quantum Neural Networks",
+      "doi": "10.1002/qute.202300220",
+      "abstract": "In classical machine learning (ML), \u201coverfitting\u201d is the phenomenon occurring when a given model learns the training data excessively well, and it thus performs poorly on unseen data. A commonly employed technique in ML is the so called \u201cdropout,\u201d which prevents computational units from becoming too specialized, hence reducing the risk of overfitting. With the advent of quantum neural networks (QNNs) as learning models, overfitting might soon become an issue, owing to the increasing depth of quantum circuits as well as multiple embedding of classical features, which are employed to give the computational nonlinearity. Here, a generalized approach is presented to apply the dropout technique in QNN models, defining and analyzing different quantum dropout strategies to avoid overfitting and achieve a high level of generalization. This study allows to envision the power of quantum dropout in enabling generalization, providing useful guidelines on determining the maximal dropout probability for a given model, based on overparametrization theory. It also highlights how quantum dropout does not impact the features of the QNN models, such as expressibility and entanglement. All these conclusions are supported by extensive numerical simulations and may pave the way to efficiently employing deep quantum machine learning (QML) models based on state\u2010of\u2010the\u2010art QNNs.",
+      "authors": [
+        "Francesco Scala",
+        "Andrea Ceschini",
+        "Massimo Panella",
+        "Dario Gerace"
+      ],
+      "publication_year": 2023,
+      "source": "Advanced Quantum Technologies",
+      "cited_by_count": 34,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3209670306",
+      "title": "How Does Learning Analytics Contribute to Prevent Students\u2019 Dropout in Higher Education: A Systematic Literature Review",
+      "doi": "10.3390/bdcc5040064",
+      "abstract": "Retention and dropout of higher education students is a subject that must be analysed carefully. Learning analytics can be used to help prevent failure cases. The purpose of this paper is to analyse the scientific production in this area in higher education in journals indexed in Clarivate Analytics\u2019 Web of Science and Elsevier\u2019s Scopus. We use a bibliometric and systematic study to obtain deep knowledge of the referred scientific production. The information gathered allows us to perceive where, how, and in what ways learning analytics has been used in the latest years. By analysing studies performed all over the world, we identify what kinds of data and techniques are used to approach the subject. We propose a feature classification into several categories and subcategories, regarding student and external features. Student features can be seen as personal or academic data, while external factors include information about the university, environment, and support offered to the students. To approach the problems, authors successfully use data mining applied to the identified educational data. We also identify some other concerns, such as privacy issues, that need to be considered in the studies.",
+      "authors": [
+        "Catarina F\u00e9lix de Oliveira",
+        "S\u00f3nia Rolland Sobral",
+        "Maria Jo\u00e3o Ferreira",
+        "Fernando Moreira"
+      ],
+      "publication_year": 2021,
+      "source": "Big Data and Cognitive Computing",
+      "cited_by_count": 194,
+      "type": "review",
+      "is_retracted": false
+    }
+  ]
+}

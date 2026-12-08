@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "scaling",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Scaling",
+      "abstract": "Scaling may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Scaling&oldid=1253353486",
+      "revision": "1253353486",
+      "source": "wikipedia",
+      "word_count": 317,
+      "timestamp": "2024-10-25T14:54:03Z"
+    },
+    {
+      "title": "Scaling (geometry)",
+      "abstract": "In affine geometry, uniform scaling is a linear transformation that enlarges (increases) or shrinks (diminishes) objects by a scale factor that is the same in all directions (isotropically). The result of uniform scaling is similar to the original. A scale factor of 1 is normally allowed, so that congruent shapes are also classed as similar. Uniform scaling happens, for example, when enlarging or reducing a photograph, or when creating a scale model of a building, car, airplane, etc.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Scaling_(geometry)&oldid=1316810640",
+      "revision": "1316810640",
+      "source": "wikipedia",
+      "word_count": 1116,
+      "timestamp": "2025-10-14T16:39:42Z"
+    },
+    {
+      "title": "Dennard scaling",
+      "abstract": "In semiconductor electronics, Dennard scaling, also known as MOSFET scaling, is a scaling law which states roughly that, as transistors get smaller, their power density stays constant, so that the power use stays in proportion with area; both voltage and current scale (downward) with length. The law, originally formulated for MOSFETs, is based on a 1974 paper co-authored by Robert H. Dennard, after whom it is named.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dennard_scaling&oldid=1374499424",
+      "revision": "1374499424",
+      "source": "wikipedia",
+      "word_count": 1392,
+      "timestamp": "2026-09-12T13:02:08Z"
+    }
+  ]
+}

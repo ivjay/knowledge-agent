@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does the Vision Transformer process",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "MoViT-Eye model: A robust and explainable AI-driven approach for automated multi-class ocular disease diagnosis.",
+      "doi": "10.1371/journal.pone.0360848",
+      "abstract": "Ocular diseases, including Diabetic Retinopathy (DR), Glaucoma, Pterygium, and Retinal Detachment, require early detection to prevent irreversible blindness. However, manual screening is labor-intensive, and standard deep learning models often fail to capture the complex global spatial relationships necessary for multipathology grading. To address these limitations, we propose a MobileNetV2-Transformer Hybrid (MoViT-Eye) architecture for the automated 5-class classification of fundus images. This framework integrates the efficient local spatial feature extraction of MobileNetV2 with the long-range dependency modeling of Transformers. The study uses 4,906 cleaned images and applies LIME, Grad-CAM++, and Saliency Maps to identify image regions that influence each prediction. These methods generate heatmaps that highlight important clinical features, including microaneurysms and optic disc abnormalities, and support transparent clinical decision-making. The proposed model significantly outperforms existing architectures, achieving an accuracy of 90.36%, a Matthews Correlation Coefficient (MCC) of 0.8643, a Cohen's Kappa of 0.8640, and a specificity of 97.29%. The model achieved an Area Under the Curve (AUC) of 98.60% for identifying DR and Retinal Detachment. By combining hybrid feature learning with multi-layered interpretability, this model provides a robust and transparent tool for automated clinical ophthalmic screening.",
+      "authors": [
+        "Hridoy RA",
+        "Dibbay SS",
+        "Adnan Palash MI",
+        "Paul A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43038238",
+      "url": "https://europepmc.org/article/MED/43038238"
+    },
+    {
+      "title": "A Closed-Loop Active Vision and Reinforcement Learning Framework for Online Optical Lens Inspection in Computer-Integrated Manufacturing.",
+      "doi": "10.3390/s26216878",
+      "abstract": "Automated defect inspection for transparent optical lenses remains challenging because specular reflections can obscure weak defects and produce glare-induced false responses. This paper presents a confidence-driven end-to-end active inspection framework for online quality control in computer-integrated manufacturing. The framework integrates a Transformer-enhanced You Only Look Once (YOLO) detector (TE-YOLO), a confidence-driven proximal policy optimization (PPO) controller (CDR-PPO), and a time-sequential camera viewpoint adjustment process. TE-YOLO introduces a C3 module with a Transformer encoder (C3TR) before the detection head to combine convolutional local feature extraction with global context modeling for scratch and foreign particle detection. In the proposed architecture, the detector outputs both visual features and defect confidence scores, and these outputs are converted into a threshold-aware reward signal that directly participates in PPO advantage estimation and policy optimization, thereby coupling visual perception with discrete camera pose control. Unlike active vision methods whose rewards are based on geometric coverage or model uncertainty, CDR-PPO trains the viewpoint policy against the same detector threshold that accepts an observation. The resulting closed loop repeatedly performs image acquisition, defect perception, reward construction, policy update, camera adjustment, and re-observation; the detector and the policy are trained separately. The lens images are acquired on a physical inspection apparatus with an industrial camera on an adjustable support. TE-YOLO is evaluated on 208 physical lens images, where it reaches an average precision at an intersection-over-union threshold of 0.50 (AP50) of 0.995 and an average precision averaged over thresholds from 0.50 to 0.95 (AP50:95) of 0.865 on a near-duplicate-grouped split, the same accuracy as that of a plain C3 variant without the Transformer encoder. Physical acquisition sequences on the apparatus show that changing the camera configuration shifts the glare relative to the lens and the defect. CDR-PPO is trained and evaluated in a simulated inspection environment that reproduces the geometry of the apparatus and generates the confidence and the state features. On held-out test scenarios, it reaches the confidence threshold in 87.3% of episodes with 5.1 observations per episode, compared with 42.4% for a fixed viewpoint and 22.1 observations per episode for a greedy confidence search. Within a budget of 10 observations, CDR-PPO recovers 77.8% of the episodes that start below the threshold, whereas the greedy search recovers none. These results support the integration of adaptive visual inspection into automated manufacturing quality control workflows.",
+      "authors": [
+        "Yang Y",
+        "Jing X."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43029675",
+      "url": "https://europepmc.org/article/MED/43029675"
+    },
+    {
+      "title": "A Lightweight Lung Segmentation and Vision Transformer Framework for CT-Based Lung Cancer Classification.",
+      "doi": "10.3390/bioengineering13111342",
+      "abstract": "<h4>Background</h4>Lung cancer remains a major cause of cancer-related mortality, and accurate analysis of pulmonary abnormalities on computed tomography (CT) images is important for supporting timely diagnosis. However, automated lung cancer classification remains challenging because pulmonary lesions exhibit substantial variability in size, morphology, intensity, and anatomical location, while image noise and irrelevant surrounding structures can adversely affect model performance. This study investigates an integrated deep learning framework combining image restoration, anatomical segmentation, and transformer-based classification for computer-aided lung cancer analysis.<h4>Methods</h4>The proposed framework consists of three sequential stages. First, Fast Non-Local Means (FNLM) denoising is applied to reduce image noise while preserving relevant anatomical structures. Second, lung regions are isolated using intensity-based thresholding followed by morphological operations and contour-based refinement. The resulting lung masks are applied to the denoised CT images to suppress irrelevant surrounding structures. Finally, the segmented lung images are resized and normalized and supplied to a Vision Transformer (ViT), which learns contextual representations for classification. The framework is evaluated using a single open-access CT image dataset under two classification settings: binary classification of cancerous and non-cancerous CT images and multiclass discrimination among normal, benign, and malignant cases.<h4>Results</h4>In binary lung cancer classification, the proposed framework correctly classified 982 of 1000 CT images, achieving an accuracy of 98.20%, with sensitivity, specificity, precision, and F1 scores of 98.20%. For multiclass classification of normal, benign, and malignant cases, the framework correctly classified 951 of 1005 CT images, corresponding to an overall accuracy of 94.63%. Class-wise precision, recall, specificity, F1 score, and ROC-AUC were additionally evaluated to provide a more comprehensive assessment of classification performance. These findings reflect performance under the evaluated experimental conditions.<h4>Conclusions</h4>The proposed framework demonstrates promising performance for CT-based lung cancer classification by integrating FNLM denoising, conventional lung-region extraction, and transformer-based representation learning. However, because the evaluation relied on a single open-access dataset with image-level partitioning, the generalizability of the findings to independent patient populations and clinical settings remains uncertain. Further patient-disjoint evaluation, external validation using multi-institutional datasets, and prospective clinical assessment are required before its potential clinical utility can be established.",
+      "authors": [
+        "Bhatia I",
+        "Amin F",
+        "Torre I",
+        "Marin MSG",
+        "Alvarado ES."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43088065",
+      "url": "https://europepmc.org/article/MED/43088065"
+    }
+  ]
+}

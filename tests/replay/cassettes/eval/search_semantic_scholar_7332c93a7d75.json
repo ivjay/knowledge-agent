@@ -1,0 +1,108 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does neural architecture search find",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "ea781b79091896ec019422d98120396bd06bcb2e",
+      "title": "Single-Domain Generalized Predictor for Neural Architecture Search System",
+      "doi": "10.1109/TC.2024.3365949",
+      "arxiv_id": null,
+      "abstract": "Performance predictors are used to reduce architecture evaluation costs in neural architecture search, which however suffers from a large amount of budget consumption in annotating substantial architectures trained from scratch. Hence, how to leverage existing annotated architectures to train a generalized predictor to find the optimal architecture on unseen target search spaces becomes a new research topic. To solve this issue, we propose a Single-Domain Generalized Predictor (SDGP), which aims to make the predictor only trained on a single source search space but perform well on target search spaces. In meta-learning, we firstly adopt feature extractor in learning the domain-invariant features of the architectures. Then, a neural predictor is trained to map the architectures to the accuracy of the candidate architectures over the target domain simulated on the source search space. Moreover, a novel multi-head attention driven regularizer is designed to regulate the predictor to further improve the generalization ability of the predictor for the feature extractor. A series of experimental results have shown that the proposed predictor outperforms the state-of-the-art predictors in generalization and achieves significant performance gains in finding the optimal architectures with test error 2.40% on CIFAR-10 and 23.20% on ImageNet1k within 0.01 GPU days.",
+      "authors": [
+        "Lianbo Ma",
+        "Hai-Dong Kang",
+        "Guo Yu",
+        "Qing Li",
+        "Qiang He"
+      ],
+      "publication_year": 2024,
+      "venue": "IEEE transactions on computers",
+      "cited_by_count": 68,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "896a0f76126b592c4fae89ad1c384b82804d529d",
+      "title": "A selection perturbative hyper-heuristic for neural architecture search",
+      "doi": "10.1016/j.neunet.2025.108259",
+      "arxiv_id": null,
+      "abstract": "Neural architecture search explores the architecture space, referred to as the design spaces, to find an architecture that produces good results. Various approaches, such as genetic algorithms, are usually used to explore this space. This study investigates exploring an alternative space, namely, the heuristic space using a hyper-heuristic to indirectly explore the design space. The study introduces the concept of a NAS operator space (NOS). A single point selection perturbative hyper-heuristic(SPHH-NAS) explores a heuristic space that maps to the NOS which then maps to the design space. A choice function is used for heuristic selection and the Adaptive Improvement Limited Target Acceptance (AILTA) for move acceptance. It is anticipated that indirectly searching the design space will facilitate reaching areas of the search space that could not be reached by searching the space directly. SPHH-NAS was evaluated on three NAS benchmark sets, namely, NAS-101, NAS-201 and NAS-301. In addition to this the approach is evaluated on two real-world datasets. SPHH-NAS was found to outperform majority of the previous approaches used to solve these problems. In addition to this SPHH-NAS resulted in a reduction in computational cost.",
+      "authors": [
+        "Johan de Clercq",
+        "N. Pillay"
+      ],
+      "publication_year": 2025,
+      "venue": "Neural Networks",
+      "cited_by_count": 3,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "bd7ff14a63a3776f9e1e391631977718eeb94ec7",
+      "title": "Investigation of Training-free Metrics for Multi-objective Neural Architecture Search",
+      "doi": "10.1109/IJCNN64981.2025.11227342",
+      "arxiv_id": null,
+      "abstract": "Multi-objective neural architecture search (NAS) aims to find a set of model architectures to achieve different trade-offs between the model performance and the model complexity. The evaluation of the model performance usually requires a time-consuming training process, which is the main bottleneck in a NAS algorithm. To address this issue, many training-free metrics have been proposed in the literature to estimate the model performance without training. In this paper, we examine 13 training-free metrics on a two-objective NAS problem based on NAS-Bench-201. Our results show that the training-free metric which has a high correlation with the model performance does not always generate an estimated Pareto front with high quality. We embed these training-free metrics into four widely-used evolutionary multi-objective optimization algorithms (EMOAs) to solve the two-objective NAS problem. Our results show that the EMOAs with the Synaptic Flow metric obtain the best approximation of the Pareto front among the 13 training-free metrics.",
+      "authors": [
+        "Tian-Ye Shu",
+        "H. Ishibuchi",
+        "Andy Song",
+        "Yang Nan",
+        "Lie-Meng Pang"
+      ],
+      "publication_year": 2025,
+      "venue": "IEEE International Joint Conference on Neural Network",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "26eb83bee8c3c65c7a3819f613139d4b9fa56ba5",
+      "title": "Efficient spiking neural network design via neural architecture search",
+      "doi": "10.1016/j.neunet.2024.106172",
+      "arxiv_id": null,
+      "abstract": "Spiking neural networks (SNNs) are brain-inspired models that utilize discrete and sparse spikes to transmit information, thus having the property of energy efficiency. Recent advances in learning algorithms have greatly improved SNN performance due to the automation of feature engineering. While the choice of neural architecture plays a significant role in deep learning, the current SNN architectures are mainly designed manually, which is a time-consuming and error-prone process. In this paper, we propose a spiking neural architecture search (NAS) method that can automatically find efficient SNNs. To tackle the challenge of long search time faced by SNNs when utilizing NAS, the proposed NAS encodes candidate architectures in a branchless spiking supernet which significantly reduces the computation requirements in the search process. Considering that real-world tasks prefer efficient networks with optimal accuracy under a limited computational budget, we propose a Synaptic Operation (SynOps)-aware optimization to automatically find the computationally efficient subspace of the supernet. Experimental results show that, in less search time, our proposed NAS can find SNNs with higher accuracy and lower computational cost than state-of-the-art SNNs. We also conduct experiments to validate the search process and the trade-off between accuracy and computational cost.",
+      "authors": [
+        "Jiaqi Yan",
+        "Qian-Hui Liu",
+        "Ma-Lu Zhang",
+        "Lang Feng",
+        "De Ma",
+        "Hai-Zhou Li",
+        "Gang Pan"
+      ],
+      "publication_year": 2024,
+      "venue": "Neural Networks",
+      "cited_by_count": 37,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "3f0a2de309f21a957b4741dd68007eb08d9b12e3",
+      "title": "SNAS: Stochastic Neural Architecture Search",
+      "doi": "10.48550/arXiv.1812.09926",
+      "arxiv_id": "1812.09926",
+      "abstract": "We propose Stochastic Neural Architecture Search (SNAS), an economical end-to-end solution to Neural Architecture Search (NAS) that trains neural operation parameters and architecture distribution parameters in same round of back-propagation, while maintaining the completeness and differentiability of the NAS pipeline. In this work, NAS is reformulated as an optimization problem on parameters of a joint distribution for the search space in a cell. To leverage the gradient information in generic differentiable loss for architecture search, a novel search gradient is proposed. We prove that this search gradient optimizes the same objective as reinforcement-learning-based NAS, but assigns credits to structural decisions more efficiently. This credit assignment is further augmented with locally decomposable reward to enforce a resource-efficient constraint. In experiments on CIFAR-10, SNAS takes less epochs to find a cell architecture with state-of-the-art accuracy than non-differentiable evolution-based and reinforcement-learning-based NAS, which is also transferable to ImageNet. It is also shown that child networks of SNAS can maintain the validation accuracy in searching, with which attention-based NAS requires parameter retraining to compete, exhibiting potentials to stride towards efficient NAS on big datasets. We have released our implementation at this https URL.",
+      "authors": [
+        "Si-Rui Xie",
+        "Hehui Zheng",
+        "Chun-Xiao Liu",
+        "Liang Lin"
+      ],
+      "publication_year": 2018,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 1032,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

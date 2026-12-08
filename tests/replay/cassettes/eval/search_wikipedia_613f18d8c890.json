@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "current",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Current",
+      "abstract": "Currents, Current or The Current may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=Current&oldid=1310851215",
+      "revision": "1310851215",
+      "source": "wikipedia",
+      "word_count": 524,
+      "timestamp": "2025-09-11T23:26:40Z"
+    },
+    {
+      "title": "Current Opinion (Current Drugs)",
+      "abstract": "\nCurrent Opinion is a series of medical journals published by Current Drugs from 1998 to 2010. Current Drugs was acquired by Thomson Corporation in 2004.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Current_Opinion_(Current_Drugs)&oldid=1004058679",
+      "revision": "1004058679",
+      "source": "wikipedia",
+      "word_count": 196,
+      "timestamp": "2021-01-31T22:18:40Z"
+    },
+    {
+      "title": "Alternating current",
+      "abstract": "Alternating current (AC) is an electric current that periodically reverses direction and changes its magnitude continuously with time, in contrast to direct current (DC), which flows only in one direction. Alternating current is the form in which electric power is delivered to businesses and residences, and it is the form of electrical energy that consumers typically use when they plug kitchen appliances, televisions, fans and electric lamps into a wall socket. The abbreviations AC and DC are often used to mean simply alternating and direct, respectively, as when they modify current or voltage.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alternating_current&oldid=1389691162",
+      "revision": "1389691162",
+      "source": "wikipedia",
+      "word_count": 5568,
+      "timestamp": "2026-12-05T03:12:48Z"
+    }
+  ]
+}

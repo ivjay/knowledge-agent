@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "random",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Randomness",
+      "abstract": "Randomness is the apparent or actual lack of definite patterns or predictability in information. A random sequence of events, symbols or steps often has no order and does not follow an intelligible pattern or combination. Individual random events are, by definition, unpredictable, but if there is a known probability distribution, the frequency of different outcomes over repeated events is predictable. For example, when throwing two dice, the outcome of any particular roll is unpredictable, but a sum of 7 will tend to occur twice as often as 4. In this view, randomness is not haphazardness; it is a measure of uncertainty of an outcome. Randomness applies to concepts of chance, probability, and information entropy.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Randomness&oldid=1388896613",
+      "revision": "1388896613",
+      "source": "wikipedia",
+      "word_count": 4206,
+      "timestamp": "2026-11-30T19:39:33Z"
+    },
+    {
+      "title": "Random House",
+      "abstract": "Random House is an imprint and publishing group of Penguin Random House. Founded in 1927 by businessmen Bennett Cerf and Donald Klopfer as an imprint of Modern Library, it quickly overtook Modern Library as the parent imprint. Over the following decades, a series of acquisitions made it into one of the largest publishers in the United States. In 2013, it was merged with Penguin Group to form Penguin Random House, which is owned by the Germany-based media conglomerate Bertelsmann. Penguin Random House uses its brand for Random House Publishing Group and Random House Children's Books, as well as several imprints.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Random_House&oldid=1389435453",
+      "revision": "1389435453",
+      "source": "wikipedia",
+      "word_count": 3162,
+      "timestamp": "2026-12-03T18:20:52Z"
+    },
+    {
+      "title": "Random number generation",
+      "abstract": "Random number generation is a process by which, often by means of a random number generator (RNG), a sequence of numbers or symbols is generated that cannot be reasonably predicted better than by random chance. This means that the particular outcome sequence will contain some patterns detectable in hindsight but impossible to foresee. True random number generators can be hardware random number generators (HRNGs), wherein each generation is a function of the current value of a physical environment's attribute that is constantly changing in a manner that is practically impossible to model. This would be in contrast to pseudorandom number generators (PRNGs), which generate pseudorandom numbers that are in fact predetermined\u2014these numbers can be reproduced simply by knowing the initial state of the PRNG and the method it uses to generate numbers. There is also a class of non-physical true random number generators (NPTRNG) that produce true random numbers without an access to a dedicated hardware source, by scavenging entropy that is present in the computer system.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Random_number_generation&oldid=1385109583",
+      "revision": "1385109583",
+      "source": "wikipedia",
+      "word_count": 4131,
+      "timestamp": "2026-11-11T22:55:37Z"
+    }
+  ]
+}

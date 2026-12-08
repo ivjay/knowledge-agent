@@ -1,0 +1,55 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What are residual connections in deep",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Smart meter health state prediction based on residual-connected self-attention ConvLSTM network.",
+      "doi": "10.1038/s41598-026-54371-w",
+      "abstract": "Accurate health state prediction of smart meters is essential for ensuring metering reliability and enabling condition-based maintenance in advanced metering infrastructure. Existing approaches based on conventional machine learning or standard deep learning architectures struggle to simultaneously capture complex spatiotemporal degradation patterns, model long-range dependencies, and maintain stable training in deeper network configurations. This paper proposes a health state prediction framework built upon a Residual-Connected Self-Attention Convolutional Long Short-Term Memory (ConvLSTM) network. The framework introduces residual shortcut connections across stacked ConvLSTM layers to mitigate gradient vanishing and network degradation, and integrates a self-attention mechanism to dynamically recalibrate spatiotemporal feature representations according to their diagnostic relevance. An end-to-end pipeline encompassing multi-dimensional feature construction, data preprocessing, and health state classification is developed. Experiments conducted on a real-world dataset of 12,860 smart meters over 36 months show that, under the tested provincial grid conditions, the proposed model attains 94.38% overall accuracy and 89.94% macro-F1, outperforming LSTM, ConvLSTM, CNN-LSTM, and Transformer baselines. Ablation studies confirm the synergistic contribution of both self-attention and residual connections, while attention weight visualisations cross-verified by SHAP-based attribution reveal that the model autonomously concentrates on critical degradation signatures. We acknowledge that broader cross-regional validation remains an open task and outline this together with computational scalability and interpretability as the principal directions for future work.",
+      "authors": [
+        "Li A",
+        "Yang T."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42236786",
+      "url": "https://europepmc.org/article/MED/42236786"
+    },
+    {
+      "title": "From Classification to Clinical Trust: 3D Deep Learning and Layer-Wise Explainability for Brain Tumor MRI.",
+      "doi": "10.3390/s26216993",
+      "abstract": "Preoperative differentiation of glioma from meningioma on MRI is important for treatment planning but depends on expert interpretation. A 3D ResNet-34 with CBAM attention was trained on four-modality MRI from 2251 BraTS 2023 patients (1801 for four-fold cross-validation; 450 held out for testing) and achieved 96% accuracy, an AUC of 0.993, and an expected calibration error of 0.0165 on the test set. For layer-wise explanation, Grad-CAM and SmoothGrad were applied at the four residual stages, and a reconstruction decoder was added to obtain full-resolution, decoder-mediated attribution at the 4 \u00d7 4 \u00d7 4 bottleneck, where standard Grad-CAM is too coarse. Four quantitative metrics gave complementary results: the decoder-assisted attribution had the highest pointing-game accuracy (80.2%) and the lowest deletion AUC, whereas Layer 1 had the highest insertion AUC and Layer 2 the highest mean faithfulness delta, with no significant faithfulness difference among Layers 1, 2, and 4. Glioma was localized by most layers, while meningioma was localized mainly through the decoder-assisted pathway. A preliminary clinical review and a normalization analysis are also reported. The decoder offers an annotation-free way to obtain full-resolution attribution from deep layers of volumetric models.",
+      "authors": [
+        "Pagonis N",
+        "Plomaritis K",
+        "Kogias E",
+        "Foroglou N",
+        "Chouvarda I."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43029790",
+      "url": "https://europepmc.org/article/MED/43029790"
+    },
+    {
+      "title": "Comparative Evaluation of Deep CNN Architectures for Pattern Recognition in Mouse Brain Tissue Section Images.",
+      "doi": "10.3390/bioengineering13111320",
+      "abstract": "Accurate pattern recognition in biological cellular images is essential for quantitative biomedical analysis, yet remains challenging due to substantial variability in cellular morphology, tissue architecture, imaging noise, and staining variability. Conventional image processing approaches often rely on handcrafted features and fixed segmentation criteria, resulting in limited robustness and reduced generalization across divers imaging conditions. In this study, using atlas-guided annotations from adult mouse brain tissue sections, a curated image dataset representing six anatomically distinct brain regions was established for training and evaluation. Four representative deep convolutional neural network (CNN) architectures, i.e., AlexNet and ResNets (ResNet-18, ResNet-50, and Res-Net-101), were systematically evaluated within a unified MATLAB-based (R2025b) transfer-learning framework. The proposed approach combines CNN embeddings with color, texture, multi-feature similarity, and intensity descriptors to improve feature representation in heterogeneous biological environments. The modeling results were evaluated by multiple metrics, such as Per-class precision, recall (sensitivity), F1-score, and ablation study. Results demonstrate a clear depth-performance relationship, with ResNet-50 and ResNet-101 achieving superior accuracy (exceeding 90%), robustness, and generalization compared with AlexNet and ResNet-18. While deeper networks require higher computational resources. Comparative evaluation of multiple CNN architectures further illustrates the effectiveness of deep residual learning for atlas-guided brain tissue pattern recognition. The proposed framework provides a practical computational pipeline for biological image analysis and may support future applications in neuroscience, digital pathology, and automated tissue characterization.",
+      "authors": [
+        "Hu Z",
+        "Saha PS",
+        "An W."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43088045",
+      "url": "https://europepmc.org/article/MED/43088045"
+    }
+  ]
+}

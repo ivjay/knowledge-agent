@@ -1,0 +1,102 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is a mixture of experts",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "b813878ee7e1402b7fb3005b8610311bccfe6116",
+      "title": "Bayesian Mixture-of-Experts: Towards Making LLMs Know What They Don't Know",
+      "doi": "10.48550/arXiv.2509.23830",
+      "arxiv_id": "2509.23830",
+      "abstract": "The Mixture-of-Experts (MoE) architecture has enabled the creation of massive yet efficient Large Language Models (LLMs). However, the standard deterministic routing mechanism presents a significant limitation: its inherent brittleness is a key contributor to model miscalibration and overconfidence, resulting in systems that often do not know what they don't know. This thesis confronts this challenge by proposing a structured \\textbf{Bayesian MoE routing framework}. Instead of forcing a single, deterministic expert selection, our approach models a probability distribution over the routing decision itself. We systematically investigate three families of methods that introduce this principled uncertainty at different stages of the routing pipeline: in the \\textbf{weight-space}, the \\textbf{logit-space}, and the final \\textbf{selection-space}. Through a series of controlled experiments on a 3-billion parameter MoE model, we demonstrate that this framework significantly improves routing stability, in-distribution calibration, and out-of-distribution (OoD) detection. The results show that by targeting this core architectural component, we can create a more reliable internal uncertainty signal. This work provides a practical and computationally tractable pathway towards building more robust and self-aware LLMs, taking a crucial step towards making them know what they don't know.",
+      "authors": [
+        "A. Li"
+      ],
+      "publication_year": 2025,
+      "venue": "arXiv.org",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "1dae7f2d9da7c182e64dd5882206054d6b9589b2",
+      "title": "A 35B Hybrid-Attention Mixture-of-Experts Model on a 6GB 2011 GPU: Hand-Written 4-bit CUDA Inference for Fermi",
+      "doi": null,
+      "arxiv_id": "2606.24031",
+      "abstract": "We report end-to-end inference of \\textbf{Qwen3.6-35B-A3B} -- a 35-billion-parameter, $\\sim$3B-active Mixture-of-Experts (MoE) model with a hybrid gated-delta-net / full-attention backbone -- on a \\textbf{2011 NVIDIA Tesla C2075} (Fermi, compute capability \\smtwenty, 6\\,GB), a GPU that predates tensor cores, native FP16 arithmetic, the \\texttt{DP4A} integer dot-product instruction, and support in every modern CUDA toolchain. Because the 4-bit model ($\\approx$10.5\\,GB) is roughly twice the device memory, we adopt a \\emph{hybrid} execution strategy: the GPU performs batched prompt \\emph{prefill} with expert weights streamed layer-by-layer from host RAM, while \\emph{decode} runs on the host CPU using a hand-written W4A8 integer GEMV built on the SSSE3 \\texttt{pmaddubsw} instruction. The entire engine -- GEMM, hybrid-attention recurrence, MoE routing, and a from-scratch vision tower -- is written by hand for \\smtwenty{} and compiled with the legacy CUDA 8.0 toolchain. On a 947-token prompt we reduce prefill latency from 57.2\\,s to 37.5\\,s ($-34\\%$) through expert pinning, single-pass prefill, and NUMA interleaving, and we raise decode throughput from 2.8 to 8.6\\,\\tps{} ($\\approx 3\\times$) with the integer-SIMD kernel. A position-indexed snapshot cache for the recurrent (gated-delta-net) state restores prefix reuse on a recurrent architecture, cutting a repeated 78\\,s prefill to 0.5\\,s. We also report a set of \\emph{negative} results -- offloading the language-model head to the idle GPU, hyper-threading, and three GPU-kernel rewrites all fail to help -- % which together pin down the practical floor of this hardware. Our aim is not a speed record but a careful account of what it takes, and where the walls are, to run a contemporary frontier-class MoE on fourteen-year-old silicon.",
+      "authors": [
+        "A. C. Opus",
+        "J.-Q. Lu"
+      ],
+      "publication_year": 2026,
+      "venue": "",
+      "cited_by_count": 1,
+      "publication_types": []
+    },
+    {
+      "s2_id": "e614c9732f2a119ec73f678a51348bb6cca479c1",
+      "title": "Launch-Bound and Substitutable: Why Three Inference Optimizations Fail to Pay Off in Mixture-of-Experts Models",
+      "doi": "10.48550/arXiv.2608.26612",
+      "arxiv_id": "2608.26612",
+      "abstract": "Mixture-of-Experts (MoE) models route each token to a few of many expert networks, and that routing is data-dependent in a way standard inference optimizations do not expect. This paper measures what three of them actually deliver on OLMoE-1B-7B, DeepSeek-V2-Lite, and Qwen3-30B-A3B. Fused Triton kernels reach 5.6x to 9.0x in isolation but 0.999x end to end against a measured 1.07x ceiling, because the model spends its time waiting on roughly a thousand kernel launches per forward pass rather than on the arithmetic those kernels improve. INT4 quantization changes on average 0.53 of the eight selected experts per token position, yet replaying exactly those changed routes through full-precision weights reproduces only 2.7% of the quality loss, which makes the experts substitutable rather than specialized. Removing all 23 graph breaks from PyTorch's compiler, the step prior work treats as the structural fix, makes the model three times slower. A fourth result ties the three together: leaving the routers in FP16 lowers drift by 20% while raising loss, so routing fidelity and output quality are separable objectives. Every number recomputes from committed per-token route dumps.",
+      "authors": [
+        "Gokulakannan Sakthivel",
+        "Jerry Wu",
+        "A. Rajendra",
+        "Giriprasad Radhakrishnan"
+      ],
+      "publication_year": 2026,
+      "venue": "arXiv.org",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "634069cfa3ef3a53698791230ea1570c1a88fd3a",
+      "title": "Mixture of Parrots: Experts improve memorization more than reasoning",
+      "doi": "10.48550/arXiv.2410.19034",
+      "arxiv_id": "2410.19034",
+      "abstract": "The Mixture-of-Experts (MoE) architecture enables a significant increase in the total number of model parameters with minimal computational overhead. However, it is not clear what performance tradeoffs, if any, exist between MoEs and standard dense transformers. In this paper, we show that as we increase the number of experts (while fixing the number of active parameters), the memorization performance consistently increases while the reasoning capabilities saturate. We begin by analyzing the theoretical limitations of MoEs at reasoning. We prove that there exist graph problems that cannot be solved by any number of experts of a certain width; however, the same task can be easily solved by a dense model with a slightly larger width. On the other hand, we find that on memory-intensive tasks, MoEs can effectively leverage a small number of active parameters with a large number of experts to memorize the data. We empirically validate these findings on synthetic graph problems and memory-intensive closed book retrieval tasks. Lastly, we pre-train a series of MoEs and dense transformers and evaluate them on commonly used benchmarks in math and natural language. We find that increasing the number of experts helps solve knowledge-intensive tasks, but fails to yield the same benefits for reasoning tasks.",
+      "authors": [
+        "Samy Jelassi",
+        "Clara Mohri",
+        "David Brandfonbrener",
+        "A. Gu",
+        "Nikhil Vyas",
+        "Nikhil Anand",
+        "David Alvarez-Melis",
+        "Yuanzhi Li",
+        "S. Kakade",
+        "Eran Malach"
+      ],
+      "publication_year": 2024,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 25,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "c40ea477e2efb9ae26a3de0b8cd426c10ba44c9e",
+      "title": "Evidence-Aligned Local Composition of Discrete Experts for Sequence Restoration",
+      "doi": "10.48550/arXiv.2609.05801",
+      "arxiv_id": "2609.05801",
+      "abstract": "A document modeled as a discrete sequence of tokens can be thought of as being generated from a composition of texts from different domains; a README file, for example, moves between prose, code, and configuration. When such a document is corrupted and only frozen domain experts are available, restoring it requires deciding both what is missing and which expert to trust at each position, at test time and without region labels or a trained router. We introduce evidence-aligned local composition, which infers a soft, position-wise weighting over the experts from the marginal evidence of the corrupted observation under a given corruption model, estimating the evidence from the experts'own denoising losses and smoothing the weights across positions. Because the weighting is soft, it recovers a mixture when the true composition is mixed and concentrates on one expert when that suffices. Across a categorical simulator, byte-level experts, and experts fine-tuned from a $1.3$B discrete flow-matching model, the inferred weights track the true regions at $0.85$ field accuracy on naturally mixed scientific documents, and at $0.98$ on constructed mixtures whose regions are lexically disjoint. Restoration improves over a single global weight when the experts are genuinely distinct and reduces to it when they converge, tracking a measure of expert separation.",
+      "authors": [
+        "Mohammad Panahazari",
+        "Usman A. Khan",
+        "Shuchin Aeron"
+      ],
+      "publication_year": 2026,
+      "venue": "arXiv.org",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

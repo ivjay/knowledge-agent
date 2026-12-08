@@ -1,0 +1,85 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What are the scaling laws for",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W7214644061",
+      "title": "Scaling Laws in Biology: What, Why and How to Teach it in Schools",
+      "doi": "10.5281/zenodo.22895741",
+      "abstract": "This thesis surveys allometric scaling laws in biology, the mathematical relationships describing how traits such as metabolic rate, heart rate, and lifespan change predictably with an organism's mass, tracing their history from D'Arcy Thompson's early work through the Rubner\u2013Kleiber debate to modern theoretical explanations like West's fractal branching network model, while also showing how the same power-law principles extend to robotics, urban planning, and economics. It argues that this topic is exceptionally well suited to high school education, since it requires minimal mathematical background yet offers an intuitive, engaging way to teach logarithmic reasoning and log-log plots, and it closes with a set of ready-to-use example homework problems and solutions for classroom use.",
+      "authors": [
+        "Hannah Freya Ratcliffe"
+      ],
+      "publication_year": 2025,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "dissertation",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7138427146",
+      "title": "On the Origin of Scaling Laws: what can composition and transport explain?",
+      "doi": "10.17605/osf.io/xzy9u",
+      "abstract": "Predicting how a system scales can help us decide whether resources and correction can keep pace with its growth. This framework paper asks which composition and transport assumptions justify a scaling prediction before the response is observed. Four classical continuous homomorphism problems constrain functional families; they do not classify every physical law. A global logarithmic-defect stability result and a regular-variation limit connect exact equations to specified approximate and asymptotic cases. For a declared steady-flow network, transport accounting gives $C=B\\bar\\ell_q$. Demand scaling $B\\sim L^\\mu$ and mean-path scaling $\\bar\\ell_q\\sim L^\\zeta$ then give an asymptotic throughput-cost exponent $\\mu/(\\mu+\\zeta)$. The familiar $d/(d+1)$ requires further assumptions, and inventory and body mass require separate bridges. Biological measurements are compared on their own variables; fungal factors measured on different variables are no longer pooled. The Friedmann reparametrisation remains an identity, with acceleration distinguished from exponential expansion. Fixed rules can generate superlinear trajectories, so neither physical dimension nor an architectural label fixes an AI capability exponent. The contribution is a conditional synthesis and a prospective transport test with independently measured premises, held-out predictions and serious rivals. Existing prediction histories, corrections and qualified companion results are retained. No universal physical ceiling, alignment guarantee or new empirical validation is established.",
+      "authors": [
+        "Michael Darius Eastwood"
+      ],
+      "publication_year": 2026,
+      "source": null,
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4416373949",
+      "title": "What Scales in Cross-Entropy Scaling Law?",
+      "doi": "10.48550/arxiv.2510.04067",
+      "abstract": "The cross-entropy scaling law has long served as a key tool for guiding the development of large language models. It shows that cross-entropy loss decreases in a predictable power-law rate as the model size increases. However, recent evidence indicates that this law breaks down at very large scales: the loss decreases more slowly than expected, which causes significant trouble for developing large language models. In this paper, we hypothesize that the root cause lies in the fact that cross-entropy itself does not truly scale; instead, only one of its hidden components does. To investigate this, we introduce a novel decomposition of cross-entropy into three parts: Error-Entropy, Self-Alignment, and Confidence. We show both theoretically and empirically that this decomposition precisely captures the training dynamics and optimization objectives. Through extensive experiments on multiple datasets and 32 models spanning five orders of magnitude in size, we find that only error-entropy follows a robust power-law scaling, while the other two terms remain largely invariant. Moreover, error-entropy constitutes the dominant share of cross-entropy in small models but diminishes in proportion as models grow larger. This explains why the cross-entropy scaling law appears accurate at small scales but fails at very large ones. Our findings establish the error-entropy scaling law as a more accurate description of model behavior. We believe it will have wide applications in the training, understanding, and future development of large language models.",
+      "authors": [
+        "Yan, Junxi",
+        "Zixi Wei",
+        "Qingyao Ai",
+        "Yiqun Liu",
+        "Jingtao Zhan"
+      ],
+      "publication_year": 2026,
+      "source": "International Conference on Learning Representations",
+      "cited_by_count": 2,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7201976300",
+      "title": "Mixture of Experts Scaling Laws: What MoE Architectures Mean for 2025-2026 Model Development",
+      "doi": "10.5281/zenodo.21850092",
+      "abstract": "Research article: Mixture of Experts Scaling Laws: What MoE Architectures Mean for 2025-2026 Model Development",
+      "authors": [
+        "Oleh Ivchenko",
+        "Iryna Ivchenko"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7201976340",
+      "title": "Mixture of Experts Scaling Laws: What MoE Architectures Mean for 2025-2026 Model Development",
+      "doi": "10.5281/zenodo.21847852",
+      "abstract": "Research article: Mixture of Experts Scaling Laws: What MoE Architectures Mean for 2025-2026 Model Development",
+      "authors": [
+        "Oleh Ivchenko",
+        "Iryna Ivchenko"
+      ],
+      "publication_year": 2026,
+      "source": "Zenodo (CERN European Organization for Nuclear Research)",
+      "cited_by_count": 0,
+      "type": "preprint",
+      "is_retracted": false
+    }
+  ]
+}

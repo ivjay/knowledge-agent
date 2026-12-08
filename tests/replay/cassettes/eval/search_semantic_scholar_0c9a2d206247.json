@@ -1,0 +1,109 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do different attention mechanisms compare",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "5725f27a23bd5adb550442b1942d6ff543b34062",
+      "title": "EEG motor imagery decoding: a framework for comparative analysis with channel attention mechanisms",
+      "doi": "10.1088/1741-2552/ad48b9",
+      "arxiv_id": "2310.11198",
+      "abstract": "Objective. The objective of this study is to investigate the application of various channel attention mechanisms within the domain of brain-computer interface (BCI) for motor imagery decoding. Channel attention mechanisms can be seen as a powerful evolution of spatial filters traditionally used for motor imagery decoding. This study systematically compares such mechanisms by integrating them into a lightweight architecture framework to evaluate their impact. Approach. We carefully construct a straightforward and lightweight baseline architecture designed to seamlessly integrate different channel attention mechanisms. This approach is contrary to previous works which only investigate one attention mechanism and usually build a very complex, sometimes nested architecture. Our framework allows us to evaluate and compare the impact of different attention mechanisms under the same circumstances. The easy integration of different channel attention mechanisms as well as the low computational complexity enables us to conduct a wide range of experiments on four datasets to thoroughly assess the effectiveness of the baseline model and the attention mechanisms. Results. Our experiments demonstrate the strength and generalizability of our architecture framework as well as how channel attention mechanisms can improve the performance while maintaining the small memory footprint and low computational complexity of our baseline architecture. Significance. Our architecture emphasizes simplicity, offering easy integration of channel attention mechanisms, while maintaining a high degree of generalizability across datasets, making it a versatile and efficient solution for electroencephalogram motor imagery decoding within BCIs.",
+      "authors": [
+        "Martin Wimpff",
+        "L. Gizzi",
+        "Jan Zerfowski",
+        "Bin Yang"
+      ],
+      "publication_year": 2023,
+      "venue": "Journal of Neural Engineering",
+      "cited_by_count": 57,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "8dd5cd5d73516336ecadbb6670d7a0cea2b1234c",
+      "title": "Probing Negation Understanding in Vision-Language Models With Object Attention",
+      "doi": "10.18653/2026.findings-emnlp.478",
+      "arxiv_id": "2610.20852",
+      "abstract": "Negation is a fundamental aspect of language understanding and it is important vision-language models (VLMs) are able to process it effectively. We investigate how VLMs process negation by analysing attention patterns of different models. We draw comparisons between human gaze and attention in models when processing affirmative vs negated statements. We compare object level model attention to human eye-fixations in both binary and multary settings, evaluating with both synthetic and realistic datasets. We find models generally do not follow human-like attention patterns when resolving negation, suggesting they rely on mechanisms outside of attention. While layerwise analysis shows that PaliGemma2-3B shifts object attention to the alternative under negation, our headwise ablations suggest this is a byproduct rather than a negation processing mechanism. Additionally, we find that LLaVA-1.5-7B displays a spatial bias towards left-side objects. Our evaluation of models on downstream tasks shows that all models have a discrepancy between affirmative and negated questions highlighting the need to better understand the underlying processing of negation to close this performance gap. Code available at https://github.com/otmive/negation_attention",
+      "authors": [
+        "Beth Pearson",
+        "Michael Wray",
+        "M. Lewis"
+      ],
+      "publication_year": 2026,
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "b6ab16c8eade03a39830493071d99fc48a736fac",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "doi": "10.1145/3748302",
+      "arxiv_id": "2404.13501",
+      "abstract": "Large language model (LLM)-based agents have recently attracted much attention from the research and industry communities. Compared with original LLMs, LLM-based agents are featured in their self-evolving capability, which is the basis for solving real-world problems that need long-term and complex agent-environment interactions. The key component to support agent-environment interactions is the memory of the agents. While previous studies have proposed many promising memory mechanisms, they are scattered in different papers, and there lacks a systematical review to summarize and compare these works from a holistic perspective, failing to abstract common and effective designing patterns for inspiring future studies. To bridge this gap, in this article, we propose a comprehensive survey on the memory mechanism of LLM-based agents. In specific, we first discuss \u201cwhat is\u201d and \u201cwhy do we need\u201d the memory in LLM-based agents. Then, we systematically review previous studies on how to design and evaluate the memory module. In addition, we also present many agent applications, where the memory module plays an important role. At last, we analyze the limitations of existing work and show important future directions. To keep up with the latest advances in this field, we create a repository at https://github.com/nuster1128/LLM_Agent_Memory_Survey.",
+      "authors": [
+        "Ze-Yu Zhang",
+        "Quan-Yu Dai",
+        "Xiao-He Bo",
+        "Chen Ma",
+        "Rui Li",
+        "Xu Chen",
+        "Jie-Ming Zhu",
+        "Zhen-Hua Dong",
+        "Ji-Rong Wen"
+      ],
+      "publication_year": 2024,
+      "venue": "ACM Trans. Inf. Syst.",
+      "cited_by_count": 965,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "c4fac017df134509c83856ee83c6f26f9dd34a81",
+      "title": "A Comparison of Visual Attention Guiding Approaches for 360\u00b0 Image-Based VR Tours",
+      "doi": "10.1109/VR46266.2020.1581092881445",
+      "arxiv_id": null,
+      "abstract": "Mechanisms for guiding a user\u2019s visual attention to a particular point of interest play a crucial role in areas such as collaborative VR and AR, cinematic VR, and automated or live guided tour experiences in xR-based education. The attention guiding mechanism serves as a communication tool that helps users find entities currently not visible in their view, referenced for instance by another user or in some accompanying audio commentary. We report on a user study in which we compared three different visual guiding mechanisms (arrow, butterfly guide, and radar) in the context of 360\u00b0 image-based educational VR tour applications of real-world sites. A fourth condition with no guidance tool available was added as a baseline. We investigate the question: How do the different approaches compare in terms of target finding performance and participants\u2019 assessments of the experiences. While all three mechanisms were perceived as improvements over the no-guidance condition and resulted in significantly improved target finding times, the arrow mechanism stands out as the most generally accepted and favored approach, whereas the other two (butterfly guide and radar) received a more polarized assessment due to their specific strengths and drawbacks.",
+      "authors": [
+        "J. O. Wallgr\u00fcn",
+        "Mahda M. Bagher",
+        "Pejman Sajjadi",
+        "A. Klippel"
+      ],
+      "publication_year": 2020,
+      "venue": "IEEE Conference on Virtual Reality and 3D User Interfaces",
+      "cited_by_count": 44,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "acc105c9d403b8484aaf9de21a2fa889fc5a0687",
+      "title": "PixelConfig: Longitudinal Measurement and Reverse-Engineering of Meta Pixel Configurations",
+      "doi": "10.1145/3777912.3809147",
+      "arxiv_id": "2603.09380",
+      "abstract": "Tracking pixels are used to optimize online ad campaigns through personalization, re-targeting, and conversion tracking. Past research has primarily focused on detecting the prevalence of tracking pixels on the web, with limited attention to how they are configured across websites. A tracking pixel may be configured differently on different websites. In this paper, we present a differential analysis framework: PixelConfig, to reverse-engineer the configurations of Meta Pixel deployments across the web. Using this framework, we investigate three types of Meta Pixel configurations: activity tracking (i.e., what a user is doing on a website), identity tracking (i.e., who a user is or who the device is associated with), and tracking restrictions (i.e., mechanisms to limit the sharing of potentially sensitive information). Using data from the Internet Archive's Wayback Machine, we analyze and compare Meta Pixel configurations on 18K health-related websites with a control group of the top 10K websites from 2017 to 2024. We find that activity tracking features, such as automatic events that collect button clicks and page metadata, and identity tracking features, such as first-party cookies that are unaffected by third-party cookie blocking, reached adoption rates of up to 98.4%, largely driven by the Pixel's default settings. We also find that the Pixel is being used to track potentially sensitive information, such as user interactions related to booking medical appointments and button clicks associated with specific medical conditions (e.g., erectile dysfunction) on health-related websites. Tracking restriction features, such as Core Setup, are configured on up to 34.3% of health websites and 8.7% of control websites. However, even when enabled, these tracking restriction features provide limited protection and can be circumvented in practice.",
+      "authors": [
+        "Abdullah Ghani",
+        "Yash Vekaria",
+        "Zubair Shafiq"
+      ],
+      "publication_year": 2026,
+      "venue": "Proceedings of the 2026 ACM Internet Measurement Conference",
+      "cited_by_count": 4,
+      "publication_types": [
+        "JournalArticle",
+        "Book",
+        "Conference"
+      ]
+    }
+  ]
+}

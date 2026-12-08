@@ -1,0 +1,99 @@
+{
+  "tool_name": "wikipedia_outline",
+  "arguments": {
+    "query": "attention mechanism",
+    "max_links": 20
+  },
+  "response": {
+    "title": "Attention (machine learning)",
+    "extract": "In machine learning, attention is a method that determines the importance of, or \"attends to\", each component in a sequence relative to the other components in that sequence. In natural language processing, importance is represented by weights assigned to each word in a sentence.",
+    "revision": 1389575947,
+    "url": "https://en.wikipedia.org/w/index.php?title=Attention_(machine_learning)&oldid=1389575947",
+    "links": [
+      {
+        "title": "Machine learning",
+        "extract": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions. Statistics and mathematical optimisation methods compose the foundations of machine learning.",
+        "revision": 1389478872,
+        "url": "https://en.wikipedia.org/w/index.php?title=Machine_learning&oldid=1389478872"
+      },
+      {
+        "title": "Natural language processing",
+        "extract": "Natural language processing (NLP) is the processing of natural language information by a computer. NLP is an intersectional subfield of computational linguistics and computer science, and is closely associated with artificial intelligence.",
+        "revision": 1389021188,
+        "url": "https://en.wikipedia.org/w/index.php?title=Natural_language_processing&oldid=1389021188"
+      },
+      {
+        "title": "Vector (mathematics and physics)",
+        "extract": "In mathematics and physics, a vector is a generalization of a single number. It may denote a vector quantity, i.e., physical quantity that cannot be expressed by a single scalar quantity.",
+        "revision": 1387411641,
+        "url": "https://en.wikipedia.org/w/index.php?title=Vector_(mathematics_and_physics)&oldid=1387411641"
+      },
+      {
+        "title": "Lexical analysis",
+        "extract": "Lexical tokenization is conversion of a text into (semantically or syntactically) meaningful lexical tokens belonging to categories defined by a \"lexer\" program. In case of a natural language, those categories include nouns, verbs, adjectives, punctuations etc.",
+        "revision": 1380827863,
+        "url": "https://en.wikipedia.org/w/index.php?title=Lexical_analysis&oldid=1380827863"
+      },
+      {
+        "title": "Word embedding",
+        "extract": "In natural language processing, a word embedding is a representation of a word. The embedding is used in text analysis.",
+        "revision": 1389766042,
+        "url": "https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1389766042"
+      },
+      {
+        "title": "Context window",
+        "extract": "The context window of a large language model (LLM) is the maximum number of tokens that can be used by the model at one time when generating an output. It determines how much information, such as text from a conversation or document, the model can take into account when producing a response.",
+        "revision": 1388124783,
+        "url": "https://en.wikipedia.org/w/index.php?title=Context_window&oldid=1388124783"
+      },
+      {
+        "title": "Recurrent neural network",
+        "extract": "In artificial neural networks, recurrent neural networks (RNNs) are designed for processing sequential data, such as text, speech, and time series, where the order of elements is important. Unlike feedforward neural networks, which process inputs independently, RNNs utilize recurrent connections, where the output of a neuron at one time step is fed back as input to the network at the next time step.",
+        "revision": 1383645247,
+        "url": "https://en.wikipedia.org/w/index.php?title=Recurrent_neural_network&oldid=1383645247"
+      },
+      {
+        "title": "Transformer (deep learning)",
+        "extract": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished.",
+        "revision": 1389788457,
+        "url": "https://en.wikipedia.org/w/index.php?title=Transformer_(deep_learning)&oldid=1389788457"
+      },
+      {
+        "title": "BERT (language model)",
+        "extract": "Bidirectional encoder representations from transformers (BERT) is a language model introduced in October 2018 by researchers at Google. It learns to represent text as a sequence of vectors using self-supervised learning.",
+        "revision": 1388591619,
+        "url": "https://en.wikipedia.org/w/index.php?title=BERT_(language_model)&oldid=1388591619"
+      },
+      {
+        "title": "T5 (language model)",
+        "extract": "T5 (Text-to-Text Transfer Transformer) is a series of large language models developed by Google AI introduced in 2019. Like the original Transformer model, T5 models are encoder-decoder Transformers, where the encoder processes the input text, and the decoder generates the output text.",
+        "revision": 1388600826,
+        "url": "https://en.wikipedia.org/w/index.php?title=T5_(language_model)&oldid=1388600826"
+      },
+      {
+        "title": "Generative pre-trained transformer",
+        "extract": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture.",
+        "revision": 1388896214,
+        "url": "https://en.wikipedia.org/w/index.php?title=Generative_pre-trained_transformer&oldid=1388896214"
+      },
+      {
+        "title": "Attention",
+        "extract": "Attention is the concentration of awareness directed at some task or phenomenon while mostly excluding others. Across disciplines, the nature of this directedness is conceptualized in different ways.",
+        "revision": 1389197824,
+        "url": "https://en.wikipedia.org/w/index.php?title=Attention&oldid=1389197824"
+      },
+      {
+        "title": "Hidden layer",
+        "extract": "In artificial neural networks, a hidden layer is a layer of artificial neurons that is neither an input layer nor an output layer. The simplest examples appear in multilayer perceptrons (MLP), as illustrated in the diagram.",
+        "revision": 1354276118,
+        "url": "https://en.wikipedia.org/w/index.php?title=Hidden_layer&oldid=1354276118"
+      },
+      {
+        "title": "Vanishing gradient problem",
+        "extract": "In machine learning, the vanishing gradient problem is the problem of greatly diverging gradient magnitudes between earlier and later layers encountered when training neural networks with backpropagation. In such methods, neural network weights are updated proportional to their partial derivative of the loss function.",
+        "revision": 1371947961,
+        "url": "https://en.wikipedia.org/w/index.php?title=Vanishing_gradient_problem&oldid=1371947961"
+      }
+    ]
+  }
+}

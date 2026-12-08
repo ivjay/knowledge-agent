@@ -1,0 +1,49 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How does dropout prevent overfitting in",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Dropout: An Effective Approach to Prevent Neural Networks from Overfitting",
+      "doi": "10.9734/ajrcos/2025/v18i2569",
+      "abstract": "Overfitting remains a significant challenge in training neural networks, often leading to poor generalization on unseen data. Dropout has emerged as a powerful regularization technique to mitigate overfitting by randomly deactivating neurons during training, thereby preventing co-adaptation of features and encouraging diverse representations. This paper explores the theoretical foundations and practical implementations of dropout across various neural network architectures, including Convolutional Neural Networks (CNNs) and Recurrent Neural Networks (RNNs). Through empirical analysis on benchmark datasets such as CIFAR-10, MNIST, and others, dropout is shown to improve model robustness and accuracy significantly. The study also compares dropout with alternative regularization methods, such as weight constraints and batch normalization, highlighting its effectiveness in diverse scenarios. Despite its success, dropout\\u27s performance is influenced by hyperparameter tuning and dataset characteristics. The paper concludes by discussing limitations, such as computational overhead, and proposes directions for optimizing dropout for specific applications, including dynamic dropout rates and hybrid regularization techniques",
+      "authors": [
+        "Ali, Shahwan Younis",
+        "Maseeh, Hajar"
+      ],
+      "publication_year": 2025,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Gone for Good? Determinants of School Dropout in Southern Italy",
+      "doi": null,
+      "abstract": "Dropping out of school has recently become an issue of major policy concern in Italy. A series of reforms of secondary school objectives, programmes and organizational design have been proposed to adapt the public school system to evolutions in the labour market and to increase overall educational attainment. The aim of the present paper is to gain some insight into the causes of dropping out of school and, more generally, of the factors that induce parents to review their choices about their child\u00c3\u00c2\u00a2\u00c3\u00c2\u00c3\u00c2s schooling careers. To this end we make use of data from the \u00c3\u00c2\u00a2\u00c3\u00c2\u00c3\u00c2school dropout survey\u00c3\u00c2\u00a2\u00c3\u00c2\u00c3\u00c2 undertaken in Salerno Province by the Centre for Labour Economics and Economic Policy (CELPE). The survey collected a range of information on adolescent young people and their families over the period 2004-06. The paper proposes a model of sequential decision making by parents where the decision can be reviewed in the light of new information emerging about the ability and opportunities of the child in profiting from education relative to her outside (in the unskilled market). The model allows interpretation of such dropout and return behaviour and emphasises the separate role of economic capacity (opportunity costs) and cultural capacity (ability to disentangle signals about future opportunities) for equilibrium decision making. Analysis of the data confirms the role of both economic and cultural capacity of the family of origin in shaping observed choices about drop-out and return to school by individuals in our sample. Interestingly we find that whilst poor performance at, and low attachment to, school \u00c3\u00c2\u00a2\u00c3\u00c2\u00c3\u00c2 measured by repetition of the school year through end of year failure and attendance records - is a key determinant of initial dropping out, the former does not seem to affect subsequent return to education. An important implication of the results presented here are that, in addition to the factors explicitly identified in the theoretical framework, dropping out behaviour is appears to be strongly influenced by mismatches between school and student. The answer to the question in the title of this paper, interpreted in its normative sense, therefore is no: the process of allocation of talents to school tracks is subject to many trial errors and revisions by families and many of those who leave school return to it subsequently.young people; school dropout; human capital;",
+      "authors": [
+        "O'Higgins, Shane Niall",
+        "Barone, Adriana",
+        "D'Amato, Marcello",
+        "Caroleo, Floro Ernesto"
+      ],
+      "publication_year": null,
+      "download_url": "https://core.ac.uk/download/6293532.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "A General Approach to Dropout in Quantum Neural Networks",
+      "doi": "10.1002/qute.202300220",
+      "abstract": "In classical machine learning (ML), \u201coverfitting\u201d is the phenomenon occurring when a given model learns the training data excessively well, and it thus performs poorly on unseen data. A commonly employed technique in ML is the so called \u201cdropout,\u201d which prevents computational units from becoming too specialized, hence reducing the risk of overfitting. With the advent of quantum neural networks (QNNs) as learning models, overfitting might soon become an issue, owing to the increasing depth of quantum circuits as well as multiple embedding of classical features, which are employed to give the computational nonlinearity. Here, a generalized approach is presented to apply the dropout technique in QNN models, defining and analyzing different quantum dropout strategies to avoid overfitting and achieve a high level of generalization. This study allows to envision the power of quantum dropout in enabling generalization, providing useful guidelines on determining the maximal dropout probability for a given model, based on overparametrization theory. It also highlights how quantum dropout does not impact the features of the QNN models, such as expressibility and entanglement. All these conclusions are supported by extensive numerical simulations and may pave the way to efficiently employing deep quantum machine learning (QML) models based on state-of-the-art QNNs",
+      "authors": [
+        "Gerace D.",
+        "Ceschini A.",
+        "Panella M.",
+        "Scala F."
+      ],
+      "publication_year": 2023,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

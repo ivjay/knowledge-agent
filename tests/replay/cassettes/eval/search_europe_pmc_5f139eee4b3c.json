@@ -1,0 +1,58 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "Explain GANs.",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Intersectional stereotypes: How age and race shape perceptions of women in the United States.",
+      "doi": "10.1371/journal.pone.0361210",
+      "abstract": "This study examined the influence of older age and race (White/Black/Arab) on stereotypes of women. To evaluate whether age and race shape stereotype content for an intersectional group relative to its superordinate racial or superordinate older age identities, 525 Amazon Mechanical Turk participants were asked to list up to five words or short phrases that most people associated with these target groups. Overall, the study found stronger support for a distinctiveness hypothesis, whereby the most distinct identity of an individual's intersectional identity influenced their associated characteristics. For example, because being White is common in the United States, old White women had more stereotypes in common with their old superordinate identity than their White identity. This suggests that the nation's population characteristics may be predictive of the stereotypes associated with different intersectional groups. Overall, this research reveals the complex interplay between stereotypes of age and race for women, underscoring the need to acknowledge intersectional identities and cultural norms. Such insights can enhance our pursuit of inclusive and accurate societal perceptions.",
+      "authors": [
+        "Gans H",
+        "Bergstrom VNZ",
+        "Thakkar D",
+        "Chasteen AL."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42932289",
+      "url": "https://europepmc.org/article/MED/42932289"
+    },
+    {
+      "title": "Investigating the Optical Properties of Gold Nanorods Using Forward and Inverse Design.",
+      "doi": "10.1021/acsomega.5c05623",
+      "abstract": "Nanoparticles exhibit distinct optical properties due to their size, shape, and material composition, making them useful in photonics, sensing, and biological applications. Mie and Mie-Gans theory can be used to compute the optical properties of spherical and rod-shaped nanoparticles, which are limited by surface scattering and radiation damping; however, it cannot explain the optical properties of bipyramid, dumbbell, cube, and rectangular-shaped nanoparticles. Advanced computational techniques like Finite Difference Time Domain (FDTD) could be used to simulate the optical properties of complex-shaped nanoparticles, which is time-consuming and complex. To address this, we proposed to use a machine and deep learning-based forward and inverse design to explore the optical properties of gold nanorods. In forward design, we evaluated five different models and identified the XGB Regressor as the best performing model (MSE: 0.0041, MAE: 0.0190, R<sup>2</sup>: 0.994), which accurately predicts the absorption and scattering cross sections of the gold nanorod across a wavelength range of 400-1500 nm. For inverse design, we found the tandem model (MSE:0.000116, MAE: 0.004476, R<sup>2</sup>: 0.9521), which accurately identifies the length (<i>L</i>), width (<i>W</i>), and aspect ratio (AR) of the gold nanorod for achieving desired optical responses. The results provide critical insights into the underlying physics of optical effects in nanoparticles and demonstrate the capability of the integrated forward-inverse methodology for the systematic design of photonic devices and applications based on nanoparticles. The study's findings will aid in investigating the optical properties of complex-shaped nanoparticles by leveraging the synthesis and numerical complexity and optical response. The findings will pave the way for the use of specific-size-and-shape nanoparticles with specific optical properties (such as absorption and scattering) in photothermal therapy, bioimaging, biological sensing, solar cells, photonic devices, nanoantennas, and cell biology.",
+      "authors": [
+        "Islam S",
+        "Mohsin ASM",
+        "Bhuian MBH",
+        "Rahman MM."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42222797",
+      "url": "https://europepmc.org/article/MED/42222797"
+    },
+    {
+      "title": "Deep learning and generative AI for medical imaging and clinical decision support systems: a structured critical review.",
+      "doi": "10.3389/fdgth.2026.1890072",
+      "abstract": "Deep learning (DL) and generative artificial intelligence (generative AI) are changing how medical data are analysed and used at the point of care. Our evidence base comprises 80 sources 37 screened studies and 43 landmark primary studies, architectural papers and clinical-AI reporting standards published between 2014 and 2026, across two related domains: medical image analysis and clinical decision support systems (CDSS). We trace the evolution from convolutional neural networks (CNNs) to U-Net and encoder-decoder networks, then to Vision Transformers (ViTs), generative adversarial networks (GANs), diffusion models, large language models (LLMs) and retrieval-augmented generation (RAG). Each model family is compared across nine dimensions: input modality, task, data requirements, validation level, interpretability, failure modes, clinical readiness, regulatory considerations and human-oversight need. Supervised DL reaches clinically useful performance across CT, MRI and pathology on well-scoped detection, segmentation and classification tasks, though results are task-, dataset- and site-dependent and prospective evidence is limited. To address data scarcity, generative models can produce synthetic images or cross-modality translations, but may amplify hidden dataset biases and generate anatomically incorrect images. LLM-based CDSS show promise for guideline-concordant reasoning and medication-safety checks, yet still face hallucination, calibration and regulatory uncertainty. For each technology we provide a deployment-readiness map, review the reporting standards needed for credible clinical evaluation (CONSORT-AI, SPIRIT-AI, TRIPOD\u2009+\u2009AI, CLAIM, DECIDE-AI, STARD-AI, PROBAST\u2009+\u2009AI, FUTURE-AI) and set out a research agenda centred on validation, governance and human-in-the-loop deployment. Unlike prior surveys, which treat imaging AI or clinical LLMs separately, we assess both, add an explicit evidence-quality appraisal and link each technology to the reporting standards. On current evidence, we argue that LLM-based CDSS are not supported for routine autonomous use and require clinician supervision. This is not a PRISMA-style systematic review but a structured critical narrative review built on a curated, transparently reported evidence base.",
+      "authors": [
+        "Mohan Babu A",
+        "Jeshurun Nehemiah A",
+        "Jagadeep V",
+        "Adaline Suji R",
+        "Nallusamy P."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42682816",
+      "url": "https://europepmc.org/article/MED/42682816"
+    }
+  ]
+}

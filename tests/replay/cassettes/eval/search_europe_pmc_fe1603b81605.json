@@ -1,0 +1,59 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How do convolutional neural networks classify",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Deep learning without weight symmetry.",
+      "doi": "10.1093/pnasnexus/pgag321",
+      "abstract": "Backpropagation (BP), a foundational algorithm for training artificial neural networks, predominates in contemporary deep learning. Although highly successful, it is widely considered biologically implausible, because it relies on precise symmetry between feedforward and feedback weights to accurately propagate gradient signals that assign credit. The so-called weight transport problem concerns how biological brains learn to align feedforward and feedback paths while avoiding the nonbiological transport of feedforward weights into feedback weights. To address this, several credit assignment algorithms, such as feedback alignment and the Kolen-Pollack rule, have been proposed. While they can achieve the desired weight alignment, these algorithms imply that if a neuron sends a feedforward synapse to another neuron, it should also receive an identical or at least partially correlated feedback synapse from the latter neuron, thereby forming a bidirectional symmetric connection. However, experimental studies of cortical connectivity do not support the widespread prevalence of such symmetric connections, and in fact report many unidirectional connections, thus imposing a biological constraint on credit assignment. We refer to the failure of existing algorithms to satisfy this constraint as the weight symmetry problem. To address this challenge of biological constraints on connectivity, we introduce the product feedback alignment (PFA) algorithm. We demonstrate that PFA can eliminate explicit weight symmetry entirely while closely approximating BP and achieving comparable performance in deep convolutional networks. Our results offer an approach to solve the longstanding problem of credit assignment in the brain, leading to more biologically plausible learning in deep networks compared to previous methods.",
+      "authors": [
+        "Ji-An L",
+        "Benna MK."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42871597",
+      "url": "https://europepmc.org/article/MED/42871597"
+    },
+    {
+      "title": "Brain alignment in deep neural networks emerges early and independently of object classification",
+      "doi": "10.64898/2026.08.18.745511",
+      "abstract": "Deep convolutional neural networks are leading models of biological vision, largely because of their strong brain alignment: their features predict neural responses better than earlier models. Yet they are believed to recognize objects differently, relying on texture where humans rely on shape and failing on perturbations humans handle effortlessly. What then does alignment reflect? Tracking three architectures densely during training, we find that alignment with human fMRI, EEG, and macaque electrophysiology is already largely present at initialization, when networks classify at chance, and reaches a plateau within one to five epochs; thereafter it changes only modestly while classification accuracy continues to climb to 75%. Network lesioning shows that a kernel\u2019s contribution to alignment is essentially uncorrelated with its contribution to classification throughout training. Brain-network alignment therefore appears to reflect the structure of the visual environment both systems encode, rather than a shared solution for classification.",
+      "authors": [
+        "Scholte HS",
+        "M\u00fcller N",
+        "Smidi J",
+        "Groen IIA",
+        "van Gerven MAJ."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 1,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "An Optimized Convolutional Neural Network Framework for Cancer Classification Using RNA-Seq Transformation.",
+      "doi": "10.3390/biomimetics11110831",
+      "abstract": "Inspired by the hierarchical, receptive-field-based processing of biological vision and by synaptic pruning in the developing brain, this work proposes a bio-inspired optimized convolutional neural network framework for multi-class cancer classification from RNA-Seq gene expression data. Although current deep learning models achieve strong predictive performance, existing approaches typically rely either on large pre-trained networks that cannot be deployed on resource-constrained devices or on image representations that normalize gene expression values to the 8-bit range (0-255), discarding the original biological dynamic range. A variance-driven feature selection step reduces 20,531 gene profiles to 16,384 high-information features, which are then reshaped into 128 \u00d7 128 images while preserving the original log<sub>2</sub>-normalized expression range (approximately 0-20.78) without rescaling to that 8-bit range. The network architecture is derived from a parametric mathematical model that enables analytical control over parameter count and FLOPs, resulting in a compact network with only 0.16 million parameters, a model size of 1.29 MB, and 0.0372 GFLOPs. On the TCGA PANCAN dataset (five cancer classes), the proposed baseline achieves 99.38% accuracy, matching or exceeding twelve state-of-the-art pre-trained architectures. For real-world deployment, the network was further optimized through two pathways: (A) direct TensorFlow Lite quantization in FP32, FP16, and INT8, and (B) structured channel pruning, analogous to synaptic pruning, followed by TFLite conversion. All variants retained the baseline 99.38% accuracy, with the Pruned TFLite FP16 variant reducing computational cost by 23.4% to 0.0285 GFLOPs, model size by 80.6%, and latency by 75.4%, while achieving the highest throughput of 1256 images/s at only 0.25 MB.",
+      "authors": [
+        "Mohammed AA",
+        "Alghareb FS",
+        "Zedan MJM",
+        "Abdullah MAM",
+        "Ismael SF",
+        "Elbasi E",
+        "Zulkifley MA."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43082684",
+      "url": "https://europepmc.org/article/MED/43082684"
+    }
+  ]
+}

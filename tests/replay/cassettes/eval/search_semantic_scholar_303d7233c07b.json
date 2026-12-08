@@ -1,0 +1,101 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do different reinforcement learning algorithms",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "efd845cba703a076607d195d8a0ddfc31b3707ea",
+      "title": "How do Different Reinforcement Learning Optimization Models Perform in Robotic Tasks?",
+      "doi": "10.70251/hyjr2348.36914922",
+      "arxiv_id": null,
+      "abstract": "Reinforcement Learning (RL) has proven to be a powerful and versatile framework for solving\ncomplex problems. It has demonstrated success in areas ranging from game theory to robotic control to\nautonomous navigation and path planning. However, the rapid development of numerous RL algorithms\nhas outpaced the field\u2019s ability to provide clear, standardized comparisons, leaving practitioners with\nlimited guidance for selecting the most appropriate algorithm for a given task. This work addresses\nthis gap by conducting a systematic empirical study comparing five prominent RL algorithms\u2013Vanilla\nPolicy Gradient (VPG), Deep Deterministic Policy Gradient (DDPG), Proximal Policy Optimization\n(PPO), Twin Delayed Deep Deterministic Policy Gradient (TD3), and Soft Actor-Critic (SAC)\u2013across\nthree distinct task categories: locomotion (Humanoid), continuous control (LunarLander), and navigation\n(FrozenLake). To ensure a fair comparison, we first performed a hyperparameter sweep for each\nalgorithm in each environment. The final evaluation, which is based on average return, sample efficiency,\nand training stability, reveals that no single algorithm dominates in all domains. The key findings are that\nSAC is the superior choice for complex, continuous control, achieving the highest average episode return\nin both Humanoid and LunarLander; VPG performs surprisingly well in discrete, sparse-reward settings,\nachieving the highest average episode return in FrozenLake; and a critical trade-off exists between peak\nperformance and training stability. Our findings aid practitioners in understanding the trade-offs to be\nconsidered in RL algorithm selection for different types of robotics tasks.",
+      "authors": [
+        "Wenjin Zhao"
+      ],
+      "publication_year": 2025,
+      "venue": "American Journal of Student Research",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "7872f34e2a164c5cf3c34a7a7433dc3342b6c7ea",
+      "title": "Machine Learning: Algorithms, Real-World Applications and Research Directions",
+      "doi": "10.1007/s42979-021-00592-x",
+      "arxiv_id": null,
+      "abstract": "In the current age of the Fourth Industrial Revolution (4IR or Industry 4.0), the digital world has a wealth of data, such as Internet of Things (IoT) data, cybersecurity data, mobile data, business data, social media data, health data, etc. To intelligently analyze these data and develop the corresponding smart and automated applications, the knowledge of artificial intelligence (AI), particularly, machine learning (ML) is the key. Various types of machine learning algorithms such as supervised, unsupervised, semi-supervised, and reinforcement learning exist in the area. Besides, the deep learning, which is part of a broader family of machine learning methods, can intelligently analyze the data on a large scale. In this paper, we present a comprehensive view on these machine learning algorithms that can be applied to enhance the intelligence and the capabilities of an application. Thus, this study\u2019s key contribution is explaining the principles of different machine learning techniques and their applicability in various real-world application domains, such as cybersecurity systems, smart cities, healthcare, e-commerce, agriculture, and many more. We also highlight the challenges and potential research directions based on our study. Overall, this paper aims to serve as a reference point for both academia and industry professionals as well as for decision-makers in various real-world situations and application areas, particularly from the technical point of view.",
+      "authors": [
+        "Iqbal H. Sarker"
+      ],
+      "publication_year": 2021,
+      "venue": "SN Computer Science",
+      "cited_by_count": 5006,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "dda4a0e658a8f16d5d9d16f0aaf8f7344fb9acf8",
+      "title": "How Do Reinforcement Learning Algorithms Optimize Trading Strategies in Financial Markets Compared to Traditional Trading Approaches? A Literature Review",
+      "doi": "10.54254/2754-1169/2025.gl25764",
+      "arxiv_id": null,
+      "abstract": "Reinforcement learning (RL) has demonstrated significant potential in optimizing sequential decision-making within financial markets' highly dynamic and uncertain environments, offering distinct advantages over traditional trading approaches. This literature review investigates the use of RL in developing and improving trading strategies by integrating the findings of ten recent studies published between 2018 and 2025, selected for their focus on RL applications in different financial domains. These studies employ a range of RL techniques, such as Q-learning, and Proximal Policy Optimization (PPO), across a variety of financial markets, including stocks, Forex, Bitcoin, and derivatives. The review shows that RL-based strategies, which often use innovations such as multi-agent systems, ensemble learning, and sentiment analysis, demonstrate superiority such as better adaptability to non-dynamic stationary market conditions, enhanced risk-adjusted returns, and capability to learn complex relationships directly from market data, thus outperforming conventional methods and market benchmarks. Challenges hindering the practical application of reinforcement learning in trading include sample efficiency, training stability, market complexity, and the necessity for accurate market assumptions. These are areas requiring further examination and enhancement.",
+      "authors": [
+        "Liu Hong Yuan Tom"
+      ],
+      "publication_year": 2025,
+      "venue": "Advances in Economics, Management and Political Sciences",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "912b861d8fe9d3237febb8b756a69ec42485fae9",
+      "title": "Discovering Temporally-Aware Reinforcement Learning Algorithms",
+      "doi": "10.48550/arXiv.2402.05828",
+      "arxiv_id": "2402.05828",
+      "abstract": "Recent advancements in meta-learning have enabled the automatic discovery of novel reinforcement learning algorithms parameterized by surrogate objective functions. To improve upon manually designed algorithms, the parameterization of this learned objective function must be expressive enough to represent novel principles of learning (instead of merely recovering already established ones) while still generalizing to a wide range of settings outside of its meta-training distribution. However, existing methods focus on discovering objective functions that, like many widely used objective functions in reinforcement learning, do not take into account the total number of steps allowed for training, or\"training horizon\". In contrast, humans use a plethora of different learning objectives across the course of acquiring a new ability. For instance, students may alter their studying techniques based on the proximity to exam deadlines and their self-assessed capabilities. This paper contends that ignoring the optimization time horizon significantly restricts the expressive potential of discovered learning algorithms. We propose a simple augmentation to two existing objective discovery approaches that allows the discovered algorithm to dynamically update its objective function throughout the agent's training procedure, resulting in expressive schedules and increased generalization across different training horizons. In the process, we find that commonly used meta-gradient approaches fail to discover such adaptive objective functions while evolution strategies discover highly dynamic learning rules. We demonstrate the effectiveness of our approach on a wide range of tasks and analyze the resulting learned algorithms, which we find effectively balance exploration and exploitation by modifying the structure of their learning rules throughout the agent's lifetime.",
+      "authors": [
+        "Matthew Jackson",
+        "Chris Lu",
+        "Louis Kirsch",
+        "R. Lange",
+        "S. Whiteson",
+        "J. Foerster"
+      ],
+      "publication_year": 2024,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 26,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "e3fc5b5627af62ee6981a02090cf6bae368202d7",
+      "title": "Stable-Baselines3: Reliable Reinforcement Learning Implementations",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Antonin Raffin",
+        "Ashley Hill",
+        "A. Gleave",
+        "A. Kanervisto",
+        "M. Ernestus",
+        "N. Dormann"
+      ],
+      "publication_year": 2021,
+      "venue": "Journal of machine learning research",
+      "cited_by_count": 3542,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "transformers",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Transformers",
+      "abstract": "Transformers is a mecha-themed media franchise produced by the American toy company Hasbro and the Japanese toy company TakaraTomy. It follows the heroic Autobots, led by Optimus Prime, and the villainous Decepticons, led by Optimus' archenemy, Megatron. The Autobots and Decepticons comprise the two alien robot factions at war that can transform into other forms, such as vehicles and animals.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transformers&oldid=1389681440",
+      "revision": "1389681440",
+      "source": "wikipedia",
+      "word_count": 10605,
+      "timestamp": "2026-12-05T02:05:35Z"
+    },
+    {
+      "title": "Transformer",
+      "abstract": "In electrical engineering, a transformer is a passive component that transfers electrical energy from one electrical circuit to another circuit, or multiple circuits. A varying current in any coil of the transformer produces a varying magnetic flux in the transformer's core, which induces a varying electromotive force (EMF) across any other coils wound around the same core. Electrical energy can be transferred between separate coils without a metallic (conductive) connection between the two circuits. Faraday's law of induction, discovered in 1831, describes the induced voltage effect in any coil due to a changing magnetic flux encircled by the coil.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transformer&oldid=1389484352",
+      "revision": "1389484352",
+      "source": "wikipedia",
+      "word_count": 9148,
+      "timestamp": "2026-12-04T00:10:25Z"
+    },
+    {
+      "title": "Transformers (film series)",
+      "abstract": "Transformers is a series of science fiction action films based on the Transformers franchise. Michael Bay directed the first five live action films: Transformers (2007), Revenge of the Fallen (2009), Dark of the Moon (2011), Age of Extinction (2014), and The Last Knight (2017), and has served as a producer for subsequent films. A sixth film, Bumblebee, directed by Travis Knight, was released in 2018; a seventh film, Rise of the Beasts, directed by Steven Caple Jr., was released in 2023.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transformers_(film_series)&oldid=1389790973",
+      "revision": "1389790973",
+      "source": "wikipedia",
+      "word_count": 8798,
+      "timestamp": "2026-12-05T18:44:49Z"
+    }
+  ]
+}

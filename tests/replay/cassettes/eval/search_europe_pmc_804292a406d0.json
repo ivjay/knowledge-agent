@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is knowledge distillation in neural",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "ScentOR: Semantic-Only Heterogeneous Knowledge Distillation for Odorant Receptor Deorphanization.",
+      "doi": "10.1021/acs.jcim.6c02123",
+      "abstract": "Predicting interactions between odorant ligands and odorant receptor (OR) proteins is hindered by the scarcity of experimental structures and the wide sequence divergence within the OR family. We introduce ScentOR (Semantic Chemical Encoder via Neural Transfer for Odorant Receptors), a heterogeneous knowledge distillation framework that transfers the predictive distributions of a gradient boosting (GB) teacher into a neural network (NN) student using only one-dimensional (1D) semantic representations, achieving an area under the receiver operating characteristic curve (AUROC) of 0.954 and a Matthews correlation coefficient (MCC) of 0.602 on the curated M2OR data set of 39,723 odorant ligand-OR protein pairs, matching the current best-performing model while reducing the run-to-run standard deviation approximately 3-fold. A systematic comparison of eight scenarios shows that statically predicted three-dimensional (3D) topologies, encoded as geometry alone and at the accuracy currently attainable for ORs, add no complementary value: student models assign them near-zero importance, and the small gain they produce without distillation does not survive it. We further characterize what post hoc attribution reports for a model of this design, showing that integrated gradients (IG) and in silico alanine mutagenesis concentrate on the family-conserved DRY motif arginine yet carry no pair-specific information, even though pair-specific interaction dominates the predictions.",
+      "authors": [
+        "Kim EC",
+        "Jung Y."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43124580",
+      "url": "https://europepmc.org/article/MED/43124580"
+    },
+    {
+      "title": "SAD-SNN: Spatial-Activation Distillation for High-Performance Spiking Neural Networks.",
+      "doi": "10.3390/s26154877",
+      "abstract": "A Spiking Neural Network (SNN) is a kind of brain-inspired and event-driven network, which is becoming a promising energy-efficient alternative to Artificial Neural Networks (ANNs). In recent years, SNN methods have been successfully applied in the fields of electromagnetic signal processing and image signal processing, particularly in application scenarios that require low energy consumption. However, the performance of SNNs by direct training is far from satisfactory. In this paper, we study a novel learning method named SAD-SNN (Spatial-Activation Distillation for Spiking Neural Networks), which utilizes the ANN model to guide the SNN model learning. Unlike prior works that rely on element-wise feature alignment approaches, SAD-SNN aligns spatial-activation maps at different resolutions of the teacher and student networks. Specifically, we introduce a direct alignment approach, which defines a spatial-activation loss and normalizes the representation vectors of ANN and SNN, to alleviate the unexpected precision loss. This enables the knowledge of teacher ANNs to be effectively transferred to train student SNNs. On three image classification datasets, our proposed SAD-SNN outperforms other SNN training methods no matter whether homogeneous or heterogeneous teacher ANNs are used. Furthermore, we apply SAD-SNN to the electromagnetic signal detection task, demonstrating strong generalization ability and superior performance. In conclusion, the experimental results on various tasks and SNN architectures demonstrate that our method is a general and effective solution that significantly improves the learning of student SNNs with only two time steps.",
+      "authors": [
+        "Qu C",
+        "Zhang Q",
+        "Dou C",
+        "Li X",
+        "Chen X",
+        "Zhao Z",
+        "Zeng B",
+        "Yao X."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42590654",
+      "url": "https://europepmc.org/article/MED/42590654"
+    },
+    {
+      "title": "RASR-SASD3D: A Region-Adaptive Structure Recovery and Spatial-Adaptive Structure Distillation Method for LiDAR-Based 3D Object Detection in Rainy Weather.",
+      "doi": "10.3390/s26227223",
+      "abstract": "In rainy environments, rain-induced scattering, occlusion, and echo attenuation cause LiDAR point clouds to suffer from degraded observations, including spurious returns, missing valid points, and uneven spatial distributions. These degradations disrupt the local geometric structures of detected objects, resulting in a substantial decline in the performance of conventional 3D object detectors. Existing methods mainly rely on weather degradation simulation, input enhancement, or domain adaptation strategies, which are unable to recover object structures according to the degradation severity in different regions and do not fully exploit the stable cross-weather structural priors available in clear-weather point clouds. To address these issues, we propose a rainy-weather LiDAR 3D object detection method based on region-adaptive structure recovery and spatially adaptive structural distillation, termed RASR-SASD3D. The proposed method constructs a clear-weather teacher network and a rainy-weather student network, using the stable geometric and semantic representations learned from clear-weather point clouds as structural priors. First, a Region-Adaptive Structure Recovery (RASR) module is designed; it performs differentiated feature aggregation for near-range, middle-range, and far-range regions according to distance-dependent degradation severity and structural reliability. It leverages local neighborhood and contextual information to compensate for structural losses in rainy-day point clouds while suppressing noise responses. Second, we design a Spatially Adaptive Structural Distillation (SASD) module to transfer stable structural knowledge from the clear-weather teacher network to the rainy-weather student network at the levels of multiscale local features, spatial relations, and global scene representations. By imposing distance-adaptive constraints on valid spatial regions, the proposed module reduces the interference of rainy-weather noise, invalid responses, and spatial inconsistencies in point clouds during the distillation process. During training, the detection objective is jointly optimized with the structure recovery and structural distillation constraints, whereas only the rainy-weather student branch is retained during inference. Experimental results demonstrate that RASR-SASD3D effectively enhances the representation of object structures in rainy-weather point clouds, improves 3D object detection performance under different levels of rain-induced degradation, and exhibits strong robustness to adverse weather conditions.",
+      "authors": [
+        "Ding Y",
+        "Shi Y."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43092700",
+      "url": "https://europepmc.org/article/MED/43092700"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What will be the dominant programming",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1608.05440v1",
+      "title": "Papers presented at the 32nd International Conference on Logic Programming (ICLP 2016)",
+      "doi": null,
+      "abstract": "This is the list of the full papers accepted for presentation at the 32nd International Conference on Logic Programming, New York City, USA, October 18-21, 2016.   In addition to the main conference itself, ICLP hosted four pre-conference workshops, the Autumn School on Logic Programing, and a Doctoral Consortium.   The final versions of the full papers will be published in a special issue of the journal Theory and Practice of Logic Programming (TPLP). We received eighty eight abstract submissions, of which twenty seven papers were accepted for publication as TPLP rapid communications.   Papers deemed of sufficiently high quality to be presented as the conference, but not enough to be appear in TPLP, will be published as Technical Communications in the OASIcs series. Fifteen papers fell into this category.",
+      "authors": [
+        "Manuel Carro",
+        "Andy King"
+      ],
+      "publication_year": 2016,
+      "url": "http://arxiv.org/abs/1608.05440v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "cs/0405100v1",
+      "title": "Typing constraint logic programs",
+      "doi": null,
+      "abstract": "We present a prescriptive type system with parametric polymorphism and subtyping for constraint logic programs. The aim of this type system is to detect programming errors statically. It introduces a type discipline for constraint logic programs and modules, while maintaining the capabilities of performing the usual coercions between constraint domains, and of typing meta-programming predicates, thanks to the flexibility of subtyping. The property of subject reduction expresses the consistency of a prescriptive type system w.r.t. the execution model: if a program is \"well-typed\", then all derivations starting from a \"well-typed\" goal are again \"well-typed\". That property is proved w.r.t. the abstract execution model of constraint programming which proceeds by accumulation of constraints only, and w.r.t. an enriched execution model with type constraints for substitutions. We describe our implementation of the system for type checking and type inference. We report our experimental results on type checking ISO-Prolog, the (constraint) libraries of Sicstus Prolog and other Prolog programs.",
+      "authors": [
+        "Francois Fages",
+        "Emmanuel Coquery"
+      ],
+      "publication_year": 2004,
+      "url": "http://arxiv.org/abs/cs/0405100v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1507.05762v1",
+      "title": "Horn Clauses as an Intermediate Representation for Program Analysis and Transformation",
+      "doi": "10.1017/S1471068415000204",
+      "abstract": "Many recent analyses for conventional imperative programs begin by transforming programs into logic programs, capitalising on existing LP analyses and simple LP semantics. We propose using logic programs as an intermediate program representation throughout the compilation process. With restrictions ensuring determinism and single-modedness, a logic program can easily be transformed to machine language or other low-level language, while maintaining the simple semantics that makes it suitable as a language for program analysis and transformation. We present a simple LP language that enforces determinism and single-modedness, and show that it makes a convenient program representation for analysis and transformation.",
+      "authors": [
+        "Graeme Gange",
+        "Jorge A. Navas",
+        "Peter Schachte",
+        "Harald Sondergaard",
+        "Peter J. Stuckey"
+      ],
+      "publication_year": 2015,
+      "url": "http://arxiv.org/abs/1507.05762v1",
+      "cited_by_count": 0
+    }
+  ]
+}

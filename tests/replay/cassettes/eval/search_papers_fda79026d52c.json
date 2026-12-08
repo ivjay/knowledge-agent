@@ -1,0 +1,89 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "How do support vector machines use",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4388073261",
+      "title": "Support vector machines",
+      "doi": "10.1016/j.ajodo.2023.08.003",
+      "abstract": null,
+      "authors": [
+        "Dirk Valkenborg",
+        "Axel-Jan Rousseau",
+        "Melvin Geubbelmans",
+        "Tomasz Burzykowski"
+      ],
+      "publication_year": 2023,
+      "source": "American Journal of Orthodontics and Dentofacial Orthopedics",
+      "cited_by_count": 270,
+      "type": "editorial",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2142114945",
+      "title": "A study on reduced support vector machines",
+      "doi": "10.1109/tnn.2003.820828",
+      "abstract": "Recently the reduced support vector machine (RSVM) was proposed as an alternate of the standard SVM. Motivated by resolving the difficulty on handling large data sets using SVM with nonlinear kernels, it preselects a subset of data as support vectors and solves a smaller optimization problem. However, several issues of its practical use have not been fully discussed yet. For example, we do not know if it possesses comparable generalization ability as the standard SVM. In addition, we would like to see for how large problems RSVM outperforms SVM on training time. In this paper we show that the RSVM formulation is already in a form of linear SVM and discuss four RSVM implementations. Experiments indicate that in general the test accuracy of RSVM are a little lower than that of the standard SVM. In addition, for problems with up to tens of thousands of data, if the percentage of support vectors is not high, existing implementations for SVM is quite competitive on the training time. Thus, from this empirical study, RSVM will be mainly useful for either larger problems or those with many support vectors. Experiments in this paper also serve as comparisons of: 1) different implementations for linear SVM and 2) standard SVM using linear and quadratic cost functions.",
+      "authors": [
+        "Kuan-Ming Lin",
+        "Chih\u2010Jen Lin"
+      ],
+      "publication_year": 2003,
+      "source": "IEEE Transactions on Neural Networks",
+      "cited_by_count": 262,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1983563203",
+      "title": "Statistical performance of support vector machines",
+      "doi": "10.1214/009053607000000839",
+      "abstract": "The support vector machine (SVM) algorithm is well known to the computer learning community for its very good practical results. The goal of the present paper is to study this algorithm from a statistical perspective, using tools of concentration theory and empirical processes. Our main result builds on the observation made by other authors that the SVM can be viewed as a statistical regularization procedure. From this point of view, it can also be interpreted as a model selection principle using a penalized criterion. It is then possible to adapt general methods related to model selection in this framework to study two important points: (1) what is the minimum penalty and how does it compare to the penalty actually used in the SVM algorithm; (2) is it possible to obtain \u201coracle inequalities\u201d in that setting, for the specific loss function used in the SVM algorithm? We show that the answer to the latter question is positive and provides relevant insight to the former. Our result shows that it is possible to obtain fast rates of convergence for SVMs.",
+      "authors": [
+        "Gilles Blanchard",
+        "Olivier Bousquet",
+        "Pascal Massart"
+      ],
+      "publication_year": 2008,
+      "source": "The Annals of Statistics",
+      "cited_by_count": 176,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4206524764",
+      "title": "Support Vector Machines and Support Vector Regression",
+      "doi": "10.1007/978-3-030-89010-0_9",
+      "abstract": "In this chapter, the support vector machines (svm) methods are studied. We first point out the origin and popularity of these methods and then we define the hyperplane concept which is the key for building these methods. We derive methods related to svm: the maximum margin classifier and the support vector classifier. We describe the derivation of the svm along with some kernel functions that are fundamental for building the different kernels methods that are allowed in svm. We explain how the svm for binary response variables can be expanded for categorical response variables and give examples of svm for binary and categorical response variables with plant breeding data for genomic selection. Finally, general issues for adopting the svm methodology for continuous response variables are provided, and some examples of svm for continuous response variables for genomic prediction are described.",
+      "authors": [
+        "Osval Antonio Montesinos-L\u00f3pez",
+        "Abelardo Montesinos\u2010L\u00f3pez",
+        "Jos\u00e9 Luis Crossa"
+      ],
+      "publication_year": 2022,
+      "source": "Springer eBooks",
+      "cited_by_count": 204,
+      "type": "book-chapter",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4249465073",
+      "title": "Support Vector Machines",
+      "doi": "10.1201/b14297",
+      "abstract": "Support Vector Machines: Optimization Based Theory, Algorithms, and Extensions presents an accessible treatment of the two main components of support vector machines (SVMs)-classification problems and regression problems. The book emphasizes the close connection between optimization theory and SVMs since optimization is one of the pillars on which",
+      "authors": [
+        "Nai-Yang Deng",
+        "Yingjie Tian",
+        "Chunhua Zhang"
+      ],
+      "publication_year": 2012,
+      "source": "Chapman & Hall/CRC eBooks",
+      "cited_by_count": 271,
+      "type": "reference-entry",
+      "is_retracted": false
+    }
+  ]
+}

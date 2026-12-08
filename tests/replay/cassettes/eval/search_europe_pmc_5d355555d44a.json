@@ -1,0 +1,68 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is the melting point of",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Does &lt;i&gt;Legionella&lt;/i&gt; 5S rRNA PCR melting temperature analysis discriminate high-risk species and increased disease severity or does it simply reflect test selection bias?",
+      "doi": "10.1128/jcm.01069-26",
+      "abstract": null,
+      "authors": [
+        "Edelstein PH."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42937332",
+      "url": "https://europepmc.org/article/MED/42937332"
+    },
+    {
+      "title": "Measuring the liquidus of the Ba-Zr-S system and implications for flux-assisted growth of BaZrS&lt;sub&gt;3&lt;/sub&gt;.",
+      "doi": "10.1039/d6fd00031b",
+      "abstract": "BaZrS<sub>3</sub> and the broader class of chalcogenide perovskites are an emerging class of semiconductors that are of particular interest for tandem photovoltaics. Existing synthesis methods often rely on high-temperature processing, posing a significant barrier to future scalable production. Recent research efforts have focused on reducing the processing temperature by adopting novel precursors and synthesis pathways to unlock kinetic enhancements by forming intermediate liquid phases. Significant uncertainty exists as to precisely what liquid phases form, at what conditions they are stable, and how further processing improvements might be made. The uncertainty is due largely to a dearth of experimental thermodynamics reports for melting transitions in the Ba-Zr-S ternary system. In this work, we perform melting point measurements on BaZrS<sub>3</sub>, obtaining a melting point of 1450 \u00b1 100 \u00b0C. We use this value to generate a preliminary model of the Ba-Zr-S liquidus surface near BaZrS<sub>3</sub>, predicting a liquidus depression of several hundred \u00b0C when moving from BaZrS<sub>3</sub> composition towards either of the metal trisulfide binaries. Cross-sectional characterization of the samples after resolidification by diffraction, compositional, and spectroscopic methods show signs of decomposition into BaZrS<sub>3</sub>, Ba<sub><i>n</i>+1</sub>Zr<sub><i>n</i></sub>S<sub>3<i>n</i>+1</sub> Ruddlesden Popper (RP) phases, and ZrO<sub>2</sub>, with BaZrS<sub>3</sub> as the primary phase. This work represents a necessary first step in furthering thermodynamics modeling of melting transitions in the Ba-Zr-S system, with expected relevance for the related <i>A</i>-<i>B</i>-S (<i>A</i>: Ca, Sr, Ba; <i>B</i>: Hf, Ti, Zr) systems for processing of other chalcogenide perovskites.",
+      "authors": [
+        "Van Sambeek J",
+        "Meltzer E",
+        "Dong J",
+        "Cai T",
+        "Singh S",
+        "Rezeau H",
+        "Allanore A",
+        "Ravichandran J",
+        "Jaramillo R."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42496681",
+      "url": "https://europepmc.org/article/MED/42496681"
+    },
+    {
+      "title": "The Geoscience and Observables of Hot Rocky Exoplanets.",
+      "doi": "10.1007/s11214-026-01345-z",
+      "abstract": "The launch and early success of the James Webb Space Telescope (JWST) have opened the first practical observational window into the atmospheres and surfaces of rocky exoplanets. In the near term, the most accessible targets are warm to hot rocky planets that transit small M-dwarf stars, for which transmission spectra, secondary eclipses, and phase curves can probe the presence or absence of substantial secondary atmospheres. Early JWST observations have produced strong evidence for airless or thin-atmosphere rocky worlds, while robust detections of secondary atmospheres around small M-dwarf planets remain challenging. In this review, we connect these observational constraints to the geoscience of rocky planetary surfaces. We discuss how igneous differentiation, melt fraction, host-star chemical diversity, crustal evolution, and space weathering shape plausible exoplanet surfaces, with Earth-like secondary crusts emerging as a likely common outcome but not the only possible surface state. We review how JWST can test key hypotheses for hot rocky planets, including mapping the cosmic shoreline in M-dwarf systems and assessing whether basaltic surfaces are common. Finally, we highlight the laboratory, Solar System, and observational advances needed to interpret the emerging population of hot rocky worlds.",
+      "authors": [
+        "Lustig-Yaeger J",
+        "Guimond CM",
+        "Diamond-Lowe H",
+        "Mandell AM",
+        "Byrne PK",
+        "Louren\u00e7o DL",
+        "Berdyugina S",
+        "Spohn T",
+        "Hu R",
+        "Miozzi F",
+        "Ducrot E",
+        "Lichtenberg T",
+        "Demory BO."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43135221",
+      "url": "https://europepmc.org/article/MED/43135221"
+    }
+  ]
+}

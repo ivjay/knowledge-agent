@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What optimizers are most commonly used",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2408.03590v1",
+      "title": "Sensitivity analysis using the Metamodel of Optimal Prognosis",
+      "doi": null,
+      "abstract": "In real case applications within the virtual prototyping process, it is not always possible to reduce the complexity of the physical models and to obtain numerical models which can be solved quickly. Usually, every single numerical simulation takes hours or even days. Although the progresses in numerical methods and high performance computing, in such cases, it is not possible to explore various model configurations, hence efficient surrogate models are required. Generally the available meta-model techniques show several advantages and disadvantages depending on the investigated problem. In this paper we present an automatic approach for the selection of the optimal suitable meta-model for the actual problem. Together with an automatic reduction of the variable space using advanced filter techniques an efficient approximation is enabled also for high dimensional problems. This filter techniques enable a reduction of the high dimensional variable space to a much smaller subspace where meta-model-based sensitivity analyses are carried out to assess the influence of important variables and to identify the optimal subspace with corresponding surrogate model which enables the most accurate probabilistic analysis. For this purpose we investigate variance-based and moment-free sensitivity measures in combination with advanced meta-models as moving least squares and kriging.",
+      "authors": [
+        "Thomas Most",
+        "Johannes Will"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2408.03590v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2404.07783v1",
+      "title": "Synchronization of two non-identical Chialvo neurons",
+      "doi": null,
+      "abstract": "We investigate the synchronization between two neurons using the stochastic version of the map-based Chialvo model. To simulate non-identical neurons, a mismatch is introduced in one of the main parameters of the model. Subsequently, the synchronization of the neurons is studied as a function of this mismatch, the noise introduced in the stochastic model, and the coupling strength between the neurons. We propose the simplest neuron network for study, as its analysis is more straightforward and does not compromise generality. Within this network, two nonidentical neuron maps are electrically coupled. In order to understand if specific behaviors affect the global behavior of the system, we consider different cases related to the behavior of the neurons (chaotic or periodic). Furthermore, we study how variations in model parameters affect the firing frequency in all cases. Additionally, we consider that the two neurons have both excitatory and inhibitory couplings. Consequently, we identify critical values of noise and mismatch for achieving satisfactory synchronization between the neurons in both cases. Finally, we conjecture that the results are of a general nature and are applicable to different neuron models.",
+      "authors": [
+        "Javier Used",
+        "Jes\u00fas Seoane",
+        "Irina Bashkirtseva",
+        "Lev Ryashko",
+        "Miguel A. F. Sanjuan"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2404.07783v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1302.3321v1",
+      "title": "New MOST Photometry of the 55 Cancri System",
+      "doi": "10.1017/S1743921313012520",
+      "abstract": "Since the discovery of its transiting nature, the super-Earth 55 Cnc e has become one of the most enthusiastically studied exoplanets, having been observed spectroscopically and photometrically, in the ultraviolet, optical and infrared regimes. To this rapidly growing data set, we contribute 42 days of new, nearly continuous MOST photometry of the 55 Cnc system. Our analysis of these observations together with the discovery photometry obtained in 2011 allows us to determine the planetary radius (1.990$^{+0.084}_{-0.080}$ R_Earth) and orbital period (0.7365417$^{+0.0000025}_{-0.0000028}$ days) of 55 Cnc e with unprecedented precision. We also followed up on the out-of-transit phase variation first observed in the 2011 photometry, and set an upper limit on the depth of the planet's secondary eclipse, leading to an upper limit on its geometric albedo of 0.6.",
+      "authors": [
+        "Diana Dragomir",
+        "Jaymie M. Matthews",
+        "Joshua N. Winn",
+        "Jason F. Rowe",
+        "MOST Science Team"
+      ],
+      "publication_year": 2013,
+      "url": "http://arxiv.org/abs/1302.3321v1",
+      "cited_by_count": 0
+    }
+  ]
+}

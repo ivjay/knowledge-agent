@@ -1,0 +1,62 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "Who will win the 2030 Nobel",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1712.08369v2",
+      "title": "Nobel Symposium 162 - Microfluidics",
+      "doi": null,
+      "abstract": "The Nobel Foundation's Symposium programme was initiated in 1965 and since then over 160 symposia have taken place. With the Nobel symposium summarized in this proceedings volume, we had the ambition to cover the past, current and future developments of microfluidics; a highly challenging task as there are many excellent researchers in this area and only thirty slots in the program. We tried to cover the early breakthrough contributions to the field, important developments over the years and applications of microfluidics that now propagate in vastly different directions both as industrial components or processes and as tools and methods supporting fundamental research. To give the entire research community an opportunity to sample the science presented at the symposium we have compiled a symposium volume that reflects the major messages conveyed by our invited speakers. We are deeply grateful to the effort that our participants put into writing their lecture notes/abstracts.",
+      "authors": [
+        "Johan Elf",
+        "Irmeli Barkefors",
+        "Thomas Laurell"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1712.08369v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2606.25664v1",
+      "title": "VLT Beyond 2030 and Call for White Papers",
+      "doi": "10.18727/0722-6691/5422",
+      "abstract": "The VLT Beyond 2030 conference gathered participants from the community and ESO experts to present and discuss science and technological ideas for the future of both the Very Large Telescope (VLT) and its interferometer (VLTI). An effort was made to pair participants with science and engineering backgrounds so as to optimise cross-field fertilisation and initiate 'out-of-the-main-room' discussions. The well-attended conference reflected the continued interest within our community in developing new projects for the VLT/I and the will to use this facility to answer key science questions that are likely to be crucial in the decades to come. This article presents a summary of the overall points of focus during the conference and also serves as the opening of the call for White Papers with a deadline of 15 January 2027. Proposers are encouraged to fast-forward to the years beyond 2030 to identify essential areas of research so that together we can shape a long-term roadmap for the VLT/I.",
+      "authors": [
+        "C\u00e9line P\u00e9roux",
+        "Antoine M\u00e9rand",
+        "Martyna Chru\u015bli\u0144ska"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2606.25664v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1802.08565v1",
+      "title": "Additional contributions from: Nobel Symposium 162 - Microfluidics",
+      "doi": null,
+      "abstract": "Series of short contributions that are part of Nobel Symposium 162 - Microfluidics arXiv:1712.08369.",
+      "authors": [
+        "Stefan L\u00f6f\u00e5s",
+        "Amy E. Herr",
+        "Jianhua Qin",
+        "Tuomas Knowles",
+        "Takehiko Kitamori",
+        "Hang Lu",
+        "David J. Beebe",
+        "Jongyoon Han",
+        "James Landers",
+        "Andreas Manz",
+        "Roland Zengerle",
+        "David A. Weitz",
+        "Johan Elf",
+        "Thomas Laurell"
+      ],
+      "publication_year": 2018,
+      "url": "http://arxiv.org/abs/1802.08565v1",
+      "cited_by_count": 0
+    }
+  ]
+}

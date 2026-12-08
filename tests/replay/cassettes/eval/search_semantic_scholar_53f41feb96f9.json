@@ -1,0 +1,129 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is BERT and how is",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "8474e2c6c5842988b6aa8158dbc2582b535f11ef",
+      "title": "Addressing threats to future global health-what is the right timeframe?",
+      "doi": "10.1016/S0140-6736(26)00880-9",
+      "arxiv_id": null,
+      "abstract": "Our decisions today can support or threaten future human health. Insofar as we protect the planet or invest in fruitful research on pandemic countermeasures, we promote future wellbeing and health, sometimes at the present generation's expense. As we warm the planet, accelerate antibiotic resistance, or consume finite natural resources, we might serve present-day wellbeing or health at the expense of future generations. To decide which such trade-offs are legitimate or advisable, we need to know how to balance the health interests of future generations against each other and against our own. Should concerns for future health be confined to the 21st century as per the stated mission of the Lancet Commission on 21st century global threats to health? If not, how far into the future should they extend, and why? Population ethics is a branch of ethics that considers future populations' wellbeing. This Review, a part of the Lancet Commission on 21st century global threats to health, applies general insights from population ethics to future populations' health, and shows why that application is more complex than meets the eye.",
+      "authors": [
+        "Chrisoula Andreou",
+        "M. Budolfson",
+        "Tim Campbell",
+        "Maddalena Ferranna",
+        "Anders Herlitz",
+        "Petra Kosonen",
+        "Kacper Kowalczyk",
+        "Adam Lerner",
+        "Andreas L. Mogensen",
+        "M. Otsuka",
+        "M. Roberts",
+        "R. Steel",
+        "Bastian Steuwer",
+        "D. Wikler",
+        "Bridget M. Williams",
+        "N. Eyal"
+      ],
+      "publication_year": 2026,
+      "venue": "The Lancet",
+      "cited_by_count": 0,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "b6de1f771b057c335c67549a41f29c70060bb2ef",
+      "title": "What is success in global health diplomacy? A qualitative analysis of gendered and global perspectives on success and failure.",
+      "doi": "10.1093/heapol/czag097",
+      "arxiv_id": null,
+      "abstract": "Global health diplomacy is central to shaping the international response to health challenges, yet what counts as \"success\" or \"failure\" remains contested. This study explores how gender and geopolitical identity influence perceptions of success and failure among global health diplomacy practitioners. Drawing on qualitative analysis of free-text responses from 136 professionals worldwide, we identify distinct narrative patterns. Women and Global South respondents emphasized normative goals: equity, justice, and structural reform, framing success in terms of inclusion, voice, and redistribution. In contrast, men and Global North respondents often framed success through processes: institutional innovation, efficiency, and procedural legitimacy. Failures were similarly divergent, seen as systemic exclusion and dependency by some, and as governance breakdowns or missed diplomatic opportunities by others. Our findings highlight the plurality of diplomatic worldviews and call for a more reflexive, inclusive approach to evaluating and practicing global health diplomacy that recognizes diverse epistemologies and power dynamics shaping the field.",
+      "authors": [
+        "V. Haldane",
+        "A. Ssennyonjo",
+        "R. Marten",
+        "A. Nordstr\u00f6m",
+        "Magda Robalo",
+        "C. Wenham"
+      ],
+      "publication_year": 2026,
+      "venue": "Health Policy and Planning",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "19e4349a01aa6ca19e6e932964fc891dd6988045",
+      "title": "What is the Affect of a Merry Genre? The Sonic Organization of Slovenian Folk Pop as a (Non)Balkan Sound",
+      "doi": "10.22501/jss.1599014",
+      "arxiv_id": null,
+      "abstract": "This article examines Slovenian folk pop: an allegedly \u201cnational Slovenian\u201d musical genre and sound. We analyze the political discourses, sonic organization, and affect of Slovenian folk pop, applying the theoretical perspectives of cultural studies, sonic studies, and affect studies, to decouple the affect of Slovenian folk pop from spontaneously ideological associations with the nation and its borders. We advocate for a layered analytical lens accounting for the sonic and sociocultural dimensions of music, concluding that analyses of modern, (seemingly) locally-specific genres, should consider how and to what ends affect is territorialized and inscribed into the framework of the nation.",
+      "authors": [
+        "Robert Bobni\u010d, Natalija Majsova, and Jasmina \u0160epet"
+      ],
+      "publication_year": 2022,
+      "venue": "Journal of Sonic Studies",
+      "cited_by_count": 5,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "da8aef29b7c16d75fefa7ac7b2a02e1b8a7b5bed",
+      "title": "The European Federation for Medicinal Chemistry and Chemical Biology (EFMC) Best Practice Initiative: Hit to Lead",
+      "doi": "10.1002/cmdc.202400931",
+      "arxiv_id": null,
+      "abstract": "The Hit to Lead (H2L) process is an integral part of contemporary drug discovery, encompassing the optimisation of validated Hit structures into Lead molecules. High quality leads build confidence, through activity and property profiles as well as preliminary biological data, which might include validating pharmacologic hypotheses along the way, indicating that further investment in the structure(s) and target would be worthwhile. Leads have line of sight to a development candidate and bring an understanding of what priorities Lead Optimisation should address. In this set of best practices, we detail the essential criteria that characterise a good lead, which include establishing SAR from analogues and assessing preliminary DMPK indicators, selectivity and early safety parameters. We highlight the importance of identifying liabilities of the lead series and demonstrating that each can be individually modulated whilst maintaining on target potency. We make the case for having physicochemical properties as critical optimisation parameters and how ligand efficiency metrics can enable this. Then we go over general tactics that can be used to convert hits into a lead series. These include essential steps that, when performed early, increase the chance of success such as deconstructive SAR, pharmacophore and bioactive conformation determination and scaffold optimisation. Finally, we suggest decision\u2010making criteria to substantiate confidence in further investment or, as importantly, making a recommendation to cease further work on a series.",
+      "authors": [
+        "Jean Quancard",
+        "A. Bach",
+        "Chiara Borsari",
+        "Russell Craft",
+        "Christian Gnamm",
+        "S. Gu\u00e9ret",
+        "Ingo V. Hartung",
+        "H. Koolman",
+        "Stefan A. Laufer",
+        "S. Lepri",
+        "J. Messinger",
+        "K. Ritter",
+        "Gianluca Sbardella",
+        "Andrea Unzue Lopez",
+        "Marina K Willwacher",
+        "B. Cox",
+        "Robert J. Young"
+      ],
+      "publication_year": 2025,
+      "venue": "ChemMedChem",
+      "cited_by_count": 9,
+      "publication_types": [
+        "Review",
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "0b1ba17724b908882be4d2487bd5a2fd0a3e1a11",
+      "title": "In situ profiling of bacterial growth activity during the early stages of Pseudomonas aeruginosa infection in airway epithelia",
+      "doi": "10.1101/2025.11.13.688211",
+      "arxiv_id": null,
+      "abstract": "Pseudomonas aeruginosa is an opportunistic pathogen of major clinical importance, which frequently gives rise to persistent antibiotic resilient infections. To investigate the connection between the bacterial physiological activity and the host environment during the early stages of bacterial infections, we have established a dual-fluorescent reporter system to monitor growth activity of P. aeruginosa during infection of a human airway epithelial model. This approach enables quantitative and spatially resolved analysis of bacterial growth within distinct infection micro-niches. Using this infection model, we compared the infection routes for the reference strain PAO1 as well as for two patho-adaptive mutants, PAO1\u0394pscC (\u0394pscC) and PAO1\u0394mexZ (\u0394mexZ). All three strains colonized apical-, intracellular-, interepithelial-, and epithelial barrier breach sites, but with strain-specific patterns of localisation. PAO1 was rarely observed intracellularly, \u0394pscC was detected in few cases at epithelial-barrier breach- and interepithelial sites, and \u0394mexZ colonized apical and intracellular niches in only few cases. Measurements of bacterial growth activities in these niches further revealed distinct hierarchies of bacterial growth activity among the tissue sites: PAO1 bacteria were most active at epithelial-barrier breach sites, \u0394pscC at interepithelial sites, and \u0394mexZ in intracellular niches. Taken together, these data support a model in which P. aeruginosa follows a progressive infection continuum from apical colonization to barrier breach, involving interepithelial spread, whereas the mutant strains represented truncated or altered versions of this infection program. More broadly, this study demonstrates the utility of unstable fluorescent reporters for capturing dynamic, niche-specific growth activity patterns during host-pathogen interactions, with implications for both basic pathogenesis research and therapeutic development. Author Summary In this study, we set out to better understand how bacterial infections develop and progress on human tissues. To do so, we created fluorescent \u201creporter\u201d strains of Pseudomonas aeruginosa, a bacterium that commonly infects the lungs of people with cystic fibrosis and other chronic lung diseases. These genetically modified bacteria allow us to directly observe their growth activity in living human cell cultures using advanced microscopy. Here, we can see how the bacteria grow and spread at different locations within the tissue, and if there are any sites they prefer relative to others. We can also see if those patterns change, depending on any mutations the bacteria might have. In the future, the same genetic engineering can be applied to other bacteria, and the fluorescence can inform us of a range of important bacterial functions; for instance, at precisely what point of the infection process \u2013 and where in the tissues \u2013 the bacteria produce toxins, are stressed, produce antibiotic-resistance proteins or divide, for example. Our experiments revealed that some genetic mutations, that are often found in bacterial isolates from hospital infections, change the preference of colonization to distinct tissue sites and confer specialized and unique patterns \u2013 and peaks \u2013 of growth activity. Some bacterial strains tend to grow on the surface of the tissue, while others are more likely to move between or inside human cells. These behaviours reflect how bacteria evolve during long-term infections and adapt to different environments within the body tissues. The approach we present here provides a new tool for studying how bacterial infections unfold and may ultimately help identify more effective ways to treat or control them.",
+      "authors": [
+        "A. Fuglsang-Madsen",
+        "J. Haagensen",
+        "C. Colque",
+        "H. Johansen",
+        "S. Molin"
+      ],
+      "publication_year": 2025,
+      "venue": "bioRxiv",
+      "cited_by_count": 0,
+      "publication_types": []
+    }
+  ]
+}

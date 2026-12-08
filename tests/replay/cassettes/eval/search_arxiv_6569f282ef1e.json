@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How many angels can dance on",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1812.01870v2",
+      "title": "Computational efficiency of numerical integration methods for the tangent dynamics of many-body Hamiltonian systems in one and two spatial dimensions",
+      "doi": "10.3934/mine.2019.3.447",
+      "abstract": "We investigate the computational performance of various numerical methods for the integration of the equations of motion and the variational equations for some typical classical many-body models of condensed matter physics: the Fermi-Pasta-Ulam-Tsingou (FPUT) chain and the one- and two-dimensional disordered, discrete nonlinear Schr\u00f6dinger equations (DDNLS). In our analysis we consider methods based on Taylor series expansion, Runge-Kutta discretization and symplectic transformations. The latter have the ability to exactly preserve the symplectic structure of Hamiltonian systems, which results in keeping bounded the error of the system's computed total energy. We perform extensive numerical simulations for several initial conditions of the studied models and compare the numerical efficiency of the used integrators by testing their ability to accurately reproduce characteristics of the systems' dynamics and quantify their chaoticity through the computation of the maximum Lyapunov exponent. We also report the expressions of the implemented symplectic schemes and provide the explicit forms of the used differential operators. Among the tested numerical schemes the symplectic integrators $ABA864$ and $SRKN^a_{14}$ exhibit the best performance, respectively for moderate and high accuracy levels in the case of the FPUT chain, while for the DDNLS models $s9\\mathcal{ABC}6$ and $s11\\mathcal{ABC}6$ (moderate accuracy), along with $s17\\mathcal{ABC}8$ and $s19\\mathcal{ABC}8$ (high accuracy) proved to be the most efficient schemes.",
+      "authors": [
+        "Carlo Danieli",
+        "Bertin Many Manda",
+        "Mithun Thudiyangal",
+        "Charalampos Skokos"
+      ],
+      "publication_year": 2018,
+      "url": "http://arxiv.org/abs/1812.01870v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2201.06255v3",
+      "title": "FastRemap: A Tool for Quickly Remapping Reads between Genome Assemblies",
+      "doi": "10.1093/bioinformatics/btac554",
+      "abstract": "A genome read data set can be quickly and efficiently remapped from one reference to another similar reference (e.g., between two reference versions or two similar species) using a variety of tools, e.g., the commonly-used CrossMap tool. With the explosion of available genomic data sets and references, high-performance remapping tools will be even more important for keeping up with the computational demands of genome assembly and analysis.   We provide FastRemap, a fast and efficient tool for remapping reads between genome assemblies. FastRemap provides up to a 7.82$\\times$ speedup (6.47$\\times$, on average) and uses as low as 61.7% (80.7%, on average) of the peak memory consumption compared to the state-of-the-art remapping tool, CrossMap.   FastRemap is written in C++. The source code and user manual are freely available at: github.com/CMU-SAFARI/FastRemap. Docker image available at: https://hub.docker.com/r/alkanlab/fast. Also available in Bioconda at: https://anaconda.org/bioconda/fastremap-bio.",
+      "authors": [
+        "Jeremie S. Kim",
+        "Can Firtina",
+        "Meryem Banu Cavlak",
+        "Damla Senol Cali",
+        "Can Alkan",
+        "Onur Mutlu"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2201.06255v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2505.23738v2",
+      "title": "How Animals Dance (When You're Not Looking)",
+      "doi": null,
+      "abstract": "We present a framework for generating music-synchronized, choreography aware animal dance videos. Our framework introduces choreography patterns -- structured sequences of motion beats that define the long-range structure of a dance -- as a novel high-level control signal for dance video generation. These patterns can be automatically estimated from human dance videos. Starting from a few keyframes representing distinct animal poses, generated via text-to-image prompting or GPT-4o, we formulate dance synthesis as a graph optimization problem that seeks the optimal keyframe structure to satisfy a specified choreography pattern of beats. We also introduce an approach for mirrored pose image generation, essential for capturing symmetry in dance. In-between frames are synthesized using an video diffusion model. With as few as six input keyframes, our method can produce up to 30 seconds dance videos across a wide range of animals and music tracks.",
+      "authors": [
+        "Xiaojuan Wang",
+        "Aleksander Holynski",
+        "Brian Curless",
+        "Ira Kemelmacher",
+        "Steve Seitz"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2505.23738v2",
+      "cited_by_count": 0
+    }
+  ]
+}

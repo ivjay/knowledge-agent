@@ -1,0 +1,119 @@
+{
+  "tool_name": "openalex_topics",
+  "arguments": {
+    "query": "attention mechanism",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "id": "T11714",
+      "name": "Multimodal Machine Learning Applications",
+      "description": "This cluster of papers focuses on the development and improvement of visual question answering systems, image captioning techniques, and neural networks for understanding and generating descriptions of images and videos. The research involves semantic reasoning, multimodal fusion, scene graph generation, attention mechanisms, and deep learning approaches to bridge the gap between vision and language.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/vision-language-models', 'display_name': 'vision-language models', 'score': 0.3938}",
+        "{'id': 'https://openalex.org/keywords/multimodal-large-language-models', 'display_name': 'multimodal large language models', 'score': 0.482}",
+        "{'id': 'https://openalex.org/keywords/image-captioning', 'display_name': 'image captioning', 'score': 0.6761}",
+        "{'id': 'https://openalex.org/keywords/visual-question-answering', 'display_name': 'visual question answering', 'score': 0.7517}",
+        "{'id': 'https://openalex.org/keywords/clip', 'display_name': 'CLIP', 'score': 0.2547}",
+        "{'id': 'https://openalex.org/keywords/visual-grounding', 'display_name': 'visual grounding', 'score': 0.7091}",
+        "{'id': 'https://openalex.org/keywords/video-captioning', 'display_name': 'video captioning', 'score': 0.563}",
+        "{'id': 'https://openalex.org/keywords/large-vision-language-models', 'display_name': 'large vision-language models', 'score': 0.5918}",
+        "{'id': 'https://openalex.org/keywords/image-text-alignment', 'display_name': 'image-text alignment', 'score': 0.4662}",
+        "{'id': 'https://openalex.org/keywords/cross-modal-retrieval', 'display_name': 'cross-modal retrieval', 'score': 0.3867}"
+      ],
+      "subfield": "Computer Vision and Pattern Recognition",
+      "field": "Computer Science",
+      "domain": "Physical Sciences",
+      "works_count": 66045,
+      "url": "https://openalex.org/T11714"
+    },
+    {
+      "id": "T11605",
+      "name": "Visual Attention and Saliency Detection",
+      "description": "This cluster of papers focuses on computational modeling and detection of visual saliency, including topics such as saliency detection, visual attention, deep learning for salient object detection, analysis of eye movements, image and video segmentation, and the interplay between bottom-up and top-down attention mechanisms.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/salient-object-detection', 'display_name': 'salient object detection', 'score': 0.8114}",
+        "{'id': 'https://openalex.org/keywords/saliency-maps', 'display_name': 'saliency maps', 'score': 0.2744}",
+        "{'id': 'https://openalex.org/keywords/saliency-detection', 'display_name': 'saliency detection', 'score': 0.5248}",
+        "{'id': 'https://openalex.org/keywords/visual-saliency', 'display_name': 'visual saliency', 'score': 0.3086}",
+        "{'id': 'https://openalex.org/keywords/bottom-up-attention', 'display_name': 'bottom-up attention', 'score': 0.2539}",
+        "{'id': 'https://openalex.org/keywords/inattentional-blindness', 'display_name': 'inattentional blindness', 'score': 0.2983}",
+        "{'id': 'https://openalex.org/keywords/visual-attention-model', 'display_name': 'visual attention model', 'score': 0.4345}",
+        "{'id': 'https://openalex.org/keywords/salient-region-detection', 'display_name': 'salient region detection', 'score': 0.4855}",
+        "{'id': 'https://openalex.org/keywords/human-visual-attention', 'display_name': 'human visual attention', 'score': 0.5153}",
+        "{'id': 'https://openalex.org/keywords/bottom-up-saliency', 'display_name': 'bottom-up saliency', 'score': 0.6969}"
+      ],
+      "subfield": "Computer Vision and Pattern Recognition",
+      "field": "Computer Science",
+      "domain": "Physical Sciences",
+      "works_count": 20170,
+      "url": "https://openalex.org/T11605"
+    },
+    {
+      "id": "T10042",
+      "name": "Neural and Behavioral Psychology Studies",
+      "description": "This cluster of papers explores the neural mechanisms underlying cognitive control, decision making, executive functions, and emotion regulation. It covers topics such as prefrontal cortex function, attentional networks, reward processing, and the development of cognitive control in the adolescent brain.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/cognitive-control', 'display_name': 'cognitive control', 'score': 0.3325}",
+        "{'id': 'https://openalex.org/keywords/response-inhibition', 'display_name': 'response inhibition', 'score': 0.3257}",
+        "{'id': 'https://openalex.org/keywords/task-switching', 'display_name': 'task switching', 'score': 0.3841}",
+        "{'id': 'https://openalex.org/keywords/go-no-go-task', 'display_name': 'go/no-go task', 'score': 0.2608}",
+        "{'id': 'https://openalex.org/keywords/flanker-task', 'display_name': 'flanker task', 'score': 0.3772}",
+        "{'id': 'https://openalex.org/keywords/ventromedial-prefrontal-cortex', 'display_name': 'ventromedial prefrontal cortex', 'score': 0.24}",
+        "{'id': 'https://openalex.org/keywords/response-selection', 'display_name': 'response selection', 'score': 0.3857}",
+        "{'id': 'https://openalex.org/keywords/stop-signal-task', 'display_name': 'stop-signal task', 'score': 0.3925}",
+        "{'id': 'https://openalex.org/keywords/error-related-negativity', 'display_name': 'error-related negativity', 'score': 0.4474}",
+        "{'id': 'https://openalex.org/keywords/stroop-effect', 'display_name': 'Stroop interference', 'score': 0.2454}"
+      ],
+      "subfield": "Cognitive Neuroscience",
+      "field": "Neuroscience",
+      "domain": "Life Sciences",
+      "works_count": 102751,
+      "url": "https://openalex.org/T10042"
+    },
+    {
+      "id": "T10853",
+      "name": "Anxiety, Depression, Psychometrics, Treatment, Cognitive Processes",
+      "description": "This cluster of papers focuses on the cognitive mechanisms underlying anxiety disorders, including attentional bias, rumination, and emotion regulation. It also explores the efficacy of cognitive-behavioral therapy and the neurobiological correlates of anxiety and depression. The papers cover a wide range of topics related to anxiety disorders, such as social phobia, generalized anxiety disorder, and depressive symptoms.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/anxiety-disorders', 'display_name': 'anxiety disorders', 'score': 0.2384}",
+        "{'id': 'https://openalex.org/keywords/panic-disorder', 'display_name': 'panic disorder', 'score': 0.5033}",
+        "{'id': 'https://openalex.org/keywords/social-anxiety-disorder', 'display_name': 'social anxiety disorder', 'score': 0.5469}",
+        "{'id': 'https://openalex.org/keywords/social-anxiety', 'display_name': 'social anxiety', 'score': 0.2891}",
+        "{'id': 'https://openalex.org/keywords/generalized-anxiety-disorder', 'display_name': 'generalized anxiety disorder', 'score': 0.3447}",
+        "{'id': 'https://openalex.org/keywords/rumination', 'display_name': 'rumination', 'score': 0.2185}",
+        "{'id': 'https://openalex.org/keywords/agoraphobia', 'display_name': 'agoraphobia', 'score': 0.6157}",
+        "{'id': 'https://openalex.org/keywords/panic-attacks', 'display_name': 'panic attacks', 'score': 0.4703}",
+        "{'id': 'https://openalex.org/keywords/worry', 'display_name': 'worry', 'score': 0.2847}",
+        "{'id': 'https://openalex.org/keywords/phobic-disorders', 'display_name': 'phobia', 'score': 0.32}"
+      ],
+      "subfield": "Experimental and Cognitive Psychology",
+      "field": "Psychology",
+      "domain": "Social Sciences",
+      "works_count": 129752,
+      "url": "https://openalex.org/T10853"
+    },
+    {
+      "id": "T12608",
+      "name": "Spatial Neglect and Hemispheric Dysfunction",
+      "description": "This cluster of papers explores the neural basis, anatomy, and recovery mechanisms of spatial neglect, including the role of attention networks, visual awareness, and rehabilitation interventions such as prism adaptation. It delves into the neuroanatomical correlates, subtypes, and functional components of unilateral and hemispatial neglect, providing insights into the assessment and treatment of this condition.",
+      "keywords": [
+        "{'id': 'https://openalex.org/keywords/hemispatial-neglect', 'display_name': 'hemispatial neglect', 'score': 0.687}",
+        "{'id': 'https://openalex.org/keywords/right-hemisphere-lesions', 'display_name': 'right hemisphere damage', 'score': 0.3167}",
+        "{'id': 'https://openalex.org/keywords/line-bisection', 'display_name': 'line bisection', 'score': 0.705}",
+        "{'id': 'https://openalex.org/keywords/right-hemisphere-stroke', 'display_name': 'right hemisphere stroke', 'score': 0.414}",
+        "{'id': 'https://openalex.org/keywords/visual-neglect', 'display_name': 'visual neglect', 'score': 0.7036}",
+        "{'id': 'https://openalex.org/keywords/anosognosia', 'display_name': 'anosognosia', 'score': 0.2917}",
+        "{'id': 'https://openalex.org/keywords/visuospatial-neglect', 'display_name': 'visuospatial neglect', 'score': 0.7867}",
+        "{'id': 'https://openalex.org/keywords/neglect-rehabilitation', 'display_name': 'neglect rehabilitation', 'score': 0.9488}",
+        "{'id': 'https://openalex.org/keywords/prism-adaptation', 'display_name': 'prism adaptation', 'score': 0.3817}",
+        "{'id': 'https://openalex.org/keywords/neglect-syndrome', 'display_name': 'neglect syndrome', 'score': 0.7735}"
+      ],
+      "subfield": "Cognitive Neuroscience",
+      "field": "Neuroscience",
+      "domain": "Life Sciences",
+      "works_count": 13442,
+      "url": "https://openalex.org/T12608"
+    }
+  ]
+}

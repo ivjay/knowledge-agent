@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "architecture",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Architecture",
+      "abstract": "Architecture is the study and practice of designing structures, especially habitable ones. It utilizes civil engineering techniques, but is considered a visual art. It is both the process and the product of sketching, conceiving, planning, designing, and constructing buildings or other structures. The term comes from Latin  architectura; from Ancient Greek  \u1f00\u03c1\u03c7\u03b9\u03c4\u03ad\u03ba\u03c4\u03c9\u03bd (arkhit\u00e9kt\u014dn)\u00a0'architect'; from  \u1f00\u03c1\u03c7\u03b9- (arkhi-)\u00a0'chief' and  \u03c4\u03ad\u03ba\u03c4\u03c9\u03bd (t\u00e9kt\u014dn)\u00a0'creator'. Architectural works, in the material form of buildings, are often perceived as cultural symbols and as works of art. Historical civilizations are often identified with their surviving architectural achievements.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Architecture&oldid=1389131780",
+      "revision": "1389131780",
+      "source": "wikipedia",
+      "word_count": 7005,
+      "timestamp": "2026-12-01T23:58:40Z"
+    },
+    {
+      "title": "Gothic architecture",
+      "abstract": "Gothic architecture is an architectural style that was prevalent in Europe from the late 12th to the 16th century, during the High and Late Middle Ages, surviving into the 17th and 18th centuries in some areas. It evolved from Romanesque architecture and was succeeded by Renaissance architecture. The style is characterised by pointed arches, rib vaults, flying buttresses and large, traceried stained glass windows. It originated in the \u00cele-de-France and Picardy regions of northern France. The Abbey of Saint-Denis, near Paris, is considered to be the first Gothic building. Its choir was reconstructed between 1140 and 1144, drawing together the developing Gothic architectural features. The style at the time was sometimes known as opus Francigenum ; the term Gothic was first applied contemptuously during the later Renaissance, by those ambitious to revive the architecture of classical antiquity.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gothic_architecture&oldid=1389654339",
+      "revision": "1389654339",
+      "source": "wikipedia",
+      "word_count": 26312,
+      "timestamp": "2026-12-04T23:17:43Z"
+    },
+    {
+      "title": "Vestibule (architecture)",
+      "abstract": "A vestibule is a small room leading into a larger space such as a lobby, entrance hall, or passage, for the purpose of waiting, withholding the larger space from view, reducing heat loss, providing storage space for outdoor clothing (mudroom), etc. The term applies to structures in both modern and classical architecture since ancient times.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vestibule_(architecture)&oldid=1372567824",
+      "revision": "1372567824",
+      "source": "wikipedia",
+      "word_count": 2028,
+      "timestamp": "2026-09-01T07:41:50Z"
+    }
+  ]
+}

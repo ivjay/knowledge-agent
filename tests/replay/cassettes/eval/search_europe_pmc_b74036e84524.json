@@ -1,0 +1,59 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What approaches exist for making deep",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Lost in Projection: Uncertainty is Misrepresented in Climate Risk and Vulnerability Assessments.",
+      "doi": "10.1111/risa.70331",
+      "abstract": "In practice, many climate change risk assessments fail to capture the true depth of uncertainty. Despite widespread scientific recognition of deep uncertainty (large ranges of possibility) in climate conditions, this nuance is often lost in translation to policy and planning contexts; instead, conditions are presented as single projections. This means that communities are making large-scale infrastructure investments and long-term policy commitments based on false precision, leaving them unprepared for climate surprises or potentially wasting resources and disrupting communities unnecessarily by overadapting. To examine how climate uncertainties are represented and accounted for in adaptation planning, we conducted a structured review of 39 climate risk and vulnerability assessments from across the world, using sea level rise as a case study. These documents inform policy that guides billions of dollars in infrastructure investments and shape community preparedness strategies. Our analysis reveals that only 54% of these documents correctly represent sea level rise as deeply uncertain. This issue is compounded when making decisions; 71% of decisions were made by misapplying scenarios as individual projections to plan for, rather than as a tool for exploring potential future conditions, directly contradicting their intended use. This demonstrates a gap between scientific understanding of climate uncertainty and planning practice. Addressing this gap requires improved uncertainty communication, moving beyond just quantifying uncertainty to also characterizing uncertainty. This must be done in conjunction with the support of decision makers to incorporate a stronger understanding of uncertainty into planning by using tools designed specifically for decision making in deeply uncertain\u00a0environments.",
+      "authors": [
+        "Curran P",
+        "Hardaway K",
+        "Logan T."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42687213",
+      "url": "https://europepmc.org/article/MED/42687213"
+    },
+    {
+      "title": "A conceptual methodological approach for addressing complex interdisciplinary challenges.",
+      "doi": "10.1098/rsos.252200",
+      "abstract": "Complex challenges are multi-faceted and, therefore, require the input of knowledge and expertise from different disciplines. However, the prevailing structures of academic institutions tend to be based on specialized disciplinary knowledge and expertise, rather than cross-disciplinary synthesis of the insights from disciplinary knowledge and expertise, reflexivity and holistic approaches. As such, the existing model for generating 'excellence' in novel and specialized research does not lend itself to the synthesis of existing disciplinary insight, where the long-term goals and short-term metrics of success are different. There is, therefore, a need to create opportunities for a new and complementary conceptual methodological approach to address persistent complex challenges. This paper proposes two tools designed to facilitate thinking about what types of disciplinary knowledge and expertise can be relevant to tackling complex challenges, and to identify what questions might spark productive and unconventional dialogues across disciplines that result in interdisciplinary insight. Approaching complex challenges using these tools addresses the need to deal with different facets of the challenge in concert, and the need for effective juxtaposition and combination of knowledge and expertise from multiple disciplines to develop interdisciplinary insight and approaches to craft questions and address the challenge.",
+      "authors": [
+        "Morgan RM",
+        "Levin E",
+        "Haslam R",
+        "Ballinger C",
+        "Biriotti M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42840938",
+      "url": "https://europepmc.org/article/MED/42840938"
+    },
+    {
+      "title": "Epistemic injustice in climate health research.",
+      "doi": "10.2471/blt.25.294374",
+      "abstract": null,
+      "authors": [
+        "Wild V",
+        "Capon A",
+        "Heilinger JC",
+        "Timmermann C",
+        "Torwali M",
+        "Troy J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42820189",
+      "url": "https://europepmc.org/article/MED/42820189"
+    }
+  ]
+}

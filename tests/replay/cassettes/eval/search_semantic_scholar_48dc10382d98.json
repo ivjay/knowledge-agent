@@ -1,0 +1,108 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does the transformer attention mechanism",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "a61af455b197b3b8bf8f7e5f2d6461f086cd4098",
+      "title": "Is Random Attention Sufficient for Sequence Modeling? Disentangling Trainable Components in the Transformer",
+      "doi": null,
+      "arxiv_id": "2506.01115",
+      "abstract": "The transformer architecture is central to the success of modern Large Language Models (LLMs), in part due to its surprising ability to perform a wide range of tasks - including mathematical reasoning, memorization, and retrieval - using only gradient-based learning on next-token prediction. While the core component of a transformer is the self-attention mechanism, we question how much, and which aspects, of the performance gains can be attributed to it. To this end, we compare standard transformers to variants in which either the MLP layers or the attention weights are frozen at initialization. Surprisingly, we find that attention with frozen key and query weights is not only able to form induction heads, but can also perform competitively on language modeling. We formalize this by proving a new expressivity result for transformer models with frozen key and query weights. To further isolate the contribution of attention, we design MixiT, an architecture with entirely random attention scores, with provably stable signal propagation that overcomes prior depth-wise scaling challenges in random transformers. We use the successes and failures of MixiT to understand the role each transformer component plays, such as attention being largely responsible for in-context reasoning, and MLPs being responsible for, but collaborates with attention, on knowledge storage. Our results suggest that the transformer architecture has a built-in inductive bias towards forming specialized circuits, as it does even without learnable attention weights.",
+      "authors": [
+        "Yi-He Dong",
+        "Lorenzo Noci",
+        "Mikhail Khodak",
+        "M. Li"
+      ],
+      "publication_year": 2025,
+      "venue": "",
+      "cited_by_count": 16,
+      "publication_types": []
+    },
+    {
+      "s2_id": "8c27d7790d4d2868de182ed7e3b70ade13a6dca6",
+      "title": "DARKER: Efficient Transformer with Data-driven Attention Mechanism for Time Series",
+      "doi": "10.14778/3681954.3681996",
+      "arxiv_id": null,
+      "abstract": "\n Transformer-based models have facilitated numerous applications with superior performance. A key challenge in transformers is the quadratic dependency of its training time complexity on the length of the input sequence. A recent popular solution is using random feature attention (RFA) to approximate the costly vanilla attention mechanism. However, RFA relies on only a single, fixed projection for approximation, which does not capture the input distribution and can lead to low efficiency and accuracy, especially on time series data. In this paper, we propose DARKER, an efficient transformer with a novel\n DA\n ta-d\n R\n iven\n KER\n nel-based attention mechanism. To precisely present the technical details, this paper discusses them with a fundamental time series task, namely, time series classification (tsc). First, the main novelty of DARKER lies in approximating the softmax kernel by learning multiple machine learning models with trainable weights as multiple projections offline, moving beyond the limitation of a fixed projection. Second, we propose a projection index (called pIndex) to efficiently search the most suitable projection for the input for training transformer. As a result, the overall time complexity of DARKER is linear with the input length. Third, we propose an indexing technique for efficiently computing the inputs required for transformer training. Finally, we evaluate our method on 14 real-world and 2 synthetic time series datasets. The experiments show that DARKER is 3\u00d7-4\u00d7 faster than vanilla transformer and 1.5\u00d7-3\u00d7 faster than other SOTAs for long sequences. In addition, the accuracy of DARKER is comparable to or higher than that of all compared transformers.\n",
+      "authors": [
+        "Run-Dong Zuo",
+        "Guozhong Li",
+        "Rui Cao",
+        "Byron Choi",
+        "Jian-Liang Xu",
+        "S. Bhowmick"
+      ],
+      "publication_year": 2024,
+      "venue": "Proceedings of the VLDB Endowment",
+      "cited_by_count": 4,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "b33c14de27361872b6974fb4eb4f50092e9a3698",
+      "title": "Forgetting Transformer: Softmax Attention with a Forget Gate",
+      "doi": "10.48550/arXiv.2503.02130",
+      "arxiv_id": "2503.02130",
+      "abstract": "An essential component of modern recurrent sequence models is the forget gate. While Transformers do not have an explicit recurrent form, we show that a forget gate can be naturally incorporated into Transformers by down-weighting the unnormalized attention scores in a data-dependent way. We name this attention mechanism Forgetting Attention and the resulting model the Forgetting Transformer (FoX). We show that FoX outperforms the Transformer on long-context language modeling, length extrapolation, and short-context downstream tasks, while performing on par with the Transformer on long-context downstream tasks. Moreover, it is compatible with the FlashAttention algorithm and does not require any positional embeddings. Several analyses, including the needle-in-the-haystack test, show that FoX also retains the Transformer's superior long-context capabilities over recurrent sequence models such as Mamba-2, HGRN2, and DeltaNet. We also introduce a\"Pro\"block design that incorporates some common architectural components in recurrent sequence models and find it significantly improves the performance of both FoX and the Transformer. Our code is available at https://github.com/zhixuan-lin/forgetting-transformer.",
+      "authors": [
+        "Zhi-Xuan Lin",
+        "Evgenii Nikishin",
+        "Xu He",
+        "Aaron C. Courville"
+      ],
+      "publication_year": 2025,
+      "venue": "International Conference on Learning Representations",
+      "cited_by_count": 76,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "a8ac99b80353140d41f2a29428cbc57c4047ee52",
+      "title": "Collaborative Prognostics of Lithium-Ion Batteries Using Federated Learning With Dynamic Weighting and Attention Mechanism",
+      "doi": "10.1109/TIE.2024.3387115",
+      "arxiv_id": null,
+      "abstract": "The requirement of sufficient run-to-failure data poses a significant challenge in developing deep learning (DL)-based health prognostics for lithium-ion batteries. In practice, numerous battery prognostics datasets are owned by different institutions, and collaboratively leveraging these datasets can provide a promising solution. However, how to utilize prognostics datasets owned by different institutions under data privacy is a challenging task. In this article, a collaborative prognostics method for lithium-ion batteries is proposed, addressing data privacy through federated learning. The approach involves training local models separately based on privately owned prognostics datasets, and these local models are then aggregated to form a global model for collaborative prognostics. To enhance the performance of the collaborative prognostics, a DL-based model equipped with attention free transformer is introduced for battery health prognostics, and a dynamic aggregation method involving weighted averaging of model parameters is proposed to facilitate the model aggregation. To demonstrate the proposed method, aging experiments were conducted on 40 fast-charging lithium-ion batteries in the laboratory. Using this self-tested dataset and two publicly available battery datasets, the proposed method demonstrates satisfactory prognostics results compared to state-of-the-art approaches that do not preserve data privacy.",
+      "authors": [
+        "Rong Zhu",
+        "Wei-Wen Peng",
+        "Zhi-Sheng Ye",
+        "Min Xie"
+      ],
+      "publication_year": 2025,
+      "venue": "IEEE transactions on industrial electronics (1982. Print)",
+      "cited_by_count": 48,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "1140ea0e7cf89a2f94c0a7d37f80d7dbd06971eb",
+      "title": "AttentionMGT-DTA: A multi-modal drug-target affinity prediction using graph transformer and attention mechanism",
+      "doi": "10.1016/j.neunet.2023.11.018",
+      "arxiv_id": null,
+      "abstract": "The accurate prediction of drug-target affinity (DTA) is a crucial step in drug discovery and design. Traditional experiments are very expensive and time-consuming. Recently, deep learning methods have achieved notable performance improvements in DTA prediction. However, one challenge for deep learning-based models is appropriate and accurate representations of drugs and targets, especially the lack of effective exploration of target representations. Another challenge is how to comprehensively capture the interaction information between different instances, which is also important for predicting DTA. In this study, we propose AttentionMGT-DTA, a multi-modal attention-based model for DTA prediction. AttentionMGT-DTA represents drugs and targets by a molecular graph and binding pocket graph, respectively. Two attention mechanisms are adopted to integrate and interact information between different protein modalities and drug-target pairs. The experimental results showed that our proposed model outperformed state-of-the-art baselines on two benchmark datasets. In addition, AttentionMGT-DTA also had high interpretability by modeling the interaction strength between drug atoms and protein residues. Our code is available at https://github.com/JK-Liu7/AttentionMGT-DTA.",
+      "authors": [
+        "Hong-Jie Wu",
+        "Jun-Kai Liu",
+        "T. Jiang",
+        "Quan Zou",
+        "Shujie Qi",
+        "Zhi-Ming Cui",
+        "Prayag Tiwari",
+        "Yi-Jie Ding"
+      ],
+      "publication_year": 2023,
+      "venue": "Neural Networks",
+      "cited_by_count": 172,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

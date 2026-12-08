@@ -1,0 +1,129 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What are the differences between GANs,",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "2571e67095fe3d381ef0a2414669f0c7c2b2233a",
+      "title": "A cholesterol screening and education program: Differences between older and younger adults",
+      "doi": "10.1016/S0022-3182(12)80108-7",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "K. Gans",
+        "T. Lasater",
+        "L. Linnan",
+        "K. Lapane",
+        "R. A. Carleton"
+      ],
+      "publication_year": 1990,
+      "venue": "",
+      "cited_by_count": 8,
+      "publication_types": [
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "9271de82142e20606c2f6129e31c0f3d621dddcd",
+      "title": "Awareness of sex and gender dimensions among physicians: the European federation of internal medicine assessment of gender differences in Europe (EFIM-IMAGINE) survey",
+      "doi": "10.1007/s11739-022-02951-9",
+      "arxiv_id": null,
+      "abstract": "Sociocultural gender is a complex construct encompassing different aspects of individuals\u2019 life, whereas sex refers to biological factors. These terms are often misused, although they impact differently on individuals\u2019 health. Recognizing the role of sex and gender on health status is fundamental in the pursuit of a personalized medicine. Aim of the current study was to investigate the awareness in approaching clinical and research questions on the impact of sex and gender on health among European internists. Clinicians affiliated with the European Federation of Internal Medicine from 33 countries participated to the study on a voluntary basis between January 1st, 2018 and July 31st, 2019. Internists\u2019 awareness and knowledge on sex and gender issues in clinical medicine were measured by an online anonymized 7-item survey. A total of 1323 European internists responded to the survey of which 57% were women, mostly young or middle-aged (78%), and practicing in public general medicine services (74.5%). The majority (79%) recognized that sex and gender are not interchangeable terms, though a wide discrepancy exists on what clinicians think sex and gender concepts incorporate. Biological sex and sociocultural gender were recognized as determinants of health mainly in cardiovascular and autoimmune/rheumatic diseases. Up to 80% of respondents acknowledged the low participation of female individuals in trials and more than 60% the lack of sex-specific clinical guidelines. Internists also express the willingness of getting more knowledge on the impact of sex and gender in cerebrovascular/cognitive and inflammatory bowel diseases. Biological sex and sociocultural gender are factors influencing health and disease. Although awareness and knowledge remain suboptimal across European internists, most acknowledge the underrepresentation of female subjects in trials, the lack of sex-specific guidelines and the need of being more informed on sex and gender-based differences in diseases.",
+      "authors": [
+        "E. Biskup",
+        "A. Marra",
+        "Immacolata Ambrosino",
+        "Elena Barbagelata",
+        "S. Basili",
+        "J. de Graaf",
+        "A. Gonz\u00e1lvez-Gasch",
+        "R. Kaaja",
+        "E. Karlafti",
+        "D. Lotan",
+        "A. Kautzky-Willer",
+        "M. Perticone",
+        "C. Politi",
+        "K. Schenck-Gustafsson",
+        "A. Vilas-Boas",
+        "J. R. Roeters van Lennep",
+        "E. Gans",
+        "V. Regitz-Zagrosek",
+        "L. Pilote",
+        "Marco Proietti",
+        "V. Raparelli",
+        "N. Montano",
+        "Run\u00f2lfur P\u00e0llson",
+        "V. Korokin",
+        "X. Corbella",
+        "D. S\u00e9r\u00e9ni",
+        "R. Gans"
+      ],
+      "publication_year": 2022,
+      "venue": "Internal and Emergency Medicine",
+      "cited_by_count": 12,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "df1de64ba9d658eb7d39d2e715a38c5b5e7eabbb",
+      "title": "Theory\u2010based foundations of Bayesian entrepreneurship",
+      "doi": "10.1002/sej.70070",
+      "arxiv_id": null,
+      "abstract": "\n \n \n Entrepreneurs can observe the same evidence yet reach different conclusions about an opportunity. We connect the theory\u2010based view with Bayesian Entrepreneurship by separating a qualitative theory of value creation\u2014the mechanisms it admits, what it rules out, and where it applies\u2014from the probabilistic beliefs needed to use it. The separation explains why actors disagree despite shared evidence, why different disagreements call for different experiments, and why an experiment can improve prediction without separating theories. It also distinguishes disagreement about an opportunity from differences in costs, constraints, or capabilities. When evidence is thin, a more focused theory can make acting worthwhile sooner without being more accurate. A worked theory card for Vanguard shows how to diagnose disagreement, and we outline tests of the resulting hypotheses.\n \n \n \n Founders, investors, and mentors often read the same evidence differently because they hold different theories of how a venture will create value, not because one side lacks information. Before asking for \u201cmore traction,\u201d they should state the founder's theory and its strongest rival, then locate the disagreement: whether a mechanism matters, how strong it is, which market conditions will arise, whether lessons transfer between settings, or how predictable results are. Each calls for a different test. When the parties share a forecast but differ in costs, contracts, or capabilities, the remedy is a change in terms or staging rather than another test. A worked example for Vanguard shows the method. Focused theories can justify acting sooner, but focus does not make them right.\n",
+      "authors": [
+        "J. Gans",
+        "E. L. Scott",
+        "S. Stern"
+      ],
+      "publication_year": 2026,
+      "venue": "Strategic Entrepreneurship Journal",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "648e4a88c7c804c9af2ece8397a2fdbd793bf012",
+      "title": "Validity and diagnostic overlap of functional somatic syndrome diagnoses.",
+      "doi": "10.1016/j.jpsychores.2024.111673",
+      "arxiv_id": null,
+      "abstract": "OBJECTIVE\nWe present the first study that investigates the validity and the diagnostic overlap of the three main functional somatic syndrome (FSS) diagnoses, i.e. chronic fatigue syndrome (CFS), fibromyalgia (FM), and irritable bowel syndrome (IBS), irrespective of help-seeking behaviour or diagnostic habits, and irrespective of differences in diagnostic thresholds for chronicity or symptom interference.\n\n\nMETHODS\nThis cross-sectional analysis was performed in 89,781 participants of the general-population cohort Lifelines. Diagnostic criteria for CFS (Centers for Disease Control and Prevention), FM (American College of Rheumatology) and IBS (Rome IV) were assessed by questionnaire. Additional items were added to enable studying the effects of differences in thresholds for minimum symptom chronicity (varying from three for FM to six months for CFS and IBS), and symptom interference (required for CFS but not for FM and IBS).\n\n\nRESULTS\nThe diagnostic criteria were met by 3.1% for CFS, 6.6% for FM, and 5.5% for IBS participants. The number of participants that met criteria for all three diagnoses was 45 times higher than what would have been expected based on chance. After alignment of the chronicity and symptom interference criteria to circumvent differences in diagnostic thresholds, the overlap between diagnoses increased to 152 times. Furthermore, there was a similar pattern of symptom occurrence, particularly for those fulfilling diagnostic criteria for CFS and FM.\n\n\nCONCLUSION\nThe diagnostic overlap of different FSS was much higher than would be expected by chance, and substantially increased when FSS were more chronic and serious in nature.",
+      "authors": [
+        "Monica L. van der Meulen",
+        "Martje Bos",
+        "S. Bakker",
+        "R. Gans",
+        "J. Rosmalen"
+      ],
+      "publication_year": 2024,
+      "venue": "Journal of Psychosomatic Research",
+      "cited_by_count": 17,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "b0c4622769861c7264bf9fa63d3e3578d5c0843b",
+      "title": "Baseline fat-related dietary behaviors of white, Hispanic, and black participants in a cholesterol screening and education project in New England.",
+      "doi": "10.1053/JADA.2003.50135",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "K. Gans",
+        "G. Burkholder",
+        "P. Risica",
+        "T. Lasater"
+      ],
+      "publication_year": 2003,
+      "venue": "Journal of the American Dietetic Association",
+      "cited_by_count": 102,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

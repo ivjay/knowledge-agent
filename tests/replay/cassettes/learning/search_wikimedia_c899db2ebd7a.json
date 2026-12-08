@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikiversity",
+    "query": "TCP congestion control",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Teletraffic engineering/What is Congestion control?",
+      "url": "https://en.wikiversity.org/wiki/Teletraffic_engineering/What_is_Congestion_control%3F",
+      "snippet": "written by Moses Chisala The document defines congestion control and the five algorithms found in the TCP protocols: slow start Exponential backoff, sliding",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Internet Protocol Analysis/Transport Layer",
+      "url": "https://en.wikiversity.org/wiki/Internet_Protocol_Analysis/Transport_Layer",
+      "snippet": "specific to TCP and do not apply to UDP. These include connections, byte oriented data streams, sequencing, reliability, flow control, and congestion avoidance",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Congestion control uses",
+      "url": "https://en.wikiversity.org/wiki/Congestion_control_uses",
+      "snippet": "where congestion control is implemented; Transmission Control Protocol User Datagram Protocol In the TCP there are several congestion control algorithms",
+      "project": "wikiversity"
+    }
+  ]
+}

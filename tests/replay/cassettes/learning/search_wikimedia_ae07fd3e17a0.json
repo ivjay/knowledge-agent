@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikiversity",
+    "query": "gradient descent",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Gradient descent",
+      "url": "https://en.wikiversity.org/wiki/Gradient_descent",
+      "snippet": "The gradient method, also called steepest descent method, is a method used in Numerics to solve general Optimization problems. Here one starts (at the",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Backpropagation network",
+      "url": "https://en.wikiversity.org/wiki/Backpropagation_network",
+      "snippet": "can be derived through dynamic programming. Gradient descent, or variants such as stochastic gradient descent, are commonly used. Strictly the term backpropagation",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Supersymmetric Artificial Neural Network",
+      "url": "https://en.wikiversity.org/wiki/Supersymmetric_Artificial_Neural_Network",
+      "snippet": "by Bennett. Supersymmetric Artificial Intelligence (though not Deep Gradient Descent-like machine learning) can be traced back to work by Czachor et al",
+      "project": "wikiversity"
+    }
+  ]
+}

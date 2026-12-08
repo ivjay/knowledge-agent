@@ -1,0 +1,63 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What are the scaling laws for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "What microbial scaling reveals about biological constraints.",
+      "doi": "10.1016/j.tim.2026.11.001",
+      "abstract": "Microbial systems exhibit reproducible quantitative relationships across multiple levels of organization, from genomes and cellular physiology to communities and macroecological dynamics. Examples include the scaling of functional gene counts with total gene content, plasmid copy number with plasmid length, ribosome allocation and antibiotic-induced lysis rate with growth rate, focal species effects with the background community function, and abundance variance as a power of the mean abundance. In this review, we examine how comparisons and perturbations reveal when scaling relationships persist, shift, or break down, thereby helping to distinguish competing mechanistic interpretations. Together, these scaling relationships provide quantitative baselines for describing recurring organization across biological levels and probing the constraints that govern their applicability.",
+      "authors": [
+        "Chen X",
+        "Lei J",
+        "Wang WK",
+        "You L."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43073154",
+      "url": "https://europepmc.org/article/MED/43073154"
+    },
+    {
+      "title": "A generalized scaling law reveals synchrony-driven reorganization of brain dynamics across human lifespan.",
+      "doi": "10.1371/journal.pcbi.1014821",
+      "abstract": "Ecological systems obey universal scaling laws such as Taylor's law, which links population variance to the sample mean. Whether other complex systems with integrated and segregated network topology, the human brain, in particular, follow analogous scaling laws, and how these laws behave under synchronized neural activity, remains unknown. To address this question, our initial attempt to implement the Taylor's law, has been hindered because neural signals at all measurement scales contain both positive and negative values, whereas Taylor's law was restricted to non-negative ecological data. To circumvent this limitation, we extend spatial Taylor's law by replacing the sample mean with the root-mean-square (RMS) of the measurements, and apply this generalized law to detrended multivariate neural time series. The detrending operation has been performed as a necessary step to remove the trends and temporal mean from the data. Within this framework, we address our next question how synchronous or coordinated activity of the brain network influences the scaling law. We quantify synchrony using a dedicated metric of functional coordination and show analytically, and via numerical simulations using multivariate Poisson, negative binomial, uniform and gamma distributions, that the scaling exponent is inversely related to synchrony. Applying this approach to human fMRI data from three large cohorts (N\u2009=\u2009840, ages 18-88 years) reveals distinct age-related trajectories of the scaling exponent, with healthy aging characterized by a substantial synchrony-induced reduction in this exponent. The synchrony-scaling relationship remains stable during resting-state activity but progressively shifts during naturalistic tasks across the lifespan, and is pronounced in limbic, subcortical, and cerebellar subnetworks, indicating preservation at subnetwork levels. Finally, individuals with ADHD exhibit altered synchrony-scaling coupling, highlighting the potential clinical and translational utility of this generalized scaling metric.",
+      "authors": [
+        "Saha S",
+        "Hens C",
+        "Chakraborty P",
+        "Kapitaniak T",
+        "Deco G",
+        "Banerjee A",
+        "Dana SK",
+        "Roy D."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42832570",
+      "url": "https://europepmc.org/article/MED/42832570"
+    },
+    {
+      "title": "Extending 'Implementation science made too simple': integrating dissemination, scaling, and sustainability.",
+      "doi": "10.1186/s43058-026-01153-0",
+      "abstract": "<h4>Background</h4>Dissemination and implementation science aims to translate scientific findings into public benefits, but the field's inherent complexity and dense terminology often pose significant barriers to researchers, practitioners, and community partners. While implementation science has advanced rapidly, a critical need remains for simplified, accessible language to guide dissemination, scaling, and sustainability. Without adequately addressing these components, evidence-based innovations often remain localized, fail to reach their full potential, or result in only short-lived gains.<h4>Main body</h4>This paper extends the \"Made Simple\" language originally developed by Curran to simplify implementation concepts. Centered on the metaphor of \"the thing\" (the intervention, program, or policy), this extended \"Made Simple\" language provides plainspoken definitions for dissemination, scaling, and sustainability. Dissemination is described as the act of sharing \"the thing\" to spread knowledge and usage. Scaling involves the deliberate expansion of the reach and impact of \"the thing\" to more people, organizations, and systems. Sustainability focuses on the conditions and strategies required to keep \"the thing\" going in routine practice over time. This paper also integrates the concept of Designing for Dissemination and Sustainability, which emphasizes creating products that are in demand and usable from the beginning to ensure a strong fit with real-world contexts. An updated visual teaching tool is presented as an introduction for stakeholders to distinguish between the strategies used (the \"stuff we do\") and the outcomes achieved (\"how much, how well, how many, and how long\" they are achieved) across these domains.<h4>Conclusion</h4>By providing a shared, jargon-free vocabulary, this expanded tool lowers the barrier to entry for diverse stakeholders and investigators new to implementation science. It facilitates earlier engagement in the planning of dissemination, scaling, and sustainability, ultimately helping bridge the gap between discovery and broad, lasting population-level impact.",
+      "authors": [
+        "Kepper MM",
+        "Malone S",
+        "Kwan BM",
+        "Curran G",
+        "Koorts H",
+        "Brownson RC."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43058952",
+      "url": "https://europepmc.org/article/MED/43058952"
+    }
+  ]
+}

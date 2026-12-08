@@ -1,0 +1,87 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is attention?",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W3176860045",
+      "title": "What is attention?",
+      "doi": "10.1002/wcs.1570",
+      "abstract": "We define attention as \"the set of evolved brain processes that leads to adaptive and effective behavioral selection.\" Our emphasis is on understanding the biological and neural mechanisms that make the behavioral properties of attention possible. Although much has been learned about the functional operation of attention by postulating and testing different aspects of attention, our view is that the distinctions most frequently relied upon are much less useful for identifying the detailed biological mechanisms and brain circuits. Instead, we adopt an evolutionary perspective that, while speculative, generates a different set of guiding principles for understanding the form and function of attention. We then provide a thought experiment, introducing a device that we intend to serve as an intuition pump for thinking about how the brain processes for attention might be organized, and that illustrates the features of the biological processes that might ultimately answer the question. This article is categorized under: Cognitive Biology > Evolutionary Roots of Cognition Psychology > Attention Philosophy > Psychological Capacities.",
+      "authors": [
+        "Richard J. Krauzlis",
+        "Lupeng Wang",
+        "Gongchen Yu",
+        "Leor N. Katz"
+      ],
+      "publication_year": 2021,
+      "source": "Wiley Interdisciplinary Reviews Cognitive Science",
+      "cited_by_count": 84,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4315650183",
+      "title": "What Holds Attention? Linguistic Drivers of Engagement",
+      "doi": "10.1177/00222429231152880",
+      "abstract": "From advertisers and marketers to salespeople and leaders, everyone wants to hold attention. They want to make ads, pitches, presentations, and content that captivates audiences and keeps them engaged. But not all content has that effect. What makes some content more engaging? A multimethod investigation combines controlled experiments with natural language processing of 600,000 reading sessions from over 35,000 pieces of content to examine what types of language hold attention and why. Results demonstrate that linguistic features associated with processing ease (e.g., concrete or familiar words) and emotion both play an important role. Rather than simply being driven by valence, though, the effects of emotional language are driven by the degree to which different discrete emotions evoke arousal and uncertainty. Consistent with this idea, anxious, exciting, and hopeful language holds attention while sad language discourages it. Experimental evidence underscores emotional language's causal impact and demonstrates the mediating role of uncertainty and arousal. The findings shed light on what holds attention; illustrate how content creators can generate more impactful content; and, as shown in a stylized simulation, have important societal implications for content recommendation algorithms.",
+      "authors": [
+        "Jonah A. Berger",
+        "Wendy W. Moe",
+        "David A. Schweidel"
+      ],
+      "publication_year": 2023,
+      "source": "Journal of Marketing",
+      "cited_by_count": 162,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2091019327",
+      "title": "What attracts attention when driving?",
+      "doi": "10.1080/00140138608968272",
+      "abstract": "Twenty-five observers were asked to report what attracted their attention while driving along a 21\u00b79 km route through a suburban district. A second group of equal size made similar reports in the laboratory while watching a movie film of the same route. The results obtained from the laboratory trial closely parallelled those obtained in the field and it is concluded that laboratory studies using a movie simulation provide a satisfactory means of studying the distribution of attention using a concurrent verbal report technique. It is noted that the absence of a driving task has no substantial effect on attentive behaviour suggesting that the visual information presented by the movie film is sufficient to generate attentive processes characterstic of driving. It is found that advertising attracts a good proportion of attention but in those sections of the route where there was little advertising attention was directed to an even greater extent to other objects not related to driving. It seems that some 30 to 50% of attention is given to such objects, perhaps reflecting the spare capacity of the observers, and it does not follow that restriction of advertising would result in more attention being given to driving-related objects. About 15 to 20% of attention is given to traffic control devices which is not sufficient to ensure that all or even most traffic control devices are noticed. Consideration is given to what action could be taken to increase the chance of traffic control devices attracting attention.",
+      "authors": [
+        "P.K. Hughes",
+        "Barry L Cole"
+      ],
+      "publication_year": 1986,
+      "source": "Ergonomics",
+      "cited_by_count": 201,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2081672701",
+      "title": "What controls attention in natural environments?",
+      "doi": "10.1016/s0042-6989(01)00199-7",
+      "abstract": null,
+      "authors": [
+        "Hiroyuki Shinoda",
+        "Mary Hayhoe",
+        "Anurag Shrivastava"
+      ],
+      "publication_year": 2001,
+      "source": "Vision Research",
+      "cited_by_count": 252,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2475484159",
+      "title": "What Is Attention?",
+      "doi": "10.1007/978-1-4939-3435-5_2",
+      "abstract": null,
+      "authors": [
+        "Matei Manca\u015f"
+      ],
+      "publication_year": 2016,
+      "source": "Springer series in cognitive and neural systems",
+      "cited_by_count": 8,
+      "type": "book-chapter",
+      "is_retracted": false
+    }
+  ]
+}

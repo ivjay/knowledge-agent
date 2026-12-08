@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "all",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "All",
+      "abstract": "All or ALL may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=All&oldid=1385857808",
+      "revision": "1385857808",
+      "source": "wikipedia",
+      "word_count": 249,
+      "timestamp": "2026-11-15T16:27:08Z"
+    },
+    {
+      "title": "All In",
+      "abstract": "All In may refer to:",
+      "url": "https://en.wikipedia.org/w/index.php?title=All_In&oldid=1382696018",
+      "revision": "1382696018",
+      "source": "wikipedia",
+      "word_count": 448,
+      "timestamp": "2026-10-29T21:02:04Z"
+    },
+    {
+      "title": "All That",
+      "abstract": "All That is an American sketch comedy children's television series created by Brian Robbins and Mike Tollin. The series originally aired on Nickelodeon from April 16, 1994, to October 22, 2005, lasting ten seasons, and was produced by Tollin/Robbins Productions and by Schneider's Bakery in season ten. The pilot episode was originally shown as a special \"sneak peek\" on April 16, 1994, with the show officially debuting as a regular series on January 21, 1995.",
+      "url": "https://en.wikipedia.org/w/index.php?title=All_That&oldid=1389010806",
+      "revision": "1389010806",
+      "source": "wikipedia",
+      "word_count": 6474,
+      "timestamp": "2026-12-01T08:48:50Z"
+    }
+  ]
+}

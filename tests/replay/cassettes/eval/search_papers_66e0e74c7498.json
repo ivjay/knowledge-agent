@@ -1,0 +1,92 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "Who wrote the secret source code",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4402671641",
+      "title": "Who Wrote this Code? Watermarking for Code Generation",
+      "doi": "10.18653/v1/2024.acl-long.268",
+      "abstract": "Since the remarkable generation performance of large language models raised ethical and legal concerns, approaches to detect machine-generated text by embedding watermarks are being developed. However, we discover that the existing works fail to function appropriately in code generation tasks due to the task\u2019s nature of having low entropy. Extending a logit-modifying watermark method, we propose Selective WatErmarking via Entropy Thresholding (SWEET), which enhances detection ability and mitigates code quality degeneration by removing low-entropy segments at generating and detecting watermarks. Our experiments show that SWEET significantly improves code quality preservation while outperforming all baselines, including post-hoc detection methods, in detecting machine-generated code text. Our code is available inhttps://github.com/hongcheki/sweet-watermark.",
+      "authors": [
+        "T. Paul Lee",
+        "Seok\u2010Hee Hong",
+        "Jae\u2010Woo Ahn",
+        "Ilgee Hong",
+        "Hwaran Lee",
+        "Sangdoo Yun",
+        "Jamin Shin",
+        "Gunhee Kim"
+      ],
+      "publication_year": 2024,
+      "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "cited_by_count": 266,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4384009645",
+      "title": "SecretBench: A Dataset of Software Secrets",
+      "doi": "10.1109/msr59073.2023.00053",
+      "abstract": "According to GitGuardian\u2019s monitoring of public GitHub repositories, the exposure of secrets (API keys and other credentials) increased two-fold in 2021 compared to 2020, totaling more than six million secrets. However, no benchmark dataset is publicly available for researchers and tool developers to evaluate secret detection tools that produce many false positive warnings. The goal of our paper is to aid researchers and tool developers in evaluating and improving secret detection tools by curating a benchmark dataset of secrets through a systematic collection of secrets from open-source repositories. We present a labeled dataset of source codes containing 97,479 secrets (of which 15,084 are true secrets) of various secret types extracted from 818 public GitHub repositories. The dataset covers 49 programming languages and 311 file types.",
+      "authors": [
+        "Setu Kumar Basak",
+        "Lorenzo Neil",
+        "Bradley Reaves",
+        "Laurie A. Williams"
+      ],
+      "publication_year": 2023,
+      "source": "International Conference on Mining Software Repositories (MSR)",
+      "cited_by_count": 37,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W4214877787",
+      "title": "Unlocking the secrets of long non-coding RNAs in asthma",
+      "doi": "10.1136/thoraxjnl-2021-218359",
+      "abstract": "Asthma is a very heterozygous disease, divided in subtypes, such as eosinophilic and neutrophilic asthma. Phenotyping and endotyping of patients, especially patients with severe asthma who are refractory to standard treatment, are crucial in asthma management and are based on a combination of clinical and biological features. Nevertheless, the quest remains to find better biomarkers that distinguish asthma subtypes in a more clear and objective manner and to find new therapeutic targets to treat people with therapy-resistant asthma. In the past, research to identify asthma subtypes mainly focused on expression profiles of protein-coding genes. However, advances in RNA-sequencing technologies and the discovery of non-coding RNAs as important post-transcriptional regulators have provided an entire new field of research opportunities in asthma. This review focusses on long non-coding RNAs (lncRNAs) in asthma; these are non-coding RNAs with a length of more than 200 nucleotides. Many lncRNAs are differentially expressed in asthma, and several have been associated with asthma severity or inflammatory phenotype. Moreover, in vivo and in vitro functional studies have identified the mechanisms of action of specific lncRNAs. Although lncRNAs remain not widely studied in asthma, the current studies show the potential of lncRNAs as biomarkers and therapeutic targets as well as the need for further research.",
+      "authors": [
+        "Fien Gysens",
+        "Pieter Mestdagh",
+        "Eric de Bony de Lavergne",
+        "Tania Maes"
+      ],
+      "publication_year": 2022,
+      "source": "Thorax",
+      "cited_by_count": 36,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W7211921323",
+      "title": "The Secret Codes of the Mind: Eastern Philosophy",
+      "doi": null,
+      "abstract": "*The Secret Codes of the Mind: Eastern Philosophy*, Volume III, presents a systematic study of the major philosophical traditions of India, China, and Japan. The section on Indian philosophy traces the development of thought from the Vedas and Upanishads through Jainism, Buddhism, and Sikhism to the classical schools, including Yoga and Vedanta, as well as Tantra and Kashmir Shaivism. Central problems include the nature of reality and consciousness, the self, knowledge, action and karma, suffering, liberation, spiritual discipline, and competing accounts of the relation between individual existence and ultimate reality. The discussions of Chinese philosophy examine Confucianism, Daoism, and Buddhism, with particular attention to moral cultivation, social and political order, harmony, human nature, the Dao, spontaneity, and the relation between human life and the larger order of reality. The concluding section turns to Japanese philosophy, including Shinto, Buddhist traditions, Zen, and the Confucian inheritance, exploring impermanence, emptiness, self-cultivation, meditation, moral discipline, and the transformation of consciousness. Across these traditions, the volume approaches philosophy as both theoretical inquiry and a practice capable of reshaping perception, conduct, and the relation between self and world. Each lecture includes questions and assignments designed to support philosophical analysis, together with recommended literature for further study.",
+      "authors": [
+        "Andrew Kudin"
+      ],
+      "publication_year": 2026,
+      "source": "PhilPapers (PhilPapers Foundation)",
+      "cited_by_count": 0,
+      "type": "book",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W1653462337",
+      "title": "Finding Secrets and Secret Findings",
+      "doi": "10.1057/9781137403889_14",
+      "abstract": "Ethnography, inevitably, can only provide a partial account of the culture, society or field under study. James Clifford (1986: 7) wrote, \u2018Even the best ethnographic texts \u2026 are systems, or economies, of truth. Power and history work through them, in ways their authors cannot fully control.\u2019 Here, Clifford was referring to the construction of ethnographic writing and the fact that ethnographers inevitably must translate the reality of informants into a finished, narrative account. It is the ethnographer who ultimately chooses what to include or exclude in their authored expression of the cultures, lives and meanings that were observed and described to them in the field. Far from threatening the empirical value of the ethnographic endeavour, its partial nature can mirror \u2018the partiality of cultural and historical truths, the ways they are systematic and exclusive\u2019 (p. 6). Hammersley and Atkinson (1995: 255) argue, \u2018The relationship between the ethnographic text and its subject-matter may not be entirely straightforward. But it is not totally arbitrary \u2026 There are social actors and social life outside the text, and there are referential relationships between them.\u2019",
+      "authors": [
+        "Deborah H. Drake"
+      ],
+      "publication_year": 2015,
+      "source": "Palgrave Macmillan UK eBooks",
+      "cited_by_count": 9,
+      "type": "book-chapter",
+      "is_retracted": false
+    }
+  ]
+}

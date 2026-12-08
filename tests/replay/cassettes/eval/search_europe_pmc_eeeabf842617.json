@@ -1,0 +1,60 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is retrieval-augmented generation for knowledge",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "From Retrieval to Answerability: Versioned Evidence, Permission-Bound Search, and Institutional Control in Cloud Retrieval-Augmented Generation",
+      "doi": "10.20944/preprints202611.2311.v1",
+      "abstract": "Retrieval-augmented generation (RAG) is often described as a means of reducing unsupported answers by connecting a language model to an external collection of documents. In regulated cloud environments, however, a cited answer may still rely on an outdated document, an unauthorised passage, or an unreviewable sequence of processing decisions. This article develops an evidence-and-authority model of RAG trustworthiness. It uses a bounded, critical documentary synthesis of recent literature on cloud RAG and cyber-threat intelligence, together with relevant standards and closely related 2026 scholarship. The synthesis is interpretive rather than a systematic review or an empirical performance study. It identifies three necessary but non-substitutable functions: versioned provenance, permission-bound information flow, and actionable governance. The contribution is a set of testable control invariants, a query-level evidence record, an intervention ladder, and an evaluation protocol that distinguishes correct retrieval from supported answers, access control from information-flow protection, and audit completeness from effective accountability. Two hypothetical scenarios demonstrate how the architecture would handle policy revision and malicious semantic-cache reuse. The model also makes its limits explicit: it does not establish legal compliance, provide measured performance gains, or replace community authority over knowledge. Trustworthy RAG is proposed as a continuing organisational capacity to show what knowledge was used, why its use was permitted, and how an affected person can challenge the outcome.",
+      "authors": [
+        "Hossain MM."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Dynamic Knowledge Grounding for Retrieval-Augmented Generation: Uncertainty-Aware Evidence Fusion with Adaptive Retrieval Control",
+      "doi": "10.21203/rs.3.rs-11186227/v1",
+      "abstract": "<title>Abstract</title>  <p>Despite the success of Retrieval-Augmented Generation (RAG) as a paradigm to provide grounding of LLM output in external knowledge, current RAG approaches have three core limitations: (1) uniform retrieval for every query, which wastes computation and adds irrelevant noise; (2) evidence fusion via shallow combination, failing to model differential relevance and reliability among retrieved passages; and (3) no explicit grounding verification to prevent hallucination from propagating despite retrieval augmentation. We present FORGE (Factually-Optimized Retrieval for Grounded gEneration), a principled framework that addresses all three limitations through three tightly integrated modules: the Adaptive Retrieval Controller (ARC), which learns an uncertainty-driven policy for when, what, and how much to retrieve; the Evidence Fusion Network (EFN), which performs multi-granularity cross-attention fusion with passage-level reliability weighting; and the Grounding Verification Module (GVM), which provides token-level factual consistency checking with calibrated confidence scores. We provide rigorous theoretical analysis establishing: (i) \\(\\:\\mathcal{O}\\left(\\sqrt{T\\text{l}\\text{o}\\text{g}K}\\right)\\) retrieval regret bounds for the adaptive policy; (ii) information-theoretic optimality guarantees for evidence fusion under the rate-distortion framework; (iii) PAC-Bayes generalization bounds for grounding verification; and (iv) end-to-end hallucination rate reduction guarantees. Extensive experiments on eight benchmarks (Natural Questions, TriviaQA, HotpotQA, FEVER, ASQA, ELI5, PopQA, TruthfulQA) demonstrate that FORGE achieves state-of-the-art performance with 2.1\u20134.8 point improvements over the best baselines while reducing hallucination rates by 38.7% and retrieval costs by 42.3%.</p>",
+      "authors": [
+        "Satpute B",
+        "Jadhav C",
+        "Bharati R",
+        "Kshirsagar D."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Applications, Technical Characteristics, and Evaluation Approaches of Retrieval-Augmented Generation in Nursing: Scoping Review.",
+      "doi": "10.2196/98495",
+      "abstract": "<h4>Background</h4>Large language models (LLMs) show great potential for widespread application in the field of nursing; however, their limitations include hallucinations, insufficient domain knowledge, and delays in updating evidence. Retrieval-augmented generation (RAG), by combining external knowledge retrieval with text generation, holds promise for optimizing model outputs. However, current evidence on the use of RAG in nursing remains fragmented and has not been systematically synthesized.<h4>Objective</h4>This scoping review aims to map the applications of RAG in the nursing field, identify current research characteristics and gaps, and provide a foundational evidence base to inform future research and development of intelligent tools for nursing practice.<h4>Methods</h4>This study adopted the Arksey and O'Malley scoping review framework and followed PRISMA-ScR (Preferred Reporting Items for Systematic Reviews and Meta-Analyses Extension for Scoping Reviews) reporting standards. We systematically searched 9 databases-PubMed, Embase, Web of Science, Cochrane Library, Scopus, CNKI, VIP Database, Wanfang Database, and Sinomed-from inception to September 2026. Backward and forward citation searches were also conducted to identify additional eligible studies. Eligible publications were restricted to those in English or Chinese during study selection. Two independent reviewers completed study screening and data extraction, and descriptive synthesis was performed for all eligible records.<h4>Results</h4>A total of 28 studies published between 2024 and 2026 were included. The application of RAG in nursing primarily focused on 4 scenarios: patient education (n=9), nursing informatics (n=8), clinical decision support (n=7), and nursing education (n=4). The base LLMs included the GPT series, LLaMA, ChatGLM, and Doubao, among others, while the knowledge bases primarily integrated literature, clinical guidelines, institutional resources, and clinical data. Most studies relied on dense retrieval, while some incorporated hybrid retrieval, knowledge graphs, and reranking to achieve optimization. Generation and task-output evaluations were reported in 27 studies, whereas retrieval evaluation, safety and reliability evaluations, and implementation or outcome evaluations were less frequently reported. Only 4 studies were conducted in real-world clinical settings. Overall, RAG demonstrated potential to improve the accuracy and reliability of LLM-generated outputs in specific nursing tasks; however, most studies validated only in simulated environments.<h4>Conclusions</h4>This review systematically maps and synthesizes the application scenarios, technical characteristics, reporting completeness, evaluation methods, and research outcomes of RAG from the perspective of nursing tasks, further refining the evidence landscape for RAG research in nursing contexts. By summarizing the selection of base LLMs, knowledge bases and retrieval processes, the key elements of technical reports, and the areas for tiered evaluation, this review provides evidence-informed considerations for the design, validation, and reporting of future RAG-based nursing AI systems. The findings may assist clinical nurses, nursing educators, and hospital IT teams in identifying application scenarios, key safety requirements, and evaluation priorities, while also highlighting the necessity of conducting prospective validation within real-world nursing workflows.",
+      "authors": [
+        "Chen M",
+        "Ma A",
+        "Wang C",
+        "Lyu C",
+        "He Y",
+        "Xu Z",
+        "Li X",
+        "Cheng D",
+        "Li J",
+        "Wang L."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42986217",
+      "url": "https://europepmc.org/article/MED/42986217"
+    }
+  ]
+}

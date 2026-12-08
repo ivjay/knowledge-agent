@@ -1,0 +1,62 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What will be the dominant programming",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "The RAR-ely discussed roles of retinoic acid receptor signaling in female fertility.",
+      "doi": "10.1172/jci213023",
+      "abstract": "Reproduction is a complex process that requires the uterus to perform dynamic signaling within precisely timed windows. In this issue of JCI, Yin et al. extensively explored the isotype-specific contributions of retinoic acid receptor (RAR) signaling within the uterus in the context of fertility and pregnancy. Their findings established RAR signaling as necessary for several processes involved in successful pregnancy, such as implantation and decidualization, both within mouse models and primary human endometrial stromal cells. The work provides compelling evidence for further investigation of specific signatures of perturbed or defective RAR signaling within female infertility and pregnancy complications.",
+      "authors": [
+        "Unser AC",
+        "Monsivais D."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43116554",
+      "url": "https://europepmc.org/article/MED/43116554"
+    },
+    {
+      "title": "Generative Neuromorphic Programming of Mammalian Cells",
+      "doi": "10.64898/2026.09.18.752793",
+      "abstract": "Cells make decisions through densely interconnected regulatory networks that compute graded, analog responses[1, 2]. Synthetic biology has made cells programmable, but the field\u2019s dominant abstractions poorly match the analog nature of cells. Designing analog circuits that work in cells is challenging: predicting how components combine remains difficult, and the vast combinatorial space of parts, weights and topologies exceeds what experiments can explore. Here we establish generative programming of mammalian cells through a neuromorphic framework that compiles desired behavior into DNA. Composable regulatory devices built from RNA-targeting endoribonucleases (ERNs) supply signed weights and nonlinear activation, enabling multi-layer circuits with diverse multi-input analog responses. To predict and design such circuits, we develop biomorphic neural networks (BMNs): a compositional architecture that mirrors biological interactions, in which each basic process (transcription, translation, cleavage) is captured by a reusable neural block learned from the behavior of whole circuits that contain it. Recomposed into architectures absent from training, these models predict responses with errors often comparable to variability between experimental repeats. Inverting this process, our software package, the biocompiler, jointly optimizes topology, parts, and weights to realize specified target behaviors. Challenged with three target behaviors, the biocompiler proposed three previously unseen architectures; we built all three, and each reproduced its target behavior in mammalian cells in a single design pass without manual tuning. Generative neuromorphic programming thus offers a systematic route to engineering the analog computation native to living cells.",
+      "authors": [
+        "Disset J",
+        "Van De Mark C",
+        "Wachter GKA",
+        "Kuo S",
+        "Moorman A",
+        "Xu W",
+        "Tost EP",
+        "Monroy AB",
+        "Belta C",
+        "Weiss R."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Healing our intergenerational wounds: a praxis of community healing envisioned by refugee young adults engaging in participatory avatar-based community circles.",
+      "doi": "10.1186/s12939-026-02993-x",
+      "abstract": "Refugee communities across the world have long gathered to connect and support one another during times of crisis, and this has been well-documented. Despite the vast amount of literature pertaining to coping and resiliency among refugee communities, there is limited knowledge about refugee community healing. Approximately one in three refugees experiences depression, anxiety, or post-traumatic stress that can persist long after displacement. Dominant approaches within Western, Educated, Industrialized, Rich, Democratic (WEIRD) psychologies tend to conceptualize trauma through an individualistic lens, often overlooking social, historical, and collective dimensions of suffering. This can result in siloed findings with limited relevance to refugee communities. Addressing this gap, this paper reports on the third phase of a Decolonizing Participatory Action Research (PAR) study examining historical trauma and intergenerational healing among second-generation Tamil refugee young adults in Toronto. This community-driven study foregrounds a praxis of healing envisioned with, by, and for refugee communities. Two research questions guided the inquiry: (1) What elements are important for community healing among Tamil young adults? and (2) What do community healing practices and therapeutic interventions look like in this context? Using storytelling and participatory avatar-based community circles, alongside reflexive thematic analysis, seven key elements of community healing were identified: (1) agency and self-determination; (2) historical trauma-informed approaches; (3) cultural safety; (4) intergenerational connectedness and belonging; (5) destigmatized access and delivery; (6) holistic and authentic healing practices; and (7) truth-telling as justice. Findings highlight community healing as a dynamic, dialectical process, requiring both resistance to intersecting systems of oppression and the cultivation of radical hope for justice and liberation. Findings also emphasize the importance of culturally grounded, community-led interventions in promoting mental well-being. This study contributes innovative, participatory methodology and actionable insights for practitioners and policymakers, advancing a shift toward liberatory approaches to refugee health.",
+      "authors": [
+        "Thambinathan V",
+        "Wylie L",
+        "Ganesh D",
+        "Ramesh L",
+        "Kinsella EA."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42834379",
+      "url": "https://europepmc.org/article/MED/42834379"
+    }
+  ]
+}

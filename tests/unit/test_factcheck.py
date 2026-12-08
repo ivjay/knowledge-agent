@@ -11,6 +11,7 @@ import httpx
 import pytest
 
 from qa_agent.servers.factcheck import (
+    _factcheck_api_key,
     check_claim,
     search_claimreview,
     check_wikipedia_reliability,
@@ -143,7 +144,7 @@ async def test_check_claim_parses_results(monkeypatch):
         _mock_httpx_response(json_data=GOOGLE_FACTCHECK_RESPONSE)
     )
     monkeypatch.setattr("qa_agent.servers.factcheck.httpx.AsyncClient", mock_cls)
-    monkeypatch.setenv("GOOGLE_FACTCHECK_API_KEY", "fake-api-key-for-testing")
+    monkeypatch.setenv("GOOGLE_CLOUD_API_KEY", "fake-api-key-for-testing")
 
     result = await check_claim("Earth is flat")
 
@@ -171,7 +172,7 @@ async def test_check_claim_empty_results(monkeypatch):
         _mock_httpx_response(json_data=GOOGLE_FACTCHECK_EMPTY_RESPONSE)
     )
     monkeypatch.setattr("qa_agent.servers.factcheck.httpx.AsyncClient", mock_cls)
-    monkeypatch.setenv("GOOGLE_FACTCHECK_API_KEY", "fake-api-key-for-testing")
+    monkeypatch.setenv("GOOGLE_CLOUD_API_KEY", "fake-api-key-for-testing")
 
     result = await check_claim("some obscure claim")
 
@@ -181,15 +182,54 @@ async def test_check_claim_empty_results(monkeypatch):
 
 
 async def test_check_claim_no_api_key(monkeypatch):
-    """check_claim returns an error when no API key is configured."""
+    """check_claim returns a structured error when neither key name is configured."""
+    monkeypatch.delenv("GOOGLE_CLOUD_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_FACTCHECK_API_KEY", raising=False)
 
     result = await check_claim("any claim")
 
     assert isinstance(result, dict)
-    assert "error" in result
+    assert result["error_code"] == "missing_api_key"
+    assert "GOOGLE_CLOUD_API_KEY" in result["error"]
     assert result["total"] == 0
     assert result["results"] == []
+    assert result["query"] == "any claim"
+
+
+async def test_search_claimreview_no_api_key(monkeypatch):
+    """search_claimreview returns the same structured error without a key."""
+    monkeypatch.delenv("GOOGLE_CLOUD_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_FACTCHECK_API_KEY", raising=False)
+
+    result = await search_claimreview("any claim")
+
+    assert result["error_code"] == "missing_api_key"
+    assert "GOOGLE_CLOUD_API_KEY" in result["error"]
+    assert result["results"] == []
+
+
+def test_api_key_prefers_google_cloud_api_key(monkeypatch):
+    monkeypatch.setenv("GOOGLE_CLOUD_API_KEY", "cloud-key")
+    monkeypatch.setenv("GOOGLE_FACTCHECK_API_KEY", "legacy-key")
+    assert _factcheck_api_key() == "cloud-key"
+
+
+def test_api_key_falls_back_to_legacy_alias(monkeypatch):
+    monkeypatch.setenv("GOOGLE_CLOUD_API_KEY", "")
+    monkeypatch.setenv("GOOGLE_FACTCHECK_API_KEY", "legacy-key")
+    assert _factcheck_api_key() == "legacy-key"
+
+
+async def test_check_claim_uses_legacy_alias_when_only_it_is_set(monkeypatch):
+    mock_cls = _patch_httpx_client(_mock_httpx_response(json_data=GOOGLE_FACTCHECK_EMPTY_RESPONSE))
+    monkeypatch.setattr("qa_agent.servers.factcheck.httpx.AsyncClient", mock_cls)
+    monkeypatch.delenv("GOOGLE_CLOUD_API_KEY", raising=False)
+    monkeypatch.setenv("GOOGLE_FACTCHECK_API_KEY", "legacy-key")
+
+    result = await check_claim("anything")
+
+    assert "error" not in result
+    assert result["total"] == 0
 
 
 async def test_check_claim_handles_network_error(monkeypatch):
@@ -206,7 +246,7 @@ async def test_check_claim_handles_network_error(monkeypatch):
     mock_cls.return_value.__aexit__ = AsyncMock(return_value=False)
 
     monkeypatch.setattr("qa_agent.servers.factcheck.httpx.AsyncClient", mock_cls)
-    monkeypatch.setenv("GOOGLE_FACTCHECK_API_KEY", "fake-api-key-for-testing")
+    monkeypatch.setenv("GOOGLE_CLOUD_API_KEY", "fake-api-key-for-testing")
 
     result = await check_claim("any claim")
 
@@ -225,7 +265,7 @@ async def test_search_claimreview_parses_results(monkeypatch):
         _mock_httpx_response(json_data=CLAIMREVIEW_RESPONSE)
     )
     monkeypatch.setattr("qa_agent.servers.factcheck.httpx.AsyncClient", mock_cls)
-    monkeypatch.setenv("GOOGLE_FACTCHECK_API_KEY", "fake-api-key-for-testing")
+    monkeypatch.setenv("GOOGLE_CLOUD_API_KEY", "fake-api-key-for-testing")
 
     result = await search_claimreview("5G COVID")
 
@@ -244,7 +284,7 @@ async def test_search_claimreview_empty_results(monkeypatch):
         _mock_httpx_response(json_data=GOOGLE_FACTCHECK_EMPTY_RESPONSE)
     )
     monkeypatch.setattr("qa_agent.servers.factcheck.httpx.AsyncClient", mock_cls)
-    monkeypatch.setenv("GOOGLE_FACTCHECK_API_KEY", "fake-api-key-for-testing")
+    monkeypatch.setenv("GOOGLE_CLOUD_API_KEY", "fake-api-key-for-testing")
 
     result = await search_claimreview("zzz nonexistent claim zzz")
 

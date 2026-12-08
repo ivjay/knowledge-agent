@@ -1,0 +1,84 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What is the current state of",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2926751360",
+      "title": "Recovery after exercise: what is the current state of play?",
+      "doi": "10.1016/j.cophys.2019.03.007",
+      "abstract": null,
+      "authors": [
+        "Jonathan M. Peake"
+      ],
+      "publication_year": 2019,
+      "source": "Current Opinion in Physiology",
+      "cited_by_count": 88,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2099990834",
+      "title": "What Is the Current State-of-the-Art Imaging for Detection and Staging of Cholangiocarcinoma?",
+      "doi": "10.1634/theoncologist.11-8-913",
+      "abstract": "Cholangiocarcinoma is an adenocarcinoma that arises from the bile duct epithelium and is the second most common primary hepatobiliary cancer, after hepatocellular cancer, with approximately 2,500 cases annually in the U.S. However, cholangiocarcinoma remains a relatively rare disease, accounting for <2% of all human malignancies. Although the entire biliary tree is potentially at risk, tumors involving the biliary confluence or the right or left hepatic ducts (hilar cholangiocarcinoma) are most common and account for 40%-60% of all cases. Most patients present with advanced disease that is not amenable to surgical treatment. The median survival time for patients with intrahepatic cholangiocarcinoma without involvement of the hilum varies among centers from 18-30 months. The median survival time for patients with perihilar cholangiocarcinoma is slightly less, varying from 12-24 months. Despite the overall poor prognosis, survival after surgical treatment of hilar cholangiocarcinoma has improved during the past 10-15 years. This review highlights the imaging features of cholangiocarcinoma, with particular emphasis on the imaging techniques that can best assess tumor resectability and guide the surgeon regarding the potential extent of resection required in operable candidates.",
+      "authors": [
+        "James M. A. Slattery",
+        "Dushyant V. Sahani"
+      ],
+      "publication_year": 2006,
+      "source": "The Oncologist",
+      "cited_by_count": 119,
+      "type": "review",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2000841912",
+      "title": "What is the current state of scientific knowledge with regard to seasonal and decadal forecasting?",
+      "doi": "10.1088/1748-9326/7/1/015602",
+      "abstract": "Environmental factors, such as the frequency, intensity and duration of extreme weather events, are important drivers of migration and displacement of people. There is therefore a growing need for regional climate predictions for the coming seasons to decades. This paper reviews the current state of the art of seasonal to decadal climate prediction, focusing on the potential sources of skill, forecasting techniques, current capability and future prospects.",
+      "authors": [
+        "Doug M Smith",
+        "Adam A. Scaife",
+        "Ben P. Kirtman"
+      ],
+      "publication_year": 2012,
+      "source": "Environmental Research Letters",
+      "cited_by_count": 182,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2165895466",
+      "title": "What is the current state of Web Accessibility?",
+      "doi": "10.1109/wse.2006.23",
+      "abstract": "Two studies were conducted, focusing on the perceptions and current state of Web accessibility. It found a strong trend towards content management software, and considerable differences between how those who specialise in accessibility and those charged with Web maintenance assess and perceive accessibility. Both studies also revealed that there is very little awareness of Web accessibility issues and commitment of resources in many organisations. Recommendations are made for more training, especially for management",
+      "authors": [
+        "John W. Bailey",
+        "Elizabeth Burd"
+      ],
+      "publication_year": 2006,
+      "source": "IEEE International Symposium on Web Site Evolution (WSE)",
+      "cited_by_count": 15,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2046155744",
+      "title": "What is the current state of care for older people with dementia in general hospitals? A literature review",
+      "doi": "10.1177/1471301213520172",
+      "abstract": "This paper summarises a literature review focusing on the literature directly pertaining to the acute care of older people with dementia in general hospitals from 2007 onwards. Following thematic analysis, one overarching theme emerged: the consequences of being in hospital with seven related subthemes. Significantly, this review highlights that overall there remains mostly negative consequences and outcomes for people with dementia when they go into general hospitals. Although not admitted to hospital directly due to dementia, there are usually negative effects on the dementia condition from hospitalisation. The review suggests this is primarily because there is a tension between prioritisation of acute care for existing co-morbidities and person-centred dementia care. This is complicated by insufficient understanding of what constitutes person-centred care in an acute care context and a lack of the requisite knowledge and skills set in health care practitioners. The review also reveals a worrying lack of evidence for the effectiveness of mental health liaison posts and dementia care specialist posts in nursing. Finally, although specialist posts such as liaison and clinical nurse specialists and specialist units/shared care wards can enhance quality of care and reduce adverse consequences of hospitalisation (they do not significantly) impact on reducing length of stay or the cost of care.",
+      "authors": [
+        "Jan Dewing",
+        "Saskia Dijk"
+      ],
+      "publication_year": 2014,
+      "source": "Dementia",
+      "cited_by_count": 377,
+      "type": "review",
+      "is_retracted": false
+    }
+  ]
+}

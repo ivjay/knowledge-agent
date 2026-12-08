@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "larger",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Large",
+      "abstract": "Large means of great size.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Large&oldid=1280124955",
+      "revision": "1280124955",
+      "source": "wikipedia",
+      "word_count": 218,
+      "timestamp": "2025-03-12T17:16:10Z"
+    },
+    {
+      "title": "Large numbers",
+      "abstract": "Large numbers are numbers far larger than those encountered in everyday life, such as simple counting or financial transactions. These quantities appear prominently in mathematics, cosmology, cryptography, and statistical mechanics. Googology studies the naming conventions and properties of these immense numbers.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Large_numbers&oldid=1388131320",
+      "revision": "1388131320",
+      "source": "wikipedia",
+      "word_count": 5190,
+      "timestamp": "2026-11-26T19:06:16Z"
+    },
+    {
+      "title": "Larger sieve",
+      "abstract": "In number theory, the larger sieve is a sieve invented by Patrick X. Gallagher. The name denotes a heightening of the large sieve. Combinatorial sieves like the Selberg sieve are strongest, when only a few residue classes are removed, while the term large sieve means that this sieve can take advantage of the removal of a large number of up to half of all residue classes. The larger sieve can exploit the deletion of an arbitrary number of classes.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Larger_sieve&oldid=1348861242",
+      "revision": "1348861242",
+      "source": "wikipedia",
+      "word_count": 306,
+      "timestamp": "2026-04-14T17:07:11Z"
+    }
+  ]
+}

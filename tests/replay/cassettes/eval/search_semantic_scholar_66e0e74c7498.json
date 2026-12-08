@@ -1,0 +1,106 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "Who wrote the secret source code",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "e0749602783d68d8283eaae06a5f8c64e7e23b10",
+      "title": "Pushed by Accident: A Mixed-Methods Study on Strategies of Handling Secret Information in Source Code Repositories",
+      "doi": null,
+      "arxiv_id": "2211.06213",
+      "abstract": "Version control systems for source code, such as Git, are key tools in modern software development. Many developers use services like GitHub or GitLab for collaborative software development. Many software projects include code secrets such as API keys or passwords that need to be managed securely. Previous research and blog posts found that developers struggle with secure code secret management and accidentally leaked code secrets to public Git repositories. Leaking code secrets to the public can have disastrous consequences, such as abusing services and systems or making sensitive user data available to attackers. In a mixed-methods study, we surveyed 109 developers with version control system experience. Additionally, we conducted 14 in-depth semi-structured interviews with developers who experienced secret leakage in the past. 30.3% of our participants encountered code secret leaks in the past. Most of them face several challenges with secret leakage prevention and remediation. Based on our findings, we discuss challenges, such as estimating the risks of leaked secrets, and the needs of developers in remediating and preventing code secret leaks, such as low adoption requirements. We conclude with recommendations for developers and source code platform providers to reduce the risk of secret leakage.",
+      "authors": [
+        "Alexander Krause",
+        "Jan H. Klemmer",
+        "Nicolas Huaman",
+        "Dominik Wermke",
+        "Yasemin Acar",
+        "Sascha Fahl"
+      ],
+      "publication_year": 2022,
+      "venue": "USENIX Security Symposium",
+      "cited_by_count": 30,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "ac3ccd5662881830e37256d2675c8b3ea283e90c",
+      "title": "Methods for Estimating Seniors' Source Code Helpful for Next Challenge Depending on a Series of Programs Written by Each Student in Recent Exercises",
+      "doi": "10.1109/ICOCO59262.2023.10397851",
+      "arxiv_id": null,
+      "abstract": "In programming exercises, analysis of the source code created by learners is often used to support instructors. However, most existing studies used this analysis for estimating the learner's understanding or identifying learners who need support. We developed methods for automatically estimating seniors' source code helpful for next challenge depending on a series of codes written by each learner in recent exercises. Specifically, we built a machine learning model that outputs the labeled source code (helpful code) by receiving a series of programs each learner wrote. To build this model, we generate abstract syntax trees by compiling source codes and then convert them to token columns and weights. These are then classified into different solutions (i.e., program logic) using clustering and labeled accordingly. Results of evaluation have shown that our methods can estimate helpful source code with high accuracy.",
+      "authors": [
+        "S. Nakamura",
+        "Soichiro Sato",
+        "Yoshiki Sato",
+        "Y. Miyadera"
+      ],
+      "publication_year": 2023,
+      "venue": "2023 IEEE International Conference on Computing (ICOCO)",
+      "cited_by_count": 1,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "6c154aa3e00d2fa6307589c0bd16ec79f8131d21",
+      "title": "Language and Obfuscation Oblivious Source Code Authorship Attribution",
+      "doi": "10.1109/ACCESS.2020.3034932",
+      "arxiv_id": null,
+      "abstract": "Source Code Authorship Attribution can answer many interesting questions such as: Who wrote the malicious source code? Is the source code plagiarized, and does it infringe on copyright? Source Code Authorship Attribution is done by observing distinctive patterns of style in a source code whose author is unknown and comparing them with patterns learned from known authors\u2019 source codes. In this paper, we present an efficient approach to learn a novel representation using deep metric learning. The existing state of the art approaches tokenize the source code and work on the keyword level, limiting the elements of style they can consider. Our approach uses the raw character stream of source code. It can examine keywords and different stylistic features such as variable naming conventions or using tabs vs. spaces, enabling us to learn a richer representation than other keyword-based approaches. Our approach uses a character-level Convolutional Neural Network (CNN). We train the CNN to map the input character stream to a dense vector, mapping the source codes authored by the same author close to each other. In contrast, source codes written by different programmers are mapped farther apart in the embedding space. We then feed these source code vectors into the K-nearest neighbor (KNN) classifier that uses Manhattan-distance to perform authorship attribution. We validated our approach on Google Code Jam (GCJ) dataset across three different programming languages. We prepare our large-scale dataset in such a way that it does not induce type-I error. Our approach is more scalable and efficient than existing methods. We were able to achieve an accuracy of 84.94% across 20,458 authors, which is more than twice the scale of any previous study under a much more challenging setting.",
+      "authors": [
+        "Sarim Zafar",
+        "Muhammad Usman Sarwar",
+        "Saeed Salem",
+        "Muhammad Zubair Malik"
+      ],
+      "publication_year": 2020,
+      "venue": "IEEE Access",
+      "cited_by_count": 18,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "32733e5d5a18bfb2f5d79639ab5d1727cc84783d",
+      "title": "Who Wrote This? The Key to Zero-Shot LLM-Generated Text Detection Is GECScore",
+      "doi": "10.48550/arXiv.2405.04286",
+      "arxiv_id": "2405.04286",
+      "abstract": "The efficacy of detectors for texts generated by large language models (LLMs) substantially depends on the availability of large-scale training data. However, white-box zero-shot detectors, which require no such data, are limited by the accessibility of the source model of the LLM-generated text. In this paper, we propose a simple yet effective black-box zero-shot detection approach based on the observation that, from the perspective of LLMs, human-written texts typically contain more grammatical errors than LLM-generated texts. This approach involves calculating the Grammar Error Correction Score (GECScore) for the given text to differentiate between human-written and LLM-generated text. Experimental results show that our method outperforms current state-of-the-art (SOTA) zero-shot and supervised methods, achieving an average AUROC of 98.62% across XSum and Writing Prompts dataset. Additionally, our approach demonstrates strong reliability in the wild, exhibiting robust generalization and resistance to paraphrasing attacks. Data and code are available at: https://github.com/NLP2CT/GECScore.",
+      "authors": [
+        "Jun-Chao Wu",
+        "Runzhe Zhan",
+        "Derek F. Wong",
+        "Shu Yang",
+        "Xue-Bo Liu",
+        "L. Chao",
+        "Min Zhang"
+      ],
+      "publication_year": 2024,
+      "venue": "International Conference on Computational Linguistics",
+      "cited_by_count": 49,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "3228791b88f6e3bda0298661947af752430b4bc4",
+      "title": "Who Framed Roger Rabbit? Probably the Secret Codes",
+      "doi": "10.25172/slrf.76.1.1",
+      "arxiv_id": null,
+      "abstract": "Roger Rabbit was falsely accused of murdering Marvin Acme, the owner of Toontown, after photos revealed Acme\u2019s alleged affair with Roger\u2019s wife. A few snapshots, while seemingly harmless, brought a 104-minute journey into uncovering the truth and scandal behind the murder and proving Roger\u2019s innocence. And while the camera that took the photos was not necessarily a criminal justice technology that framed Roger Rabbit, there are real-life cases where a DNA software or a breathalyzer has negatively affected many defendants. Despite the proven usefulness of these technologies, it is not a perfect method in accusing and convicting defendants. The criminal justice system, however, might disagree. Yet, there are many occasions where technology has wrongfully accused an individual, and its lack of source code transparency has created a roadblock for defense counsel.\n\nThat roadblock is known as the trade secret privilege. When defense counsel seeks access to source code information to determine the accuracy and reliability of a technology\u2019s data outputs, the owners of these technologies claim \u201ctrade secret.\u201d By claiming that privilege, trade secret holders are exercising their intellectual property right to refuse disclosure of their technologies\u2019 secret information. But at what cost?\n\nIn early 2021, California Representative Mark Takano gave criminal defendants a glimpse of what the end of this seemingly absolute privilege could look like. That hopeful future clothes itself in the form of H.R. 2438, which would regulate admissibility of trade secret information and place a ban on claiming the privilege in criminal proceedings. And the bill\u2019s future may be solidified if Congress chooses to pass this bill, which it should. This Comment argues the lives and constitutional rights of defendants outweigh the protection of intellectual property in the criminal justice context. By evaluating the policy reasons favoring criminal defendants and considering the importance of trade secret rights, this Comment argues why H.R. 2438 should be passed to keep criminal justice technologies accountable and to ensure the liberty of innocent individuals.",
+      "authors": [
+        "J. M. de Jesus"
+      ],
+      "publication_year": 2023,
+      "venue": "SMU Law Review Forum",
+      "cited_by_count": 0,
+      "publication_types": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "algorithm",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Algorithm",
+      "abstract": "In mathematics and computer science, an algorithm is a finite sequence of mathematically rigorous instructions, typically used to solve a class of specific problems or to perform a computation. Algorithms are used as specifications for performing calculations and data processing. More advanced algorithms can use conditionals to divert the code execution through various routes and deduce valid inferences, achieving automation eventually. Using human characteristics as descriptors of machines in metaphorical ways was already practiced by Alan Turing with terms such as \"memory\", \"search\" and \"stimulus\".",
+      "url": "https://en.wikipedia.org/w/index.php?title=Algorithm&oldid=1388808511",
+      "revision": "1388808511",
+      "source": "wikipedia",
+      "word_count": 7355,
+      "timestamp": "2026-11-30T05:26:00Z"
+    },
+    {
+      "title": "Dijkstra's algorithm",
+      "abstract": "Dijkstra's algorithm is an algorithm for finding the shortest paths between nodes in a weighted graph, which may represent, for example, a road network. It was conceived by computer scientist Edsger W. Dijkstra in 1956 and published three years later.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dijkstra%27s_algorithm&oldid=1386385117",
+      "revision": "1386385117",
+      "source": "wikipedia",
+      "word_count": 6568,
+      "timestamp": "2026-11-18T06:16:42Z"
+    },
+    {
+      "title": "Shor's algorithm",
+      "abstract": "Shor's algorithm is a quantum algorithm for finding the prime factors of an integer. It was developed in 1994 by the American mathematician Peter Shor. It is one of the few known quantum algorithms with compelling potential applications and strong evidence of superpolynomial speedup compared to best known classical (non-quantum) algorithms. However, beating classical computers may require quantum computers with millions of qubits due to the overhead caused by quantum error correction.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shor%27s_algorithm&oldid=1389463111",
+      "revision": "1389463111",
+      "source": "wikipedia",
+      "word_count": 4256,
+      "timestamp": "2026-12-03T21:32:31Z"
+    }
+  ]
+}

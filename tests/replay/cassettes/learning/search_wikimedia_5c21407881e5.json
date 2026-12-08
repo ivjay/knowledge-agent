@@ -1,0 +1,28 @@
+{
+  "tool_name": "search_wikimedia",
+  "arguments": {
+    "project": "wikiversity",
+    "query": "hash table",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "PowerShell/Arrays and Hash Tables",
+      "url": "https://en.wikiversity.org/wiki/PowerShell/Arrays_and_Hash_Tables",
+      "snippet": "introduces PowerShell arrays and hash tables. After completing this lesson, you will be able to: Describe basic array and hash table concepts Create PowerShell",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Data Structures and Algorithms/Hash Tables",
+      "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/Hash_Tables",
+      "snippet": "A hash table is a data structure. A hash table has a corresponding hash function that it used to access the data in the hash table. Analogous to how you",
+      "project": "wikiversity"
+    },
+    {
+      "title": "Applied Programming/Dictionaries and Sets",
+      "url": "https://en.wikiversity.org/wiki/Applied_Programming/Dictionaries_and_Sets",
+      "snippet": "Wikipedia: Data structure Wikipedia: Dictionary (data structure) Wikipedia: Hash table Wikipedia: Key-value database Wikipedia: Set (abstract data type) Python",
+      "project": "wikiversity"
+    }
+  ]
+}

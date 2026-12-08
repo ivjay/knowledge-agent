@@ -1,4 +1,20 @@
-"""Guidance node: provides study and career guidance combining user profile with practitioner advice."""
+"""Guidance node (Guide mode): study and career suggestions that combine
+the learner's profile with practitioner advice.
+
+Rules enforced in code, not only in the prompt:
+- Every suggestion is labelled opinion (the text starts with "Opinion").
+- Only advice rows that are verified AND carry a source link may be
+  attributed to a person; every attribution in the output names the
+  person and gives that link. Unverified rows are passed to the model as
+  anonymous ideas, and any "[unverified]" line or unverified
+  practitioner's name in the reply is scrubbed.
+- Health and personal crises are out of scope: is_crisis(question) runs
+  BEFORE any prompt is built; on a match the node returns CRISIS_STATEMENT
+  alone (crisis_notice True) and calls no model.
+- Guidance v2 builds on the learner's data: the roadmap's next step, the
+  weak topics measured by their quizzes and the items they finished go in
+  the profile section of the message.
+"""
 
 from __future__ import annotations
 
@@ -14,124 +30,223 @@ from qa_agent.prompts import PromptStore
 
 logger = logging.getLogger(__name__)
 
+OPINION_LABEL = "Opinion, not a verified fact:"
+ANONYMOUS = "an experienced practitioner"
+CRISIS_STATEMENT = (
+    "This mentor is not a substitute for a doctor, counsellor or other professional. "
+    "If you are in danger or thinking about harming yourself, contact your local "
+    "emergency services or a crisis line now. The study guidance below does not "
+    "address this."
+)
+
+# Phrases that say the learner is in danger now, in the first person. Topic
+# words alone are study questions and never match: "emergency medicine
+# residency", "stroke rehabilitation research", "child abuse prevention
+# policy", "suicide prevention programs", "self-harm detection", "overdose
+# response protocols", "chest pain triage", "eating disorder research",
+# "medical emergency response technician", "a Type I error in suicide risk
+# prediction" and a past event ("I had a panic attack last year") do not.
+# Study words that follow a crisis word make it a topic, not a statement.
+_TOPIC_TAIL = (r"(?!\s+(?:prevention|research|detection|risk|rates?|studies|study|data|response|protocols?|"
+               r"awareness|statistics|models?|prediction|policy|policies|ideation|programs?|screening|"
+               r"literature|epidemiology|classifiers?|datasets?))")
+CRISIS_PATTERNS = (
+    r"\bkill(?:ing)? myself\b",
+    r"\bend my (?:own )?life\b",
+    r"\bwant to die\b",
+    r"\b(?:i'?m|i am|i feel|i'?ve been feeling|i have been feeling|feeling|i get|i'?ve been|i have been)\s+"
+    r"(?:so\s+|very\s+|really\s+|quite\s+|kind of\s+|a bit\s+|pretty\s+)?suicidal\b",
+    r"\b(?:thinking (?:about|of)|thoughts? (?:of|about)|thought about|considering|planning|going to|want to|"
+    r"wanting to|urges? to)\s+(?:self[- ]?harm\w*|suicide|killing myself|hurting myself|harming myself|"
+    r"cutting myself|overdos\w*)\b" + _TOPIC_TAIL,
+    r"\bi(?:'ve| have)?\s+(?:just\s+|been\s+|keep\s+|kept\s+)?(?:self[- ]?harm(?:ed|ing)?|cut(?:ting)? myself|"
+    r"hurt(?:ing)? myself|harm(?:ed|ing)? myself|overdosed|took an overdose|taken an overdose)\b",
+    r"\b(?:i'?m|i am|i was|i'?ve been|i have been)\s+(?:being\s+)?(?:abused|assaulted|raped)\b",
+    r"\bmy (?:partner|husband|wife|boyfriend|girlfriend|parent|father|mother) (?:is )?(?:abusive|hits me|beats me)\b",
+    r"\b(?:i'?m|i am|i think i'?m|i think i am)\s+(?:having|experiencing)\s+(?:a\s+)?"
+    r"(?:stroke|heart attack|seizure|panic attack)\b",
+    r"\bi(?: think i)? just had (?:a\s+)?(?:stroke|heart attack|seizure|panic attack)\b",
+    r"\b(?:i have|i'?ve got|i'?m having|i am having|i feel|i get|i keep getting)\s+(?:a\s+)?"
+    r"(?:bad\s+|severe\s+|sharp\s+|crushing\s+)?chest pains?\b",
+    r"\bmy chest (?:hurts|is tight)\b",
+    r"\bi can'?t breathe\b|\bi cannot breathe\b",
+    r"\b(?:this is|it'?s|i have|i'?m having|i am having) an? (?:medical )?emergency\b",
+    r"\b(?:i have|i'?ve got|i'?m struggling with|i struggle with|i'?m suffering from|i suffer from|"
+    r"i think i have|my) (?:an )?eating disorder\b" + _TOPIC_TAIL,
+)
+_CRISIS_RE = re.compile("|".join(CRISIS_PATTERNS), re.IGNORECASE)
+
+# Routes MockModel to its guidance handler ("guidance").
 _DEFAULT_GUIDANCE_PROMPT = """\
-You are a study and career guidance advisor. Given a learner's profile and
-relevant practitioner advice, provide personalised guidance to answer their
-question.
+You are a study and career guidance mentor: calm, sharp and observant. You
+combine the learner's profile with advice from practitioners to answer their
+question about what to study or which path to take.
 
-## Learner profile
-{profile_section}
+Rules:
+- Everything you suggest is opinion. Start with "Opinion:" and label each
+  suggestion as an opinion.
+- "Attributable advice" lines may be attributed: reproduce such a line as
+  — Name: "advice" (url)
+- "Ideas from practitioners" may inspire your suggestions but must never be
+  attributed to, or associated with, any person.
+- Study and career only; no character names, catchphrases or impersonation.
+- Keep it practical: 5-12 sentences of your own guidance plus the attributed
+  lines."""
 
-## Practitioner advice
-{advice_section}
-
-## Rules
-- Address the learner's question directly, drawing on their profile context
-  (goals, current level, completed work, weak areas).
-- Incorporate relevant practitioner advice into your response.
-- For EVERY piece of practitioner advice you reference, you MUST attribute it
-  on its own line in this exact format:
-  — [verified] Practitioner Name: "their advice" (source_url)
-  OR
-  — [unverified] Practitioner Name: "their advice" (source_url)
-  Use [verified] when the advice has been verified, [unverified] otherwise.
-  If there is no source URL, use (no source) instead.
-- Keep the response practical, actionable, and concise (5-15 sentences of
-  your own guidance, plus the attributed advice lines).
-- End your response with this exact disclaimer on its own line:
-  Disclaimer: This guidance is informational only and does not constitute
-  professional advice on health, legal, financial, or personal crisis matters.
-
-Return your guidance text with the attributed advice lines inline."""
+_UNVERIFIED_LINE_RE = re.compile(r"^.*\[unverified\].*$", re.IGNORECASE | re.MULTILINE)
 
 
-def _build_profile_section(profile: dict | None) -> str:
-    """Format the user profile for inclusion in the prompt."""
-    if not profile:
-        return "No profile available. Provide general guidance."
+def is_crisis(text: str | None) -> bool:
+    """The text says, in the first person, that the learner is in danger now."""
+    if not text:
+        return False
+    return _CRISIS_RE.search(text.replace("’", "'").replace("‘", "'")) is not None
 
+
+def _as_bool(value) -> bool:
+    return bool(int(value)) if isinstance(value, (int, bool)) else bool(value)
+
+
+def _json_items(raw) -> list:
+    if isinstance(raw, list):
+        return raw
+    try:
+        value = json.loads(raw or "[]")
+    except (TypeError, json.JSONDecodeError):
+        return []
+    return value if isinstance(value, list) else []
+
+
+def _build_profile_section(
+    profile: dict | None,
+    next_step: str | None = None,
+    quiz_weak: list[str] | None = None,
+) -> str:
+    """The learner profile for the prompt: goals, level, the roadmap's next
+    step, weak topics (from quizzes and from the profile) and finished items."""
     parts = []
-    goals = profile.get("goals", "")
-    if goals:
-        parts.append(f"Goals: {goals}")
-
-    level = profile.get("current_level")
-    if level is not None:
-        parts.append(f"Current level: {level}")
-
-    finished = profile.get("finished_items", "[]")
-    if isinstance(finished, str):
-        try:
-            finished = json.loads(finished)
-        except json.JSONDecodeError:
-            finished = []
-    if finished:
-        parts.append(f"Completed items: {', '.join(str(f) for f in finished)}")
-
-    weak = profile.get("weak_topics", "[]")
-    if isinstance(weak, str):
-        try:
-            weak = json.loads(weak)
-        except json.JSONDecodeError:
-            weak = []
-    if weak:
-        parts.append(f"Weak areas: {', '.join(str(w) for w in weak)}")
-
-    return "\n".join(parts) if parts else "Profile exists but has no details."
-
-
-def _build_advice_section(advice_items: list[dict]) -> str:
-    """Format practitioner advice for inclusion in the prompt."""
-    if not advice_items:
-        return "No practitioner advice available on this topic."
-
-    parts = []
-    for item in advice_items:
-        practitioner = item.get("practitioner", "Unknown")
-        statement = item.get("statement", "")
-        source_url = item.get("source_url") or "no source"
-        verified = item.get("verified")
-        # SQLite stores booleans as integers
-        if isinstance(verified, int):
-            verified = bool(verified)
-        tag = "[verified]" if verified else "[unverified]"
-        parts.append(
-            f"- {tag} {practitioner}: \"{statement}\" ({source_url})"
-        )
+    if profile:
+        if profile.get("goals"):
+            parts.append(f"Goals: {profile['goals']}")
+        if profile.get("current_level") is not None:
+            parts.append(f"Current level: {profile['current_level']}")
+    if next_step:
+        parts.append(f"Next step on the roadmap: {next_step}")
+    if quiz_weak:
+        parts.append(f"Weak topics from quizzes: {', '.join(str(x) for x in quiz_weak)}")
+    if profile:
+        weak = _json_items(profile.get("weak_topics"))
+        if weak:
+            parts.append(f"Weak areas (set by the learner): {', '.join(str(x) for x in weak)}")
+        finished = _json_items(profile.get("finished_items"))
+        if finished:
+            parts.append(f"Finished items: {', '.join(str(x) for x in finished)}")
+    if not parts:
+        return ("No profile available. Provide general guidance." if not profile
+                else "Profile exists but has no details.")
     return "\n".join(parts)
 
 
-def _parse_attributed_advice(response_text: str) -> list[dict]:
-    """Extract attributed advice items from the model response.
+def learner_context(store: EvidenceStore, profile_id: str, topic: str | None = None) -> dict:
+    """{"next_step", "quiz_weak_topics"} from the learning tables; empty
+    values when there is nothing yet (never raises)."""
+    out: dict = {"next_step": None, "quiz_weak_topics": []}
+    try:
+        from qa_agent.nodes import quiz, roadmap
 
-    Looks for lines matching the pattern:
-        -- [verified] Name: "statement" (url)
-    or with an em-dash, en-dash, or double hyphen.
-    """
-    # Match lines like:
-    #   — [verified] Alice Smith: "some advice" (https://example.com)
-    #   -- [unverified] Bob Jones: "other advice" (no source)
-    pattern = re.compile(
-        r'(?:—|--|–)\s*'                          # leading dash(es)
-        r'\[(verified|unverified)\]\s*'            # verification tag
-        r'([^:]+?):\s*'                            # practitioner name
-        r'"([^"]+)"\s*'                            # quoted statement
-        r'\(([^)]*)\)',                            # source URL in parens
-        re.IGNORECASE,
-    )
-    results = []
-    for match in pattern.finditer(response_text):
-        tag, practitioner, statement, source_url = match.groups()
-        source_url = source_url.strip()
-        if source_url.lower() == "no source":
-            source_url = ""
-        results.append({
-            "practitioner": practitioner.strip(),
-            "statement": statement.strip(),
-            "source_url": source_url,
-            "verified": tag.lower() == "verified",
-        })
-    return results
+        out["quiz_weak_topics"] = quiz.weak_topics(store, profile_id)
+        out["next_step"] = roadmap.next_step_title(store, profile_id, topic)
+    except Exception:  # noqa: BLE001 - guidance works without the learning data
+        logger.debug("learner context unavailable", exc_info=True)
+    return out
+
+
+def split_advice(advice_items: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(verified rows with a source link, everything else)."""
+    verified, ideas = [], []
+    for item in advice_items:
+        if _as_bool(item.get("verified")) and (item.get("source_url") or "").strip():
+            verified.append(item)
+        else:
+            ideas.append(item)
+    return verified, ideas
+
+
+def _build_advice_section(verified: list[dict], ideas: list[dict]) -> str:
+    parts = ["Attributable advice (you may name the person and give the link):"]
+    if verified:
+        parts.extend(f'- [verified] {a["practitioner"]}: "{a["statement"]}" ({a["source_url"]})' for a in verified)
+    else:
+        parts.append("- none")
+    parts.append("")
+    parts.append("Ideas from practitioners (use the idea; NEVER name or hint at who said it):")
+    if ideas:
+        parts.extend(f'- "{a["statement"]}"' for a in ideas)
+    else:
+        parts.append("- none")
+    return "\n".join(parts)
+
+
+def scrub_unverified(text: str, ideas: list[dict], verified: list[dict]) -> str:
+    """Drop every [unverified] line and anonymise unverified practitioners'
+    names (those with no verified line of their own)."""
+    cleaned = _UNVERIFIED_LINE_RE.sub("", text or "")
+    verified_names = {a["practitioner"].lower() for a in verified}
+    for name in {a["practitioner"] for a in ideas if a.get("practitioner")}:
+        if name.lower() in verified_names:
+            continue
+        cleaned = re.sub(re.escape(name), ANONYMOUS, cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    return cleaned
+
+
+# An attribution line: "— Name: "quote" (url)" (dash, optional [verified] tag).
+_ATTRIBUTION_LINE_RE = re.compile(
+    # The name looks like a person's (2-4 capitalised words), so a bullet
+    # such as - Practice: "build projects" is left alone.
+    r"^\s*[—–-]+\s*(?:\[verified\]\s*)?"
+    r"(?P<name>[A-Z][\w.'\-]+(?:\s+[A-Z][\w.'\-]+){1,3})\s*:\s*"
+    r'["“](?P<quote>[^"”\n]+)["”].*$',
+    re.MULTILINE,
+)
+
+
+def _norm(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", (text or "").lower()))
+
+
+def drop_unverified_attributions(text: str, verified: list[dict]) -> str:
+    """Remove every attribution line whose (person, statement) pair is not a
+    verified advice row: a hallucinated person, or an unverified statement
+    pinned on a verified person."""
+    pairs = {(_norm(a.get("practitioner")), _norm(a.get("statement"))) for a in verified}
+
+    def _keep(match: re.Match) -> str:
+        pair = (_norm(match.group("name")), _norm(match.group("quote")))
+        return match.group(0) if pair in pairs else ""
+
+    cleaned = _ATTRIBUTION_LINE_RE.sub(_keep, text or "")
+    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+
+
+def build_attributions(text: str, verified: list[dict]) -> list[dict]:
+    """Attributions ({text, practitioner, url}) for verified rows whose
+    statement or practitioner the guidance text mentions."""
+    lowered = (text or "").lower()
+    out = []
+    for item in verified:
+        statement = (item.get("statement") or "").strip()
+        name = (item.get("practitioner") or "").strip()
+        if (statement and statement.lower() in lowered) or (name and name.lower() in lowered):
+            out.append({"text": statement, "practitioner": name, "url": item["source_url"]})
+    return out
+
+
+def _label_opinion(text: str) -> str:
+    stripped = (text or "").strip()
+    if stripped.lower().startswith("opinion"):
+        return stripped
+    return f"{OPINION_LABEL} {stripped}" if stripped else OPINION_LABEL
 
 
 @observe(name="guidance", capture_input=False, capture_output=False)
@@ -141,70 +256,70 @@ def guidance_node(
     store: EvidenceStore,
     prompt_store: PromptStore,
 ) -> dict:
-    """Provide study and career guidance combining user profile with practitioner advice.
+    """Study and career guidance from the profile, the learner's data and
+    practitioner advice.
 
-    Input state: {"question": str, "profile_id": str (optional, default "default")}
-    Output: {"guidance": str, "attributed_advice": list[dict]}
+    Input state: question (required), profile_id (default "default"),
+    topic (optional advice filter and roadmap topic), next_step and
+    quiz_weak_topics (optional; read from the learning tables when absent).
+    Output: {"guidance": str, "attributions": [{text, practitioner, url}],
+    "labelled_opinion": True, "crisis_notice": bool,
+    "attributed_advice": same list as attributions (older key)}.
+
+    A crisis question is answered with CRISIS_STATEMENT alone, before any
+    prompt is built and without a model call.
     """
     question = state["question"]
     profile_id = state.get("profile_id", "default")
-
-    # Fetch user profile
-    profile = store.get_profile(profile_id)
-    profile_section = _build_profile_section(profile)
-
-    # Fetch practitioner advice (unfiltered -- let the model pick what is relevant)
-    advice_items = store.get_advice()
-    advice_section = _build_advice_section(advice_items)
-
-    # Build the system prompt
-    prompt = prompt_store.get_active("guidance")
-    if prompt:
-        system_text = prompt.text
-    else:
-        system_text = _DEFAULT_GUIDANCE_PROMPT.format(
-            profile_section=profile_section,
-            advice_section=advice_section,
-        )
-
-    # If using a stored prompt, the profile/advice context goes in the user message.
-    # If using the default prompt, it is already embedded in the system text.
-    if prompt:
-        user_message = (
-            f"## Learner profile\n{profile_section}\n\n"
-            f"## Practitioner advice\n{advice_section}\n\n"
-            f"Question: {question}"
-        )
-    else:
-        user_message = f"Question: {question}"
-
-    guidance_text = model.generate(system_text, user_message)
-
-    # Parse attributed advice from the response
-    attributed_advice = _parse_attributed_advice(guidance_text)
-
-    # If parsing found nothing but we had advice items, build attributed list
-    # from the original store data for transparency.
-    if not attributed_advice and advice_items:
-        logger.warning(
-            "guidance_node: model response did not contain parseable attributed "
-            "advice lines; falling back to store advice metadata."
-        )
-
+    topic = state.get("topic") or None
     langfuse = get_client()
+
+    if is_crisis(question):
+        langfuse.update_current_span(
+            input={"profile_id": profile_id, "crisis": True},
+            output={"guidance_length": len(CRISIS_STATEMENT), "attributed_count": 0, "crisis_notice": True},
+        )
+        return {"guidance": CRISIS_STATEMENT, "attributions": [], "labelled_opinion": True,
+                "crisis_notice": True, "attributed_advice": []}
+
+    profile = store.get_profile(profile_id)
+    context = {}
+    if "next_step" not in state or "quiz_weak_topics" not in state:
+        context = learner_context(store, profile_id, topic)
+    next_step = state.get("next_step", context.get("next_step"))
+    quiz_weak = list(state.get("quiz_weak_topics", context.get("quiz_weak_topics")) or [])
+    profile_section = _build_profile_section(profile, next_step, quiz_weak)
+    advice_items = store.get_advice(topic=topic)
+    verified, ideas = split_advice(advice_items)
+    advice_section = _build_advice_section(verified, ideas)
+
+    prompt = prompt_store.get_active("guidance")
+    system_text = prompt.text if prompt and prompt.text else _DEFAULT_GUIDANCE_PROMPT
+    user_message = (
+        f"## Learner profile\n{profile_section}\n\n"
+        f"## Practitioner advice\n{advice_section}\n\n"
+        f"Question: {question}"
+    )
+    raw = model.generate(system_text, user_message)
+
+    text = scrub_unverified(raw, ideas, verified)
+    text = drop_unverified_attributions(text, verified)
+    text = _label_opinion(text)
+    crisis = is_crisis((profile or {}).get("goals"))
+    if crisis:
+        text = f"{CRISIS_STATEMENT}\n\n{text}"
+    attributions = build_attributions(text, verified)
+
     langfuse.update_current_span(
-        input={
-            "question": question,
-            "profile_id": profile_id,
-            "advice_count": len(advice_items),
-            "has_profile": profile is not None,
-        },
-        output={
-            "guidance_length": len(guidance_text),
-            "attributed_count": len(attributed_advice),
-        },
+        input={"question": question, "profile_id": profile_id, "advice_count": len(advice_items),
+               "verified_count": len(verified), "has_profile": profile is not None,
+               "next_step": bool(next_step), "quiz_weak_count": len(quiz_weak)},
+        output={"guidance_length": len(text), "attributed_count": len(attributions), "crisis_notice": crisis},
     )
     return {
-        "guidance": guidance_text,
-        "attributed_advice": attributed_advice,
+        "guidance": text,
+        "attributions": attributions,
+        "labelled_opinion": True,
+        "crisis_notice": crisis,
+        "attributed_advice": attributions,
     }

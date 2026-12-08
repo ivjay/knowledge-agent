@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "retrieval-augmented",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Retrieval-augmented generation",
+      "abstract": "Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries. These documents supplement information from the LLM's pre-existing training data. This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data. For example, this enables LLM-based chatbots to access internal company data or generate responses based on authoritative sources. The technique was first proposed in 2020 and has since become a widely adopted approach in modern AI systems.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Retrieval-augmented_generation&oldid=1388271822",
+      "revision": "1388271822",
+      "source": "wikipedia",
+      "word_count": 2623,
+      "timestamp": "2026-11-27T10:37:38Z"
+    },
+    {
+      "title": "Vector database",
+      "abstract": "A vector database, vector store or vector search engine is a database that stores and retrieves embeddings of data in vector space. Vector databases typically implement approximate nearest neighbor algorithms so users can search for records semantically similar to a given input, unlike traditional databases which primarily look up records by exact match. Use-cases for vector databases include similarity search, semantic search, multi-modal search, recommendations engines, object detection, and retrieval-augmented generation (RAG).",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vector_database&oldid=1389043687",
+      "revision": "1389043687",
+      "source": "wikipedia",
+      "word_count": 1898,
+      "timestamp": "2026-12-01T13:27:05Z"
+    },
+    {
+      "title": "Prompt engineering",
+      "abstract": "Prompt engineering is the process of structuring natural language inputs to produce specified outputs from a generative AI model. Context engineering is the related area of software engineering that focuses on the management of non-prompt and prompt contexts supplied to the GenAI model, such as system instructions, metadata, API tools and tokens.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Prompt_engineering&oldid=1388811842",
+      "revision": "1388811842",
+      "source": "wikipedia",
+      "word_count": 5698,
+      "timestamp": "2026-11-30T05:57:49Z"
+    }
+  ]
+}

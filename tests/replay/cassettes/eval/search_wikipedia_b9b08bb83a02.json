@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "angels",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Angel",
+      "abstract": "An angel is a spiritual, heavenly, or supernatural entity, often depicted as humanoid with bird-like wings, frequently in the role as a messenger or intermediary between God and humanity in various traditions like the Abrahamic religions. Other roles include protectors and guides for humans, such as guardian angels, and servants of God. In Western belief-systems the term is often used to distinguish benevolent from malevolent intermediary beings.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Angel&oldid=1389403361",
+      "revision": "1389403361",
+      "source": "wikipedia",
+      "word_count": 11687,
+      "timestamp": "2026-12-03T13:50:39Z"
+    },
+    {
+      "title": "Hells Angels",
+      "abstract": "The Hells Angels Motorcycle Club (HAMC) is an international outlaw motorcycle club founded in California whose members typically ride Harley-Davidson motorcycles. In the United States and Canada, the Hells Angels are incorporated as the Hells Angels Motorcycle Corporation. Common nicknames for the club are the \"H.A.\", \"Red & White\", and \"81\". With a membership of over 6,000, and 592 charters in 66 countries, the HAMC is the largest outlaw biker club in the world.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hells_Angels&oldid=1389206051",
+      "revision": "1389206051",
+      "source": "wikipedia",
+      "word_count": 10124,
+      "timestamp": "2026-12-02T09:40:16Z"
+    },
+    {
+      "title": "Charlie's Angels",
+      "abstract": "Charlie's Angels is an American crime drama television series created by Ivan Goff and Ben Roberts for ABC. It originally aired from September 22, 1976, to June 24, 1981, airing for five seasons consisting of 115 episodes. It was produced by Spelling-Goldberg Productions. The show follows the crime-fighting adventures of three women working at a private detective agency in Los Angeles, California, and originally starred Kate Jackson, Farrah Fawcett, and Jaclyn Smith in the leading roles and John Forsythe providing the voice of their boss, the unseen Charlie Townsend, who directed the crime-fighting operations of the \"Angels\" over a speakerphone. There were a few casting changes: after the departure of Fawcett at the end of season 1, Cheryl Ladd joined in season 2 and remained on the show until its end. When Jackson departed at the end of season 3, Shelley Hack joined for season 4, and she was subsequently replaced by Tanya Roberts in season 5. Of all the actresses who played the \u201cAngels\u201d, only Jaclyn Smith appeared in every episode of the series.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Charlie%27s_Angels&oldid=1388425378",
+      "revision": "1388425378",
+      "source": "wikipedia",
+      "word_count": 8308,
+      "timestamp": "2026-11-28T04:08:46Z"
+    }
+  ]
+}

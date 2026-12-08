@@ -1,0 +1,60 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "How do random forests work as",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Relational random forests based on random relational rules",
+      "doi": null,
+      "abstract": "Random Forests have been shown to perform very well in propositional learning. FORF is an upgrade of Random Forests for relational data. In this paper we investigate shortcomings of FORF and propose an alternative algorithm, R\u2074F, for generating Random Forests over relational data. R\u2074F employs randomly generated relational rules as fully self-contained Boolean tests inside each node in a tree and thus can be viewed as an instance of dynamic propositionalization. The implementation of R\u2074F allows for the simultaneous or parallel growth of all the branches of all the trees in the ensemble in an efficient shared, but still single-threaded way. Experiments favorably compare R\u2074F to both FORF and the combination of static propositionalization together with standard Random Forests. Various strategies for tree initialization and splitting of nodes, as well as resulting ensemble size, diversity, and computational complexity of R\u2074F are also investigated",
+      "authors": [
+        "Pfahringer, Bernhard",
+        "Anderson, Grant"
+      ],
+      "publication_year": 2009,
+      "download_url": "https://core.ac.uk/download/29198640.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Random KNN feature selection - a fast and stable alternative to Random Forests",
+      "doi": "10.1186/1471-2105-12-450",
+      "abstract": "Abstract Background Successfully modeling high-dimensional data involving thousands of variables is challenging. This is especially true for gene expression profiling experiments, given the large number of genes involved and the small number of samples available. Random Forests (RF) is a popular and widely used approach to feature selection for such \"small n, large p problems.\" However, Random Forests suffers from instability, especially in the presence of noisy and/or unbalanced inputs. Results We present RKNN-FS, an innovative feature selection procedure for \"small n, large p problems.\" RKNN-FS is based on Random KNN (RKNN), a novel generalization of traditional nearest-neighbor modeling. RKNN consists of an ensemble of base k-nearest neighbor models, each constructed from a random subset of the input variables. To rank the importance of the variables, we define a criterion on the RKNN framework, using the notion of support. A two-stage backward model selection method is then developed based on this criterion. Empirical results on microarray data sets with thousands of variables and relatively few samples show that RKNN-FS is an effective feature selection approach for high-dimensional data. RKNN is similar to Random Forests in terms of classification accuracy without feature selection. However, RKNN provides much better classification accuracy than RF when each method incorporates a feature-selection step. Our results show that RKNN is significantly more stable and more robust than Random Forests for feature selection when the input data are noisy and/or unbalanced. Further, RKNN-FS is much faster than the Random Forests feature selection method (RF-FS), especially for large scale problems, involving thousands of variables and multiple classes. Conclusions Given the superiority of Random KNN in classification performance when compared with Random Forests, RKNN-FS's simplicity and ease of implementation, and its superiority in speed and stability, we propose RKNN-FS as a faster and more stable alternative to Random Forests in classification problems involving feature selection for high-dimensional datasets.</p",
+      "authors": [
+        "Li Shengqiao",
+        "Harner E James",
+        "Harner, E J",
+        "Adjeroh, Donald A",
+        "Donald A Adjeroh",
+        "Li, Shengqiao",
+        "Adjeroh Donald A",
+        "Shengqiao Li",
+        "E James Harner",
+        "Harner, E James"
+      ],
+      "publication_year": 2011,
+      "download_url": "https://core.ac.uk/download/8683530.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "A comprehensive comparison of random forests and support vector machines for microarray-based cancer classification",
+      "doi": "10.1186/1471-2105-9-319",
+      "abstract": "Abstract Background Cancer diagnosis and clinical outcome prediction are among the most important emerging applications of gene expression microarray technology with several molecular signatures on their way toward clinical deployment. Use of the most accurate classification algorithms available for microarray gene expression data is a critical ingredient in order to develop the best possible molecular signatures for patient care. As suggested by a large body of literature to date, support vector machines can be considered \"best of class\" algorithms for classification of such data. Recent work, however, suggests that random forest classifiers may outperform support vector machines in this domain. Results In the present paper we identify methodological biases of prior work comparing random forests and support vector machines and conduct a new rigorous evaluation of the two algorithms that corrects these limitations. Our experiments use 22 diagnostic and prognostic datasets and show that support vector machines outperform random forests, often by a large margin. Our data also underlines the importance of sound research design in benchmarking and comparison of bioinformatics algorithms. Conclusion We found that both on average and in the majority of microarray datasets, random forests are outperformed by support vector machines both in the settings when no gene selection is performed and when several popular gene selection methods are used.</p",
+      "authors": [
+        "Alexander Statnikov",
+        "Lily Wang",
+        "Constantin F Aliferis",
+        "Aliferis Constantin F",
+        "Wang Lily",
+        "Statnikov Alexander",
+        "Statnikov, Alexander",
+        "Wang, Lily",
+        "Aliferis, Constantin F"
+      ],
+      "publication_year": 2008,
+      "download_url": "https://core.ac.uk/download/8141851.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

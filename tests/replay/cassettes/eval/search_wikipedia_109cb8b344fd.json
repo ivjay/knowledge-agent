@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "lstm",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Long short-term memory",
+      "abstract": "Long short-term memory (LSTM) is a type of recurrent neural network (RNN) aimed at mitigating the vanishing gradient problem commonly encountered by traditional RNNs. Its relative insensitivity to gap length is its advantage over other RNNs, hidden Markov models, and other sequence learning methods. It aims to provide a short-term memory for RNN that can last thousands of timesteps. The name is made in analogy with long-term memory and short-term memory and their relationship, studied by cognitive psychologists since the early 20th century.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Long_short-term_memory&oldid=1388451588",
+      "revision": "1388451588",
+      "source": "wikipedia",
+      "word_count": 5375,
+      "timestamp": "2026-11-28T06:53:58Z"
+    },
+    {
+      "title": "LSTM (disambiguation)",
+      "abstract": "LSTM is long short-term memory, an artificial neural network.",
+      "url": "https://en.wikipedia.org/w/index.php?title=LSTM_(disambiguation)&oldid=1293691096",
+      "revision": "1293691096",
+      "source": "wikipedia",
+      "word_count": 85,
+      "timestamp": "2025-06-03T05:00:25Z"
+    },
+    {
+      "title": "Time-aware long short-term memory",
+      "abstract": "Time-aware LSTM (T-LSTM) is a long short-term memory (LSTM) unit capable of handling irregular time intervals in longitudinal patient records. T-LSTM was developed by researchers from Michigan State University, IBM Research, and Cornell University and was first presented in the Knowledge Discovery and Data Mining (KDD) conference.\nExperiments using real and synthetic data proved that T-LSTM auto-encoder outperformed widely used frameworks including LSTM and MF1-LSTM auto-encoders.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Time-aware_long_short-term_memory&oldid=1384549772",
+      "revision": "1384549772",
+      "source": "wikipedia",
+      "word_count": 121,
+      "timestamp": "2026-11-08T20:39:26Z"
+    }
+  ]
+}

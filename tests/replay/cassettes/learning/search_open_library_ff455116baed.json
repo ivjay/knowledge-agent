@@ -1,0 +1,59 @@
+{
+  "tool_name": "search_open_library",
+  "arguments": {
+    "query": "gradient descent",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "title": "Gradient Descent",
+      "authors": [
+        "Justin Fontenot"
+      ],
+      "year": 2018,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL30357624W"
+    },
+    {
+      "title": "Gradient Descent",
+      "authors": [
+        "Ostav Nadezhdu"
+      ],
+      "year": 2021,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL38342795W"
+    },
+    {
+      "title": "Machine Learning with R",
+      "authors": [
+        "Nizar Soilihi"
+      ],
+      "year": 2020,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL30795553W"
+    },
+    {
+      "title": "A gradient-descent improver for the automatic layout of network diagrams",
+      "authors": [
+        "Peter Michael McMurry"
+      ],
+      "year": 1991,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL42877238W"
+    },
+    {
+      "title": "When Can Nonconvex Optimization Problems be Solved with Gradient Descent? A Few Case Studies",
+      "authors": [
+        "Dar Gilboa"
+      ],
+      "year": 2020,
+      "edition_count": 1,
+      "ebook_access": "no_ebook",
+      "url": "https://openlibrary.org/works/OL32264394W"
+    }
+  ]
+}

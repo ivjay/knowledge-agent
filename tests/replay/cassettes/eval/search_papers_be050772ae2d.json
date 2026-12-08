@@ -1,0 +1,99 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "What are residual connections in deep",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2765720631",
+      "title": "Residual Connections Encourage Iterative Inference",
+      "doi": "10.48550/arxiv.1710.04773",
+      "abstract": "Residual networks (Resnets) have become a prominent architecture in deep learning. However, a comprehensive understanding of Resnets is still a topic of ongoing research. A recent view argues that Resnets perform iterative refinement of features. We attempt to further expose properties of this aspect. To this end, we study Resnets both analytically and empirically. We formalize the notion of iterative refinement in Resnets by showing that residual connections naturally encourage features of residual blocks to move along the negative gradient of loss as we go from one block to the next. In addition, our empirical analysis suggests that Resnets are able to perform both representation learning and iterative refinement. In general, a Resnet block tends to concentrate representation learning behavior in the first few layers while higher layers perform iterative refinement of features. Finally we observe that sharing residual layers naively leads to representation explosion and counterintuitively, overfitting, and we show that simple existing strategies can help alleviating this problem.",
+      "authors": [
+        "Stanis\u0142aw Jastrz\u0229bski",
+        "Devansh Arpit",
+        "Nicolas Ballas",
+        "Vikas Verma",
+        "Tong Che",
+        "Yoshua Bengio"
+      ],
+      "publication_year": 2017,
+      "source": "arXiv",
+      "cited_by_count": 199,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2408279554",
+      "title": "FractalNet: Ultra-Deep Neural Networks without Residuals",
+      "doi": "10.48550/arxiv.1605.07648",
+      "abstract": "We introduce a design strategy for neural network macro-architecture based on self-similarity. Repeated application of a simple expansion rule generates deep networks whose structural layouts are precisely truncated fractals. These networks contain interacting subpaths of different lengths, but do not include any pass-through or residual connections; every internal signal is transformed by a filter and nonlinearity before being seen by subsequent layers. In experiments, fractal networks match the excellent performance of standard residual networks on both CIFAR and ImageNet classification tasks, thereby demonstrating that residual representations may not be fundamental to the success of extremely deep convolutional neural networks. Rather, the key may be the ability to transition, during training, from effectively shallow to deep. We note similarities with student-teacher behavior and develop drop-path, a natural extension of dropout, to regularize co-adaptation of subpaths in fractal architectures. Such regularization allows extraction of high-performance fixed-depth subnetworks. Additionally, fractal networks exhibit an anytime property: shallow subnetworks provide a quick answer, while deeper subnetworks, with higher latency, provide a more accurate answer.",
+      "authors": [
+        "Gustav Larsson",
+        "Michael Maire",
+        "Gregory Shakhnarovich"
+      ],
+      "publication_year": 2016,
+      "source": "arXiv",
+      "cited_by_count": 1044,
+      "type": "preprint",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2866634454",
+      "title": "Image Super-Resolution Using Very Deep Residual Channel Attention Networks",
+      "doi": "10.1007/978-3-030-01234-2_18",
+      "abstract": null,
+      "authors": [
+        "Yulun Zhang",
+        "Kunpeng Li",
+        "Kai Li",
+        "Lichen Wang",
+        "Bineng Zhong",
+        "Yun Fu"
+      ],
+      "publication_year": 2018,
+      "source": "Lecture notes in computer science",
+      "cited_by_count": 7207,
+      "type": "conference-paper",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W2963993350",
+      "title": "Deep Residual Bidir-LSTM for Human Activity Recognition Using Wearable Sensors",
+      "doi": "10.1155/2018/7316954",
+      "abstract": "Human activity recognition (HAR) has become a popular topic in research because of its wide application. With the development of deep learning, new ideas have appeared to address HAR problems. Here, a deep network architecture using residual bidirectional long short-term memory (LSTM) is proposed. The advantages of the new network include that a bidirectional connection can concatenate the positive time direction (forward state) and the negative time direction (backward state). Second, residual connections between stacked cells act as shortcut for gradients, effectively avoiding the gradient vanishing problem. Generally, the proposed network shows improvements on both the temporal (using bidirectional cells) and the spatial (residual connections stacked) dimensions, aiming to enhance the recognition rate. When testing with the Opportunity dataset and the public domain UCI dataset, the accuracy is significantly improved compared with previous results.",
+      "authors": [
+        "Yu Zhao",
+        "Rennong Yang",
+        "Guillaume Chevalier",
+        "Ximeng Xu",
+        "Zhenxing Zhang"
+      ],
+      "publication_year": 2018,
+      "source": "Mathematical Problems in Engineering",
+      "cited_by_count": 419,
+      "type": "article",
+      "is_retracted": false
+    },
+    {
+      "openalex_id": "https://openalex.org/W3170065215",
+      "title": "ResTS: Residual Deep interpretable architecture for plant disease detection",
+      "doi": "10.1016/j.inpa.2021.06.001",
+      "abstract": "Recently many methods have been induced for plant disease detection by the influence of Deep Neural Networks in Computer Vision. However, the dearth of transparency in these types of research makes their acquisition in the real-world scenario less approving. We propose an architecture named ResTS (Residual Teacher/Student) that can be used as visualization and a classification technique for diagnosis of the plant disease. ResTS is a tertiary adaptation of formerly suggested Teacher/Student architecture. ResTS is grounded on a Convolutional Neural Network (CNN) structure that comprises two classifiers (ResTeacher and ResStudent) and a decoder. This architecture trains both the classifiers in a reciprocal mode and the conveyed representation between ResTeacher and ResStudent is used as a proxy to envision the dominant areas in the image for categorization. The experiments have shown that the proposed structure ResTS (F1 score: 0.991) has surpassed the Teacher/Student architecture (F1 score: 0.972) and can yield finer visualizations of symptoms of the disease. Novel ResTS architecture incorporates the residual connections in all the constituents and it executes batch normalization after each convolution operation which is dissimilar to the formerly proposed Teacher/Student architecture for plant disease diagnosis. Residual connections in ResTS help in preserving the gradients and circumvent the problem of vanishing or exploding gradients. In addition, batch normalization after each convolution operation aids in swift convergence and increased reliability. All test results are attained on the PlantVillage dataset comprising 54 306 images of 14 crop species.",
+      "authors": [
+        "Dhruvil Shah",
+        "Vishvesh Trivedi",
+        "Vinay Sheth",
+        "Aakash Shah",
+        "Uttam Chauhan"
+      ],
+      "publication_year": 2021,
+      "source": "Information Processing in Agriculture",
+      "cited_by_count": 157,
+      "type": "article",
+      "is_retracted": false
+    }
+  ]
+}

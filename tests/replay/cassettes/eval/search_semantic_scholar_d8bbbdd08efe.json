@@ -1,0 +1,109 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "Are CNNs obsolete for computer vision",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "af4f64af208fd0e2f54e6f5abb04075e1dd77512",
+      "title": "Pediatric radius torus fractures in x-rays\u2014how computer vision could render lateral projections obsolete",
+      "doi": "10.3389/fped.2022.1005099",
+      "arxiv_id": null,
+      "abstract": "It is an indisputable dogma in extremity radiography to acquire x-ray studies in at least two complementary projections, which is also true for distal radius fractures in children. However, there is cautious hope that computer vision could enable breaking with this tradition in minor injuries, clinically lacking malalignment. We trained three different state-of-the-art convolutional neural networks (CNNs) on a dataset of 2,474 images: 1,237 images were posteroanterior (PA) pediatric wrist radiographs containing isolated distal radius torus fractures, and 1,237 images were normal controls without fractures. The task was to classify images into fractured and non-fractured. In total, 200 previously unseen images (100 per class) served as test set. CNN predictions reached area under the curves (AUCs) up to 98% [95% confidence interval (CI) 96.6%\u201399.5%], consistently exceeding human expert ratings (mean AUC 93.5%, 95% CI 89.9%\u201397.2%). Following training on larger data sets CNNs might be able to effectively rule out the presence of a distal radius fracture, enabling to consider foregoing the yet inevitable lateral projection in children. Built into the radiography workflow, such an algorithm could contribute to radiation hygiene and patient comfort.",
+      "authors": [
+        "M. Janisch",
+        "G. Apfaltrer",
+        "Franko Hr\u017ei\u0107",
+        "C. Castellani",
+        "Barbara Mittl",
+        "G. Singer",
+        "F. Lindbichler",
+        "A. Pilhatsch",
+        "E. Sorantin",
+        "S. Tschauner"
+      ],
+      "publication_year": 2022,
+      "venue": "Frontiers in Pediatrics",
+      "cited_by_count": 18,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "c60171fc656e2f9efcc061a2bb37f8457d899574",
+      "title": "Turning old models fashion again: Recycling classical CNN networks using the Lattice Transformation",
+      "doi": "10.48550/arXiv.2109.13885",
+      "arxiv_id": "2109.13885",
+      "abstract": "In the early 1990s, the first signs of life of the CNN era were given: LeCun et al. proposed a CNN model trained by the backpropagation algorithm to classify low-resolution images of handwritten digits. Undoubtedly, it was a breakthrough in the field of computer vision. But with the rise of other classification methods, it fell out fashion. That was until 2012, when Krizhevsky et al. revived the interest in CNNs by exhibiting considerably higher image classification accuracy on the ImageNet challenge. Since then, the complexity of the architectures are exponentially increasing and many structures are rapidly becoming obsolete. Using multistream networks as a base and the feature infusion precept, we explore the proposed LCNN cross-fusion strategy to use the backbones of former state-of-the-art networks on image classification in order to discover if the technique is able to put these designs back in the game. In this paper, we showed that we can obtain an increase of accuracy up to 63.21% on the NORB dataset we comparing with the original structure. However, no technique is definitive. While our goal is to try to reuse previous state-of-the-art architectures with few modifications, we also expose the disadvantages of our explored strategy.",
+      "authors": [
+        "A. D. de Almeida",
+        "Fl\u00e1vio B. Vidal"
+      ],
+      "publication_year": 2021,
+      "venue": "arXiv.org",
+      "cited_by_count": 1,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "0fd4692e891a5523d539d20e176569ee6a4f429a",
+      "title": "Real-Time Hand Tracking and Trajectory Gesture Recognition",
+      "doi": "10.1109/ICCIT63348.2025.10989294",
+      "arxiv_id": null,
+      "abstract": "With the advent of modern technologies, traditional input devices such as the mouse, keyboard, and remote control are becoming obsolete due to their lack of flexibility. In today's society, humans primarily communicate with computers using body language or voice commands, which are now widely integrated into most electronic devices. Hand gestures, in particular, are highly effective in human-computer interaction due to their natural expressiveness. However, vision-based hand gesture recognition systems face challenges such as complex backgrounds, illumination variations, and other environmental factors. Additionally, reliably detecting and tracking hands to extract trajectory information from video scenes remains a difficult task due to the diverse appearances of human hands, including variations in hand shapes, skin colors, illuminations, orientations, and scales in color images. Distinguishing between meaningful and meaningless motion trajectories further complicates dynamic hand gesture recognition. To address these challenges, a real-time hand tracking and gesture recognition system is proposed. This project implements real-time hand tracking and landmark estimation using Python, OpenCV, and MediaPipe. Hand trajectory gesture recognition is then achieved using a customized Convolutional Neural Network (CNN) with three convolutional layers, one flatten layer, and two fully connected layers. The network is built and trained using Matlab and trained model is exported to python using scipy.io module for model deployment. The model was trained on the MNIST dataset, which consists of 10 numeric gestures (0\u20139) with an overall testing accuracy of 97. 21%. When implemented on trajectory-based gestures, the system yielded an accuracy of 87.1%.",
+      "authors": [
+        "M. Asaari",
+        "Ooi Shin Yi",
+        "Sami Abdulla Mohsen Saleh",
+        "Mohamad Khairi Ishak"
+      ],
+      "publication_year": 2025,
+      "venue": "2025 4th International Conference on Computing and Information Technology (ICCIT)",
+      "cited_by_count": 7,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "fc223c480d126130f968ce4a4f80c54706b10e38",
+      "title": "A DeNoising FPN With Transformer R-CNN for Tiny Object Detection",
+      "doi": "10.1109/TGRS.2024.3396489",
+      "arxiv_id": "2406.05755",
+      "abstract": "Despite notable advancements in the field of computer vision (CV), the precise detection of tiny objects continues to pose a significant challenge, largely due to the minuscule pixel representation allocated to these objects in imagery data. This challenge resonates profoundly in the domain of geoscience and remote sensing, where high-fidelity detection of tiny objects can facilitate a myriad of applications ranging from urban planning to environmental monitoring. In this article, we propose a new framework, namely, DeNoising feature pyramid network (FPN) with Trans R-CNN (DNTR), to improve the performance of tiny object detection. DNTR consists of an easy plug-in design, DeNoising FPN (DN-FPN), and an effective Transformer-based detector, Trans region-based convolutional neural network (R-CNN). Specifically, feature fusion in the FPN is important for detecting multiscale objects. However, noisy features may be produced during the fusion process since there is no regularization between the features of different scales. Therefore, we introduce a DN-FPN module that utilizes contrastive learning to suppress noise in each level\u2019s features in the top\u2013down path of FPN. Second, based on the two-stage framework, we replace the obsolete R-CNN detector with a novel Trans R-CNN detector to focus on the representation of tiny objects with self-attention. The experimental results manifest that our DNTR outperforms the baselines by at least 17.4% in terms of $\\text {AP}_{vt}$ on the AI-TOD dataset and 9.6% in terms of average precision (AP) on the VisDrone dataset, respectively. Our code will be available at https://github.com/hoiliu-0801/DNTR.",
+      "authors": [
+        "Hou-I Liu",
+        "Yu-Wen Tseng",
+        "Kai-Cheng Chang",
+        "Pin-Jyun Wang",
+        "Hong-Han Shuai",
+        "Wen-Huang Cheng"
+      ],
+      "publication_year": 2024,
+      "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+      "cited_by_count": 205,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "8a2edc0d8f9aab43f48a3ccbb054ac85d5325804",
+      "title": "Artificial Intelligence in Detecting Fake Academic Certificates",
+      "doi": "10.55041/ijsrem60078",
+      "arxiv_id": null,
+      "abstract": "Abstract\n\n\n\n\nThe selling of fake academic diplomas has become a major international business that endangers the usual legitimacy of academic institutions and the security of the labor force. With billions of dollars in illegal revenues through the operation of the so-called diploma mills and the digital methods of forgery actually moving beyond the reach of the naked eye, the old methods of manual verification, usually marked by bureaucratic latency and human error, have become obsolete. The proposed research report is a thorough study exploring how Artificial Intelligence (AI) can be\n\nradically applied to the field of document forensics and credential validation. We discuss a multilayered technological model based on Deep Learning (DL) networks, i.e., Convolutional Neural Networks (CNNs) and Graph Convolutional networks (GCNs) and forensic tools such as Error\n\nLevel Analysis (ELA) and Optical Character Recognition (OCR). We go even further to the application of blockchain technology as an unchangeable register to support the authenticity of the digital credentials. This report reveals the promise of using AI in automating the detection of micro-anomalies that can be used to identify forgery by conducting a stringent analysis of methodologies, such as the mathematical foundations of the Structural Similarity Index Measure (SSIM) and the cryptographic logic of smart contracts. We offer comprehensive performance measures of the modern literature where accuracy rates are above 97 percent in the controlled settings, yet we approach the so-called innovative threat to the adversarial attacks with seriousness and the ethical discussions on transparency of algorithms are also stated. This paper seeks to offer a conclusive technical architecture of the implementation of AI-based verification systems.\n\nKeywords:\n\nThe AI, artificial intelligence, Fake Certificate Detection, Deep learning, Computer vision, Pentium blockchain, Convolutional neural network, error level analysis, Optical Character Recognition, academic integrity, Graph convolutional networks.",
+      "authors": [
+        "Swati Joshi",
+        "S. Gole",
+        "A. Bhosale"
+      ],
+      "publication_year": 2026,
+      "venue": "INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does deep Q-learning play Atari",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1908.06040v2",
+      "title": "Performing Deep Recurrent Double Q-Learning for Atari Games",
+      "doi": null,
+      "abstract": "Currently, many applications in Machine Learning are based on define new models to extract more information about data, In this case Deep Reinforcement Learning with the most common application in video games like Atari, Mario, and others causes an impact in how to computers can learning by himself with only information called rewards obtained from any action. There is a lot of algorithms modeled and implemented based on Deep Recurrent Q-Learning proposed by DeepMind used in AlphaZero and Go. In this document, We proposed Deep Recurrent Double Q-Learning that is an implementation of Deep Reinforcement Learning using Double Q-Learning algorithms and Recurrent Networks like LSTM and DRQN.",
+      "authors": [
+        "Felipe Moreno-Vera"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1908.06040v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1312.5602v1",
+      "title": "Playing Atari with Deep Reinforcement Learning",
+      "doi": null,
+      "abstract": "We present the first deep learning model to successfully learn control policies directly from high-dimensional sensory input using reinforcement learning. The model is a convolutional neural network, trained with a variant of Q-learning, whose input is raw pixels and whose output is a value function estimating future rewards. We apply our method to seven Atari 2600 games from the Arcade Learning Environment, with no adjustment of the architecture or learning algorithm. We find that it outperforms all previous approaches on six of the games and surpasses a human expert on three of them.",
+      "authors": [
+        "Volodymyr Mnih",
+        "Koray Kavukcuoglu",
+        "David Silver",
+        "Alex Graves",
+        "Ioannis Antonoglou",
+        "Daan Wierstra",
+        "Martin Riedmiller"
+      ],
+      "publication_year": 2013,
+      "url": "http://arxiv.org/abs/1312.5602v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1801.00904v4",
+      "title": "ScreenerNet: Learning Self-Paced Curriculum for Deep Neural Networks",
+      "doi": null,
+      "abstract": "We propose to learn a curriculum or a syllabus for supervised learning and deep reinforcement learning with deep neural networks by an attachable deep neural network, called ScreenerNet. Specifically, we learn a weight for each sample by jointly training the ScreenerNet and the main network in an end-to-end self-paced fashion. The ScreenerNet neither has sampling bias nor requires to remember the past learning history. We show the networks augmented with the ScreenerNet achieve early convergence with better accuracy than the state-of-the-art curricular learning methods in extensive experiments using three popular vision datasets such as MNIST, CIFAR10 and Pascal VOC2012, and a Cart-pole task using Deep Q-learning. Moreover, the ScreenerNet can extend other curriculum learning methods such as Prioritized Experience Replay (PER) for further accuracy improvement.",
+      "authors": [
+        "Tae-Hoon Kim",
+        "Jonghyun Choi"
+      ],
+      "publication_year": 2018,
+      "url": "http://arxiv.org/abs/1801.00904v4",
+      "cited_by_count": 0
+    }
+  ]
+}

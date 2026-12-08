@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does dropout prevent overfitting in",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Robustness-oriented RF-RFE-TCN framework for PEMFC degradation and remaining useful life prediction.",
+      "doi": "10.3389/fchem.2026.1919324",
+      "abstract": "<h4>Introduction</h4>Accurate proton exchange membrane fuel cell (PEMFC) prognosis requires evaluation beyond low errors on familiar operating records. We assess the reliability, robustness, and transferability of a previously explored random-forest recursive feature elimination-temporal convolutional network (RF-RFE-TCN) pipeline for voltage degradation and remaining useful life (RUL) prediction.<h4>Methods</h4>Particle swarm optimization tunes the network architecture. Feature selection and standardization are fitted to training data only, with a fixed 24-step input history and chronological evaluation. Voltage forecasts are mapped to threshold-based RUL, while Monte Carlo dropout provides prediction intervals. Synthetic perturbation and cross-regime transfer tests characterize sensitivity to changing conditions.<h4>Result</h4>The test mean absolute errors (MAEs) are 0.0452 V (FC1) and 0.0478 V (FC2). Under the reported synthetic perturbations, R<sup>2</sup> ranges from 0.91 to 0.95 and MAE from 0.05 to 0.07 V. Relative to the 0.045 V FC1 reference error, direct high-to-low-load and FC1-to-FC2 transfer increase MAE to 0.068 and 0.082 V, respectively.<h4>Discussion</h4>These findings support leakage-controlled and uncertainty-aware evaluation while highlighting the limits of direct transfer. The predictor uses physically motivated inputs but lacks explicit electrochemical constraints; independently varied thermal, humidity, stoichiometric, and load-cycling regimes require further validation.",
+      "authors": [
+        "Ma H",
+        "Tong Y",
+        "Hung YM",
+        "Wang X."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43135668",
+      "url": "https://europepmc.org/article/MED/43135668"
+    },
+    {
+      "title": "Enhanced convolutional neural networks by using adaptive conditional dropout with dynamic regularization.",
+      "doi": "10.1038/s41598-026-47812-z",
+      "abstract": "Deep convolutional networks have high capacity and thus tend to overfit, especially when trained on restricted or imbalanced data, which compromises their applicability to safety applications. To address this, we propose Conditional Dropout with Dynamic Regularization (CDDR), a simple phase aware regularization method that requires no architectural changes. In CDDR, dropout is completely disabled during the first four epochs to encourage dropout free feature learning. From the fifth epoch onward, the dropout rate is adaptively determined depending on the derivative of the first order of the training loss, and then its value is fixed for the remainder of training. Meanwhile, the L2 weight decay strength is also updated according to training dynamics. Additionally, during training the CDDR method uses the conditional dropout technique, and optionally at the time of inference, Monte Carlo Dropout is applied in order to approximate predictive uncertainty. When applied to VGG-16 and ResNet-18 on CIFAR-10, CIFAR-100, and Tiny ImageNet, CDDR surpass DropBlock, standard Dropout, and SpatialDropout, by achieving up to\u2009+\u20093.3% on CIFAR-10,\u2009+\u20099.27% on CIFAR-100, and\u2009+\u20093.94% on Tiny ImageNet while reducing the train test gap by 58.8% on CIFAR-100. These results show the effectiveness of CDDR in enhancing current CNN structures, especially in applications where data scarcity and class imbalance occur.",
+      "authors": [
+        "Ayka\u00e7 M",
+        "Baha Aldin N",
+        "Safa Aldin Baha Aldin S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42191777",
+      "url": "https://europepmc.org/article/MED/42191777"
+    },
+    {
+      "title": "Research on Time Difference Prediction of RTD Fluxgate Sensors Based on an Improved Transformer Neural Network.",
+      "doi": "10.3390/s26154776",
+      "abstract": "Accurately predicting time-difference signals is a key prerequisite for extracting effective temporal characteristics from the output of RTD fluxgate sensors and enhancing the measurement reliability of the sensors. However, the nonlinear characteristics and temporal dependencies of residence time difference (RTD)-fluxgate time-difference signals make accurate prediction difficult. In this study, an improved Transformer neural network model is proposed for RTD-fluxgate time-difference signals. By introducing positional encoding, the proposed method incorporates temporal position information into the Transformer model, enabling effective extraction of temporal features from sensor output signals. To alleviate overfitting during model training, dropout and weight decay strategies are introduced to improve the generalization capability of the prediction model. The predicted time-difference signals are analyzed and the key temporal features are extracted for sensor signal processing applications. The proposed method is compared with feedforward neural networks and long short-term memory networks. Experimental results obtained under the same constant magnetic field demonstrate that the proposed method improves cosine similarity (CS) by 37% and 4%, and reduces mean square error (MSE) by 29% and 2%, respectively. The results verify the effectiveness of the proposed approach for RTD-fluxgate time-difference signal prediction and provide a data-driven method for sensor signal analysis and performance evaluation in magnetic measurement applications. This method provides a novel approach for predicting the time-difference signals of RTD fluxgate sensors, offering a reliable reference for subsequent signal processing and improving the accuracy and consistency of magnetic field data.",
+      "authors": [
+        "Li G",
+        "Pang N",
+        "Guo H",
+        "Yang Y",
+        "Hu X."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42590553",
+      "url": "https://europepmc.org/article/MED/42590553"
+    }
+  ]
+}

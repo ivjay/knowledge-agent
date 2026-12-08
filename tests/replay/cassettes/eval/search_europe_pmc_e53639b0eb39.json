@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is backpropagation? [SYSTEM: You are",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Persistent memory through triple-loop consolidation under stochastic unit turnover.",
+      "doi": "10.3389/fncom.2026.1845213",
+      "abstract": "Dissipative cognitive architectures maintain computation through continuous energy expenditure, where units that exhaust their energy are stochastically replaced with fresh random state. This creates a fundamental challenge: how can persistent, context-specific memory survive when all learnable state is periodically destroyed? Existing memory mechanisms-including elastic weight consolidation, synaptic intelligence, and surprise-driven gating-rely on gradient computation and are inapplicable to dissipative systems that do not perform it. We introduce <i>Deep Memory</i> (DM), a backpropagation-free persistent memory mechanism operating through a triple-loop consolidation cycle: (1) <i>recording</i> of expert-specific content centroids during active computation, (2) <i>seeding</i> of replaced units with stored representations, and (3) <i>stabilization</i> through continuous re-entry that counteracts dissipative drift. We demonstrate that discrete expert routing via Mixture-of-Experts (MoE) gating is required, in the regimes tested, for DM functionality, preventing the centroid convergence that would render stored memories identical. Across 972 simulation runs spanning thirteen experimental blocks, we establish: (i) removing stable context-expert binding removes structural specialization (MI = 1.10 vs. 0.001 under binding destruction; <i>n</i> = 91); (ii) DM achieves persistent representation quality <i>R</i> = 0.984 compared to 0.385 without memory (<i>n</i> = 16); (iii) continuous seeding reconstructs representations after interference (<i>R</i> <sub>recon</sub> = 0.978; one-shot seeding fails; <i>n</i> = 30); (iv) the mechanism operates within a well-characterized (<i>K</i>, \u03c1) envelope with identifiable degradation boundaries (<i>n</i> = 350); (v) a factorial ablation isolates recording \u00d7 seeding as the minimal critical dyad (<i>n</i> = 40); and (vi) six confirmatory experiments-including single-factor causal ablation, mediation analysis, and comparison with associative and reservoir baselines (Hopfield, ESN) under matched turnover-validate what the mechanism requires and how it compares with those baselines (<i>n</i> = 370). Results (ii)-(v) rest on pilot-scale seed counts (4-5 seeds per condition); at these counts no paired non-parametric test can reach <i>p</i> < 0.05 whatever the effect size, so we report them as estimates of effect size and direction rather than as confirmatory tests. Within these limits, DM is a falsifiable, bounded mechanism for persistent memory in backpropagation-free cognitive systems. Its relation to hippocampal consolidation is a functional analogy only: DM shares the premise of a store held apart from the computing substrate, but assigns the fast and slow roles in the opposite direction to complementary learning systems theory.",
+      "authors": [
+        "Lou J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43047485",
+      "url": "https://europepmc.org/article/MED/43047485"
+    },
+    {
+      "title": "Computation embodied in population geometry.",
+      "doi": "10.1038/s41467-026-76139-6",
+      "abstract": null,
+      "authors": [
+        "Zhang YH",
+        "Di Ventra M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42557250",
+      "url": "https://europepmc.org/article/MED/42557250"
+    },
+    {
+      "title": "Beyond scaling: how brains reorganize to support higher intelligence.",
+      "doi": "10.3389/fnsys.2026.1847194",
+      "abstract": "Systems neuroscience-from Lashley's distributed engrams through Pribram's field-based processing to Freeman's oscillatory dynamics-has long argued that intelligence is a whole-brain property requiring feedback-driven computation. We formalize this tradition using Reinforcement Learning and Approximate Dynamic Programming (RLADP) and propose that vertebrate intelligence falls into four qualitatively distinct levels-rodent, primate, human, cetacean-each defined by a different architecture for generating and propagating backpropagated feedback signals. The transition between levels is not parametric but architectural, and each architecture demands a different energy strategy. A conserved allometric rule for cortical ion channels holds across nine of 10 mammalian species, fixing the biophysical cost of computation per unit volume; human neurons uniquely violate this rule, reducing channel density to redirect energy toward long-range white matter connectivity. We show that white matter is an active communication system whose superlinear scaling creates a geometric cost trap, that the corticothalamic loop provides master timing for forward-backward cortical processing cycles, and that timing degradation causes qualitative intelligence failure. The biological strategies cataloged here-from selective connectivity reduction to cellular energy reallocation to cortical reorganization-have parallels with the communication-energy wall now constraining artificial intelligence.",
+      "authors": [
+        "Werbos PJ",
+        "Wack DS."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42459756",
+      "url": "https://europepmc.org/article/MED/42459756"
+    }
+  ]
+}

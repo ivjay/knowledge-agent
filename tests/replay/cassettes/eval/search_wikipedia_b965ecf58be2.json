@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "autoencoders",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Autoencoder",
+      "abstract": "An autoencoder is a type of artificial neural network used to learn efficient codings of unlabeled data. An autoencoder learns two functions: an encoding function that transforms the input data, and a decoding function that recreates the input data from the encoded representation. The autoencoder learns an efficient representation (encoding) for a set of data, typically for dimensionality reduction, to generate lower-dimensional embeddings for subsequent use by other machine learning algorithms.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Autoencoder&oldid=1375973936",
+      "revision": "1375973936",
+      "source": "wikipedia",
+      "word_count": 5534,
+      "timestamp": "2026-09-21T05:41:12Z"
+    },
+    {
+      "title": "Variational autoencoder",
+      "abstract": "In machine learning, a variational autoencoder (VAE) is an artificial neural network architecture introduced by Diederik P. Kingma and Max Welling in 2013. It is part of the families of probabilistic graphical models and variational Bayesian methods.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Variational_autoencoder&oldid=1385104882",
+      "revision": "1385104882",
+      "source": "wikipedia",
+      "word_count": 2901,
+      "timestamp": "2026-11-11T22:17:33Z"
+    },
+    {
+      "title": "Vision transformer",
+      "abstract": "A vision transformer (ViT) is a transformer designed for computer vision. A ViT decomposes an input image into a series of patches, serializes each patch into a vector, and maps it to a smaller dimension with a single matrix multiplication. These vector embeddings are then processed by a transformer encoder as if they were token embeddings.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vision_transformer&oldid=1385988714",
+      "revision": "1385988714",
+      "source": "wikipedia",
+      "word_count": 4843,
+      "timestamp": "2026-11-16T07:40:52Z"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "What is the chemical formula for",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "5eb3e4d263bf37821067cc3b8b6f52a18a202ec7",
+      "title": "What to expect of the high-school student in chemical formula and equation writing",
+      "doi": "10.1021/ed005p304",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "O. L. Brauer"
+      ],
+      "publication_year": 1928,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "9bfea1cad4e236c5c905a7435cc698dd3f20d9e1",
+      "title": "\u201cKamchatite\u201d diamond aggregate from northern Kamchatka, Russia: New find of diamond formed by gas phase condensation or chemical vapor deposition\u2014Discussion",
+      "doi": "10.2138/am-2018-6708",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Cr Ti and Si chemical composition of the standard dia solidified lava flow. They contain impurities of F",
+        "Shipilo Et Favor Of The The Reason For Mn-Ni-Fe Inclusions E.G.",
+        "This Is One Of The Nature Of The Described Of Silicides The"
+      ],
+      "publication_year": null,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "bbfdb02af4693105dc6d7eea655807d4bac04187",
+      "title": "General Session Topics",
+      "doi": "10.1089/ast.2006.6.222",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Carnegie Institution",
+        "Ares Astrobiology Group",
+        "A. Meibom",
+        "M. S\u00e9lo",
+        "de la Mati\u00e8re",
+        "NASA-Johnson Space Center",
+        "Museum Of Natural History",
+        "V. Kolb",
+        "D. Chemistry",
+        "Mineral-Molecule Interactions",
+        "Steele",
+        "J. Maule",
+        "An Iron Biosignature",
+        "M. I. of",
+        "J. Kirschvink",
+        "U. Connecticut",
+        "V. Krasnopolsky",
+        "500-Ma-Old Microscopic",
+        "A. Czaja",
+        "U. at",
+        "O. Carolina",
+        "Ossietzky Universit\u00e4t",
+        "Japan",
+        "Norway",
+        "A. R. Center",
+        "The Universe",
+        "Nasa Ames Research Center",
+        "R. Malhotra",
+        "R. Strom",
+        "Takashi Ito",
+        "Yoshida Astronomical Observatory",
+        "Of Sciences",
+        "In Washington",
+        "O. California",
+        "M. Fogel",
+        "Atmosphere",
+        "U. Colorado",
+        "M. Tolbert",
+        "Possiblity for Life on Enceladus",
+        "Institute of Technology",
+        "L. Yung"
+      ],
+      "publication_year": 2006,
+      "venue": "",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

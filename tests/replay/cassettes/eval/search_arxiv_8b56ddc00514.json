@@ -1,0 +1,53 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How does sequence-to-sequence learning work for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1711.00350v3",
+      "title": "Generalization without systematicity: On the compositional skills of sequence-to-sequence recurrent networks",
+      "doi": null,
+      "abstract": "Humans can understand and produce new utterances effortlessly, thanks to their compositional skills. Once a person learns the meaning of a new verb \"dax,\" he or she can immediately understand the meaning of \"dax twice\" or \"sing and dax.\" In this paper, we introduce the SCAN domain, consisting of a set of simple compositional navigation commands paired with the corresponding action sequences. We then test the zero-shot generalization capabilities of a variety of recurrent neural networks (RNNs) trained on SCAN with sequence-to-sequence methods. We find that RNNs can make successful zero-shot generalizations when the differences between training and test commands are small, so that they can apply \"mix-and-match\" strategies to solve the task. However, when generalization requires systematic compositional skills (as in the \"dax\" example above), RNNs fail spectacularly. We conclude with a proof-of-concept experiment in neural machine translation, suggesting that lack of systematicity might be partially responsible for neural networks' notorious training data thirst.",
+      "authors": [
+        "Brenden M. Lake",
+        "Marco Baroni"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1711.00350v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1612.04108v1",
+      "title": "Corporate Disruption in the Science of Machine Learning",
+      "doi": null,
+      "abstract": "This MSc dissertation considers the effects of the current corporate interest on researchers in the field of machine learning. Situated within the field's cyclical history of academic, public and corporate interest, this dissertation investigates how current researchers view recent developments and negotiate their own research practices within an environment of increased commercial interest and funding. The original research consists of in-depth interviews with 12 machine learning researchers working in both academia and industry. Building on theory from science, technology and society studies, this dissertation problematizes the traditional narratives of the neoliberalization of academic research by allowing the researchers themselves to discuss how their career choices, working environments and interactions with others in the field have been affected by the reinvigorated corporate interest of recent years.",
+      "authors": [
+        "Sam Work"
+      ],
+      "publication_year": 2016,
+      "url": "http://arxiv.org/abs/1612.04108v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2205.10195v2",
+      "title": "Unsupervised Flow-Aligned Sequence-to-Sequence Learning for Video Restoration",
+      "doi": null,
+      "abstract": "How to properly model the inter-frame relation within the video sequence is an important but unsolved challenge for video restoration (VR). In this work, we propose an unsupervised flow-aligned sequence-to-sequence model (S2SVR) to address this problem. On the one hand, the sequence-to-sequence model, which has proven capable of sequence modeling in the field of natural language processing, is explored for the first time in VR. Optimized serialization modeling shows potential in capturing long-range dependencies among frames. On the other hand, we equip the sequence-to-sequence model with an unsupervised optical flow estimator to maximize its potential. The flow estimator is trained with our proposed unsupervised distillation loss, which can alleviate the data discrepancy and inaccurate degraded optical flow issues of previous flow-based methods. With reliable optical flow, we can establish accurate correspondence among multiple frames, narrowing the domain difference between 1D language and 2D misaligned frames and improving the potential of the sequence-to-sequence model. S2SVR shows superior performance in multiple VR tasks, including video deblurring, video super-resolution, and compressed video quality enhancement. Code and models are publicly available at https://github.com/linjing7/VR-Baseline",
+      "authors": [
+        "Jing Lin",
+        "Xiaowan Hu",
+        "Yuanhao Cai",
+        "Haoqian Wang",
+        "Youliang Yan",
+        "Xueyi Zou",
+        "Yulun Zhang",
+        "Luc Van Gool"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2205.10195v2",
+      "cited_by_count": 0
+    }
+  ]
+}

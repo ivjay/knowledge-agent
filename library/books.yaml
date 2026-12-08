@@ -1,0 +1,112 @@
+# Recommended books (plan: "Recommended books, target 50").
+#
+# One entry per book. recommendation_url is REQUIRED and must be a page where
+# the named person recommends the book (a talk, post or reading list). No book
+# text is stored for paid books. An entry without a working link is rejected
+# by qa_agent.library.books.load_books and never reaches the store.
+#
+# Fields:
+#   title              the book's title (required)
+#   author             the book's author(s)
+#   recommended_by     the person who recommends it on the linked page
+#   recommendation_url the page with the recommendation (required, http(s))
+#   notes              your own notes
+#   proposed           true when the agent proposed the entry and checked the
+#                      link opened; the human reviews and may remove it
+#
+# Entries below were proposed on 2026-12-03. Each recommendation_url was
+# opened live that day (HTTP 200) and the book's title was found on the page
+# next to the recommendation. No machine-learning book with a named
+# recommender on a checked page was found within that session's request
+# budget besides Ross; the remaining slots are left for the human.
+books:
+  - title: "Code Complete (2nd edition)"
+    author: "Steve McConnell"
+    recommended_by: "Jeff Atwood"
+    recommendation_url: "https://blog.codinghorror.com/recommended-reading-for-developers/"
+    notes: "\"Make this the first book you read\" (list last updated September 2025)"
+    proposed: true
+
+  - title: "The Mythical Man-Month"
+    author: "Frederick P. Brooks Jr."
+    recommended_by: "Jeff Atwood"
+    recommendation_url: "https://blog.codinghorror.com/recommended-reading-for-developers/"
+    notes: "\"Arguably the only classic book in our field.\""
+    proposed: true
+
+  - title: "The Pragmatic Programmer: From Journeyman to Master"
+    author: "Andrew Hunt and David Thomas"
+    recommended_by: "Jeff Atwood"
+    recommendation_url: "https://blog.codinghorror.com/recommended-reading-for-developers/"
+    notes: ""
+    proposed: true
+
+  - title: "Programming Pearls"
+    author: "Jon Bentley"
+    recommended_by: "Jeff Atwood"
+    recommendation_url: "https://blog.codinghorror.com/recommended-reading-for-developers/"
+    notes: "Column 8, \"Back of the Envelope\", singled out for estimation"
+    proposed: true
+
+  - title: "Rapid Development: Taming Wild Software Development Schedules"
+    author: "Steve McConnell"
+    recommended_by: "Jeff Atwood"
+    recommendation_url: "https://blog.codinghorror.com/recommended-reading-for-developers/"
+    notes: ""
+    proposed: true
+
+  - title: "Peopleware"
+    author: "Tom DeMarco and Timothy Lister"
+    recommended_by: "Jeff Atwood"
+    recommendation_url: "https://blog.codinghorror.com/recommended-reading-for-developers/"
+    notes: ""
+    proposed: true
+
+  - title: "Don't Make Me Think"
+    author: "Steve Krug"
+    recommended_by: "Jeff Atwood"
+    recommendation_url: "https://blog.codinghorror.com/recommended-reading-for-developers/"
+    notes: "\"The single best book on usability I've ever read.\""
+    proposed: true
+
+  - title: "The Design of Everyday Things"
+    author: "Don Norman"
+    recommended_by: "Jeff Atwood"
+    recommendation_url: "https://blog.codinghorror.com/recommended-reading-for-developers/"
+    notes: ""
+    proposed: true
+
+  - title: "Structure and Interpretation of Computer Programs"
+    author: "Harold Abelson and Gerald Jay Sussman"
+    recommended_by: "Peter Norvig"
+    recommendation_url: "https://norvig.com/21-days.html"
+    notes: "\"probably the best introduction to computer science\""
+    proposed: true
+
+  - title: "How to Design Programs"
+    author: "Matthias Felleisen et al."
+    recommended_by: "Peter Norvig"
+    recommendation_url: "https://norvig.com/21-days.html"
+    notes: ""
+    proposed: true
+
+  - title: "Python Programming: An Introduction to Computer Science"
+    author: "John Zelle"
+    recommended_by: "Peter Norvig"
+    recommendation_url: "https://norvig.com/21-days.html"
+    notes: "recommended as a good introduction using Python"
+    proposed: true
+
+  - title: "Concepts, Techniques, and Models of Computer Programming"
+    author: "Peter Van Roy and Seif Haridi"
+    recommended_by: "Peter Norvig"
+    recommendation_url: "https://norvig.com/21-days.html"
+    notes: ""
+    proposed: true
+
+  - title: "A First Course in Probability"
+    author: "Sheldon Ross"
+    recommended_by: "Arian Maleki and Tom Do (Stanford CS229 probability review)"
+    recommendation_url: "https://cs229.stanford.edu/section/cs229-prob.pdf"
+    notes: "named as the probability textbook at the level CS229 needs"
+    proposed: true

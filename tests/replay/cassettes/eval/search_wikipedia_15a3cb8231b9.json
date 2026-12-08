@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "attention",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Attention",
+      "abstract": "Attention is the concentration of awareness directed at some task or phenomenon while mostly excluding others.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Attention&oldid=1389197824",
+      "revision": "1389197824",
+      "source": "wikipedia",
+      "word_count": 7424,
+      "timestamp": "2026-12-02T08:17:31Z"
+    },
+    {
+      "title": "Attention Attention",
+      "abstract": "Attention Attention is the sixth studio album by American rock band Shinedown. It was released on May 4, 2018, through Atlantic Records. It is a concept album, depicting an individual overcoming negativity and related problems to be reborn as a new person. The first single, \"Devil\", was released on March 7, 2018. The first promotional single, \"The Human Radio\", was released on April 6, 2018. The second single, \"Get Up\", was released on August 8, 2018. The third single, \"Monsters\" was released on March 1, 2019. The fourth single, \"Attention Attention\" was released on September 24, 2019. All four singles reached number one on the US Billboard Mainstream Rock Songs chart. The album was certified Gold by both the RIAA and Music Canada.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Attention_Attention&oldid=1373450406",
+      "revision": "1373450406",
+      "source": "wikipedia",
+      "word_count": 2196,
+      "timestamp": "2026-09-06T01:59:53Z"
+    },
+    {
+      "title": "Attention deficit hyperactivity disorder",
+      "abstract": "Attention deficit hyperactivity disorder (ADHD) is a neurodevelopmental disorder characterised by symptoms of inattention, hyperactivity, impulsivity, and emotional dysregulation that are excessive and pervasive, impairing in multiple contexts, and developmentally inappropriate. ADHD symptoms arise from executive dysfunction.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Attention_deficit_hyperactivity_disorder&oldid=1389782062",
+      "revision": "1389782062",
+      "source": "wikipedia",
+      "word_count": 31042,
+      "timestamp": "2026-12-05T17:28:43Z"
+    }
+  ]
+}

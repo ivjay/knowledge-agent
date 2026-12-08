@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What are residual connections in deep",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "A deep residual architecture for skin lesion segmentation",
+      "doi": "10.1007/978-3-030-01201-4_30",
+      "abstract": "In this paper, we propose an automatic approach to skin lesion region segmentation based on a deep learning architecture with multi-scale residual connections. The architecture of the proposed model is based on UNet [22] with residual connections to maximise the learning capability and performance of the network. The information lost in the encoder stages due to the max-pooling layer at each level is preserved through the multi-scale residual connections. To corroborate the efficacy of the proposed model, extensive experiments are conducted on the ISIC 2017 challenge dataset without using any external dermatologic image set. An extensive comparative analysis is presented with contemporary methodologies to highlight the promising performance of the proposed methodology",
+      "authors": [
+        "O'Connor, Noel E.",
+        "Noel E. O\u2019Connor",
+        "Gurram Munirathnam, Venkatesh",
+        "Suzanne Little",
+        "Little, Suzanne",
+        "G. M. Venkatesh",
+        "Yarlapati Ganesh, Naresh",
+        "O\\u27Connor, Noel E.",
+        "Y. G. Naresh"
+      ],
+      "publication_year": 2018,
+      "download_url": "https://core.ac.uk/download/195384281.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "On Residual Finiteness of Monoids, their Schutzenberger Groups and Associated Actions",
+      "doi": "10.1016/j.jalgebra.2014.02.025",
+      "abstract": "RG was supported by an EPSRC Postdoctoral Fellowship EP/E043194/1 held at the University of St Andrews, Scotland.In this paper we discuss connections between the following properties: (RFM) residual finiteness of a monoid M ; (RFSG) residual finiteness of Sch\u00fctzenberger groups of M ; and (RFRL) residual finiteness of the natural actions of M on its Green's R- and L-classes. The general question is whether (RFM) implies (RFSG) and/or (RFRL), and vice versa. We consider these questions in all the possible combinations of the following situations: M is an arbitrary monoid; M is an arbitrary regular monoid; every J-class of M has finitely many R- and L-classes; M has finitely many left and right ideals. In each case we obtain complete answers, which are summarised in a table.Peer reviewe",
+      "authors": [
+        "Ruskuc, Nik",
+        "Gray, Robert",
+        "Ru\u0161kuc, N.",
+        "Gray, R",
+        "Ruskuc, Nik; id_orcid"
+      ],
+      "publication_year": 2014,
+      "download_url": "https://core.ac.uk/download/2112296.pdf",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Monitoring of minimal residual disease in acute myeloid leukemia",
+      "doi": "10.4267/2042/38145",
+      "abstract": "Deep insight on Monitoring of minimal residual disease in acute myeloid leukemia",
+      "authors": [
+        "Schnittger, S",
+        "Kern, W",
+        "Schoch, C",
+        "Haferlach, T"
+      ],
+      "publication_year": 2004,
+      "download_url": "",
+      "cited_by_count": 0
+    }
+  ]
+}

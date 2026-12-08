@@ -1,0 +1,62 @@
+{
+  "tool_name": "search_core",
+  "arguments": {
+    "query": "What is the REINFORCE algorithm for",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "04 - What is this thing called science?",
+      "doi": "10.5281/zenodo.7798958",
+      "abstract": "Session #4 of the REINFORCE Critical & Scientific Thinking course, entitled, 'What is this thing called science?', is given by Stefano Gattei, Professor of Science in Society, at the University of Trento, Italy.\n\nIn this session, Prof. Gattei, places the so-called Second Scientific Revolution in a historical context, exploring the key figures involved and building the foundations for the sessions to come",
+      "authors": [
+        "REINFORCE Collaboration"
+      ],
+      "publication_year": 2023,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "A methodology for deploying the max-sum algorithm and a case study on unmanned aerial vehicles",
+      "doi": "10.1609/aaai.v26i2.18969",
+      "abstract": "We present a methodology for the deployment of the max-sum algorithm, a well known decentralised algorithm for coordinating autonomous agents, for problems related to situational awareness. In these settings, unmanned autonomous vehicles are deployed to collect information about an unknown environment. Our methodology then helps identify the choices that need to be made to apply the algorithm to these problems. Next, we present a case study where the methodology is used to develop a system for disaster management in which a team of unmanned aerial vehicles coordinate to provide the first responders of the area of a disaster with live aerial imagery. To evaluate this system, we deploy it on two unmanned hexacopters in a variety of scenarios. Our tests show that the system performs well when confronted with the dynamism and the heterogeneity of the real world",
+      "authors": [
+        "Delle Fave, F. M.",
+        "Farinelli, A.",
+        "Jennings, Nick",
+        "Fave, Francesco Maria Delle",
+        "Jennings, N. R.",
+        "Rogers A.",
+        "Delle Fave, Francesco Maria",
+        "Rogers, Alex",
+        "Jennings N. R.",
+        "Farinelli, Alessandro",
+        "Delle Fave F. M.",
+        "Rogers, A.",
+        "N. R. Jennings",
+        "A. Farinelli",
+        "A. Rogers",
+        "F. M. Delle Fave"
+      ],
+      "publication_year": 2012,
+      "download_url": "",
+      "cited_by_count": 0
+    },
+    {
+      "title": "Automated metadata annotation: What is and is not possible with machine learning",
+      "doi": "10.1162/dint_a_00162",
+      "abstract": "Automated metadata annotation is only as good as training dataset, or rules that are available for the domain. It's important to learn what type of data content a pre-trained machine learning algorithm has been trained on to understand its limitations and potential biases. Consider what type of content is readily available to train an algorithm\u2014what's popular and what's available. However, scholarly and historical content is often not available in consumable, homogenized, and interoperable formats at the large volume that is required for machine learning. There are exceptions such as science and medicine, where large, well documented collections are available. This paper presents the current state of automated metadata annotation in cultural heritage and research data, discusses challenges identified from use cases, and proposes solutions.Peer ReviewedPostprint (published version",
+      "authors": [
+        "Wu, Mingfang",
+        "Busch, Joseph",
+        "Hlava, Margorie",
+        "Marinescu, Maria Cristina",
+        "More L\u00f3pez, Joaquim",
+        "Brandhorst, Hans"
+      ],
+      "publication_year": 2023,
+      "download_url": "https://core.ac.uk/download/541161205.pdf",
+      "cited_by_count": 0
+    }
+  ]
+}

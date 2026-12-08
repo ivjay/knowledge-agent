@@ -1,0 +1,115 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does the Vision Transformer process",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "214460de0d3e7edf9a3bcb07e39caf1a6c71f084",
+      "title": "Intelligent-paint: a Chinese painting process generation method based on vision transformer",
+      "doi": "10.1007/s00530-024-01316-w",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Z. Wang",
+        "Fang Liu",
+        "Zhixiong Liu",
+        "Chang-Juan Ran",
+        "Mo-Han Zhang"
+      ],
+      "publication_year": 2024,
+      "venue": "Multimedia Systems",
+      "cited_by_count": 11,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "20f18e7e78da5bf8f740fc9ed73f038a46107502",
+      "title": "A Multi-Modal Approach Using a Hybrid Vision Transformer and Temporal Fusion Transformer Model for Stock Price Movement Classification",
+      "doi": "10.1109/ACCESS.2025.3589063",
+      "arxiv_id": null,
+      "abstract": "Stock market price movement primarily focuses on accurately classifying buy and sell signals, which enables traders to maximize profits with well-timed market entry and exit trading positions. This study presents and implements a multi-modal deep learning approach to classifying stock price movement. Our approach adequately captures potential price reversals or continuations by utilizing two modalities (candlestick chart patterns and historical price data). Specifically, the proposed framework converts the historical data into candlestick charts of $256\\times 256$ -pixel images where both modalities are effectively integrated and processed. A key innovation employed is the application of the histogram of oriented gradients (HOG) to extract relevant descriptors, including the candlestick colour, body-to-wick proportions, and wick size. Concurrently, the vision transformer (ViT) model is used to process the images using an embedded projection and multi-head self-attention to extract salient spatial features into a non-overlapping patch of $16\\times 16$ pixels, which are treated as input tokens for the model. After which, the temporal fusion transformer (TFT) model processes the historical features, candlestick chart features, and the extracted HOG features via a decision-level (late feature fusion) strategy that concatenates these inputs to predict short-term price movements over different horizons (1 day, 3 days, 7 days, and 10 days ahead). We systematically evaluate the model performance using a time series cross-validation split to demonstrate the proposed model\u2019s efficacy and generalization across eight indices (BSE, IXIC, N225, NIFTY-50, NSE-30, NYSE, S&P 500, and SSE). The results demonstrate the superior performance of our multi-modal approach, achieving average accuracy, precision, recall, and matthew correlation coefficient (MCC) of 96.17%, 96.24%, 96.15%, and 0.9367, respectively across all evaluated indices. Furthermore, using a real-time trading simulation, the study assesses the practical implications of different window sizes (5, 10, and 15 days). A paired t-test is also conducted to validate the proposed model against benchmarks statistically. The analysis provides valuable insights into how short and long-term traders can effectively maximize the proposed model, highlighting its adaptability for real-world applications.",
+      "authors": [
+        "Ibanga Kpereobong Friday",
+        "S. P. Pati",
+        "Debahuti Mishra"
+      ],
+      "publication_year": 2025,
+      "venue": "IEEE Access",
+      "cited_by_count": 13,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "514c15f4385c9f1e801769f7c59697e65bf9d5dd",
+      "title": "Enhancing prediction of magnetic properties in additive manufacturing products through a 3D convolutional vision transformer model",
+      "doi": "10.1007/s00170-025-15381-6",
+      "arxiv_id": null,
+      "abstract": "With the advancement of metal additive manufacturing technology, selective laser melting (SLM) has gained significant prominence in industrial manufacturing. However, traditional methods for measuring magnetic properties need to improve efficiency and accuracy for modern manufacturing demands. This study employs a 3D convolutional vision transformer (3D-CvT) model to rapidly and accurately predict magnetic properties in products created through the SLM process. The 3D-CvT model merges the advantages of convolutional neural networks and vision transformers, enhancing the understanding of spatial and feature information. As a result, it achieves higher accuracy and efficiency in predicting magnetic properties compared to traditional machine learning methods. Utilizing heatmap technology, this model visually displays areas of the image that significantly impact prediction outcomes. These heat maps facilitate an effective understanding of how image features influence the magnetic properties of the products. Experiments were conducted on 200 specimens, with the results indicating that the 3D-CvT model\u2019s predictions showed low mean square error (MSE), low mean absolute error (MAE), and high R-squared values compared to the actual measured values (ground truth). This indicates strong consistency between the predicted and measured magnetic properties. Additionally, a Student\u2019s t-test was performed, and the corresponding p-values exceeded 0.05, suggesting no statistically significant difference between the predicted and actual measured values for the target population.",
+      "authors": [
+        "Lien-Kai Chang",
+        "Po-Chun Chen",
+        "Mi-Ching Tsai",
+        "Rong-Mao Lee",
+        "Jhih-Cheng Huang",
+        "Tsung-Wei Chang",
+        "Ming-Huwi Horng"
+      ],
+      "publication_year": 2025,
+      "venue": "The International Journal of Advanced Manufacturing Technology",
+      "cited_by_count": 4,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "ecd9598308161557d6ac35b3e4d32770489e811d",
+      "title": "Adaptively Bypassing Vision Transformer Blocks for Efficient Visual Tracking",
+      "doi": "10.48550/arXiv.2406.08037",
+      "arxiv_id": "2406.08037",
+      "abstract": "Empowered by transformer-based models, visual tracking has advanced significantly. However, the slow speed of current trackers limits their applicability on devices with constrained computational resources. To address this challenge, we introduce ABTrack, an adaptive computation framework that adaptively bypassing transformer blocks for efficient visual tracking. The rationale behind ABTrack is rooted in the observation that semantic features or relations do not uniformly impact the tracking task across all abstraction levels. Instead, this impact varies based on the characteristics of the target and the scene it occupies. Consequently, disregarding insignificant semantic features or relations at certain abstraction levels may not significantly affect the tracking accuracy. We propose a Bypass Decision Module (BDM) to determine if a transformer block should be bypassed, which adaptively simplifies the architecture of ViTs and thus speeds up the inference process. To counteract the time cost incurred by the BDMs and further enhance the efficiency of ViTs, we introduce a novel ViT pruning method to reduce the dimension of the latent representation of tokens in each transformer block. Extensive experiments on multiple tracking benchmarks validate the effectiveness and generality of the proposed method and show that it achieves state-of-the-art performance. Code is released at: https://github.com/xyyang317/ABTrack.",
+      "authors": [
+        "Xiang-Yang Yang",
+        "Dan Zeng",
+        "Xucheng Wang",
+        "You Wu",
+        "Heng-Zhou Ye",
+        "Qi-Jun Zhao",
+        "Shui-Wang Li"
+      ],
+      "publication_year": 2024,
+      "venue": "Pattern Recognition",
+      "cited_by_count": 38,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "f76589c6c8064e2a8b17d7af85eabf79b56116f5",
+      "title": "Once for Both: Single Stage of Importance and Sparsity Search for Vision Transformer Compression",
+      "doi": "10.1109/CVPR52733.2024.00533",
+      "arxiv_id": "2403.15835",
+      "abstract": "Recent Vision Transformer Compression (VTC) works mainly follow a two-stage scheme, where the importance score of each model unit is first evaluated or preset in each submodule, followed by the sparsity score evaluation ac-cording to the target sparsity constraint. Such a separate evaluation process induces the gap between importance and sparsity score distributions, thus causing high search costs for VTC. In this work, for the first time, we investigate how to integrate the evaluations of importance and sparsity scores into a single stage, searching the optimal subnets in an effi-cient manner. Specifically, we present OFB, a cost-efficient approach that simultaneously evaluates both importance and sparsity scores, termed Once for Both (OFB), for VTC. First, a bi-mask scheme is developed by entangling the importance score and the differentiable sparsity score to jointly deter-mine the pruning potential (prunability) of each unit. Such a bi-mask search strategy is further used together with a proposed adaptive one-hot loss to realize the progressive-and-efficient search for the most important subnet. Finally, Progressive Masked Image Modeling (PMIM) is proposed to regularize the feature space to be more representative during the search process, which may be degraded by the dimension reduction. Extensive experiments demonstrate that OFB can achieve superior compression performance over state-of-the-art searching-based and pruning-based methods under various Vision Transformer architectures, meanwhile pro-moting search efficiency significantly, e.g., costing one GPU search day for the compression of DeiT-S on ImageNet-1K.",
+      "authors": [
+        "Hancheng Ye",
+        "Chong Yu",
+        "Peng Ye",
+        "Ren-Qiu Xia",
+        "Yan-Song Tang",
+        "Ji-Wen Lu",
+        "Tao Chen",
+        "Bo Zhang"
+      ],
+      "publication_year": 2024,
+      "venue": "Computer Vision and Pattern Recognition",
+      "cited_by_count": 15,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    }
+  ]
+}

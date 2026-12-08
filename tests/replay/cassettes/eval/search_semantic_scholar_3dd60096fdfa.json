@@ -1,0 +1,113 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How do transformers and CNNs compare",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "7bc29d5b422109a1b85b05a141b9207d9dd937a8",
+      "title": "Object Detection Using Deep Learning, CNNs and Vision Transformers: A Review",
+      "doi": "10.1109/ACCESS.2023.3266093",
+      "arxiv_id": null,
+      "abstract": "Detecting objects remains one of computer vision and image understanding applications\u2019 most fundamental and challenging aspects. Significant advances in object detection have been achieved through improved object representation and the use of deep neural network models. This paper examines more closely how object detection has evolved in the era of deep learning over the past years. We present a literature review on various state-of-the-art object detection algorithms and the underlying concepts behind these methods. We classify these methods into three main groups: anchor-based, anchor-free, and transformer-based detectors. Those approaches are distinct in the way they identify objects in the image. We discuss the insights behind these algorithms and experimental analyses to compare quality metrics, speed/accuracy tradeoffs, and training methodologies. The survey compares the major convolutional neural networks for object detection. It also covers the strengths and limitations of each object detector model and draws significant conclusions. We provide simple graphical illustrations summarising the development of object detection methods under deep learning. Finally, we identify where future research will be conducted.",
+      "authors": [
+        "Ayoub Benali Amjoud",
+        "M. AMROUCH"
+      ],
+      "publication_year": 2023,
+      "venue": "IEEE Access",
+      "cited_by_count": 307,
+      "publication_types": [
+        "JournalArticle",
+        "Review"
+      ]
+    },
+    {
+      "s2_id": "2fd0c06a6a4b407356b187f56389fac747c48111",
+      "title": "Advancing Facial Expression Recognition: A Comparative Study of CNNs and Transformers",
+      "doi": "10.1109/ICEACE63551.2024.10898937",
+      "arxiv_id": null,
+      "abstract": "Over an extended period, facial expression recognition (FER) has been an essential topic in deep learning, with many different models being proposed. Among them, models based on CNN and Transformer architectures are the mainstream choices for FER tasks. This paper compares the performance of mainstream models based on CNN and Transformer on the FER-2013 dataset. The typical representatives of CNN-based models, ResNet50 and VGG16, and the typical representative of Transformer-based models, Vision Transformer (ViT), will be used to learn how to perform FER through transfer learning. They will use a standard and universal training method to ensure the relative fairness of the results. To compare their predictive capabilities, their overall and category-specific accuracy on the test set will be the primary metrics for measuring their predictive abilities. Through comparison, this paper finds that the Transformer-based model, ViT, outperforms ResNet50 and VGG16 in prediction accuracy in more than half of the categories and has the highest overall prediction accuracy, suggesting that Transformer-based models have great potential in the field of FER. The paper is of great reference value for the future mainstream development direction of the FER field.",
+      "authors": [
+        "Hao-Nan Ping"
+      ],
+      "publication_year": 2024,
+      "venue": "2024 IEEE 2nd International Conference on Electrical, Automation and Computer Engineering (ICEACE)",
+      "cited_by_count": 2,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "ba54d0b70041cf044bdd8b6012be8c4327ab0a66",
+      "title": "Accelerating Low-field MRI: From Compressed Sensing to Deep Learning Reconstruction with CNNs and Transformers",
+      "doi": null,
+      "arxiv_id": "2411.06704",
+      "abstract": "Portable, low-field Magnetic Resonance Imaging (MRI) scanners are increasingly being deployed in clinical settings. However, key barriers to their widespread use include low signal-to-noise ratio (SNR), generally low image quality, and long scan durations. Hence, methods for accelerating acquisition and boosting image quality are critically important to enable clinically actionable, high-quality imaging in these systems. Despite the role that compressed sensing (CS) and deep learning (DL)-based methods have played in improving image quality for high-field MRI, their adoption for low-field imaging is still in its infancy, and it remains unclear how robust these methods are in low-SNR regimes. Here, we propose, investigate, and compare four reconstruction approaches: (i) L1-wavelet CS; (ii) a data-driven network; (iii) an unrolled network; and (iv) a Swin Transformer Cascade. We evaluate their performance across a range of SNR values using publicly available datasets and ultra-low field (6.5 mT) MRI data. Our results show that the unrolled network and Swin Transformer cascade outperform CS and data-driven models. While transformer-based models achieve the highest performance at high SNR, unrolled convolution-based networks are more robust in ultra-low SNR settings and often outperform transformers, indicating that simpler DL architectures may be better suited to low-field MRI. This work highlights both the potential and limitations of advanced reconstruction techniques in low-field MRI and pinpoints effective DL strategies for addressing SNR challenges.",
+      "authors": [
+        "Efrat Shimron",
+        "Shanshan Shan",
+        "James Grover",
+        "N\u00e9ha Koonjoo",
+        "Sheng Shen",
+        "T. Boele",
+        "A. Sorby-Adams",
+        "J. Kirsch",
+        "M. Rosen",
+        "D. Waddington"
+      ],
+      "publication_year": 2024,
+      "venue": "",
+      "cited_by_count": 4,
+      "publication_types": []
+    },
+    {
+      "s2_id": "6d5b45a567bf765ef29690d486ae7bf2b56b6afd",
+      "title": "Understanding Data Augmentation Saturation: A Comparative Study of CNNs and Vision Transformers for Pollen Grain Classification",
+      "doi": "10.5753/eniac.2026.29639",
+      "arxiv_id": null,
+      "abstract": "Automatic pollen grain classification has advanced with deep learning, but how architecture interacts with progressive data augmentation, especially regarding performance saturation, remains underexplored. We compare DenseNet201, DenseNet201+CBAM, and ViT-B16 on the Cretan Pollen Dataset (CPD1) under progressive augmentation (0\u2013700 synthetic images/class, 10-fold cross-validation). Results show architecture-specific saturation at factors 200 (ViT-B16), 400 (DenseNet201), and 500 (DenseNet201+CBAM), with CNN-based models reaching a peak accuracy of 0.987. CBAM improves stability and delays saturation, offering practical guidance for data-efficient architecture selection in specialized domains such as palynology.",
+      "authors": [
+        "J\u00falio C\u00e9sar da Silva Soares",
+        "Kelson R\u00f4mulo Teixeira Aires",
+        "J. Bendini",
+        "L. F. Ferreira de Castro",
+        "Rodrigo de Melo Souza Veras"
+      ],
+      "publication_year": 2026,
+      "venue": "Anais do XXIII Encontro Nacional de Intelig\u00eancia Artificial e Computacional (ENIAC 2026)",
+      "cited_by_count": 0,
+      "publication_types": []
+    },
+    {
+      "s2_id": "58449ac42b1fe91f302b18dc3d2319a8aaa4d55a",
+      "title": "Comparison between vision transformers and convolutional neural networks to predict non-small lung cancer recurrence",
+      "doi": "10.1038/s41598-023-48004-9",
+      "arxiv_id": null,
+      "abstract": "Non-Small cell lung cancer (NSCLC) is one of the most dangerous cancers, with 85% of all new lung cancer diagnoses and a 30\u201355% of recurrence rate after surgery. Thus, an accurate prediction of recurrence risk in NSCLC patients during diagnosis could be essential to drive targeted therapies preventing either overtreatment or undertreatment of cancer patients. The radiomic analysis of CT images has already shown great potential in solving this task; specifically, Convolutional Neural Networks (CNNs) have already been proposed providing good performances. Recently, Vision Transformers (ViTs) have been introduced, reaching comparable and even better performances than traditional CNNs in image classification. The aim of the proposed paper was to compare the performances of different state-of-the-art deep learning algorithms to predict cancer recurrence in NSCLC patients. In this work, using a public database of 144 patients, we implemented a transfer learning approach, involving different Transformers architectures like pre-trained ViTs, pre-trained Pyramid Vision Transformers, and pre-trained Swin Transformers to predict the recurrence of NSCLC patients from CT images, comparing their performances with state-of-the-art CNNs. Although, the best performances in this study are reached via CNNs with AUC, Accuracy, Sensitivity, Specificity, and Precision equal to 0.91, 0.89, 0.85, 0.90, and 0.78, respectively, Transformer architectures reach comparable ones with AUC, Accuracy, Sensitivity, Specificity, and Precision equal to 0.90, 0.86, 0.81, 0.89, and 0.75, respectively. Based on our preliminary experimental results, it appears that Transformers architectures do not add improvements in terms of predictive performance to the addressed problem.",
+      "authors": [
+        "A. Fanizzi",
+        "Federico Fadda",
+        "M. C. Comes",
+        "S. Bove",
+        "A. Catino",
+        "Erika Francesca Di Benedetto",
+        "Angelo Milella",
+        "M. Montrone",
+        "A. Nardone",
+        "Clara Soranno",
+        "A. Rizzo",
+        "D. Guven",
+        "D. Galetta",
+        "R. Massafra"
+      ],
+      "publication_year": 2023,
+      "venue": "Scientific Reports",
+      "cited_by_count": 29,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

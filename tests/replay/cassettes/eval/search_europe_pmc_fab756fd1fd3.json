@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "How does neural style transfer create",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "The SPOT Grid: Naturalistic images with predefined settings, patterns, objects, and textures.",
+      "doi": "10.3758/s13428-026-03211-w",
+      "abstract": "In the natural world, higher-level visual features (e.g., scenes and objects) systematically covary with specific lower-level constituent features (e.g., textures and patterns). This natural covariation makes it difficult to isolate aspects of behavior or brain activity that are specific to a single level of the feature hierarchy. For example, a particular neural or behavioral response may reflect recognition of a \"jungle\" scene, or it may reflect sensitivity to the lower-level features - leaf textures, dense vertical lines, etc. - that constitute jungle scenes. To address this challenge, we developed a novel approach for partially decoupling higher- and lower-level features in naturalistic images. We employed a Stable Diffusion image generation framework to create a naturalistic image set in which setting-object pairings and texture-pattern pairings are factorially combined, enabling systematic manipulation of higher-level and lower-level image content. To validate our approach, we used state-of-the-art image-processing models to confirm that higher-level features are represented similarly regardless of their lower-level constituents and, conversely, that lower-level features are represented similarly regardless of the higher-level objects/settings they constitute. We then confirmed that human participants can readily and rapidly categorize these features in our generated images. We present the image generation framework and introduce the SPOT (Settings, Patterns, Objects, Textures) Grid, a publicly available stimulus set accompanied by image-specific metrics (upon request: forms.gle/X2HpzRYUGigFS1S27). This resource provides new opportunities for investigating hierarchical visual representations, feature binding, and abstraction across perception, behavior, and the brain.",
+      "authors": [
+        "Hirschstein Z",
+        "Aly M",
+        "Baldassano C."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42920035",
+      "url": "https://europepmc.org/article/MED/42920035"
+    },
+    {
+      "title": "GANs for digital art in entertainment: techniques, applications, and aesthetic evaluation.",
+      "doi": "10.3389/fpsyg.2026.1897981",
+      "abstract": "Artificial Intelligence has revolutionized digital entertainment, such as generating highly realistic and creative visual content, and Generative Adversarial Networks (GANs) have proven to be a pivotal technology in the synthesis and generation of images for artistic purposes. The aim of this review is to conduct a thorough and systematic study of the GAN-based digital art systems, their architectures, applications and evaluation approaches, with the objective of understanding their role in the context of contemporary creative AI research. The study uses a structured review method (PRISMA), the literature from key scientific databases, which is clearly defined and selected by inclusion and exclusion criteria that make it relevant and quality. The results demonstrate various GAN architectures such as Vanilla GAN, DCGAN, Conditional GAN, CycleGAN, StyleGAN, attention-based, and multimodal GANs applied to domains including gaming, animation, film production, virtual reality, NFT art, and music visualization. The review also highlights the important trends in the aesthetic evaluation, both objective and subjective, human-centered approaches. Overall, the study identifies some research gaps such as inconsistency of evaluation, ethical issues, computational complexity, and lack of interpretation, and suggests future trends along three main directions: hybrid generative models, real-time systems and emotionally intelligent AI for next-generation digital entertainment.",
+      "authors": [
+        "Xiaoyan Z."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42656319",
+      "url": "https://europepmc.org/article/MED/42656319"
+    },
+    {
+      "title": "Zero-Shot Image Style Transfer Using Conditional Inversion-Free Flow.",
+      "doi": "10.3390/jimaging12110565",
+      "abstract": "Zero-shot image style transfer has recently attracted increasing attention, as it enables style manipulation without additional model optimization or parameter tuning. However, most existing approaches still rely on latent inversion, where introduced reconstruction errors may accumulate and gradually degrade content structures. Moreover, current style transfer methods still struggle to balance style strength and content preservation due to inadequate guidance. To address these issues, this paper proposes a novel zero-shot image style transfer method based on conditional inversion-free flow. Built upon pre-trained Flow Matching models, our method eliminates the inversion by constructing a style-transfer trajectory ODE from a gradient-injected discrepancy between content-conditioned and style-conditioned velocity fields. To further enhance style representation, we introduce a conditional guidance mechanism driven by a pre-trained CLIP model. Specifically, a style loss is introduced to align the Gram matrix statistics of CLIP features with those of the reference style; a semantic consistency constraint based on CLIP embedding cosine distance preserves high-level semantics. The dual guidance terms are incorporated during the inversion-free editing stage through loss gradients, guiding the generation trajectory without model fine-tuning or access to internal model features. Extensive quantitative and qualitative experiments demonstrate that our method outperforms state-of-the-art approaches, providing a better balance between style consistency and content preservation.",
+      "authors": [
+        "Zhu G",
+        "Zhang X",
+        "Xiao Q",
+        "Cheng J",
+        "Zim HM."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43082955",
+      "url": "https://europepmc.org/article/MED/43082955"
+    }
+  ]
+}

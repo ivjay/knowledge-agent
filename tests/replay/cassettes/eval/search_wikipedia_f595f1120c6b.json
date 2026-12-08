@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "transformer",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Transformer",
+      "abstract": "In electrical engineering, a transformer is a passive component that transfers electrical energy from one electrical circuit to another circuit, or multiple circuits. A varying current in any coil of the transformer produces a varying magnetic flux in the transformer's core, which induces a varying electromotive force (EMF) across any other coils wound around the same core. Electrical energy can be transferred between separate coils without a metallic (conductive) connection between the two circuits. Faraday's law of induction, discovered in 1831, describes the induced voltage effect in any coil due to a changing magnetic flux encircled by the coil.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transformer&oldid=1389484352",
+      "revision": "1389484352",
+      "source": "wikipedia",
+      "word_count": 9148,
+      "timestamp": "2026-12-04T00:10:25Z"
+    },
+    {
+      "title": "Transformer (deep learning)",
+      "abstract": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-attention is permutation-equivariant, transformers typically add static or learned positional encodings to capture token order. Causal masking also provides an implicit positional signal.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transformer_(deep_learning)&oldid=1389788457",
+      "revision": "1389788457",
+      "source": "wikipedia",
+      "word_count": 10640,
+      "timestamp": "2026-12-05T18:25:00Z"
+    },
+    {
+      "title": "Generative pre-trained transformer",
+      "abstract": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generative_pre-trained_transformer&oldid=1388896214",
+      "revision": "1388896214",
+      "source": "wikipedia",
+      "word_count": 3748,
+      "timestamp": "2026-11-30T19:36:44Z"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How is InstructGPT trained with human",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2609.02455v1",
+      "title": "Rights by Architecture: A Human-Compatible Sociotechnical Layer for Digital Protection Across Regulatory Regimes",
+      "doi": null,
+      "abstract": "Digital rights increasingly exist in law but remain difficult to exercise through the information systems that mediate them. Using disciplined conceptual synthesis and problematization, this critical-conceptual IS paper explains the gap through the interaction of legal heterogeneity, conflicting organizational and commercial incentives, fragmented architectures, and asymmetrical control over rights-relevant acts. It then theorizes a human-compatible rights layer: a governed sociotechnical capability for standardized, machine-readable, bidirectional, and jurisdictionally plural communication of requests, consent, refusal, withdrawal, objection, records, and support. Comparing California-style opt-out signals, the EU's mixed lawful-basis regime, and P3P, DNT, GPC, and ADPC, the paper derives seven normative requirements, develops rights by architecture as a bounded emancipatory policy argument, and treats a proposed GDPR provision on automated and machine-readable privacy management as a policy case for moving from banner-based compliance toward rights-supporting digital infrastructure.",
+      "authors": [
+        "Soheil Human"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2609.02455v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2202.04977v3",
+      "title": "Needs-aware Artificial Intelligence: AI that 'serves [human] needs'",
+      "doi": null,
+      "abstract": "By defining the current limits (and thereby the frontiers), many boundaries are shaping, and will continue to shape, the future of Artificial Intelligence (AI). We push on these boundaries in order to make further progress into what were yesterday's frontiers. They are both pliable and resilient - always creating new boundaries of what AI can (or should) achieve. Among these are technical boundaries (such as processing capacity), psychological boundaries (such as human trust in AI systems), ethical boundaries (such as with AI weapons), and conceptual boundaries (such as the AI people can imagine). It is within this final category while it can play a fundamental role in all other boundaries} that we find the construct of needs and the limitations that our current concept of need places on the future AI.",
+      "authors": [
+        "Ryan Watkins",
+        "Soheil Human"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2202.04977v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2209.09724v1",
+      "title": "Advanced Data Protection Control (ADPC): An Interdisciplinary Overview",
+      "doi": null,
+      "abstract": "The Advanced Data Protection Control (ADPC) is a technical specification - and a set of sociotechnical mechanisms surrounding it - that can change the current practice of Internet-based personal data protection and consenting by providing novel and standardized means for the communication of privacy and consenting data, meta-data, information, requests, preferences, and decisions. The ADPC supports humans in practicing their rights to privacy and agency by giving them more human-centric control over the processing of their personal data and consent. It helps the data controllers to improve their users' experiences and provides them with easy-to-adopt means to comply with the relevant legal and ethical requirements and expectations.",
+      "authors": [
+        "Soheil Human"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2209.09724v1",
+      "cited_by_count": 0
+    }
+  ]
+}

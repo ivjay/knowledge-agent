@@ -1,0 +1,46 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What is R-CNN and how does",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1906.09756v1",
+      "title": "Cascade R-CNN: High Quality Object Detection and Instance Segmentation",
+      "doi": null,
+      "abstract": "In object detection, the intersection over union (IoU) threshold is frequently used to define positives/negatives. The threshold used to train a detector defines its \\textit{quality}. While the commonly used threshold of 0.5 leads to noisy (low-quality) detections, detection performance frequently degrades for larger thresholds. This paradox of high-quality detection has two causes: 1) overfitting, due to vanishing positive samples for large thresholds, and 2) inference-time quality mismatch between detector and test hypotheses. A multi-stage object detection architecture, the Cascade R-CNN, composed of a sequence of detectors trained with increasing IoU thresholds, is proposed to address these problems. The detectors are trained sequentially, using the output of a detector as training set for the next. This resampling progressively improves hypotheses quality, guaranteeing a positive training set of equivalent size for all detectors and minimizing overfitting. The same cascade is applied at inference, to eliminate quality mismatches between hypotheses and detectors. An implementation of the Cascade R-CNN without bells or whistles achieves state-of-the-art performance on the COCO dataset, and significantly improves high-quality detection on generic and specific object detection datasets, including VOC, KITTI, CityPerson, and WiderFace. Finally, the Cascade R-CNN is generalized to instance segmentation, with nontrivial improvements over the Mask R-CNN. To facilitate future research, two implementations are made available at \\url{https://github.com/zhaoweicai/cascade-rcnn} (Caffe) and \\url{https://github.com/zhaoweicai/Detectron-Cascade-RCNN} (Detectron).",
+      "authors": [
+        "Zhaowei Cai",
+        "Nuno Vasconcelos"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1906.09756v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2601.16325v1",
+      "title": "Does Gravity Care About Electric Charge? A Minimalist Model and Experimental Test",
+      "doi": null,
+      "abstract": "Does gravity care about electric charge? Precision tests of the weak equivalence principle achieve remarkable sensitivity but deliberately minimize electric charge on test masses, leaving this fundamental question experimentally open. We present a minimalist framework coupling electromagnetism to linearized gravity through conservation of a complex charge-mass current, predicting charge-dependent violations $\u0394a/g = \u03ba(q/m)$. Remarkably, this prediction occupies unexplored experimental territory precisely because precision gravity tests avoid charge variation. We identify this as a significant gap and propose a modified torsion balance experiment where $q/m$ is treated as a controlled variable. Such an experiment could test whether gravitational acceleration depends on electric charge, probing physics in genuinely new parameter space. This work exemplifies how theoretical minimalism can reveal overlooked opportunities in fundamental physics.",
+      "authors": [
+        "Renato Vieira dos Santos"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2601.16325v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2611.15644v1",
+      "title": "When Agents Need to Consolidate Memories: What RRR Consolidation Explains, and What It Does Not Explain, in Conversation ESAA",
+      "doi": null,
+      "abstract": "Language-model agents can share conversational history across sessions, but persistence does not guarantee retrieval of current decisions and their provenance. This engineering study presents Memory-TCG, a Conversation ESAA extension inspired by ringing, resonance and renormalization (RRR), and an exploratory synthetic evaluation comparing chronological retrieval, two simplified baselines (B, recency-aware, and B', authority-aware), full RRR, and variants under three output budgets. With 480 facts and 1,024 tokens, full RRR recalled 0.44 of current decisions, versus 0.06 for chronological retrieval and 0.58 for the oracle ceiling; with 4,096 tokens it recalled all of them. B' and the no-resonance variant matched full RRR in decision recall across all nine scale-budget combinations, as expected when the active decision set and the adapter ordering are the same. The isolated contribution of ringing to decisions was not measured: comparator D1 cuts facts before the graph is built, and the product retains active decisions by rule. Before the output limit, full-RRR conflict F1 was 0.615 at all three scales; after it, at 480 facts and 1,024 tokens, it was 0.000. Reserving 20% of the budget for conflicts raised that F1 to 0.431 in that scenario, at the cost of lowering decision recall from 0.44 to 0.34, and to 0.930 at 4,096 tokens without decision loss. Fixtures are repetitive, comparators are simplified, and the evaluation was not independently replicated; the results support an engineering analysis, not a claim of selectionist superiority.",
+      "authors": [
+        "Elzo Brito dos Santos Filho"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2611.15644v1",
+      "cited_by_count": 0
+    }
+  ]
+}

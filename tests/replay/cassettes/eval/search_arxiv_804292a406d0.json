@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "What is knowledge distillation in neural",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2004.08116v1",
+      "title": "Triplet Loss for Knowledge Distillation",
+      "doi": null,
+      "abstract": "In recent years, deep learning has spread rapidly, and deeper, larger models have been proposed. However, the calculation cost becomes enormous as the size of the models becomes larger. Various techniques for compressing the size of the models have been proposed to improve performance while reducing computational costs. One of the methods to compress the size of the models is knowledge distillation (KD). Knowledge distillation is a technique for transferring knowledge of deep or ensemble models with many parameters (teacher model) to smaller shallow models (student model). Since the purpose of knowledge distillation is to increase the similarity between the teacher model and the student model, we propose to introduce the concept of metric learning into knowledge distillation to make the student model closer to the teacher model using pairs or triplets of the training samples. In metric learning, the researchers are developing the methods to build a model that can increase the similarity of outputs for similar samples. Metric learning aims at reducing the distance between similar and increasing the distance between dissimilar. The functionality of the metric learning to reduce the differences between similar outputs can be used for the knowledge distillation to reduce the differences between the outputs of the teacher model and the student model. Since the outputs of the teacher model for different objects are usually different, the student model needs to distinguish them. We think that metric learning can clarify the difference between the different outputs, and the performance of the student model could be improved. We have performed experiments to compare the proposed method with state-of-the-art knowledge distillation methods.",
+      "authors": [
+        "Hideki Oki",
+        "Motoshi Abe",
+        "Junichi Miyao",
+        "Takio Kurita"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2004.08116v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2602.13567v1",
+      "title": "DistillLens: Symmetric Knowledge Distillation Through Logit Lens",
+      "doi": null,
+      "abstract": "Standard Knowledge Distillation (KD) compresses Large Language Models (LLMs) by optimizing final outputs, yet it typically treats the teacher's intermediate layer's thought process as a black box. While feature-based distillation attempts to bridge this gap, existing methods (e.g., MSE and asymmetric KL divergence) ignore the rich uncertainty profiles required for the final output. In this paper, we introduce DistillLens, a framework that symmetrically aligns the evolving thought processes of student and teacher models. By projecting intermediate hidden states into the vocabulary space via the Logit Lens, we enforce structural alignment using a symmetric divergence objective. Our analysis proves that this constraint imposes a dual-sided penalty, preventing both overconfidence and underconfidence while preserving the high-entropy information conduits essential for final deduction. Extensive experiments on GPT-2 and Llama architectures demonstrate that DistillLens consistently outperforms standard KD and feature-transfer baselines on diverse instruction-following benchmarks. The code is available at https://github.com/manishdhakal/DistillLens.",
+      "authors": [
+        "Manish Dhakal",
+        "Uthman Jinadu",
+        "Anjila Budathoki",
+        "Rajshekhar Sunderraman",
+        "Yi Ding"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2602.13567v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1909.11723v3",
+      "title": "Revisiting Knowledge Distillation via Label Smoothing Regularization",
+      "doi": null,
+      "abstract": "Knowledge Distillation (KD) aims to distill the knowledge of a cumbersome teacher model into a lightweight student model. Its success is generally attributed to the privileged information on similarities among categories provided by the teacher model, and in this sense, only strong teacher models are deployed to teach weaker students in practice. In this work, we challenge this common belief by following experimental observations: 1) beyond the acknowledgment that the teacher can improve the student, the student can also enhance the teacher significantly by reversing the KD procedure; 2) a poorly-trained teacher with much lower accuracy than the student can still improve the latter significantly. To explain these observations, we provide a theoretical analysis of the relationships between KD and label smoothing regularization. We prove that 1) KD is a type of learned label smoothing regularization and 2) label smoothing regularization provides a virtual teacher model for KD. From these results, we argue that the success of KD is not fully due to the similarity information between categories from teachers, but also to the regularization of soft targets, which is equally or even more important.   Based on these analyses, we further propose a novel Teacher-free Knowledge Distillation (Tf-KD) framework, where a student model learns from itself or manuallydesigned regularization distribution. The Tf-KD achieves comparable performance with normal KD from a superior teacher, which is well applied when a stronger teacher model is unavailable. Meanwhile, Tf-KD is generic and can be directly deployed for training deep neural networks. Without any extra computation cost, Tf-KD achieves up to 0.65\\% improvement on ImageNet over well-established baseline models, which is superior to label smoothing regularization.",
+      "authors": [
+        "Li Yuan",
+        "Francis E. H. Tay",
+        "Guilin Li",
+        "Tao Wang",
+        "Jiashi Feng"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1909.11723v3",
+      "cited_by_count": 0
+    }
+  ]
+}

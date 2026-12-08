@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "Is reinforcement learning from human feedback",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2308.04332v1",
+      "title": "RLHF-Blender: A Configurable Interactive Interface for Learning from Diverse Human Feedback",
+      "doi": null,
+      "abstract": "To use reinforcement learning from human feedback (RLHF) in practical applications, it is crucial to learn reward models from diverse sources of human feedback and to consider human factors involved in providing feedback of different types. However, the systematic study of learning from diverse types of feedback is held back by limited standardized tooling available to researchers. To bridge this gap, we propose RLHF-Blender, a configurable, interactive interface for learning from human feedback. RLHF-Blender provides a modular experimentation framework and implementation that enables researchers to systematically investigate the properties and qualities of human feedback for reward learning. The system facilitates the exploration of various feedback types, including demonstrations, rankings, comparisons, and natural language instructions, as well as studies considering the impact of human factors on their effectiveness. We discuss a set of concrete research opportunities enabled by RLHF-Blender. More information is available at https://rlhfblender.info/.",
+      "authors": [
+        "Yannick Metz",
+        "David Lindner",
+        "Rapha\u00ebl Baur",
+        "Daniel Keim",
+        "Mennatallah El-Assady"
+      ],
+      "publication_year": 2023,
+      "url": "http://arxiv.org/abs/2308.04332v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2407.17482v2",
+      "title": "Reinforcement Learning from Human Feedback: Whose Culture, Whose Values, Whose Perspectives?",
+      "doi": "10.1007/s13347-025-00861-0",
+      "abstract": "We argue for the epistemic and ethical advantages of pluralism in Reinforcement Learning from Human Feedback (RLHF) in the context of Large Language Models (LLM). Drawing on social epistemology and pluralist philosophy of science, we suggest ways in which RHLF can be made more responsive to human needs and how we can address challenges along the way. The paper concludes with an agenda for change, i.e. concrete, actionable steps to improve LLM development.",
+      "authors": [
+        "Kristian Gonz\u00e1lez Barman",
+        "Simon Lohse",
+        "Henk de Regt"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2407.17482v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2607.18488v1",
+      "title": "The Open Ant: A Robot Platform for Reinforcement Learning Research",
+      "doi": null,
+      "abstract": "Reinforcement learning (RL) research has demonstrated success in both physical and simulated domains; however, the predominant methodology remains rooted in simulations. The predominance of simulations makes translating research to physical reality uncertain for both algorithms and researchers. We propose a physical platform that is designed to simplify the transition. In this paper, we present the Open Ant: a physical variant of the commonly used Gymnasium Ant environment, along with a simulation. We demonstrate that competent walking policies can be learned from scratch in approximately one hour directly from the physical robot's experience for two substantially different RL algorithms: SARSA($\u03bb$) and Soft Actor-Critic (SAC). Separately, we show policies that were learned in simulation transfer to reality. We also examine how well the platform supports a nimble experimental ecosystem. Specifically, we observe the speed with which new users from diverse backgrounds achieve their first success with the platform, and how easily the platform can be repaired and updated when hardware issues arise. Both the hardware design and software are available as open-source on GitHub for ease of customization. In summary, we advocate for the use of the Open Ant for RL researchers who frequently use simulated environments, so they can more easily include robot experiments in their evaluations.",
+      "authors": [
+        "Elena Sorina Lupu",
+        "Patrick Spieler",
+        "Khurram Javed",
+        "Kris De Asis",
+        "John D. Martin",
+        "Martha Steenstrup",
+        "Joseph Modayil"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2607.18488v1",
+      "cited_by_count": 0
+    }
+  ]
+}

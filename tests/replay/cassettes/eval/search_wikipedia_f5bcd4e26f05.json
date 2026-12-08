@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "cnns",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "CNN",
+      "abstract": "Cable News Network, Inc. (CNN) is an American multinational news media company and the flagship namesake property of CNN Worldwide, a division of Skydance. Founded on June 1, 1980, by American media proprietor Ted Turner and Reese Schonfeld as a 24-hour cable news channel and headquartered in Atlanta, Georgia, CNN is the first television channel to provide 24-hour news coverage and the first all-news television channel in the United States.",
+      "url": "https://en.wikipedia.org/w/index.php?title=CNN&oldid=1389129061",
+      "revision": "1389129061",
+      "source": "wikipedia",
+      "word_count": 8945,
+      "timestamp": "2026-12-01T23:38:27Z"
+    },
+    {
+      "title": "CNN (disambiguation)",
+      "abstract": "CNN is the Cable News Network, a television network based in Atlanta, Georgia, United States.",
+      "url": "https://en.wikipedia.org/w/index.php?title=CNN_(disambiguation)&oldid=1386266181",
+      "revision": "1386266181",
+      "source": "wikipedia",
+      "word_count": 356,
+      "timestamp": "2026-11-17T16:22:31Z"
+    },
+    {
+      "title": "Convolutional neural network",
+      "abstract": "A convolutional neural network (CNN) is a type of feedforward neural network that learns features via filter optimization. This type of deep learning network has been applied to process and make predictions from many different types of data including text, images and audio. CNNs are the de-facto standard in deep learning-based approaches to computer vision and image processing, and have only recently been replaced\u2014in some cases\u2014by newer architectures such as the transformer.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Convolutional_neural_network&oldid=1385764536",
+      "revision": "1385764536",
+      "source": "wikipedia",
+      "word_count": 15622,
+      "timestamp": "2026-11-15T03:04:20Z"
+    }
+  ]
+}

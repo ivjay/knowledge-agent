@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "Is pre-training always necessary for good",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2202.09061v4",
+      "title": "VLP: A Survey on Vision-Language Pre-training",
+      "doi": "10.1007/s11633-022-1369-5",
+      "abstract": "In the past few years, the emergence of pre-training models has brought uni-modal fields such as computer vision (CV) and natural language processing (NLP) to a new era. Substantial works have shown they are beneficial for downstream uni-modal tasks and avoid training a new model from scratch. So can such pre-trained models be applied to multi-modal tasks? Researchers have explored this problem and made significant progress. This paper surveys recent advances and new frontiers in vision-language pre-training (VLP), including image-text and video-text pre-training. To give readers a better overall grasp of VLP, we first review its recent advances from five aspects: feature extraction, model architecture, pre-training objectives, pre-training datasets, and downstream tasks. Then, we summarize the specific VLP models in detail. Finally, we discuss the new frontiers in VLP. To the best of our knowledge, this is the first survey focused on VLP. We hope that this survey can shed light on future research in the VLP field.",
+      "authors": [
+        "Feilong Chen",
+        "Duzhen Zhang",
+        "Minglun Han",
+        "Xiuyi Chen",
+        "Jing Shi",
+        "Shuang Xu",
+        "Bo Xu"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2202.09061v4",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "1901.09960v5",
+      "title": "Using Pre-Training Can Improve Model Robustness and Uncertainty",
+      "doi": null,
+      "abstract": "He et al. (2018) have called into question the utility of pre-training by showing that training from scratch can often yield similar performance to pre-training. We show that although pre-training may not improve performance on traditional classification metrics, it improves model robustness and uncertainty estimates. Through extensive experiments on adversarial examples, label corruption, class imbalance, out-of-distribution detection, and confidence calibration, we demonstrate large gains from pre-training and complementary effects with task-specific methods. We introduce adversarial pre-training and show approximately a 10% absolute improvement over the previous state-of-the-art in adversarial robustness. In some cases, using pre-training without task-specific methods also surpasses the state-of-the-art, highlighting the need for pre-training when evaluating future methods on robustness and uncertainty tasks.",
+      "authors": [
+        "Dan Hendrycks",
+        "Kimin Lee",
+        "Mantas Mazeika"
+      ],
+      "publication_year": 2019,
+      "url": "http://arxiv.org/abs/1901.09960v5",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2210.10599v1",
+      "title": "Self-supervised Graph Masking Pre-training for Graph-to-Text Generation",
+      "doi": null,
+      "abstract": "Large-scale pre-trained language models (PLMs) have advanced Graph-to-Text (G2T) generation by processing the linearised version of a graph. However, the linearisation is known to ignore the structural information. Additionally, PLMs are typically pre-trained on free text which introduces domain mismatch between pre-training and downstream G2T generation tasks. To address these shortcomings, we propose graph masking pre-training strategies that neither require supervision signals nor adjust the architecture of the underlying pre-trained encoder-decoder model. When used with a pre-trained T5, our approach achieves new state-of-the-art results on WebNLG+2020 and EventNarrative G2T generation datasets. Our method also shows to be very effective in the low-resource setting.",
+      "authors": [
+        "Jiuzhou Han",
+        "Ehsan Shareghi"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2210.10599v1",
+      "cited_by_count": 0
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "How does neural style transfer create",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "14b9c5aeb16be746103d65598e449d2d2c33d4a8",
+      "title": "Using Neural Style Transfer to study the evolution of animal signal design: A case study in an ornamented fish",
+      "doi": "10.1101/2023.03.13.532060",
+      "arxiv_id": null,
+      "abstract": "The sensory drive hypothesis of animal signal evolution describes how animal communication signals and preferences evolve as adaptations to local environments. While classical approaches to testing this hypothesis often focus on preference for one aspect of a signal, deep learning techniques like generative models can create and manipulate stimuli without targeting a specific feature. Here, we used an artificial intelligence technique called neural style transfer to experimentally test preferences for color patterns in a fish. Findings in empirical aesthetics show that humans tend to prefer images with the visual statistics of the environment because the visual system is adapted to process them efficiently, making those images easier to process. Whether this is the case in other species remains to be tested. We therefore manipulated how similar or dissimilar male body patterns were to their habitats using the Neural Style Transfer (NST) algorithm. We predicted that males whose body patterns are more similar to their native habitats will be preferred by conspecifics. Our findings suggest that both males and females are sensitive to habitat congruence in their preferences, but to different extents, requiring additional investigation. Nonetheless, this study demonstrates the potential of artificial intelligence for testing hypotheses about animal communication signals. Highlights \u2013 Neural style transfer was used to test preferences for patterns in a colorful fish \u2013 Results trend in support of the processing bias hypothesis, a component of sensory drive \u2013 This study demonstrates the use of generative AI for animal behavioral studies",
+      "authors": [
+        "Yseult H\u00e9jja-Brichard",
+        "K. Million",
+        "J. Renoult",
+        "Tamra C. Mendelson"
+      ],
+      "publication_year": 2024,
+      "venue": "bioRxiv",
+      "cited_by_count": 3,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "a2dc7fdb76c76ef60dd2e062b5e09c1e6289af30",
+      "title": "Enhancing Visual Creativity with Neural Style Transfer using Celery Backend Architecture",
+      "doi": "10.1109/ICAAIC60222.2024.10575471",
+      "arxiv_id": null,
+      "abstract": "Neural Style Transfer (NST) is an influential technique in the field of deep learning that combines the content of one image with the style of another, resulting in visually impressive compositions. By utilizing Convolutional Neural Networks (CNNs) such as VGG19, a well-known pretrained model that excels at extracting advanced characteristics from images, NST algorithms may efficiently isolate and merge content and style representations. This project aims to create a user-friendly Neural Style Transfer (NST) application. The frontend of the program will be constructed using React, enabling users to easily upload their content and style images. Next, the user can initiate the process of neural style transfer by clicking on the style transfer button. The computational process of style transfer is managed by a backend system that utilizes Celery, a distributed task queue, and Redis, an in-memory data structure store. This architectural design allows for effective asynchronous execution of style transfer activities, assuring the ability to handle large workloads while maintaining scalability and responsiveness. Our NST application combines advanced deep learning algorithms with modern web development technology to make artistic creativity accessible to everyone. Users may effortlessly produce compelling visual compositions with just a few clicks. Our website provides a smooth and entertaining experience for both beginners and expert users, whether they want to turn regular photos into works of art resembling famous styles or explore innovative combinations. The proposed NST application combines state-of-the-art algorithms with a user-friendly interface, making powerful AI-driven creativity accessible to everyone.",
+      "authors": [
+        "Harshjeet",
+        "C. Gogoi",
+        "N. Snehalatha",
+        "S. Amudha"
+      ],
+      "publication_year": 2024,
+      "venue": "2024 3rd International Conference on Applied Artificial Intelligence and Computing (ICAAIC)",
+      "cited_by_count": 3,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "e55f41d184901333b2a003d11fc07c747b6d18a6",
+      "title": "An Initial Study in Historical Javanese Script Recognition Data Synthetic using Neural Style Transfer",
+      "doi": "10.1109/EECSI63442.2024.10776278",
+      "arxiv_id": null,
+      "abstract": "Recognizing and digitizing Javanese scripts is challenging due to their unique characters and style, which traditional character recognition methods struggle to handle. This study uses neural style transfer with a pretrained VGG-19 model to create synthetic data, for improving character recognition accuracy. High-resolution scans of Javanese documents and printed fonts were used, split into training, validation, and test sets. Following this, a YOLOv9 object detection model was trained to identify and classify Javanese characters within the augmented datasets. The results indicate that the use of style transfer enhances detection performance, achieving a precision of 92.8%, recall of 91.5%, mAP50 of 92.4%, and mAP50-94 of 81.7%, outperforming previous methods. This demonstrates that the inclusion of style transfer and synthetic data generation increase the model's accuracy in recognizing complex historical texts.",
+      "authors": [
+        "M. Faizin",
+        "Darlis Herumurti"
+      ],
+      "publication_year": 2024,
+      "venue": "2024 11th International Conference on Electrical Engineering, Computer Science and Informatics (EECSI)",
+      "cited_by_count": 1,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "49b234f0665c522a92efac2bc8504952b512d96d",
+      "title": "Blending the Powers of BERT and Neural Style Transfer for Artistic Text Generation in Poetry",
+      "doi": "10.1109/IHCSP63227.2024.10960137",
+      "arxiv_id": null,
+      "abstract": "Developing original content that prioritizes both semantic elegance and truth requires the collaboration of two individuals. The visually distinctive appearance of this piece is achieved through the integration of BERT (Bidirectional Encoder Representations from Transformers) capabilities with the sophisticated aesthetics of Neural Style Transfer (NST). Three distinct methods are merged in the proposed method: decoding and generation (D&G), semantic encoding (BERT), and style embedding (NST). The initial methodology, \"Semantic Encoding with BERT,\" guarantees that the resultant poem remains faithful to its initial intent through the utilization of contextual embeddings in BERT. Second, you may create a unique poetry by inserting style components into an existing reference text using Style Embedding with NST. The third algorithm deciphers the style embeddings using an RNN-based generative model. Poetry that is both original and contextualized is the result. Scientific evaluation and comparison of the proposed technique with more conventional approaches is based on a number of criteria. Among these considerations are creative variety, originality, continuity, diversity, meaning accuracy, cohesiveness, and style preservation. The results demonstrate that the proposed approach outperforms conventional ones in generating aesthetically original and easily comprehensible prose.",
+      "authors": [
+        "M. Dakhore",
+        "Muktha Eti",
+        "Mandar P. Diwakar",
+        "A. Sivanantham",
+        "Lokesh Verma",
+        "M. Shyam"
+      ],
+      "publication_year": 2024,
+      "venue": "2024 IEEE 2nd International Conference on Innovations in High Speed Communication and Signal Processing (IHCSP)",
+      "cited_by_count": 2,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "094eba0e02527235eeea26055b6e3b8b26f9b0a1",
+      "title": "Neural Style Transfer",
+      "doi": "10.22214/ijraset.2024.61748",
+      "arxiv_id": null,
+      "abstract": "Abstract: The Basically [NST] means a Neural Style Transfer is one Model for changing the whole behaviour of the images. Through the NST we can create a multiple new images using a multiple content image and multiple style images, through this model we can change the all internal structure & Environment of the images, and also in some images the model can transform the style or change a style. Neural style transfer is a machine learning, deep learning and artificial intelligence related one technique thatcombines the features of a content images and style images.Under the content images the all content are present and under the style images all style related images are present are over here. This technique combines the contents imageswith the style of another image creating visually captivatingart works that bridge the gap between human creativity andcomputational process. Introducing the neural network architecture that enables the extraction of content and style features from images.",
+      "authors": [
+        "Dhawade Sarika"
+      ],
+      "publication_year": 2024,
+      "venue": "International Journal for Research in Applied Science and Engineering Technology",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

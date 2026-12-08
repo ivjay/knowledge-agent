@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "pre-trained",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Generative pre-trained transformer",
+      "abstract": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Generative_pre-trained_transformer&oldid=1388896214",
+      "revision": "1388896214",
+      "source": "wikipedia",
+      "word_count": 3748,
+      "timestamp": "2026-11-30T19:36:44Z"
+    },
+    {
+      "title": "ChatGPT",
+      "abstract": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. It uses large language models\u00a0\u2013 specifically generative pre-trained transformers (GPTs)\u00a0\u2013 to generate text in response to user prompts. ChatGPT popularized the use of generative AI and accelerated the ongoing AI boom, a period marked by rapid investment and public attention toward AI. OpenAI operates the service on a freemium model.",
+      "url": "https://en.wikipedia.org/w/index.php?title=ChatGPT&oldid=1389198202",
+      "revision": "1389198202",
+      "source": "wikipedia",
+      "word_count": 13536,
+      "timestamp": "2026-12-02T08:20:17Z"
+    },
+    {
+      "title": "GPT-4Chan",
+      "abstract": "Generative Pre-trained Transformer 4Chan (GPT-4chan) is an AI model that was developed and deployed by YouTuber and AI researcher Yannic Kilcher in June 2022. The model is a large language model, which means it can generate text based on some input, by fine-tuning GPT-J with a dataset of millions of posts from the /pol/ board of 4chan, an anonymous online forum known for hosting hateful and extremist content.",
+      "url": "https://en.wikipedia.org/w/index.php?title=GPT-4Chan&oldid=1388599773",
+      "revision": "1388599773",
+      "source": "wikipedia",
+      "word_count": 1262,
+      "timestamp": "2026-11-29T00:05:24Z"
+    }
+  ]
+}

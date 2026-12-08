@@ -1,0 +1,60 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What is the current state of",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "What Is the Current State of Stem Cell Therapy in Diabetes?",
+      "doi": "10.3390/cells15100907",
+      "abstract": "Diabetes mellitus is a chronic and progressive metabolic disorder associated with abnormal blood glucose levels. The term involves several diseases with different pathophysiology mechanisms and treatment strategies. Stem cell-based treatments represent an emerging strategy for patients with diabetes mellitus with severe pancreatic insufficiency and poor glycemic control. Over the last 20 years, researchers have investigated mesenchymal stem cell infusion and the transplantation of stem cell-derived \u03b2 cells and islet tissues. This review aims to comprehensively discuss the latest advances in the field of stem cell use in diabetes, including clinical studies and preclinical experiments aiming at improving the efficacy and safety of stem cell use.",
+      "authors": [
+        "Bakinowska E",
+        "Biniek WJ",
+        "Kie\u0142bowski K",
+        "Dyrka K",
+        "Szewczyk K",
+        "Osta\u0142owska H",
+        "Leciej Z",
+        "Pawlik A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42193916",
+      "url": "https://europepmc.org/article/MED/42193916"
+    },
+    {
+      "title": "Advances in pharmacotherapy for children aged 2 to &lt;12\u2009years with hereditary angioedema: what is the current state of play?",
+      "doi": "10.1080/14656566.2026.2753025",
+      "abstract": "<h4>Introduction</h4>Hereditary angioedema (HAE) is a rare, potentially life-threatening disorder characterized by recurrent episodes of bradykinin-mediated angioedema. While HAE symptoms generally emerge in childhood, treatment guidelines for pediatric patients are constrained by a lack of clinical trial data - a consequence of disease rarity and of the significant ethical and logistical barriers inherent to pediatric research. Consequently, many treatment recommendations have historically relied on extrapolation from adult and adolescent studies.<h4>Areas covered</h4>We reviewed published literature and registered clinical trials evaluating pharmacological therapies (acute treatment, short-term prophylaxis, and long-term prophylaxis) in children aged 2 to <12\u2009years with HAE, alongside ongoing pediatric clinical investigation programs. PubMed, Ovid MEDLINE databases and ClinicalTrials.gov were searched, with the final search performed on 30 July 2026.<h4>Expert opinion</h4>Dedicated pediatric clinical trials have substantially expanded the evidence base for HAE management in recent years. Established C1-inhibitor concentrates are now complemented by novel targeted therapies (icatibant, lanadelumab, berotralstat, sebetralstat, garadacimab, and donidalorsen) showing favorable efficacy or progressing through pediatric evaluation. However, the strength of evidence remains limited by small sample sizes, open-label methodologies, and disease rarity. Further pediatric-specific trials and long-term follow-up studies are needed to optimize evidence-based management in this vulnerable patient population.",
+      "authors": [
+        "Farkas H",
+        "Horv\u00e1th HR",
+        "Voloncs-Mindszenthy L."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42948982",
+      "url": "https://europepmc.org/article/MED/42948982"
+    },
+    {
+      "title": "What is the current state of precision rehabilitation? A mixed methods scoping review",
+      "doi": "10.21203/rs.3.rs-8808276/v1",
+      "abstract": "<title>Abstract</title>  <p>  Background  Precision health approaches aim to predict, deliver and optimize the right intervention, at the right time, for the right person. While precision medicine is well-established, its application in rehabilitation remains nascent. This study aimed to  <bold>1)</bold>  Map the state of knowledge on precision rehabilitation by describing the extent, scope and nature of the literature, identifying similarities and differences with precision medicine, and describing the role of technologies and artificial intelligence (AI);  <bold>2)</bold>  Describe knowledge users\u2019 perspectives on precision rehabilitation; and  <bold>3)</bold>  Integrate quantitative and qualitative results to develop a working definition of precision rehabilitation. Methods  A convergent mixed-methods design was used to conduct a scoping review with a qualitative consultation phase. The scoping review followed Johanna Briggs Institute methodological recommendations and PRISMA-ScR reporting guidelines. Five databases were searched for adjacent keywords \u2018precision\u2019 AND \u2018rehabilitation\u2019. Data were extracted and analyzed descriptively and thematically. In parallel, individual interviews were conducted with knowledge users at three North American rehabilitation centers. Transcripts were analyzed using deductive content analysis. Mixed method integration synthesized and contrasted literature-derived and knowledge users-derived insights. Results  Forty-nine articles met inclusion criteria; 26 (53%) were primary research studies, while 23 (47%) were non-empirical publications. Amongst research studies, 14 (54%) involved technology use, while 5 (19%) used AI. Seven (14%) articles included a definition of precision medicine, while 22 (45%) included a definition of precision rehabilitation. Interviews with 16 knowledge users highlighted that personalization is uniquely expressed in precision rehabilitation as compared to medicine and identified rehabilitation-specific facilitators and barriers to precision approaches. Data integration confirmed that a focus on function differentiates precision approaches in rehabilitation from medicine, clarified rehabilitation-specific logistical barriers to technology-enabled data collection in precision approaches, and attributed limited AI use to concerns about predictions based solely on data that excludes psychosocial factors and population heterogeneity. Conclusions  Results indicate greater similarities than differences between precision approaches in rehabilitation and medicine, while highlighting rehabilitation\u2019s emphasis on personalization, function and participation. Findings identify key barriers and facilitators and support a proposed definition of precision rehabilitation for further refinement through peer consensus to accompany advances in research and clinical practice.  </p>",
+      "authors": [
+        "Pouliot-Laforte A",
+        "Dub\u00e9 E",
+        "Kairy D",
+        "Levac DE."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

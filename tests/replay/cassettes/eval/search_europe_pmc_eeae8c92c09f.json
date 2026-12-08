@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "What are the main approaches to",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Mindful eating: What is it? A brief review of terminological conceptualization, instruments and interventions in children and adolescents.",
+      "doi": "10.1177/13591053261509719",
+      "abstract": "In recent decades, interventions based on mindful eating in the child and adolescent population have proliferated. Nevertheless, there are discrepancies in terminological conceptualization, as well as variety in the specific psychometric instruments and psychotherapeutic approaches used. The objective of this narrative review was to analyze the instruments used to assess mindful eating and the programs that have evaluated this outcome among children and adolescents, and to clarify their main findings as a whole. The limitations identified in the field include deficiencies in the main evaluation instruments, social desirability bias, and a lack of programs of sufficient methodological quality. In conclusion, we encourage the scientific community to conduct new studies that address these limitations, thereby generating the evidence needed to establish mindful eating as an effective form of intervention for children and adolescents, both to promote their health and to prevent overweight and obesity.",
+      "authors": [
+        "Vivas S",
+        "Guti\u00e9rrez-Domingo T."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43116460",
+      "url": "https://europepmc.org/article/MED/43116460"
+    },
+    {
+      "title": "Operationalizing local food systems and their contribution to sustainability through participatory indicator development",
+      "doi": "10.21203/rs.3.rs-11686177/v1",
+      "abstract": "<title>Abstract</title>  <p>  Local food systems are increasingly promoted as a pathway toward more sustainable food systems, yet their boundaries and contributions to sustainability remain difficult to define and assess. This article aims to address this research and practice gap. Building on a review of three main approaches to local food systems in the literature, it presents a Delphi process through which French experts were invited to comment on a preliminary operational definition of territorialized food systems (  <italic>syst\u00e8mes alimentaires territorialis\u00e9s</italic>  , SAT) and identify indicators for routine quantitative assessment of their contribution to sustainability. The process combined two questionnaire rounds and a final online workshop, using consensus thresholds, qualitative analysis of open comments, and complementary multivariate analysis of indicator-selection patterns. The results include a consolidated operational definition that brings together the three approaches to local food systems through observable criteria. Indicator selection revealed a gap between agreement on sustainability priorities and the feasibility of routinely measuring corresponding outcomes. The resulting framework therefore includes both outcome and activity indicators, whose use requires explicit justification of the links between activities and expected sustainability outcomes. Complementing the consensus-based analysis, the multivariate analysis provided further insights into the overall structure of expert choices. Overall, the research demonstrates how participatory indicator development can operationalize a concept approached from different perspectives while enabling stakeholders to collectively negotiate what matters and what should be measured.  </p>",
+      "authors": [
+        "Chiffoleau Y",
+        "P\u00e9nicaud C",
+        "L\u00ea S",
+        "Mignot C",
+        "Brit A",
+        "Alonso-Ugaglia A",
+        "Girard S",
+        "Akermann G",
+        "Loudiyi S",
+        "Raton G",
+        "Wallet F."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "First person \u2013 Yutian Li",
+      "doi": null,
+      "abstract": null,
+      "authors": [],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

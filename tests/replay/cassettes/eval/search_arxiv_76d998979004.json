@@ -1,0 +1,56 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "How do graph convolutional networks classify",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1603.06759v1",
+      "title": "Convolution in Convolution for Network in Network",
+      "doi": null,
+      "abstract": "Network in Netwrok (NiN) is an effective instance and an important extension of Convolutional Neural Network (CNN) consisting of alternating convolutional layers and pooling layers. Instead of using a linear filter for convolution, NiN utilizes shallow MultiLayer Perceptron (MLP), a nonlinear function, to replace the linear filter. Because of the powerfulness of MLP and $ 1\\times 1 $ convolutions in spatial domain, NiN has stronger ability of feature representation and hence results in better recognition rate. However, MLP itself consists of fully connected layers which give rise to a large number of parameters. In this paper, we propose to replace dense shallow MLP with sparse shallow MLP. One or more layers of the sparse shallow MLP are sparely connected in the channel dimension or channel-spatial domain. The proposed method is implemented by applying unshared convolution across the channel dimension and applying shared convolution across the spatial dimension in some computational layers. The proposed method is called CiC. Experimental results on the CIFAR10 dataset, augmented CIFAR10 dataset, and CIFAR100 dataset demonstrate the effectiveness of the proposed CiC method.",
+      "authors": [
+        "Yanwei Pang",
+        "Manli Sun",
+        "Xiaoheng Jiang",
+        "Xuelong Li"
+      ],
+      "publication_year": 2016,
+      "url": "http://arxiv.org/abs/1603.06759v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2406.03099v4",
+      "title": "Supplementary Materials to Graph Convolutional Branch and Bound",
+      "doi": "10.1016/j.ejor.2026.03.036",
+      "abstract": "This article explores the integration of deep learning models into combinatorial optimization pipelines, specifically targeting NP-hard problems. Traditional exact algorithms for such problems often rely on heuristic criteria to guide the exploration of feasible solutions. In this work, we propose using neural networks to learn informative heuristics, most notably, an optimality score that estimates a solution's proximity to the optimum. This score is used to evaluate nodes within a branch-and-bound framework, enabling a more efficient traversal of the solution space. Focusing on the Traveling Salesman Problem, we introduce Concorde, a state-of-the-art solver, and present a hybrid approach called Graph Convolutional Branch and Bound, which augments it with a graph convolutional neural network trained with a novel unsupervised training strategy that facilitates generalization to graphs of varying sizes without requiring labeled data. Empirical results demonstrate the effectiveness of the proposed method, showing a significant reduction in the number of explored branch-and-bound nodes and overall computational time. Some of the results concerning the use of the 1-tree relaxation are in the supplementary materials.",
+      "authors": [
+        "Lorenzo Sciandra",
+        "Roberto Esposito",
+        "Andrea Cesare Grosso",
+        "Laura Sacerdote",
+        "Cristina Zucca"
+      ],
+      "publication_year": 2024,
+      "url": "http://arxiv.org/abs/2406.03099v4",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2008.12578v2",
+      "title": "Graph Convolutional Neural Networks with Node Transition Probability-based Message Passing and DropNode Regularization",
+      "doi": "10.1016/j.eswa.2021.114711",
+      "abstract": "Graph convolutional neural networks (GCNNs) have received much attention recently, owing to their capability in handling graph-structured data. Among the existing GCNNs, many methods can be viewed as instances of a neural message passing motif; features of nodes are passed around their neighbors, aggregated and transformed to produce better nodes' representations. Nevertheless, these methods seldom use node transition probabilities, a measure that has been found useful in exploring graphs. Furthermore, when the transition probabilities are used, their transition direction is often improperly considered in the feature aggregation step, resulting in an inefficient weighting scheme. In addition, although a great number of GCNN models with increasing level of complexity have been introduced, the GCNNs often suffer from over-fitting when being trained on small graphs. Another issue of the GCNNs is over-smoothing, which tends to make nodes' representations indistinguishable. This work presents a new method to improve the message passing process based on node transition probabilities by properly considering the transition direction, leading to a better weighting scheme in nodes' features aggregation compared to the existing counterpart. Moreover, we propose a novel regularization method termed DropNode to address the over-fitting and over-smoothing issues simultaneously. DropNode randomly discards part of a graph, thus it creates multiple deformed versions of the graph, leading to data augmentation regularization effect. Additionally, DropNode lessens the connectivity of the graph, mitigating the effect of over-smoothing in deep GCNNs. Extensive experiments on eight benchmark datasets for node and graph classification tasks demonstrate the effectiveness of the proposed methods in comparison with the state of the art.",
+      "authors": [
+        "Tien Huu Do",
+        "Duc Minh Nguyen",
+        "Giannis Bekoulis",
+        "Adrian Munteanu",
+        "Nikos Deligiannis"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2008.12578v2",
+      "cited_by_count": 0
+    }
+  ]
+}

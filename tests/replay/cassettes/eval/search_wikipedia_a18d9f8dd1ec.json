@@ -1,0 +1,36 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "detect",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Sensor",
+      "abstract": "A sensor is often defined as a device that receives and responds to a signal or stimulus. The stimulus is the quantity, property, or condition that is sensed and converted into electrical signal.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1384649690",
+      "revision": "1384649690",
+      "source": "wikipedia",
+      "word_count": 3375,
+      "timestamp": "2026-11-09T09:46:24Z"
+    },
+    {
+      "title": "Serial presence detect",
+      "abstract": "\nIn computing, serial presence detect (SPD) is a standardized way to automatically access information about a memory module. Earlier 72-pin SIMMs included five pins that provided five bits of parallel presence detect (PPD) data, but the 168-pin DIMM standard changed to a serial presence detect to encode more information.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Serial_presence_detect&oldid=1389837726",
+      "revision": "1389837726",
+      "source": "wikipedia",
+      "word_count": 4295,
+      "timestamp": "2026-12-06T00:31:36Z"
+    },
+    {
+      "title": "Methods of detecting exoplanets",
+      "abstract": "Methods of detecting exoplanets usually rely on indirect strategies \u2013 that is, they do not directly image the planet but deduce its existence from another signal. Any planet is an extremely faint light source compared to its parent star. For example, a star like the Sun is about a billion times as bright as the reflected light from any of the planets orbiting it. In addition to the intrinsic difficulty of detecting such a faint light source, the glare from the parent star washes it out. For those reasons, very few of the exoplanets reported as of June\u00a02025 have been detected directly, with even fewer being resolved from their host star.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Methods_of_detecting_exoplanets&oldid=1388784608",
+      "revision": "1388784608",
+      "source": "wikipedia",
+      "word_count": 16722,
+      "timestamp": "2026-11-30T02:24:26Z"
+    }
+  ]
+}
