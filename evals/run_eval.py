@@ -221,7 +221,21 @@ def run_eval(
     return result
 
 
+def tolerant_output(*streams) -> None:
+    """Let print() survive text the console encoding cannot show (a
+    Devanagari guardrail question on a cp1252 Windows console or a
+    redirected stdout): such characters print as backslash escapes."""
+    for stream in streams or (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(errors="backslashreplace")
+            except (ValueError, OSError):  # a detached or closed stream keeps its setting
+                pass
+
+
 def main(argv: list[str] | None = None) -> None:
+    tolerant_output()
     parser = argparse.ArgumentParser(description="Run QA agent evaluation")
     parser.add_argument("--mode", choices=list(MODES), default="replay")
     parser.add_argument("--mock", action="store_true", default=True,

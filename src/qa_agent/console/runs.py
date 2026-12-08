@@ -12,8 +12,11 @@ This module owns what the pages share around that:
   start with.
 - model_controls() / RunConfig / build_models() / build_scholar(): one
   "Offline" toggle with a caption that states which models and source mode
-  a run will really use (Claude first while today's budget lasts, Gemini /
-  Groq as its fallback; models.get_draft_model / get_verify_model).
+  a run will really use. The session's tier (access.current_tier: "free"
+  for visitors, "claude" for the owner and Claude-unlocked sessions) picks
+  the chain: Claude first while today's budget lasts with Gemini / Groq as
+  its fallback, or the free models only (models.get_draft_model /
+  get_verify_model with that tier).
 - start_run(): drives graph.iter_pipeline for a question typed on any page,
   one ``st.status(type="step")`` per node, each filled by render_step() with
   the exact record the graph wrote to run_steps. Observe replays the same
@@ -70,6 +73,7 @@ __all__ = [
     "bootstrap",
     "build_models",
     "build_scholar",
+    "tier_models",
     "citation_numbering",
     "claude_label",
     "current_run_id",
@@ -523,6 +527,8 @@ class RunConfig:
     draft_name: str
     verify_name: str
     forced_offline_reason: str | None  # set when the environment forces mock models
+    # "free" or "claude"; None: the session's tier when the models are built.
+    tier: str | None = None
 
 
 def _mock_env() -> bool:
@@ -557,12 +563,28 @@ def _claude_spend() -> Any:
         return None
 
 
-def _chain_models() -> tuple[Any, Any]:
-    """The live chains: Claude first and Gemini / Groq as its fallback, or
-    the free model alone when Claude is off or today's budget is used."""
+def session_tier() -> str:
+    """The session's model tier (access.current_tier); "free" when unknown."""
+    try:
+        from qa_agent.console import access
+
+        return access.current_tier()
+    except Exception as exc:  # noqa: BLE001 - any doubt means the free models
+        logger.info("Session tier unknown: %s", exc)
+        return "free"
+
+
+def tier_models(tier: str) -> tuple[Any, Any]:
+    """The live chains for a tier: models.get_draft_model(tier) /
+    get_verify_model(tier). "free" never builds a Claude model."""
     from qa_agent.models import get_draft_model, get_verify_model
 
-    return get_draft_model(), get_verify_model()
+    return get_draft_model(tier), get_verify_model(tier)
+
+
+def _chain_models(tier: str | None = None) -> tuple[Any, Any]:
+    """The live chains for ``tier`` (default: the session's tier)."""
+    return tier_models(tier or session_tier())
 
 
 def _mock_models() -> tuple[Any, Any]:
@@ -571,11 +593,44 @@ def _mock_models() -> tuple[Any, Any]:
     return MockModel("mock-draft"), MockModel("mock-verify")
 
 
-def build_models(cfg: RunConfig) -> tuple[Any, Any]:
-    """(draft model, verify model) for the config: MockModels offline, else
-    models.get_draft_model() / get_verify_model() (Claude first while
-    today's budget lasts, Gemini / Groq as its fallback)."""
-    return _mock_models() if cfg.offline or _mock_env() else _chain_models()
+def build_models(cfg: RunConfig | str | None = None, *, tier: str | None = None) -> tuple[Any, Any]:
+    """(draft model, verify model) for a RunConfig or a tier.
+
+    ``build_models("free")`` / ``build_models("claude")`` (C2), or
+    ``build_models(cfg)``: MockModels when the config is offline or
+    QA_AGENT_MOCK_MODELS=1, else tier_models() for ``tier``, the config's
+    tier, or the session's tier (access.current_tier), in that order.
+    """
+    if isinstance(cfg, str):
+        cfg, tier = None, cfg
+    if _mock_env() or (cfg is not None and cfg.offline):
+        return _mock_models()
+    return tier_models(tier or (cfg.tier if cfg is not None else None) or session_tier())
+
+
+@st.cache_resource(show_spinner=False)
+def warm_embeddings() -> bool:
+    """Load the embedding model once per process, in a background thread, so
+    the first live question does not wait for it. evidence.index.warm_up when
+    it exists, else one tiny encode. Mock mode skips it."""
+    if _mock_env():
+        return False
+    import threading
+
+    def _warm() -> None:
+        try:
+            from qa_agent.evidence import index as index_mod
+
+            warm = getattr(index_mod, "warm_up", None)
+            if callable(warm):
+                warm()
+            else:
+                index_mod._get_embed_model().encode(["warm up"])
+        except Exception as exc:  # noqa: BLE001 - a cold model only costs time
+            logger.info("Embedding warm-up failed: %s", exc)
+
+    threading.Thread(target=_warm, name="qa-embed-warmup", daemon=True).start()
+    return True
 
 
 def build_scholar(cfg: RunConfig) -> Any:
@@ -586,10 +641,15 @@ def build_scholar(cfg: RunConfig) -> Any:
     return ReplayableServer(server, mode=cfg.scholar_mode)
 
 
-def default_offline() -> bool:
+def default_offline(tier: str | None = None) -> bool:
     """Offline unless a live run can answer: mock models forced, or a free
-    model key missing while Claude cannot answer first."""
-    return _mock_env() or (bool(_missing_keys()) and not _claude_ready())
+    model key missing while Claude cannot answer first (Claude answers
+    first only on the "claude" tier; default: the session's tier)."""
+    if _mock_env():
+        return True
+    if not _missing_keys():
+        return False
+    return (tier or session_tier()) != "claude" or not _claude_ready()
 
 
 def model_controls(key_prefix: str, *, allow_record: bool = False) -> RunConfig:
@@ -629,22 +689,26 @@ def model_controls(key_prefix: str, *, allow_record: bool = False) -> RunConfig:
         scholar_mode = default_mode
 
     cfg = config_for(offline or forced)
-    cfg = RunConfig(cfg.offline, scholar_mode, cfg.draft_name, cfg.verify_name, cfg.forced_offline_reason)
+    cfg = RunConfig(cfg.offline, scholar_mode, cfg.draft_name, cfg.verify_name, cfg.forced_offline_reason,
+                    cfg.tier)
     st.caption(controls_caption(cfg, missing))
     return cfg
 
 
-def config_for(offline: bool) -> RunConfig:
-    """The RunConfig a run started now would use, without a widget."""
+def config_for(offline: bool, tier: str | None = None) -> RunConfig:
+    """The RunConfig a run started now would use, without a widget. The
+    tier defaults to the session's (access.current_tier)."""
     forced = _mock_env()
     offline = offline or forced
-    draft, verify = _mock_models() if offline else _chain_models()
+    tier = tier or session_tier()
+    draft, verify = _mock_models() if offline else _chain_models(tier)
     return RunConfig(
         offline=offline,
         scholar_mode="replay" if offline else "live",
         draft_name=draft.name(),
         verify_name=verify.name(),
         forced_offline_reason=MOCK_REASON if forced else None,
+        tier=tier,
     )
 
 
@@ -689,7 +753,9 @@ def controls_caption(cfg: RunConfig, missing: Sequence[str] = ()) -> str:
         parts.append(sources)
     else:
         parts = [f"Draft {cfg.draft_name} · Verify {cfg.verify_name} · {sources}"]
-        if spend is not None and spend.active:
+        if cfg.tier == "free":
+            parts.append("free models (the Claude password unlocks Claude)")
+        elif spend is not None and spend.active:
             parts.append(f"Claude not used: {ui.fmt_usd(spend.spent_usd)} of {ui.fmt_usd(spend.cap_usd)} "
                          "spent today")
     if cfg.forced_offline_reason:
@@ -1067,7 +1133,7 @@ def start_run(
                 else:  # the row could not be written: summarise the update itself
                     output = compact_update(node, update, folded)
                     attempt = 1
-                    model = model_name(verify_model if node == "verify" else draft_model)
+                    model = node_model_name(node, draft_model, verify_model)
                 folded.update(update or {})
                 with box:
                     render_step(node, output, attempt=attempt, elapsed_s=elapsed, model=model)
@@ -1106,6 +1172,19 @@ def start_run(
     return run_id
 
 
+# Nodes the graph runs on the verify (check) model (graph.StepRecorder.model_for).
+_VERIFY_MODEL_NODES = frozenset({"plan", "verify", "final_check"})
+
+
+def node_model_name(node: str, draft_model: Any, verify_model: Any) -> str | None:
+    """The name of the model ``node`` runs on, for a rail step with no
+    recorded row: plan, verify and final_check on the verify model, the
+    rest on the draft model."""
+    from qa_agent.graph import model_name
+
+    return model_name(verify_model if node in _VERIFY_MODEL_NODES else draft_model)
+
+
 def _show_failure(box: Any, store: _WatchedStore, running: str | None, draft_model: Any,
                   verify_model: Any, title: str, lines: list[str]) -> None:
     from qa_agent.graph import model_name
@@ -1114,8 +1193,59 @@ def _show_failure(box: Any, store: _WatchedStore, running: str | None, draft_mod
     node = (step or {}).get("node") or running or "run"
     attempt = int((step or {}).get("attempt") or 1)
     elapsed = (step or {}).get("elapsed_s")
-    model = (step or {}).get("model") or model_name(verify_model if node == "verify" else draft_model)
+    model = (step or {}).get("model") or node_model_name(node, draft_model, verify_model)
     target = box or st.status(_NODE_TITLES.get(node, node), type="step", expanded=True)
     with target:
         st.error("\n\n".join(lines), title=title)
     target.update(label=step_label(node, attempt, elapsed, model, status="error"), state="error")
+
+
+# ---------------------------------------------------------------------------
+# Guardrail refusals: one notice for the Ask and Learn pages
+# ---------------------------------------------------------------------------
+
+CRISIS_TITLE = "Not a substitute for professional help"
+REFUSED_TITLE = "This question was not sent"
+SAFETY_TITLE = "Not answered"
+WITHHELD_TITLE = "Answer withheld"
+
+
+def refusal_notice(refusal: Any) -> None:
+    """The notice for a guardrails.Refusal:
+
+    - crisis (and a safety refusal in the self_harm category): the Guide
+      page's crisis warning, guidance.CRISIS_STATEMENT;
+    - too long, empty, not English: what to change;
+    - safety: the neutral refusal;
+    - output check: the answer was withheld.
+    """
+    from qa_agent import guardrails
+    from qa_agent.nodes.guidance import CRISIS_STATEMENT
+
+    if refusal.kind == "crisis" or (refusal.stage == "safety" and refusal.kind == "self_harm"):
+        st.warning(CRISIS_STATEMENT, title=CRISIS_TITLE, icon=":material/support:")
+        if refusal.stage == "safety":
+            st.info(guardrails.SAFETY_REFUSAL, icon=":material/block:")
+        return
+    if refusal.stage == "pre_model":
+        st.warning(refusal.message, title=REFUSED_TITLE, icon=":material/edit_note:")
+    elif refusal.stage == "safety":
+        st.info(refusal.message, title=SAFETY_TITLE, icon=":material/block:")
+    else:
+        st.warning(f"The answer was withheld: {refusal.message}.", title=WITHHELD_TITLE,
+                   icon=":material/shield:")
+
+
+def guardrail_notice(view: RunView | None) -> bool:
+    """A run a guardrail refused (guardrails.parse_refusal of its reason):
+    refusal_notice alone, nothing of the machinery a page would show below.
+    True when shown."""
+    from qa_agent import guardrails
+
+    if view is None or view.status != "abstained":
+        return False
+    refusal = guardrails.parse_refusal(view.status_reason)
+    if refusal is None:
+        return False
+    refusal_notice(refusal)
+    return True

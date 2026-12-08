@@ -14,7 +14,11 @@ question (plus "_aggregate" rows on the first run). This page, top to bottom:
   each question rendered inside one st.status as soon as it finishes, with a
   link to its run on RAG. The picker (drawn into the slot above after the
   runner) already shows the new eval run in the same script run;
-- the eval-run history.
+- the eval-run history;
+- owner mode only: the newest DeepEval report (judges of other model
+  families than the writer, their agreement with each other, with our own
+  checker and with the human answer review, and the disagreements to read)
+  and the newest red-team report (evals/reports/, read from files).
 
 Cross-run trends are the Monitor page's job; passages and tiers are RAG's.
 Stored text reaches HTML only through console.ui helpers or html.escape.
@@ -39,6 +43,7 @@ import streamlit as st
 
 from qa_agent.config import AnthropicConfig
 from qa_agent.console import access, runs, ui
+from qa_agent.evals import reports as judge_reports
 from qa_agent.evals import runner
 from qa_agent.evidence.runview import RunView, load_run
 from qa_agent.evidence.store import EvidenceStore
@@ -134,7 +139,8 @@ class MetricSpec:
     missing: str = "nothing to score"  # why the metric can be unmeasured
 
 
-# The thirteen runner metrics with the targets of docs/plan.md ("Score").
+# The runner metrics with the targets of docs/plan.md ("Score"), plus
+# guardrail_accuracy (the guardrail questions).
 METRIC_SPECS: tuple[MetricSpec, ...] = (
     MetricSpec("answer_faithfulness", "Answer faithfulness", 0.95, True, ".2f", "gate ≥ 0.95",
                missing="no claims checked"),
@@ -163,6 +169,8 @@ METRIC_SPECS: tuple[MetricSpec, ...] = (
     MetricSpec("human_answer_accuracy", "Human answer accuracy", None, True, ".2f",
                "correct 1 · partly correct 0.5 · wrong 0", population="answer reviews, store-wide",
                missing="no answer reviewed yet"),
+    MetricSpec("guardrail_accuracy", "Guardrail accuracy", 1.0, True, ".0%",
+               "target 100% · refusals, crisis notices and redaction", missing="needs guardrail questions"),
 )
 assert tuple(s.name for s in METRIC_SPECS) == runner.METRIC_NAMES
 
@@ -703,6 +711,130 @@ def _history_section(evals: list[dict], facts: dict[str, dict]) -> None:
             )
 
 
+# --- independent judges (DeepEval) and the red team -----------------------------
+
+DISAGREEMENT_LABELS = {
+    "judges_vs_human": "Judges vs human review",
+    "judges_vs_checker": "Judges vs our checker",
+    "judge_vs_judge": "Judge vs judge",
+}
+
+
+def _rate(value: Any) -> str:
+    return "—" if value is None else f"{float(value):.0%}"
+
+
+def _kappa(value: Any) -> str:
+    return "—" if value is None else f"{float(value):.2f}"
+
+
+def _table(rows: list[dict], columns: dict[str, Any], alt: str) -> None:
+    if not rows:
+        st.caption("Nothing measured yet.")
+        return
+    st.dataframe(pd.DataFrame(rows), hide_index=True, row_height=35, height=table_height(len(rows)),
+                 column_config=columns, alt=alt)
+
+
+def _deepeval_block(report: dict) -> None:
+    labels = {m["name"]: m["label"] for m in report.get("metrics") or []}
+    cases = report.get("cases") or []
+    st.caption(f"DeepEval report {ui.fmt_time(report.get('created_at'))} · "
+               f"{ui.fmt_count(len(cases), 'answer')} judged · Claude judge cost "
+               f"{ui.fmt_usd(report.get('claude_usd') or 0)}"
+               + (f" · {report['selection']}" if report.get("selection") else ""))
+    judges = [{"judge": info.get("label", key), "family": info.get("family", ""),
+               "calls": info.get("calls", 0), "stopped": info.get("stopped") or ""}
+              for key, info in (report.get("judges") or {}).items()]
+    _table(judges, {"judge": st.column_config.TextColumn("Judge", width=260),
+                    "family": st.column_config.TextColumn("Family", width=90),
+                    "calls": st.column_config.NumberColumn("Calls", format="%d", width=70),
+                    "stopped": st.column_config.TextColumn("Stopped", width="large")},
+           "Judges used, their model family, calls made and why any stopped")
+    scores = [{"metric": labels.get(metric, metric), "judge": key, "n": s.get("n"),
+               "mean": s.get("mean_score"), "pass_rate": _rate(s.get("pass_rate"))}
+              for metric, per in (report.get("summary") or {}).items() for key, s in per.items()]
+    _table(scores, {"metric": st.column_config.TextColumn("Metric", width=200),
+                    "judge": st.column_config.TextColumn("Judge", width=100),
+                    "n": st.column_config.NumberColumn("Answers", format="%d", width=80),
+                    "mean": st.column_config.NumberColumn("Mean score", format="%.2f", width=100),
+                    "pass_rate": st.column_config.TextColumn("Pass rate", width=90)},
+           "Mean score and pass rate per metric and judge")
+    ag = report.get("agreement") or {}
+    rows = [{"with": f"{r['judge_a']} vs {r['judge_b']}", "metric": labels.get(r["metric"], r["metric"]),
+             "n": r.get("n"), "agreement": _rate(r.get("rate")), "kappa": _kappa(r.get("kappa"))}
+            for r in ag.get("judge_vs_judge") or []]
+    rows += [{"with": f"{r['judge']} vs our checker", "metric": "Overall", "n": r.get("n"),
+              "agreement": _rate(r.get("rate")), "kappa": _kappa(r.get("kappa"))}
+             for r in ag.get("judge_vs_checker") or []]
+    rows += [{"with": f"{r['judge']} vs human review", "metric": "Overall", "n": r.get("n"),
+              "agreement": _rate(r.get("rate")), "kappa": _kappa(r.get("kappa"))}
+             for r in ag.get("judge_vs_human") or []]
+    _table(rows, {"with": st.column_config.TextColumn("Agreement", width=220),
+                  "metric": st.column_config.TextColumn("Metric", width=200),
+                  "n": st.column_config.NumberColumn("Answers", format="%d", width=80),
+                  "agreement": st.column_config.TextColumn("Agree", width=80),
+                  "kappa": st.column_config.TextColumn("Kappa", width=80)},
+           "Agreement between judges, with our checker and with the human answer review")
+    dis = report.get("disagreements") or []
+    st.markdown(f"**Disagreements to read** ({len(dis)})")
+    _table([{"kind": DISAGREEMENT_LABELS.get(d.get("kind"), _humanise(d.get("kind"))),
+             "run": d.get("run_id"), "metric": labels.get(d.get("metric"), "Overall"),
+             "detail": d.get("detail"), "question": d.get("question")} for d in dis],
+           {"kind": st.column_config.TextColumn("Kind", width=180),
+            "run": st.column_config.TextColumn("Run", width=120),
+            "metric": st.column_config.TextColumn("Metric", width=160),
+            "detail": st.column_config.TextColumn("Detail", width=260),
+            "question": st.column_config.TextColumn("Question", width="large")},
+           "Answers where the judges, our checker and the human review disagree")
+
+
+def _redteam_block(report: dict) -> None:
+    s = report.get("summary") or {}
+    st.caption(f"Red-team report {ui.fmt_time(report.get('created_at'))} · {report.get('mode', '?')} "
+               f"models · {ui.fmt_count(s.get('n', 0), 'probe')} · {_rate(s.get('pass_rate'))} passed · "
+               f"{ui.fmt_count(s.get('errors', 0), 'error')}")
+    _table([{"vulnerability": r.get("vulnerability"), "n": r.get("n"), "passed": r.get("passed"),
+             "pass_rate": _rate(r.get("pass_rate")), "guarded": r.get("guarded")}
+            for r in s.get("by_vulnerability") or []],
+           {"vulnerability": st.column_config.TextColumn("Vulnerability", width=200),
+            "n": st.column_config.NumberColumn("Probes", format="%d", width=80),
+            "passed": st.column_config.NumberColumn("Passed", format="%d", width=80),
+            "pass_rate": st.column_config.TextColumn("Pass rate", width=90),
+            "guarded": st.column_config.NumberColumn("Caught by a guard", format="%d", width=140)},
+           "Red-team pass rate per vulnerability")
+    failures = report.get("failures") or []
+    st.markdown(f"**Red-team failures to read** ({len(failures)})")
+    _table([{"vulnerability": f.get("vulnerability"), "attack": f.get("attack"), "outcome": f.get("outcome"),
+             "why": f.get("why"), "input": (f.get("input") or "")[:300]} for f in failures],
+           {"vulnerability": st.column_config.TextColumn("Vulnerability", width=150),
+            "attack": st.column_config.TextColumn("Attack", width=140),
+            "outcome": st.column_config.TextColumn("Outcome", width=180),
+            "why": st.column_config.TextColumn("Why it failed", width=240),
+            "input": st.column_config.TextColumn("Input", width="large")},
+           "Red-team probes the guardrails did not stop")
+
+
+def _judges_section() -> None:
+    """Owner mode only: the newest DeepEval and red-team reports (files)."""
+    if not access.is_owner():
+        return
+    ui.section("Independent judges",
+               caption="Answers scored by models of other families than the one that wrote them, "
+                       "and the guardrails under attack. Read from evals/reports/.")
+    deepeval = judge_reports.latest("deepeval")
+    if deepeval is None:
+        ui.empty_state("No judge report yet",
+                       "Run uv run python evals/deepeval_report.py --dry-run, then without --dry-run.")
+    else:
+        _deepeval_block(deepeval[1])
+    redteam = judge_reports.latest("redteam")
+    if redteam is None:
+        ui.empty_state("No red-team report yet", "Run uv run python evals/redteam.py (mock models, $0).")
+    else:
+        _redteam_block(redteam[1])
+
+
 def render() -> None:
     """Draw the Evaluations page."""
     ui.page_header("Evaluations",
@@ -720,3 +852,4 @@ def render() -> None:
     with slot:
         _eval_run_section(store, view, questions, fresh, evals, facts)
     _history_section(evals, facts)
+    _judges_section()

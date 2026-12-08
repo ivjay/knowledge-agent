@@ -17,10 +17,13 @@ not answer cleanly.
 
 check_claims_support_all (used when the verify model's primary is Claude,
 FallbackChain.prefers_single_call) sends every claim with its candidate
-passages in ONE call (prompt "support_all"; each cited passage once, capped
-at SUPPORT_ALL_PASSAGE_CHARS). Every answer gets the same span check and the
-same strongest-tier-first decision; a claim the reply does not settle goes
-through check_claims_support_batched.
+passages in ONE call (prompt "support_all"; each cited passage once). Every
+answer gets the same span check and the same strongest-tier-first decision;
+a claim the reply does not settle goes through check_claims_support_batched.
+
+Every path reads a passage through verify.text.passage_text: the same first
+PASSAGE_TEXT_CHARS characters the drafter saw, and the span check runs on
+that text too, so a span from text no checker read is no evidence.
 """
 
 from __future__ import annotations
@@ -34,14 +37,16 @@ from concurrent.futures import FIRST_EXCEPTION, ThreadPoolExecutor, wait
 from qa_agent.evidence.tiers import TIER_1, TIER_2, TIER_3, TIER_BG
 from qa_agent.models import BaseModel
 from qa_agent.prompts import SUPPORT_ALL_PROMPT, VERIFY_SUPPORT_BATCH_PROMPT, PromptStore
+from qa_agent.verify.text import PASSAGE_TEXT_CHARS, passage_text
 
 VERDICTS = ("supported", "contradicted", "not_found")
 
 DEFAULT_SUPPORT_WORKERS = 4
 MAX_SUPPORT_WORKERS = 16
 
-# Characters of each passage sent in the single support call.
-SUPPORT_ALL_PASSAGE_CHARS = 1500
+# Characters of each passage sent in the single support call: the shared
+# cap, so the checker sees exactly what the drafter saw.
+SUPPORT_ALL_PASSAGE_CHARS = PASSAGE_TEXT_CHARS
 _TIER_LABELS = {TIER_1: "tier 1, peer-reviewed", TIER_2: "tier 2, fact-check",
                 TIER_3: "tier 3, preprint", TIER_BG: "background"}
 
@@ -166,19 +171,19 @@ def check_claims_batch(
 
     Returns one {verdict, span} per claim, in input order.
     """
-    passage_text = passage.get("text", "") if isinstance(passage, dict) else str(passage or "")
+    text = passage_text(passage)
     claims = list(claims)
     if not claims:
         return []
     if single_text is None:
         single_text = support_system_text(prompt_store)
     if len(claims) == 1:
-        return [_check_text(claims[0], passage_text, model, single_text)]
+        return [_check_text(claims[0], text, model, single_text)]
     if system_text is None:
         system_text = support_batch_system_text(prompt_store)
 
     numbered = "\n".join(f"{i}. {' '.join(str(c).split())}" for i, c in enumerate(claims, 1))
-    response = model.generate(system_text, f"Claims:\n{numbered}\n\nPassage: {passage_text}")
+    response = model.generate(system_text, f"Claims:\n{numbered}\n\nPassage: {text}")
     answers = _parse_batch(response, len(claims))
 
     results = []
@@ -187,9 +192,9 @@ def check_claims_batch(
         if answer is None:
             if abort is not None and abort.is_set():
                 raise _SupportAborted("another support check failed")
-            results.append(_check_text(claim, passage_text, model, single_text))
+            results.append(_check_text(claim, text, model, single_text))
         else:
-            results.append(_span_checked(answer, passage_text))
+            results.append(_span_checked(answer, text))
     return results
 
 
@@ -383,8 +388,8 @@ def check_claims_support_all(
     The user message numbers the claims that have candidate passages
     ("<n>. <claim> [candidates: <id>, ...]", candidates strongest tier
     first) and sends each of those passages once, as "[P<k> id=<id>]
-    (<tier>) <title>" and its first SUPPORT_ALL_PASSAGE_CHARS characters on
-    one line. The reply must be {"results": [{"claim_index", "passage_id",
+    (<tier>) <title>" and its passage_text (the first PASSAGE_TEXT_CHARS
+    characters, as the drafter saw them) on one line. The reply must be {"results": [{"claim_index", "passage_id",
     "verdict", "span"}]}; a "P<k>" label is accepted as the id.
 
     Every answer gets the span check (_span_checked). A claim is decided
@@ -439,7 +444,7 @@ def check_claims_support_all(
 def _support_all_passage(label: str, pid: str, passage: dict) -> str:
     tier = _TIER_LABELS.get(_tier(passage), f"tier {_tier(passage)}")
     title = " ".join(str(passage.get("title") or "").split())
-    text = " ".join(str(passage.get("text") or "").split())[:SUPPORT_ALL_PASSAGE_CHARS].rstrip()
+    text = " ".join(passage_text(passage).split())
     return f"[{label} id={pid}] ({tier}) {title}".rstrip() + f"\n{text}"
 
 
@@ -470,7 +475,7 @@ def _parse_support_all(
         if pid not in own:
             continue
         verdict = _verdict_of(row)
-        result = _span_checked(verdict, own[pid].get("text", "")) if verdict else None
+        result = _span_checked(verdict, passage_text(own[pid])) if verdict else None
         key = (i, pid)
         if key in seen and seen[key] != result:
             conflicted.add(key)
@@ -535,7 +540,7 @@ def _map(fn, items: list, workers: int, abort: threading.Event | None = None) ->
 
 def _check_one(claim: str, passage: dict, model: BaseModel, system_text: str) -> dict:
     """One support call plus the span check (safe to run in a worker thread)."""
-    return _check_text(claim, passage.get("text", ""), model, system_text)
+    return _check_text(claim, passage_text(passage), model, system_text)
 
 
 def _check_text(claim: str, passage_text: str, model: BaseModel, system_text: str) -> dict:

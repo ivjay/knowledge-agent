@@ -22,7 +22,9 @@ approximate.
 Costs that remain: a wide filter (one library topic with tens of thousands
 of chunks) pulls every matching document and its embedding from Chroma
 and tokenises it once per distinct filter per process (cached, 32
-filters; about 0.4 s for the 5,400 library chunks); the unfiltered vector
+filters; about 0.4 s for the 5,400 library chunks; a write drops only the
+cached filters its new documents can match, so a run's passages, kind "run",
+never drop the library leg's); the unfiltered vector
 leg does one count round-trip before each query so Chroma is never asked
 for more results than exist; the unfiltered BM25 leg rebuilds over the
 whole collection after any write. Future work: persist tokenised documents or move
@@ -117,6 +119,18 @@ def _get_embed_model():
     return _embed_model
 
 
+def warm_up() -> bool:
+    """Load the embedding model and encode one short text, so the first
+    question does not pay for it (the console calls it once per process).
+    True when the model answered; never raises."""
+    try:
+        _get_embed_model().encode("warm up")
+    except Exception as exc:  # noqa: BLE001 - warming up is best effort
+        logger.warning("Embedding model warm-up failed: %s: %s", type(exc).__name__, exc)
+        return False
+    return True
+
+
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
@@ -164,6 +178,33 @@ def _build_where(run_id: str | None, where: dict | None) -> dict | None:
     if len(clauses) == 1:
         return clauses[0]
     return {"$and": clauses}
+
+
+def _where_matches(chroma_where: dict, meta: dict) -> bool:
+    """True when a document with this metadata could match the where clause
+    (as _build_where writes it: $and, equality, $in, $ne). An operator it
+    does not know counts as a match, so a cache is never kept wrongly."""
+    if not isinstance(chroma_where, dict):
+        return True
+    for key, value in chroma_where.items():
+        if key == "$and":
+            if not all(_where_matches(c, meta) for c in value or []):
+                return False
+            continue
+        if key.startswith("$"):
+            return True
+        if isinstance(value, dict):
+            if set(value) == {"$ne"}:
+                if key in meta and meta[key] == value["$ne"]:
+                    return False
+            elif set(value) == {"$in"}:
+                if meta.get(key) not in list(value["$in"] or []):
+                    return False
+            else:
+                return True
+        elif meta.get(key) != value:
+            return False
+    return True
 
 
 def _read_owner(path: Path) -> str:
@@ -351,11 +392,14 @@ class EvidenceIndex:
     # --- Locking ---
 
     @contextlib.contextmanager
-    def _session(self, write: bool = False) -> Iterator[Any]:
+    def _session(self, write: bool = False, written: list[dict] | None = None) -> Iterator[Any]:
         """Hold the cross-process lock with an up-to-date client and yield the
         collection (IndexLockTimeout after INDEX_LOCK_TIMEOUT seconds).
         Re-entrant. Cached keyword legs are dropped when the client was
-        reopened or the index was written since they were built."""
+        reopened or the index was written since they were built. ``written``
+        (the metadata of the documents a write adds) keeps the filtered legs
+        no written document can match: a run's passages (kind "run") never
+        drop the library leg's cache."""
         with self._handle.session():
             if self._handle.version != self._seen_version:
                 self._mark_dirty()
@@ -366,13 +410,28 @@ class EvidenceIndex:
                 if write:
                     self._handle.version += 1
                     self._seen_version = self._handle.version
-                    self._mark_dirty()
+                    if written is None:
+                        self._mark_dirty()
+                    else:
+                        self._drop_matching(written)
 
     # --- Indexing ---
 
     def _mark_dirty(self) -> None:
         self._bm25_dirty = True
         self._bm25_filter_cache.clear()
+
+    def _drop_matching(self, metas: list[dict]) -> None:
+        """After adding documents with these metadata: the global keyword leg
+        is rebuilt, and a filtered leg only when one of them matches its filter."""
+        self._bm25_dirty = True
+        for key in list(self._bm25_filter_cache):
+            try:
+                where = json.loads(key)
+            except ValueError:
+                where = None
+            if where is None or any(_where_matches(where, m or {}) for m in metas):
+                del self._bm25_filter_cache[key]
 
     def add_passage(
         self,
@@ -430,8 +489,13 @@ class EvidenceIndex:
         # Chroma rejects empty metadata dicts.
         if any(metadatas):
             upsert_kwargs["metadatas"] = metadatas
-        with self._session(write=True) as collection:
+        # An upsert may replace a document that matched a cached filter, so
+        # only new ids get the selective invalidation.
+        with self._session(write=True, written=metadatas) as collection:
+            existing = set(collection.get(ids=ids, include=[])["ids"]) if self._bm25_filter_cache else set()
             collection.upsert(**upsert_kwargs)
+            if existing:
+                self._mark_dirty()
 
     def get_documents(self, ids: list[str]) -> dict[str, str]:
         """Stored text of the given passage ids; ids not in the index are left out."""
@@ -507,6 +571,11 @@ class EvidenceIndex:
 
     # --- Search ---
 
+    def encode_query(self, query: str) -> Any:
+        """The query's embedding, to pass to several searches as
+        ``query_embedding`` (one encoding per question)."""
+        return _get_embed_model().encode(query)
+
     def search(
         self,
         query: str,
@@ -514,6 +583,7 @@ class EvidenceIndex:
         rrf_k: int = 60,
         run_id: str | None = None,
         where: dict | None = None,
+        query_embedding: Any = None,
     ) -> list[dict]:
         """Hybrid search with reciprocal rank fusion.
 
@@ -522,12 +592,15 @@ class EvidenceIndex:
         consider only matching passages; both filters combine. Returns up
         to top_k results, each with keys: id, text, score, rrf_score,
         vector_rank, vector_score, bm25_rank, bm25_score (see _rrf_merge)
-        and the stored metadata.
+        and the stored metadata. ``query_embedding`` (from encode_query) is
+        used instead of encoding the query again.
         """
         if not query.strip():
             return []
 
-        embedding = _get_embed_model().encode(query)  # before the lock is taken
+        embedding = query_embedding
+        if embedding is None:
+            embedding = _get_embed_model().encode(query)  # before the lock is taken
         with self._session():  # both legs see the same index
             vector_results = self._vector_search(query, top_k=top_k * 2, run_id=run_id, where=where,
                                                   embedding=embedding)

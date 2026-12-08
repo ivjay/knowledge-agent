@@ -154,6 +154,9 @@ def fake(monkeypatch):
     monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-lf-test")
     monkeypatch.delenv("QA_AGENT_PROMPT_SOURCE", raising=False)
     monkeypatch.delenv("QA_AGENT_PROMPT_LABEL", raising=False)
+    # These tests seed placeholder texts ("plan one"); the contract check
+    # (a served plan must ask for "safety") is tested in test_prompt_contract.py.
+    monkeypatch.setattr(prompts_mod, "PROMPT_CONTRACTS", {})
     prompts_mod.reset_langfuse_state()
     yield client
     prompts_mod.reset_langfuse_state()

@@ -11,6 +11,7 @@ Use --record flag or SCHOLAR_TEST_MODE=record to record cassettes.
 Default is replay mode (offline).
 """
 
+import asyncio
 import os
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -999,8 +1000,55 @@ async def test_search_europe_pmc_turns_off_synonym_expansion(monkeypatch):
     assert params["synonym"] == "false"
     assert params["resultType"] == "core"
     assert params["pageSize"] == "3"
-    assert params["query"] == "gradient descent convergence"
+    assert params["query"] == ("TITLE:(gradient descent convergence) OR "
+                               "ABSTRACT:(gradient descent convergence)")
     assert params["format"] == "json"
+
+
+@pytest.mark.parametrize("query, expected", [
+    ("backpropagation neural network",
+     "TITLE:(backpropagation neural network) OR ABSTRACT:(backpropagation neural network)"),
+    ('self-attention (transformer) "BERT": AND OR', "TITLE:(self-attention transformer BERT and or) OR "
+                                                  "ABSTRACT:(self-attention transformer BERT and or)"),
+    ("Hodgkin's lymphoma", "TITLE:(Hodgkin's lymphoma) OR ABSTRACT:(Hodgkin's lymphoma)"),
+    ("()", "()"),
+])
+def test_europe_pmc_query_searches_titles_and_abstracts(query, expected):
+    """Measured 2026-12-08: a plain query also searches open-access full
+    text (14 s, 23k hits); titles and abstracts gave the same top papers in
+    about 5 s. Only words reach the query syntax."""
+    assert scholar_mod._europe_pmc_query(query) == expected
+
+
+async def test_wikipedia_summaries_are_fetched_side_by_side(monkeypatch):
+    """The three hits' summaries are requested together, not one by one;
+    the result keeps the search order and shape."""
+    in_flight = {"now": 0, "max": 0}
+    search = {"query": {"search": [{"title": f"T{i}", "snippet": "s", "wordcount": 1,
+                                    "timestamp": "t"} for i in range(3)]}}
+
+    async def handler(request):
+        if request.url.path.endswith("/w/api.php"):
+            return _json(200, search)
+        in_flight["now"] += 1
+        in_flight["max"] = max(in_flight["max"], in_flight["now"])
+        await asyncio.sleep(0.05)
+        in_flight["now"] -= 1
+        title = request.url.path.rsplit("/", 1)[-1]
+        return _json(200, {"extract": f"About {title}", "revision": 5})
+
+    real_client = httpx.AsyncClient
+
+    def factory(*args, **kwargs):
+        kwargs["transport"] = httpx.MockTransport(handler)
+        return real_client(*args, **kwargs)
+
+    monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", factory)
+    results = await search_wikipedia("t", max_results=3)
+    assert in_flight["max"] == 3
+    assert [r["title"] for r in results] == ["T0", "T1", "T2"]
+    assert [r["abstract"] for r in results] == ["About T0", "About T1", "About T2"]
+    assert set(results[0]) == {"title", "abstract", "url", "revision", "source", "word_count", "timestamp"}
 
 
 async def test_search_arxiv_transport_error_raises_and_still_stamps_limiter(monkeypatch):

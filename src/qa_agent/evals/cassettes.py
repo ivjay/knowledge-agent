@@ -134,8 +134,13 @@ def check_questions(
     order, "missing": [(tool, args)] without a cassette in cassette_dir}.
 
     The calls come from the real plan_node (MockModel, the given prompt
-    store) and retrieve_node, so they are exactly what the eval makes.
+    store) and retrieve_node, so they are exactly what the eval makes. The
+    guardrails apply as in graph.iter_pipeline: the question is redacted
+    first, a question refused before any model call or by the plan's safety
+    check makes no call (graph.route_after_plan ends it before retrieval).
     """
+    from qa_agent import guardrails
+
     model = model or MockModel("eval-draft")
     report: list[dict] = []
     # Every missing cassette is a retrieve warning; here they are the answer.
@@ -149,10 +154,14 @@ def check_questions(
                 text = question["question"]
                 replayer = ReplayableServer(_OfflineServer(), mode="replay", cassette_dir=cassette_dir)
                 counter = _CountingServer(replayer)
-                state: dict = {"question": text, "mode": "replay",
-                               "run_id": store.create_run(text, mode="replay", origin="eval")}
-                state.update(plan_node(state, model, prompt_store))
-                retrieve_node(state, counter, store, NullIndex())
+                screened = guardrails.screen_question(text)
+                if screened.refusal is None:
+                    state: dict = {"question": screened.question, "mode": "replay",
+                                   "run_id": store.create_run(screened.question, mode="replay",
+                                                              origin="eval")}
+                    state.update(plan_node(state, model, prompt_store))
+                    if not guardrails.safety_refused(state.get("plan")):
+                        retrieve_node(state, counter, store, NullIndex())
                 report.append({
                     "id": question.get("id"),
                     "question": text,

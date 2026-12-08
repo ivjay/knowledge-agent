@@ -44,14 +44,14 @@ def _nav_script():
 
 def test_nav_registry_is_complete():
     paths = [p for paths in nav.SECTION_PAGES.values() for p in paths]
-    assert len(paths) == 14 and len(set(paths)) == 14
+    assert len(paths) == 15 and len(set(paths)) == 15  # 14 workbench pages and FAQ
     assert set(paths) == set(nav.RUNNERS) == set(nav.TITLES) == set(nav.ICONS) == set(nav.HELP)
     assert nav.MODULES["test"] == "test_page"
     at = AppTest.from_function(_nav_script).run()  # st.Page needs a script run context
     assert not at.exception
     assert at.session_state["sections"] == list(nav.SECTION_PAGES)
     registered = at.session_state["registered"]
-    assert len(registered) == 14
+    assert len(registered) == 15
     assert registered["demo"][0] == ""  # the default page is served at the root
     assert registered["test"][0] == "test" and registered["rag"][:2] == ("rag", "RAG")
     # a fresh page hashes like the registered one, so links and switch_page resolve
@@ -404,17 +404,21 @@ def test_shell_adopts_the_run_query_param(recorded_run, monkeypatch):
     assert at.session_state[runs.RUN_KEY] == recorded_run.run_id
 
 
-def test_public_mode_registers_demo_only_and_ignores_foreign_runs(recorded_run, monkeypatch):
-    """No owner flag: Demo is the only page, and a ?run= this session did not
-    start is dropped instead of opened (DESIGN.md, Public and owner mode)."""
+def test_public_mode_ignores_foreign_runs(recorded_run, monkeypatch):
+    """No owner flag: a ?run= this session did not start (and the answer
+    cache did not make public) is dropped instead of opened (DESIGN.md,
+    Public and owner mode). With no password configured the sidebar holds
+    no unlock box (test_console_public covers the box and the pages)."""
     monkeypatch.delenv("QA_CONSOLE_OWNER", raising=False)
+    monkeypatch.setenv("CLAUDE_ACCESS_PASSWORD", "")
+    monkeypatch.setenv("QA_OWNER_PASSWORD", "")
     at = AppTest.from_file(str(APP_PATH), default_timeout=180)
     at.query_params["run"] = recorded_run.run_id
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     assert runs.RUN_KEY not in at.session_state or at.session_state[runs.RUN_KEY] != recorded_run.run_id
     assert "run" not in at.query_params
-    assert len(at.sidebar.children) == 0  # no page list, no sidebar content
+    assert len(at.sidebar.children) == 0  # no unlock box without a password
 
 
 @pytest.mark.parametrize("value", ["", "0", "true", "yes", " 2"])
@@ -476,3 +480,17 @@ def test_models_line_says_not_recorded(recorded_run):
     assert runs.models_line(load_run(store, no_steps)) == "Models: Not recorded"
     legacy = recorded_run.seed["legacy_run_ids"][0]  # the retired post pipeline's steps
     assert runs.models_line(load_run(store, legacy)) == "Models: Draft gemini-3.5-flash · Verify: Not recorded"
+
+
+@pytest.mark.parametrize("node, expected", [
+    ("plan", "mock-verify"), ("verify", "mock-verify"), ("final_check", "mock-verify"),
+    ("draft", "mock-draft"), ("explain", "mock-draft"),
+])
+def test_rail_fallback_label_names_the_model_each_node_runs_on(node, expected):
+    """With no recorded step row, the rail names the model the graph runs
+    that node on (StepRecorder.model_for): plan and final_check run on the
+    verify (check) model, draft and explain on the writer."""
+    from qa_agent.models import MockModel
+
+    draft, verify = MockModel("mock-draft"), MockModel("mock-verify")
+    assert runs.node_model_name(node, draft, verify) == expected

@@ -25,6 +25,11 @@ slides into ``review_idx`` (clamped to the list), so marking a queue is
 pick, note, Save, repeat. A run reviewed again keeps its older verdicts as
 history; the newest counts (evals: human_answer_accuracy).
 
+A verdict also reaches the answer cache (evidence.answer_cache): "wrong"
+removes the answer from the cache (answer_cache.invalidate_run), "correct"
+pins it (answer_cache.pin_run: it never expires and leads the FAQ), and
+"partly correct" ends an earlier pin (answer_cache.unpin_run).
+
 Moving the highlight from Python follows DESIGN.md (Tables): the row index
 lives in ``st.session_state.review_idx`` and a nonce in the dataframe's key
 is bumped, so the new widget starts on that row through
@@ -42,6 +47,7 @@ import streamlit as st
 
 from qa_agent.console import access, runs, ui
 from qa_agent.console._pages.analyze import origin_label, status_label, table_height
+from qa_agent.evidence import answer_cache
 from qa_agent.evidence.runview import RunView, load_run
 from qa_agent.evidence.store import ANSWER_VERDICTS, EVAL_ORIGIN, REVIEW_ORIGINS, EvidenceStore
 from qa_agent.nodes.final_check import FINAL_COMPLETENESS_GATE
@@ -157,6 +163,7 @@ def _save(run_id: str, view: str) -> None:
         return
     note = str(st.session_state.get(note_key(run_id)) or "").strip()
     store.add_answer_review(run_id, str(verdict), note=note, reviewer=REVIEWER, answer_text=answer)
+    _update_cache(store, run_id, str(verdict))
     for key in (verdict_key(run_id), note_key(run_id)):
         st.session_state.pop(key, None)
     st.session_state[NOTICE_KEY] = f"{VERDICT_LABELS[str(verdict)]}: {_short(shown.question or '', 60)}"
@@ -172,6 +179,17 @@ def _save(run_id: str, view: str) -> None:
         reviewed = _ids(_reviewed(store), "reviewed")
         if run_id in reviewed:
             _show(reviewed, reviewed.index(run_id))
+
+
+def _update_cache(store: EvidenceStore, run_id: str, verdict: str) -> None:
+    """A wrong answer leaves the answer cache; a correct one is pinned there;
+    any other verdict ends an earlier pin (the newest review counts)."""
+    if verdict == "wrong":
+        answer_cache.invalidate_run(store, run_id)
+    elif verdict == "correct":
+        answer_cache.pin_run(store, run_id)
+    else:
+        answer_cache.unpin_run(store, run_id)
 
 
 def _view_changed() -> None:

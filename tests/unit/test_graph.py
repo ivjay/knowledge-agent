@@ -34,6 +34,7 @@ from qa_agent.prompts import DRAFT_PROMPT_V1, PromptStore
 from tests.unit.pipeline_stubs import (
     E2E_QUESTION,
     EvidenceScholar,
+    PruningVerifyModel,
     ScriptedDraftModel,
     ScriptedVerifyModel,
 )
@@ -232,6 +233,14 @@ def test_route_failure_with_only_background_evidence_goes_to_final_check():
     assert route_after_verify(state) == "final_check"
 
 
+def test_route_pruned_first_attempt_goes_to_final_check_without_a_rewrite():
+    """verify prunes a failing first attempt itself; a kept answer comes back
+    passed, so the graph never drafts again."""
+    state = {"verification_passed": True, "rewrite_count": 0, "verification_feedback": [],
+             "verification_checks": {"pruned": True}, "passages": [TIER1]}
+    assert route_after_verify(state) == "final_check"
+
+
 def test_route_failure_with_no_passages_goes_to_final_check():
     state = {"verification_passed": False, "verification_feedback": FEEDBACK}
     assert route_after_verify(state) == "final_check"
@@ -244,6 +253,7 @@ def _stub_nodes(monkeypatch, verify_outcomes: list[dict], calls: dict, plan_erro
 
     def plan(state, model, prompt_store):
         calls["plan"] = calls.get("plan", 0) + 1
+        calls["plan_model"] = model
         calls["prompt_store"] = prompt_store
         if plan_error is not None:
             raise plan_error
@@ -337,6 +347,49 @@ def test_graph_passes_verify_model_to_final_check(monkeypatch, store, index, pro
 
     assert calls["draft"] == 1
     assert calls["final_check_model"] is verify_model
+
+
+def test_graph_plans_on_the_verify_model_and_drafts_on_the_draft_model(monkeypatch, store, index,
+                                                                       prompt_store):
+    """The writer (Opus) only drafts; the plan is a check-model call."""
+    calls: dict = {}
+    _stub_nodes(monkeypatch, [dict(PASS)], calls)
+    seen: dict = {}
+    real_draft = graph_module.draft_node
+
+    def draft(state, model, ps):
+        seen["draft_model"] = model
+        return real_draft(state, model, ps)
+
+    monkeypatch.setattr(graph_module, "draft_node", draft)
+    draft_model, verify_model = MockModel("draft"), MockModel("verify")
+    app = build_graph(draft_model, verify_model, StubScholar(), store, index, prompt_store)
+    app.invoke({"question": "q", "run_id": store.create_run("q")})
+    assert calls["plan_model"] is verify_model
+    assert seen["draft_model"] is draft_model
+    assert calls["final_check_model"] is verify_model
+
+
+def test_learn_flow_plans_on_the_verify_model(monkeypatch, store, index, prompt_store):
+    calls: dict = {}
+    _stub_nodes(monkeypatch, [dict(PASS)], calls)
+    monkeypatch.setattr(graph_module, "explain_step_node",
+                        lambda state, model, st, ps: {"draft": "x [p1].", "cited_passage_ids": ["p1"],
+                                                      "rewrite_count": 1})
+    verify_model = MockModel("verify")
+    app = build_graph(MockModel("draft"), verify_model, StubScholar(), store, index, prompt_store,
+                      flow="learn")
+    app.invoke({"question": "q", "run_id": store.create_run("q")})
+    assert calls["plan_model"] is verify_model
+
+
+def test_step_records_name_the_verify_model_for_plan(store):
+    from qa_agent.graph import StepRecorder
+
+    rec = StepRecorder(store, "r", MockModel("writer"), MockModel("checker"))
+    assert rec.model_for("plan") == "checker"
+    assert rec.model_for("draft") == "writer"
+    assert rec.model_for("verify") == rec.model_for("final_check") == "checker"
 
 
 def test_build_graph_accepts_checkpointer_and_interrupt_before(monkeypatch, store, index, prompt_store):
@@ -867,6 +920,41 @@ def test_e2e_unsupported_draft_is_rewritten_once_then_answered(store, index, pro
     assert store.get_posts(result["run_id"]) == [], "no post is ever written"
     assert store.count_review_queue() == 1, "the answer waits for the owner's review"
     assert verify_model.calls > 0
+
+
+def test_e2e_prunable_first_draft_is_pruned_without_a_second_draft(store, index, prompt_store):
+    """Attempt 1 fails on one sentence; pruning keeps three verified claims,
+    so the run answers with the pruned text and the writer drafts once."""
+    draft_model = ScriptedDraftModel(["prunable", "tier1"])
+    verify_model = PruningVerifyModel()
+    result = run_pipeline(question=E2E_QUESTION, draft_model=draft_model, scholar=EvidenceScholar(),
+                          store=store, index=index, prompt_store=prompt_store,
+                          verify_model=verify_model)
+
+    assert len(draft_model.draft_messages) == 1, "no second draft"
+    assert result["rewrite_count"] == 0
+    assert result["verification_passed"] is True
+    assert result["verification_checks"]["pruned"] is True
+    assert "Unicorns" not in result["draft"]
+    assert result["verification_summary"].startswith("Answered with verified claims only")
+    assert result["final_check"]["passed"] is True
+    assert result["answer"] == result["draft"]
+    assert store.get_run(result["run_id"])["status"] == "answered"
+    assert len(store.get_claims(result["run_id"])) == 3
+
+
+def test_e2e_unprunable_first_draft_is_still_rewritten(store, index, prompt_store):
+    """A one-claim draft that fails cannot be pruned (nothing would be
+    left): the old single rewrite runs."""
+    draft_model = ScriptedDraftModel(["tier1", "tier1"])
+    verify_model = ScriptedVerifyModel(["not_found"])
+    result = run_pipeline(question=E2E_QUESTION, draft_model=draft_model, scholar=EvidenceScholar(),
+                          store=store, index=index, prompt_store=prompt_store,
+                          verify_model=verify_model)
+    assert len(draft_model.draft_messages) == 2
+    assert result["rewrite_count"] == 1
+    assert result["verification_checks"].get("pruned") is False
+    assert store.get_run(result["run_id"])["status"] == "answered"
 
 
 def test_e2e_second_failure_abstains_with_reason_and_no_answer(store, index, prompt_store):

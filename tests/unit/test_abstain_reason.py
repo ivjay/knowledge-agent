@@ -121,9 +121,9 @@ def test_answered_without_pruning_keeps_no_reason():
 
 # --- end to end: each abstain path writes runs.status_reason ---------------------
 
-class OutlineDraftModel(ScriptedDraftModel):
-    """ScriptedDraftModel whose plan names three concepts (so the final
-    check has coverage to judge)."""
+class OutlineVerifyModel(ScriptedVerifyModel):
+    """ScriptedVerifyModel whose plan (the plan runs on the check model)
+    names three concepts, so the final check has coverage to judge."""
 
     def generate(self, system: str, user: str) -> str:
         if "research planner" in system.lower():
@@ -136,10 +136,10 @@ class OutlineDraftModel(ScriptedDraftModel):
 
 
 def _run(store, index, prompt_store, scholar=None, draft=("tier1",), verdicts=None, final_check=None,
-         model_cls=ScriptedDraftModel):
+         verify_cls=ScriptedVerifyModel):
     return run_pipeline(
-        E2E_QUESTION, model_cls(list(draft)), scholar or EvidenceScholar(), store, index,
-        prompt_store, verify_model=ScriptedVerifyModel(verdicts, final_check=final_check),
+        E2E_QUESTION, ScriptedDraftModel(list(draft)), scholar or EvidenceScholar(), store, index,
+        prompt_store, verify_model=verify_cls(verdicts, final_check=final_check),
     )
 
 
@@ -166,7 +166,7 @@ def test_incomplete_answer_abstains_with_the_final_check_reason(store, index, pr
              "coverage": [{"concept": 1, "covered": False}, {"concept": 2, "covered": False},
                           {"concept": 3, "covered": True}],
              "relevant": True, "relevance_score": 0.9}
-    result = _run(store, index, prompt_store, final_check=judge, model_cls=OutlineDraftModel)
+    result = _run(store, index, prompt_store, final_check=judge, verify_cls=OutlineVerifyModel)
     reason = _assert_reason(store, result)
     assert reason.startswith("Final answer check failed")
     assert "concepts" in reason

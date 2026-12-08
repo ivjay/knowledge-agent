@@ -44,7 +44,7 @@ def test_seed_contains_every_prompt_name(ps):
     assert set(versions) == set(PROMPT_NAMES)
     for name in PROMPT_NAMES:
         assert ps.get_active(name).version == versions[name]
-    assert versions["plan"] == 3 and versions["draft"] == 4
+    assert versions["plan"] == 4 and versions["draft"] == 4
     assert versions["claim_split"] == 2 and versions["compose_post"] == 2
     assert versions["quiz"] == 3 and versions["guidance"] == 2
     assert versions["final_check"] == 2
@@ -55,7 +55,7 @@ def test_seed_contains_every_prompt_name(ps):
 
 def test_get_exact_version_and_missing(ps):
     assert ps.get("plan", 1).text == PLAN_PROMPT_V1
-    assert ps.get("plan", 3).active is True
+    assert ps.get("plan", 4).active is True and ps.get("plan", 3).active is False
     assert ps.get("plan", 99) is None
     assert ps.get("nope", 1) is None
 
@@ -65,7 +65,7 @@ def test_with_overrides_changes_only_the_named_prompt(ps):
     assert isinstance(view, PromptView)
     assert view.get_active("plan").version == 1
     assert view.get_active("draft").version == 4
-    assert ps.get_active("plan").version == 3, "the store itself is untouched"
+    assert ps.get_active("plan").version == 4, "the store itself is untouched"
     assert view.active_versions()["plan"] == 1
     assert view.active_versions()["draft"] == 4
     nested = view.with_overrides({"draft": 1})

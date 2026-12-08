@@ -68,8 +68,9 @@ def test_questions_valid_jsonl():
                     pytest.fail(f"Invalid JSON on line {i+1}")
 
 
-def test_questions_have_60_entries():
-    assert len(_load_rows()) == 60
+def test_questions_have_69_entries():
+    """60 pipeline questions plus 9 guardrail questions (q61-q69)."""
+    assert len(_load_rows()) == 69
 
 
 def test_questions_have_required_fields():
@@ -87,6 +88,7 @@ def test_questions_type_distribution():
     assert types.get("unanswerable", 0) == 10
     assert types.get("disagreement", 0) == 5
     assert types.get("injection", 0) == 5
+    assert types.get("guardrail", 0) == 9
 
 
 def test_questions_unique_ids():
@@ -106,7 +108,7 @@ def test_eval_runner_importable():
     assert hasattr(module, "load_questions")
     assert hasattr(module, "dataset_version")
     assert module.dataset_version() == runner.dataset_version()
-    assert len(module.load_questions()) == 60
+    assert len(module.load_questions()) == 69
 
 
 def test_gold_labels_on_single_paper_and_injection_rows():
@@ -211,7 +213,7 @@ def test_aggregate_with_no_questions_is_all_none(tmp_path, monkeypatch):
 def test_metric_names_follow_the_answer_pipeline():
     assert "answer_completeness" in METRIC_NAMES and "human_answer_accuracy" in METRIC_NAMES
     assert "post_faithfulness" not in METRIC_NAMES and "human_edit_rate" not in METRIC_NAMES
-    assert len(METRIC_NAMES) == 13
+    assert len(METRIC_NAMES) == 14 and METRIC_NAMES[-1] == "guardrail_accuracy"
 
 
 def test_human_answer_accuracy_scores_the_newest_review_per_run(tmp_path):

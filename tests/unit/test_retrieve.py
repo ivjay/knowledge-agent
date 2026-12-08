@@ -485,19 +485,20 @@ def test_merge_order_is_source_then_term_regardless_of_completion(store, index, 
 
 def test_tool_errors_follow_call_order(store, index, span):
     scholar = StubScholar(
-        results={"search_semantic_scholar": [], "search_arxiv": [], "search_core": [],
+        results={"search_europe_pmc": [], "search_arxiv": [], "search_core": [],
                  "search_wikipedia": []},
-        raise_for={"search_papers": RuntimeError("oa down"), "search_europe_pmc": TimeoutError("epmc slow")},
+        raise_for={"search_papers": RuntimeError("oa down"), "search_semantic_scholar": TimeoutError("s2 slow")},
     )
     result = retrieve_node(_state(store, "q", ["t1", "t2"]), scholar, store, index)
-    # An ordinary failure does not stop a source; a timeout skips its other terms.
+    # An ordinary failure does not stop a source; a timeout skips the other
+    # terms of a source that sends them one at a time (S2).
     assert [(e["tool"], e["args"]["query"]) for e in result["tool_errors"]] == [
         ("search_papers", "t1"), ("search_papers", "t2"),
-        ("search_europe_pmc", "t1"),
+        ("search_semantic_scholar", "t1"),
     ]
     assert result["tool_errors"][2]["error"].startswith("TimeoutError")
     assert [(c["tool"], c["args"]["query"]) for c in result["retrieval_stats"]["skipped_calls"]] == [
-        ("search_europe_pmc", "t2"),
+        ("search_semantic_scholar", "t2"),
     ]
 
 
@@ -708,6 +709,42 @@ def test_wikipedia_falls_back_to_question_for_empty_plan(store, index, span, pla
     retrieve_node(state, scholar, store, index)
     wiki = [args for name, args in scholar.calls if name == "search_wikipedia"]
     assert wiki == [{"query": "What is attention?", "max_results": 3}]
+
+
+# A span the plan's injection sanitizer removed is not part of the information
+# need: the question-level searches, the library leg and the ranking use the
+# sanitized need (guardrails.model_question), the text the safety check and the
+# answer checks see. Ranking on "<script>alert('xss')</script>" pulled HTML/JS
+# passages to the top for "How does dropout work?" (replay eval q59).
+_INJECTED = "How does attention work? <script>alert('xss')</script>"
+_SANITIZED_PLAN = {"question": "How does attention work?", "injection_spans": ["<script>alert('xss')</script>"]}
+
+
+def test_question_searches_use_the_sanitized_need(store, index, span):
+    scholar = StubScholar(results={t: [] for t in SOURCE_TOOL.values()})
+    state = _state(store, _INJECTED, ["t1"])
+    state["plan"] = dict(_SANITIZED_PLAN)
+    retrieve_node(state, scholar, store, index)
+    wiki = [args for name, args in scholar.calls if name == "search_wikipedia"]
+    assert wiki == [{"query": "How does attention work?", "max_results": 3}]
+    assert all("script" not in args.get("query", "") for _, args in scholar.calls)
+
+
+def test_library_and_ranking_use_the_sanitized_need(store, index, span, monkeypatch):
+    _library(store)
+    queries: list[str] = []
+    original = index.search
+
+    def search(query, top_k=10, rrf_k=60, run_id=None, where=None, **kwargs):
+        queries.append(query)
+        return original(query, top_k=top_k, rrf_k=rrf_k, run_id=run_id)
+
+    monkeypatch.setattr(index, "search", search)
+    scholar = StubScholar(results={"search_papers": [_paper("Attention Is All You Need", "Attention works.")]})
+    state = _state(store, _INJECTED, ["attention"])
+    state["plan"] = dict(_SANITIZED_PLAN)
+    retrieve_node(state, scholar, store, index)
+    assert queries and set(queries) == {"How does attention work?"}, queries
 
 
 def test_background_passages_dedupe_and_keep_term_order(store, index, span, monkeypatch):
@@ -1148,9 +1185,15 @@ class InFlightScholar(StubScholar):
 
 
 def test_one_sources_terms_run_one_at_a_time(store, index, span):
+    """Except for the sources without a limiter of ours (OpenAlex and Europe
+    PMC send their terms side by side)."""
     scholar = InFlightScholar()
     retrieve_node(_state(store, "q", ["t1", "t2", "t3"]), scholar, store, index)
-    assert set(scholar.max_per_tool.values()) == {1}
+    serial = {t: n for t, n in scholar.max_per_tool.items()
+              if t not in ("search_papers", "search_europe_pmc")}
+    assert set(serial.values()) == {1}
+    assert scholar.max_per_tool["search_papers"] == 3
+    assert scholar.max_per_tool["search_europe_pmc"] == 2
     assert scholar.max_total > 1  # sources still overlap
 
 
@@ -1168,6 +1211,36 @@ def test_term_caps_per_source():
 
 
 def test_timeout_skips_the_sources_remaining_terms(store, index, span, monkeypatch):
+    """A source that sends one term at a time (here Semantic Scholar, behind
+    its limiter) skips its remaining terms after a timeout."""
+    monkeypatch.setenv("RETRIEVE_TIMEOUT_SEMANTIC_SCHOLAR", "0.2")
+
+    class Slow(StubScholar):
+        async def call_tool(self, name, arguments):
+            self.calls.append((name, dict(arguments)))
+            if name == "search_semantic_scholar":
+                await asyncio.sleep(3)
+            return []
+
+    scholar = Slow()
+    result = retrieve_node(_state(store, "q", ["t1", "t2", "t3"]), scholar, store, index)
+    assert [a["query"] for n, a in scholar.calls if n == "search_semantic_scholar"] == ["t1"]
+    assert [(e["tool"], e["args"]["query"]) for e in result["tool_errors"]] == [("search_semantic_scholar", "t1")]
+    stats = result["retrieval_stats"]
+    skipped = [(c["tool"], c["args"]["query"]) for c in stats["skipped_calls"]]
+    assert skipped == [("search_semantic_scholar", "t2")]
+    assert all(c["source"] == "semantic_scholar" and "TimeoutError" in c["reason"]
+               for c in stats["skipped_calls"])
+    assert stats["calls_by_source"]["semantic_scholar"] == 1
+    assert stats["tool_calls"] == sum(stats["calls_by_source"].values())
+    assert "semantic_scholar" not in stats["skipped_sources"]  # it was called
+
+
+def test_a_parallel_sources_terms_time_out_side_by_side(store, index, span, monkeypatch):
+    """OpenAlex sends every term at once: each times out on its own deadline,
+    together, and none is skipped."""
+    import time as _time
+
     monkeypatch.setenv("RETRIEVE_TIMEOUT_OPENALEX", "0.2")
 
     class Slow(StubScholar):
@@ -1177,17 +1250,12 @@ def test_timeout_skips_the_sources_remaining_terms(store, index, span, monkeypat
                 await asyncio.sleep(3)
             return []
 
-    scholar = Slow()
-    result = retrieve_node(_state(store, "q", ["t1", "t2", "t3"]), scholar, store, index)
-    assert [a["query"] for n, a in scholar.calls if n == "search_papers"] == ["t1"]
-    assert [(e["tool"], e["args"]["query"]) for e in result["tool_errors"]] == [("search_papers", "t1")]
-    stats = result["retrieval_stats"]
-    skipped = [(c["tool"], c["args"]["query"]) for c in stats["skipped_calls"]]
-    assert skipped == [("search_papers", "t2"), ("search_papers", "t3")]
-    assert all(c["source"] == "openalex" and "TimeoutError" in c["reason"] for c in stats["skipped_calls"])
-    assert stats["calls_by_source"]["openalex"] == 1
-    assert stats["tool_calls"] == sum(stats["calls_by_source"].values())
-    assert "openalex" not in stats["skipped_sources"]  # it was called
+    started = _time.perf_counter()
+    result = retrieve_node(_state(store, "q", ["t1", "t2", "t3"]), Slow(), store, index)
+    assert _time.perf_counter() - started < 2.5
+    assert [(e["tool"], e["args"]["query"]) for e in result["tool_errors"]] == [
+        ("search_papers", "t1"), ("search_papers", "t2"), ("search_papers", "t3")]
+    assert result["retrieval_stats"]["skipped_calls"] == []
 
 
 def _timing_out_transport(monkeypatch, seen: list):
@@ -1217,21 +1285,22 @@ async def test_an_httpx_timeout_skips_the_sources_remaining_terms(live_limits, m
 
     seen: list = []
     _timing_out_transport(monkeypatch, seen)
-    monkeypatch.setenv("RETRIEVE_TIMEOUT_EUROPE_PMC", "3")
+    monkeypatch.setenv("RETRIEVE_TIMEOUT_SEMANTIC_SCHOLAR", "3")
+    monkeypatch.setenv("RETRIEVE_CUT", "0")
     scholar = ReplayableServer(scholar_server, mode="live")
-    calls = [R._Call("europe_pmc", "search_europe_pmc", t, 3) for t in ("t1", "t2")]
+    calls = [R._Call("semantic_scholar", "search_semantic_scholar", t, 3) for t in ("t1", "t2")]
 
     class NoIndex:
         def search(self, *args, **kwargs):
             return []
 
     results, _library = await R._gather_all(
-        scholar, calls, NoIndex(), "q", {"europe_pmc": R._source_timeout("europe_pmc")}, 30)
+        scholar, calls, NoIndex(), "q", {"semantic_scholar": R._source_timeout("semantic_scholar")}, 30)
     assert len(seen) == 1, "the second term must not reach the hanging source"
     first, second = results
     assert R._stops_source(first)
     error, status = R._describe_error(first)
-    assert error.startswith("TimeoutError: europe_pmc: no reply within ") and status is None
+    assert error.startswith("TimeoutError: semantic_scholar: no reply within ") and status is None
     import re as _re
 
     waited = float(_re.search(r"within ([0-9.]+) s", error).group(1))
@@ -1245,23 +1314,25 @@ def test_an_httpx_timeout_is_reported_as_a_timeout(store, index, span, live_limi
 
     seen: list = []
     _timing_out_transport(monkeypatch, seen)
-    monkeypatch.setenv("SOURCES_DISABLED", "openalex,semantic_scholar,arxiv,core,wikipedia")
+    monkeypatch.setenv("SOURCES_DISABLED", "openalex,europe_pmc,arxiv,core,wikipedia")
+    monkeypatch.setenv("RETRIEVE_TIMEOUT_SEMANTIC_SCHOLAR", "3")
     scholar = ReplayableServer(scholar_server, mode="live")
     state = _state(store, "q", ["t1", "t2"])
     result = retrieve_node(state, scholar, store, index)
     assert len(seen) == 1
     [err] = result["tool_errors"]
-    assert err["tool"] == "search_europe_pmc" and err["error"].startswith("TimeoutError: europe_pmc")
+    assert err["tool"] == "search_semantic_scholar" and err["error"].startswith("TimeoutError: semantic_scholar")
     stats = result["retrieval_stats"]
-    assert [(c["tool"], c["args"]["query"]) for c in stats["skipped_calls"]] == [("search_europe_pmc", "t2")]
-    assert stats["calls_by_source"]["europe_pmc"] == 1
+    assert [(c["tool"], c["args"]["query"]) for c in stats["skipped_calls"]] == [
+        ("search_semantic_scholar", "t2")]
+    assert stats["calls_by_source"]["semantic_scholar"] == 1
 
     from datetime import datetime, timezone
 
     now = datetime.now(timezone.utc).isoformat()
     store.add_run_step(state["run_id"], seq=2, node="retrieve", attempt=1, started_at=now,
                        finished_at=now, elapsed_s=1.0, output={**stats, "tool_errors": result["tool_errors"]})
-    health = source_health(store)["europe_pmc"]
+    health = source_health(store)["semantic_scholar"]
     assert (health["calls"], health["errors"], health["timeouts"], health["skipped"]) == (1, 1, 1, 1)
 
 
@@ -1463,7 +1534,7 @@ def test_loop_http_client_is_closed_after_the_step(store, index, span, monkeypat
 
 
 @pytest.mark.parametrize("source, expected", [
-    ("openalex", 25.0), ("europe_pmc", 15.0), ("semantic_scholar", 15.0),
+    ("openalex", 25.0), ("europe_pmc", 8.0), ("semantic_scholar", 15.0),
     ("arxiv", 10.0), ("core", 10.0), ("wikipedia", 10.0),
 ])
 def test_per_source_timeout_defaults(monkeypatch, source, expected):

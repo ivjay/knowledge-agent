@@ -50,15 +50,18 @@ import re
 
 from langfuse import get_client, observe
 
+from qa_agent import guardrails
 from qa_agent.models import BaseModel
 from qa_agent.nodes.verify import PRUNE_MIN_CLAIMS, PRUNE_MIN_SHARE
 from qa_agent.prompts import FINAL_CHECK_PROMPT, PromptStore
 from qa_agent.verify.claims import extract_passage_ids
 from qa_agent.verify.recheck import ranked_candidate_ids, recheck_text
 from qa_agent.verify.text import (
+    PASSAGE_TEXT_CHARS,
     is_content_sentence,
     join_pieces,
     locate_claim,
+    passage_text,
     short_sentence,
     split_sentences,
 )
@@ -70,7 +73,8 @@ logger = logging.getLogger(__name__)
 # an answer worth giving, and q41 (0.5) is caught by answers_question, not by
 # a higher gate.
 FINAL_COMPLETENESS_GATE = 0.5
-FINAL_CHECK_PASSAGE_CHARS = 1500
+# The shared passage cap: the judge reads what the drafter saw.
+FINAL_CHECK_PASSAGE_CHARS = PASSAGE_TEXT_CHARS
 FINAL_CHECK_FAILED = "Final answer check failed"
 MALFORMED_NOTE = "the answer check returned malformed output"
 NOT_ANSWERED_NOTE = "the sources do not answer this question"
@@ -129,7 +133,7 @@ def final_check_node(
         langfuse.update_current_span(output={"skipped": True, "reason": reason})
         return result
 
-    question = state.get("question", "")
+    question = guardrails.model_question(state)
     text = (state.get("draft") or "").strip()
     passages = [p for p in (state.get("passages") or []) if isinstance(p, dict)]
     passages_by_id = {p["id"]: p for p in passages if p.get("id")}
@@ -649,7 +653,7 @@ def _user_message(question: str, concepts: list[dict], numbered: list[tuple[int,
     for k, pid in enumerate(cited, 1):
         p = passages_by_id[pid]
         title = " ".join(str(p.get("title") or "").split())
-        body = " ".join(str(p.get("text") or "").split())[:FINAL_CHECK_PASSAGE_CHARS]
+        body = " ".join(passage_text(p).split())
         blocks.append(f"[P{k} id={pid}] {title}\n{body}")
     return "\n".join(lines) + "\n" + "\n\n".join(blocks)
 

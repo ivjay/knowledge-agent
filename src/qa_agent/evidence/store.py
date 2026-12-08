@@ -198,6 +198,22 @@ CREATE INDEX IF NOT EXISTS idx_posts_run ON posts(run_id);
 CREATE INDEX IF NOT EXISTS idx_library_chunks_resource ON library_chunks(resource_id);
 CREATE INDEX IF NOT EXISTS idx_advice_practitioner ON practitioner_advice(practitioner);
 CREATE INDEX IF NOT EXISTS idx_quiz_profile ON quiz_results(profile_id);
+
+-- Answer cache (evidence.answer_cache): one row per normalized question.
+CREATE TABLE IF NOT EXISTS answer_cache (
+    key           TEXT PRIMARY KEY,
+    question      TEXT NOT NULL,
+    run_id        TEXT NOT NULL,
+    status        TEXT NOT NULL,
+    model_tier    TEXT NOT NULL DEFAULT 'claude',
+    embedding     BLOB,
+    created_at    TEXT NOT NULL,
+    expires_at    TEXT NOT NULL,
+    pinned        INTEGER NOT NULL DEFAULT 0,
+    hits          INTEGER NOT NULL DEFAULT 0,
+    last_hit_at   TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_answer_cache_run ON answer_cache(run_id);
 """
 
 # Columns added after the first release: (table, column, declaration).
@@ -216,6 +232,8 @@ _MIGRATIONS: tuple[tuple[str, str, str], ...] = (
     ("runs", "answer", "TEXT"),
     ("runs", "answer_passage_ids", "TEXT"),
     ("runs", "cost_usd", "REAL"),
+    # The source run of a run served from the answer cache (evidence.answer_cache).
+    ("runs", "cached_from", "TEXT"),
     ("claims", "kind", "TEXT NOT NULL DEFAULT 'fact'"),
     ("claims", "tier_status", "TEXT NOT NULL DEFAULT ''"),
     ("claims", "tier_note", "TEXT NOT NULL DEFAULT ''"),
@@ -574,6 +592,35 @@ class EvidenceStore:
         self._conn.commit()
         return pid
 
+    def add_passages(self, run_id: str, passages: Sequence[dict]) -> list[str]:
+        """Insert a run's passages in one transaction; their ids, in order.
+
+        Each dict takes add_passage's keyword names (source, tier, title,
+        text, url, doi, authors, year, cited_by_count); missing optional ones
+        get add_passage's defaults. Either every row is stored or none is
+        (the error is raised). Rows keep the given order (rowid).
+        """
+        rows: list[tuple] = []
+        ids: list[str] = []
+        for p in passages:
+            pid = _new_id()
+            ids.append(pid)
+            rows.append((
+                pid, run_id, p["source"], p["tier"], p.get("url"), p.get("doi"), p.get("title"),
+                p.get("text"), p.get("authors") or "[]", p.get("year"), p.get("cited_by_count") or 0,
+                _now(),
+            ))
+        if not rows:
+            return []
+        with self._conn:  # commits, or rolls back on error
+            self._conn.executemany(
+                "INSERT INTO passages "
+                "(id, run_id, source, tier, url, doi, title, text, authors, year, cited_by_count, retrieved_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                rows,
+            )
+        return ids
+
     def get_passages(self, run_id: str) -> list[dict]:
         rows = self._conn.execute(
             "SELECT * FROM passages WHERE run_id = ? ORDER BY retrieved_at, rowid",
@@ -670,7 +717,10 @@ class EvidenceStore:
         query = (
             f"SELECT {select} FROM runs r WHERE r.status IN ({statuses}) "
             f"AND r.origin IN ({', '.join('?' for _ in origins)}) "
-            "AND NOT EXISTS (SELECT 1 FROM answer_reviews a WHERE a.run_id = r.id)"
+            "AND NOT EXISTS (SELECT 1 FROM answer_reviews a WHERE a.run_id = r.id) "
+            # A run served from the answer cache repeats its source run's answer:
+            # the source run is the one reviewed.
+            "AND r.cached_from IS NULL"
         )
         return query, [*ANSWERED_STATUSES, *origins]
 

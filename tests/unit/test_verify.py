@@ -1609,7 +1609,8 @@ def test_opinion_with_number_keeps_opinion_rules():
 
 
 # ---------------------------------------------------------------------------
-# Pruning after the single rewrite: answer with the verified claims only
+# Pruning: first on attempt 1 (before any rewrite), again after the single
+# rewrite; answer with the verified claims only
 # ---------------------------------------------------------------------------
 
 _BS_SENTENCES = [
@@ -1659,15 +1660,83 @@ def test_prune_after_rewrite_answers_with_verified_claims_only(store, prompt_sto
     assert "A sorted array" not in relevance_calls[-1]
 
 
-def test_no_pruning_on_the_first_attempt(store, prompt_store):
-    state, model, _, _ = _prune_setup(store)
+def test_first_attempt_is_pruned_before_any_rewrite(store, prompt_store):
+    """Prune first: a failing first attempt that pruning can save passes
+    with the pruned text, so the graph never asks for a second draft."""
+    _ensure_delete_claims(store)
+    state, model, ids, sentences = _prune_setup(store)
+    state["rewrite_count"] = 0
+    result = verify_node(state, model, store, prompt_store)
+    assert result["verification_passed"] is True
+    assert result["abstain"] is False and result["abstain_reason"] == ""
+    assert result["draft"] == " ".join(sentences[:4])
+    assert result["verified_text"] == result["draft"]
+    assert result["cited_passage_ids"] == ids[:4]
+    assert result["verification_feedback"] == []
+    assert result["verification_checks"]["pruned"] is True
+    assert result["verification_summary"].startswith("Answered with verified claims only")
+    assert len(result["claims"]) == 4
+    # The same limits and the post-prune relevance check as after a rewrite.
+    relevance_calls = [u for s, u in model.calls if "relevance" in s.lower()]
+    assert len(relevance_calls) == 2 and "A sorted array" not in relevance_calls[-1]
+
+
+def test_unprunable_first_attempt_asks_for_the_rewrite(store, prompt_store):
+    # 3 claims, 2 unsupported: 1 left, under 3 and under 60%: rewrite instead.
+    state, model, _, _ = _prune_setup(store, n=3, bad=(1, 2))
     state["rewrite_count"] = 0
     result = verify_node(state, model, store, prompt_store)
     assert result["verification_passed"] is False
     assert result["abstain"] is False
     assert "draft" not in result
-    assert len(result["claims"]) == 5
-    assert result["verification_feedback"]  # the rewrite still happens first
+    assert len(result["claims"]) == 3
+    assert result["verification_feedback"]
+    assert result["verification_checks"]["pruned"] is False
+
+
+def test_contradicted_first_attempt_asks_for_the_rewrite(store, prompt_store):
+    state, model, _, _ = _prune_setup(store, bad_verdict="contradicted")
+    state["rewrite_count"] = 0
+    result = verify_node(state, model, store, prompt_store)
+    assert result["verification_passed"] is False
+    assert result["abstain"] is False
+    assert "draft" not in result
+    assert result["verification_feedback"]
+
+
+def test_first_attempt_pruned_text_must_still_be_relevant(store, prompt_store):
+    state, model, _, _ = _prune_setup(store)
+    state["rewrite_count"] = 0
+    answers = iter([True, False])
+    base = model.generate
+
+    def generate(system, user):
+        if "relevance" in system.lower():
+            model.calls.append((system, user))
+            return json.dumps({"relevant": next(answers), "score": 0.5})
+        return base(system, user)
+
+    model.generate = generate
+    result = verify_node(state, model, store, prompt_store)
+    assert result["verification_passed"] is False
+    assert result["abstain"] is False, "the rewrite still runs"
+    assert "draft" not in result
+    assert result["verification_feedback"]
+
+
+def test_first_attempt_without_tier1_evidence_still_abstains(store, prompt_store):
+    """Abstention when evidence is missing is unchanged: no pruning, no rewrite."""
+    run_id, passages = _seed_run(store, [("wikipedia", 0, f"W{i}", f"Background {i}.") for i in range(4)])
+    ids = [p["id"] for p in passages]
+    sentences = [f"{_BS_SENTENCES[i]} [{ids[i]}]." for i in range(4)]
+    claims = [_claim(_BS_SENTENCES[i] + ".", [ids[i]]) for i in range(4)]
+    model = ScriptedVerifyModel(claims, verdicts={ids[3]: "not_found"})
+    state = {"question": "How does binary search work?", "draft": " ".join(sentences),
+             "cited_passage_ids": ids, "passages": passages, "run_id": run_id, "rewrite_count": 0}
+    result = verify_node(state, model, store, prompt_store)
+    assert result["verification_passed"] is False
+    assert result["abstain"] is True
+    assert "draft" not in result
 
 
 def test_contradicted_claim_keeps_the_abstention(store, prompt_store):

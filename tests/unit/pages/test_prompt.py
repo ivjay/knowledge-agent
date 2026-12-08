@@ -129,7 +129,7 @@ def test_trial_runs_the_dataset_with_the_override(recorded_run, page_script, mon
     assert _run_versions(store, trial_run["id"])[name] == candidate
     # Trial metrics beside the latest baseline eval run.
     table = next(d.value for d in at.dataframe if "trial" in d.value.columns)
-    assert "baseline" in table.columns and len(table) == 13
+    assert "baseline" in table.columns and len(table) == 14  # the 13 plan metrics plus guardrail_accuracy
     assert "eval-003" in _text(at) or "eval-002" in _text(at)
 
 

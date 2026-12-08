@@ -3,11 +3,13 @@
 Run with:
     python -m qa_agent.check_env
     uv run python -m qa_agent.check_env
-    uv run python -m qa_agent.check_env --live   # also a free Claude auth check
+    uv run python -m qa_agent.check_env --live   # also free Claude / OpenRouter key checks
 
 Key values are never printed, only whether each key is set. ``--live`` asks
 the Anthropic Models API for the configured model (client.models.retrieve),
-which checks the key without spending tokens.
+which checks the key without spending tokens, and OpenRouter's key endpoint
+(GET /api/v1/key), which is not a model request and does not count toward
+the free daily limit.
 
 The .env file is read from the project root (the same file ``qa_agent.config``
 loads), so the check gives the same answer from any working directory.
@@ -21,6 +23,10 @@ import sys
 from dotenv import load_dotenv
 
 from qa_agent.config import PROJECT_ROOT
+
+# httpx transport for the OpenRouter key check; tests set an httpx.MockTransport.
+_OPENROUTER_TRANSPORT = None
+_OPENROUTER_KEY_URL = "https://openrouter.ai/api/v1/key"
 
 # ---------------------------------------------------------------------------
 # ANSI helpers (gracefully degrade on terminals that don't support colour)
@@ -85,8 +91,9 @@ def _mock_models_on() -> bool:
     return os.environ.get("QA_AGENT_MOCK_MODELS", "").strip().lower() in ("1", "true", "yes")
 
 
-def _claude_live_check(model: str) -> None:
-    """Free auth check: retrieve the model's metadata (no tokens spent)."""
+def _claude_live_check(model: str) -> bool:
+    """Free auth check: retrieve the model's metadata (no tokens spent).
+    True when it passed."""
     import anthropic
 
     try:
@@ -98,18 +105,43 @@ def _claude_live_check(model: str) -> None:
         print(f"  {WARN}  Claude auth check failed: the key was rejected (401)")
     except anthropic.NotFoundError:
         print(f"  {WARN}  Claude auth check: model {model} not found for this key (404)")
+        return True  # the key works; the next model is still worth checking
     except anthropic.APIStatusError as exc:
         print(f"  {WARN}  Claude auth check failed: HTTP {exc.status_code}")
     except anthropic.APIConnectionError as exc:
         print(f"  {WARN}  Claude auth check could not connect: {type(exc).__name__}")
     else:
         print(f"  {OK}  Claude auth check passed (models.retrieve {model}; no tokens spent)")
+        return True
+    return False
+
+
+def _claude_price_line(model: str, cfg, writer: bool) -> None:
+    """One model's price per 1M tokens, or a warning when none is known.
+    ANTHROPIC_PRICE_IN/_OUT price the writer only."""
+    from qa_agent.config import MODEL_PRICES
+
+    if writer and cfg.price_in and cfg.price_out:
+        print(f"  {INFO}  Price {model}: ${cfg.price_in:g} in / ${cfg.price_out:g} out per 1M tokens "
+              "(ANTHROPIC_PRICE_IN/_OUT)")
+        return
+    price = MODEL_PRICES.get(model)
+    if price is None:
+        how = ("ANTHROPIC_PRICE_IN and ANTHROPIC_PRICE_OUT are set" if writer
+               else "it is added to config.MODEL_PRICES")
+        print(f"  {WARN}  No price known for {model}: Claude calls are refused until {how}")
+        return
+    line = f"  {INFO}  Price {model}: ${price.input:g} in / ${price.output:g} out per 1M tokens"
+    if price.long_after_tokens is not None and price.long_input and price.long_output:
+        line += (f"; ${price.long_input:g} / ${price.long_output:g} above "
+                 f"{price.long_after_tokens // 1000}K prompt tokens")
+    print(line)
 
 
 def _report_claude(live: bool) -> None:
     """The Claude section (primary model, Gemini / Groq fallback). Never prints the key."""
     from qa_agent.config import CLAUDE_RUN_RESERVE_USD, AnthropicConfig
-    from qa_agent.models import _CLAUDE_PRICES, claude_spend_summary
+    from qa_agent.models import claude_spend_summary
 
     cfg = AnthropicConfig.from_env()
     print(f"\n{BOLD}Claude (primary model; Gemini / Groq answer when it is off or unavailable){RESET}")
@@ -133,18 +165,14 @@ def _report_claude(live: bool) -> None:
     else:
         tuning = (f"ANTHROPIC_EFFORT={cfg.effort or 'per prompt'}  "
                   f"ANTHROPIC_MAX_TOKENS={cfg.max_tokens or 'per prompt'}")
-    print(f"  {INFO}  ANTHROPIC_MODEL={cfg.model}  {tuning}")
+    print(f"  {INFO}  ANTHROPIC_MODEL={cfg.model}  (writes answers)  {tuning}")
+    print(f"  {INFO}  ANTHROPIC_CHECK_MODEL={cfg.check_model}  "
+          "(plan, claim split, support, relevance, final check)")
     print(f"  {INFO}  ANTHROPIC_DAILY_BUDGET_USD=${cfg.daily_budget_usd:.2f}  (hard daily cap)")
 
-    if cfg.price_in and cfg.price_out:
-        print(f"  {INFO}  Price ${cfg.price_in:g} in / ${cfg.price_out:g} out per 1M tokens "
-              "(ANTHROPIC_PRICE_IN/_OUT)")
-    elif cfg.model in _CLAUDE_PRICES:
-        price_in, price_out = _CLAUDE_PRICES[cfg.model]
-        print(f"  {INFO}  Price ${price_in:g} in / ${price_out:g} out per 1M tokens")
-    else:
-        print(f"  {WARN}  No price known for {cfg.model}: Claude calls are refused until "
-              "ANTHROPIC_PRICE_IN and ANTHROPIC_PRICE_OUT are set")
+    _claude_price_line(cfg.model, cfg, writer=True)
+    if cfg.check_model != cfg.model:
+        _claude_price_line(cfg.check_model, cfg, writer=False)
 
     spend = claude_spend_summary()
     if spend.error:
@@ -160,16 +188,85 @@ def _report_claude(live: bool) -> None:
 
     if live:
         if cfg.key_present:
-            _claude_live_check(cfg.model)
+            if _claude_live_check(cfg.model) and cfg.check_model != cfg.model:
+                _claude_live_check(cfg.check_model)
         else:
             print(f"  {INFO}  Claude auth check skipped (no key)")
 
 
-def check_env(live: bool = False) -> bool:
+def _openrouter_live_check(key: str) -> None:
+    """GET /api/v1/key: checks the key and shows OpenRouter's own count of
+    today's free-model requests. Not a model request. Never prints the key."""
+    import httpx
+
+    kwargs = {"transport": _OPENROUTER_TRANSPORT} if _OPENROUTER_TRANSPORT is not None else {}
+    try:
+        with httpx.Client(timeout=20.0, **kwargs) as client:
+            resp = client.get(_OPENROUTER_KEY_URL, headers={"Authorization": f"Bearer {key}"})
+    except httpx.TransportError as exc:
+        print(f"  {WARN}  OpenRouter key check could not connect: {type(exc).__name__}")
+        return
+    except Exception as exc:  # noqa: BLE001 - a report line, never a crash
+        print(f"  {WARN}  OpenRouter key check failed: {type(exc).__name__}")
+        return
+    if resp.status_code == 401:
+        print(f"  {WARN}  OpenRouter key check failed: the key was rejected (401)")
+        return
+    if resp.status_code != 200:
+        print(f"  {WARN}  OpenRouter key check failed: HTTP {resp.status_code}")
+        return
+    detail = ""
+    try:
+        data = resp.json().get("data") or {}
+        free = data.get("free_model_daily_requests") or {}
+        if "used" in free and "limit" in free:
+            detail = (f"; OpenRouter counts {int(free['used'])} of {int(free['limit'])} "
+                      "free-model requests today (UTC)")
+    except Exception:  # noqa: BLE001 - the detail is optional
+        detail = ""
+    print(f"  {OK}  OpenRouter key check passed (GET /api/v1/key; no model request){detail}")
+
+
+def _report_openrouter(live: bool) -> None:
+    """The OpenRouter section (free models, last in the free chains). Never
+    prints the key."""
+    from qa_agent.config import DEFAULT_OPENROUTER_MODELS, OpenRouterConfig, openrouter_api_key
+    from qa_agent.models import openrouter_usage_today
+
+    cfg = OpenRouterConfig.from_env()
+    print(f"\n{BOLD}OpenRouter (free models; last fallback of the free chains){RESET}")
+    print("-" * 50)
+    if cfg.key_present:
+        print(f"  {OK}  OPENROUTER_API_KEY  (set; value not shown)")
+    else:
+        print(f"  {WARN}  OPENROUTER_API_KEY  (not set: OpenRouter is left out of the free chains)")
+    default = "  (default)" if cfg.models == DEFAULT_OPENROUTER_MODELS else ""
+    print(f"  {INFO}  OPENROUTER_MODELS={','.join(cfg.models)}{default}  (tried in order)")
+    try:
+        used, limit = openrouter_usage_today()
+    except Exception as exc:  # noqa: BLE001 - a report line, never a crash
+        print(f"  {WARN}  OpenRouter usage counter unreadable: {type(exc).__name__}")
+    else:
+        state = "OpenRouter is off" if limit == 0 else (
+            "limit reached: no request is sent until the next UTC day" if used >= limit else
+            f"{limit - used} left")
+        print(f"  {INFO}  OpenRouter requests today (UTC): {used} of {limit} "
+              f"(OPENROUTER_DAILY_LIMIT; {state}); {cfg.rpm} per minute (OPENROUTER_RPM)")
+    if live:
+        key = openrouter_api_key()
+        if key:
+            _openrouter_live_check(key)
+        else:
+            print(f"  {INFO}  OpenRouter key check skipped (no key)")
+
+
+def check_env(live: bool = False, openrouter_live: bool = False) -> bool:
     """Print a formatted environment report and return True if all required keys are present.
 
-    ``live`` adds the free Claude auth check (no tokens spent). The Claude
-    section is informational: it never makes the check fail.
+    ``live`` adds the free Claude auth check (no tokens spent) and
+    ``openrouter_live`` the OpenRouter key check (no model request); the
+    ``--live`` flag turns on both. The Claude and OpenRouter sections are
+    informational: they never make the check fail.
     """
     _load_project_env()
     missing_required = 0
@@ -219,7 +316,8 @@ def check_env(live: bool = False) -> bool:
         print(f"  {INFO}  QA_AGENT_MOCK_MODELS=1  (offline mock models forced; no model API calls)")
     else:
         print(f"  {INFO}  QA_AGENT_MOCK_MODELS unset  "
-              "(live models: Claude primary, Gemini draft / Groq verify fallback)")
+              "(live models: Claude primary, Gemini draft / Groq verify fallback, "
+              "OpenRouter last)")
     for key, default, description in INFO_KEYS:
         raw = os.environ.get(key, "").strip()
         shown = raw if raw else f"{default} (default)"
@@ -227,6 +325,9 @@ def check_env(live: bool = False) -> bool:
 
     # --- Claude (primary) ------------------------------------------------------
     _report_claude(live)
+
+    # --- OpenRouter (last free fallback) ---------------------------------------
+    _report_openrouter(openrouter_live)
 
     # --- Summary -------------------------------------------------------------
     print()
@@ -243,7 +344,7 @@ def check_env(live: bool = False) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     live = "--live" in (argv or [])
-    return 0 if check_env(live=live) else 1
+    return 0 if check_env(live=live, openrouter_live=live) else 1
 
 
 if __name__ == "__main__":

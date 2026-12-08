@@ -1,7 +1,7 @@
 """The workbench page registry, shared by the shell and every deep link.
 
 ``app.py`` passes :func:`sections` (owner mode) or :func:`public_pages`
-(public mode, Ask only; see ``console/access.py``) to ``st.navigation``.
+(public mode: Ask and FAQ; see ``console/access.py``) to ``st.navigation``.
 The Ask page keeps the url_path ``demo`` so old links still open it.
 Any page links to
 any other with :func:`page_for` (``runs.page_link`` wraps it with the run
@@ -28,6 +28,7 @@ DEFAULT = "demo"
 # test_page, served at /test).
 MODULES: dict[str, str] = {
     "demo": "demo",
+    "faq": "faq",
     "learn": "learn",
     "guide": "guide",
     "observe": "observe",
@@ -45,6 +46,7 @@ MODULES: dict[str, str] = {
 
 TITLES: dict[str, str] = {
     "demo": "Ask",
+    "faq": "FAQ",
     "learn": "Learn",
     "guide": "Guide",
     "observe": "Observe",
@@ -62,6 +64,7 @@ TITLES: dict[str, str] = {
 
 ICONS: dict[str, str] = {
     "demo": ":material/forum:",
+    "faq": ":material/quiz:",
     "learn": ":material/school:",
     "guide": ":material/explore:",
     "observe": ":material/visibility:",
@@ -80,6 +83,7 @@ ICONS: dict[str, str] = {
 HELP: dict[str, str] = {
     "demo": "Ask a question: steps appear as they finish, then a cited answer that passed "
             "verification and the final check, or an honest abstention.",
+    "faq": "Questions answered before, with their checked answers.",
     "learn": "A topic explained at your level with citations, a study path and quizzes.",
     "guide": "Study and career guidance from your profile and attributed practitioner advice.",
     "observe": "One run step by step: each node's timing, model and recorded output.",
@@ -96,9 +100,9 @@ HELP: dict[str, str] = {
 }
 
 # Section name -> url_paths, in sidebar order ("" is the unlabelled top group).
-# Owner mode only; public mode registers Ask alone (public_pages()).
+# Owner mode only; public mode registers PUBLIC_PAGES (public_pages()).
 SECTION_PAGES: dict[str, tuple[str, ...]] = {
-    "": ("demo",),
+    "": ("demo", "faq"),
     "Answer review": ("review", "monitor"),
     "Run stages": ("observe", "transform", "rag", "prompt"),
     "Evaluation": ("evaluations", "datasets", "analyze"),
@@ -111,8 +115,11 @@ SECTION_OF: dict[str, str] = {
     path: section for section, paths in SECTION_PAGES.items() for path in paths
 }
 
+# The pages a visitor sees, in order.
+PUBLIC_PAGES: tuple[str, ...] = ("demo", "faq")
+
 # Read pages: the shell sets them in the 48rem measure (ui.read_column()).
-READING: frozenset[str] = frozenset({"demo", "learn", "guide"})
+READING: frozenset[str] = frozenset({"demo", "faq", "learn", "guide"})
 
 
 def _runner(module: str) -> Callable[[], None]:
@@ -164,5 +171,5 @@ def sections(counts: dict[str, int] | None = None) -> dict[str, list[st.Page]]:
 
 
 def public_pages() -> list[st.Page]:
-    """Public mode: Ask only. Every other URL falls back to it."""
-    return [page_for(DEFAULT)]
+    """Public mode: Ask and FAQ. Every other URL falls back to Ask."""
+    return [page_for(path) for path in PUBLIC_PAGES]

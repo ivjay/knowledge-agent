@@ -34,9 +34,8 @@ chroma_data/
 .DS_Store
 Thumbs.db
 
-# uv
+# uv (uv.lock is tracked: the Docker build runs uv sync --frozen)
 .python-version
-uv.lock
 
 # Tool caches and local agent tooling
 .pytest_cache/

@@ -25,7 +25,13 @@ from qa_agent.nodes.final_check import (
 from qa_agent.prompts import PromptStore
 from qa_agent.verify import recheck as recheck_mod
 from qa_agent.verify.recheck import check_support, recheck_text
-from qa_agent.verify.text import is_content_sentence, join_pieces, short_sentence, split_sentences
+from qa_agent.verify.text import (
+    PASSAGE_TEXT_CHARS,
+    is_content_sentence,
+    join_pieces,
+    short_sentence,
+    split_sentences,
+)
 
 PAPER = "Self-attention weighs every token against every other token in the sequence."
 WIKI = "Attention is a machine learning method that weighs parts of the input."
@@ -136,7 +142,7 @@ def test_passes_and_returns_the_answer_with_its_ids(store, prompt_store):
 
 
 def test_user_message_follows_the_contract(store, prompt_store):
-    long_text = "word " * 600
+    long_text = "word " * 1200  # 6,000 characters, over the shared passage cap
     passages = _passages()
     passages[0]["text"] = long_text
     judge = Judge()
@@ -149,7 +155,8 @@ def test_user_message_follows_the_contract(store, prompt_store):
     assert "[P1 id=aaa111] Attention paper\n" in user and "[P2 id=bbb222] Attention\n" in user
     assert "ccc333" not in user, "only cited passages are sent"
     body = user.split("[P1 id=aaa111] Attention paper\n", 1)[1].split("\n", 1)[0]
-    assert len(body) == FINAL_CHECK_PASSAGE_CHARS
+    assert body == " ".join(long_text[:FINAL_CHECK_PASSAGE_CHARS].split())
+    assert FINAL_CHECK_PASSAGE_CHARS == PASSAGE_TEXT_CHARS
 
 
 def test_no_concepts_sends_none_and_completeness_is_not_measured(store, prompt_store):

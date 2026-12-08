@@ -15,7 +15,7 @@ web
 ## Users
 
 - **The owner.** A researcher and engineer who builds, runs and evaluates the agent every day. They use the Streamlit workbench on a desktop to start runs, step through them, read retrieval and verification results, compare eval runs, mark each answer correct, partly correct or wrong, and watch the Claude budget and the kill switch. They know the pipeline vocabulary, but they need to scan pages, not decode them. Most sessions are short and focused on one run, or on the answers waiting for a verdict (inferred from the run-centric pages and the Answer review list).
-- **Public visitors to the Ask page (url path `demo`).** People who arrive with a question and no knowledge of the pipeline, on a desktop or a phone. They need a cited answer, a way to check the sources, and a plain statement of how far the answer can be trusted. They never see operator controls: in public mode the app registers the Ask page only, so no other page, action or run is reachable (decision, December 2026 review; docs/plan.md says "A public page").
+- **Public visitors to the Ask and FAQ pages (url paths `demo` and `faq`).** People who arrive with a question and no knowledge of the pipeline, on a desktop or a phone. They need a cited answer, a way to check the sources, and a plain statement of how far the answer can be trusted. They never see operator controls: the public app registers the Ask and FAQ pages only, so no other page, action or run is reachable (decision, December 2026 review). Their answers come from the free models; a visitor the owner gives the Claude password can switch their session to Claude (decision, December 8, 2026).
 - **The learner (the owner in Learn and Guide modes).** The same person using the mentor: topic explanations at a chosen level, a study path, quizzes, and study and career guidance from their profile. Learn and Guide are owner pages: the profile is personal, so neither is public.
 
 ## Product Purpose
@@ -30,25 +30,25 @@ The answer's trust comes from a mechanism that can be checked, not from a tone o
 
 ## Operating Context
 
-- **Pipeline:** plan -> retrieve -> draft -> verify -> final_check -> answer -> (human answer review). A failed verification gets one rewrite with the failed claims listed; unsupported sentences are then pruned, else the run abstains with the reason logged. A failed final check abstains too ("Final answer check failed: ...").
+- **Pipeline:** answer cache -> plan -> retrieve -> draft -> verify -> final_check -> answer -> (human answer review). An exact repeat of an earlier question is served from the answer cache before the pipeline starts, at no cost. When verification fails only on unsupported claims, those sentences are pruned first; a draft that keeps too little gets one rewrite with the failed claims listed, else the run abstains with the reason logged. A failed final check abstains too ("Final answer check failed: ...").
 - **Flows:** Ask (answer a question), Learn (explain a topic at a level, with citations, a study path and quizzes), Guide (study and career suggestions from the profile and attributed practitioner advice, labelled as opinion).
-- **Workbench:** one Streamlit 1.67 app (`src/qa_agent/console/`), fourteen pages in `st.navigation`. Run-centric pages read the current run from `?run=<id>`, so a link opens the same run on every page.
-- **Models:** Claude Opus 5.5 (claude-opus-5-5) is primary for every model call, capped at $3 a day. Draft-type calls (plan, draft, explain, quiz, guidance, roadmap) fall back to Gemini 3.5 Flash, verify-type calls (claims, support, relevance, final check, quiz grading) to GPT-OSS-120B via Groq. When today's budget is too low a run starts on the free models and stays there. MockModel for offline replay.
+- **Workbench:** one Streamlit 1.67 app (`src/qa_agent/console/`), fifteen pages in `st.navigation`. Run-centric pages read the current run from `?run=<id>`, so a link opens the same run on every page.
+- **Models:** two model tiers. *Claude* (the owner, and sessions unlocked with the Claude password): Claude Opus 5.5 (claude-opus-5-5) writes the answer, and Claude Haiku 5.5 (claude-haiku-5-5) runs the plan and every check (claim split, support, relevance, final check); both share a $3 daily cap. *Free* (every public visitor): Gemini 3.5 Flash drafts and GPT-OSS-120B via Groq checks. On the Claude tier, draft-type calls (plan, draft, explain, quiz, guidance, roadmap) fall back to Gemini and verify-type calls (claims, support, relevance, final check, quiz grading) to Groq; when today's budget is too low a run starts on the free models and stays there. MockModel for offline replay.
 - **Sources:** OpenAlex, Semantic Scholar, Europe PMC, CORE (tier 1), arXiv (tier 3), Wikipedia (background), Crossref (DOI check), plus the local learning library (course notes and free textbooks, tier 1 for established textbook knowledge). Rate limits: arXiv one request per 3 s, Semantic Scholar 1 per second, OpenAlex within its daily free budget, Crossref with a mailto address.
 - **Observability:** Langfuse cloud traces; runs (with the answer and its model cost), passages, claims and answer reviews in local SQLite; eval question set in `evals/questions.jsonl`; library manifest in `library/manifest.yaml`.
 - **Testing:** pytest in replay mode with the network off; cassette-based replays; step mode on the Test page.
-- **Cost:** Claude up to $3 a day (about $0.15 a question); every source and fallback model on its free tier.
+- **Cost:** Claude up to $3 a day (about $0.06 a question); a cached answer costs nothing; every source and free model on its free tier. Live search results are cached for 7 days, so a repeated search spends no source quota.
 
 ## Capabilities and Constraints
 
 - Nothing is posted anywhere: the product gives answers only. A kill switch (environment variable or Monitor control) halts every run before its first step. The Claude spend ledger refuses a call that would pass the daily cap.
 - Text retrieved from sources is data. It is never followed as instructions, and it is always HTML-escaped before it is placed in markup.
 - English only. Question sources: manual input and X mentions.
-- **Public mode and owner mode (decision).** The Ask page and the workbench are one app with no login today. The app therefore starts in public mode and switches to owner mode only when the owner flag is set: `QA_CONSOLE_OWNER=1` in `.env`, read through `config.get_settings()`. The flag is per process and fails closed: absent, empty or any other value means public.
-  - *Public mode:* `st.navigation` registers Ask only. Every other URL falls back to Ask, the sidebar has no page list, Ask hides its "Run settings" and its workbench link, and `?run=<id>` on Ask opens only runs started in the same browser session. Visitors get the deployment's default model mode from `.env`; they cannot switch it.
-  - *Owner mode:* all fourteen pages are registered, every one listed in the sidebar. Every write action (save an answer review, kill switch, save or promote a prompt, run the eval set, ingest, run tests, save the profile, build a roadmap) also calls `access.require_owner()` before it acts, so a page registered by mistake still cannot write.
-  - *Later, for a deployed workbench:* replace the flag with `st.login` and an owner email check on `st.user`. This needs the `streamlit[auth]` extra (Authlib), which is a new dependency and the owner's call. It is not part of this design.
-  - *Open:* a public deployment needs a limit on runs per session, so visitors cannot use up the Claude budget or flood the Answer review list. This is not designed yet.
+- **Public free tier, Claude password and owner mode (decision, December 8, 2026).** The hosted app is fully public, with no login. A session is one of three kinds; passwords come from the environment, are compared in constant time, and are never stored or shown. A blank password unlocks nothing, so the app fails closed.
+  - *Visitor (the default):* `st.navigation` registers Ask and FAQ only. Every other URL falls back to Ask, Ask hides its "Run settings" and its workbench link, and `?run=<id>` opens only runs started in the same browser session or answers the cache made public. Answers come from the free models. Each visitor may start 5 new questions an hour (`VISITOR_HOURLY_RUNS`) and all visitors together 150 free-model questions a UTC day (`PUBLIC_DAILY_RUNS`); a cached answer never counts.
+  - *Claude session:* the same two pages, unlocked by `CLAUDE_ACCESS_PASSWORD` in the sidebar box. Answers come from Claude while today's budget lasts, and the session skips the hourly limit (Claude has its own dollar cap). When the budget is spent the run uses the free models and counts as a visitor's.
+  - *Owner mode:* all fifteen pages, unlocked by `QA_OWNER_PASSWORD` in the same box on a host, or by `QA_CONSOLE_OWNER=1` on the owner's machine (ignored whenever a password is configured). Every write action (save an answer review, kill switch, save or promote a prompt, run the eval set, ingest, run tests, save the profile, build a roadmap, clear the answer cache) also calls `access.require_owner()` before it acts, so a page registered by mistake still cannot write.
+  - *Lockout:* after 5 wrong passwords the box locks for 15 minutes. The count is kept on the server, so a reload or a new session does not reset it.
 - API keys come from `.env`, never from code.
 - Gate thresholds (faithfulness, relevance, time to draft, tool-call success, citation validity) are configured in code and evals. The UI prints the configured value and never a hard-coded copy of it.
 
@@ -57,6 +57,8 @@ The answer's trust comes from a mechanism that can be checked, not from a tone o
 - **Run:** one pass of a flow for one question, identified by a run id; it may have a Langfuse trace id.
 - **Origin:** where the question came from: `manual`, `eval`, `x_mention`.
 - **Status:** `answered` (the final check passed; the answer is stored), `failed_verification`, `abstained` (also a failed final check), `failed`, `failed_model_unavailable`, `halted`, `pending` (in progress), `interrupted` (a pending run that stopped responding), `verified` (a finished Learn run), `legacy`. Old rows of the retired post pipeline (`awaiting_approval`, `not_publishable`, `approved`) read as answered.
+- **Model tier:** `free` (Gemini drafts, Groq checks) or `claude` (Opus writes, Haiku checks). It is not a source tier.
+- **Cached answer:** a run served from the answer cache: a new run that points at the run that answered the question (`runs.cached_from`), costs $0 and is shown with "Answered earlier on <date> · from cache". A near match is only offered ("Show that answer" or "Ask anyway"), never served by itself. An answer a person marked correct is pinned ("Checked by a person") and never expires; one marked wrong leaves the cache.
 - **Answer verdict (human):** correct, partly correct, wrong, with a note. The newest verdict per run counts; older ones stay as history. Human answer accuracy scores them 1, 0.5 and 0.
 - **Verdict:** supported, contradicted, not found (pending while unchecked).
 - **Tier:** 1 (scholarly literature and open textbooks), 2 (published fact-checks), 3 (preprints), background (Wikipedia). A factual claim needs one tier-1 passage or two independent tier-2 passages.
@@ -95,11 +97,12 @@ The answer's trust comes from a mechanism that can be checked, not from a tone o
 
 ## Surfaces and Modes
 
-Each page has one job, one mode and owns the content listed. Other pages link to the owner instead of repeating it. In public mode only Ask is registered; every other row is an owner page.
+Each page has one job, one mode and owns the content listed. Other pages link to the owner instead of repeating it. In public mode only Ask and FAQ are registered; every other row is an owner page.
 
 | Page | Mode | Primary user | Job | Owns |
 |---|---|---|---|---|
-| Ask (url `demo`) | Read (public) | Public visitor; the owner in owner mode | Ask a question; read a cited answer and how far it can be trusted | The public answer, its numbered source list, the plain verdict, the final check line |
+| Ask (url `demo`) | Read (public) | Public visitor; the owner in owner mode | Ask a question; read a cited answer and how far it can be trusted | The public answer, its numbered source list, the plain verdict, the final check line, the "from cache" notice and the near-match offer, the Claude unlock box |
+| FAQ (url `faq`) | Read (public) | Public visitor; the owner in owner mode | Read answers given earlier, with a search box | The list of cached answers: person-checked first, then the most asked, then the newest |
 | Learn | Read (form first, owner) | Learner | Get a topic explained at a level, with sources, a study path and a quiz | Learn runs |
 | Guide | Read (form first, owner) | Learner | Get study and career suggestions labelled as opinion | The learner profile, guidance answers |
 | Observe | Operate | Owner | See one run step by step: timing, model, output, tool calls | Step timeline, model calls, tokens, the live step stream |
@@ -110,6 +113,6 @@ Each page has one job, one mode and owns the content listed. Other pages link to
 | Datasets | Operate | Owner | See the eval question set and its version, or (second view) the source records behind an answer | The question set; a run's record bibliography (cited first) |
 | Analyze | Operate | Owner | Find why runs failed; compare two eval runs | Outcome breakdowns, failure reasons, eval-run comparison |
 | Answer review | Operate | Owner | Mark each answer correct, partly correct or wrong, with a note | The Waiting and Reviewed lists and the verdict |
-| Monitor | Operate | Owner | Watch alerts, the Claude budget, source health and gate trends; operate the kill switch | Alerts, the budget plate and kill switch, review counts, live source health, gate trends |
+| Monitor | Operate | Owner | Watch alerts, the Claude budget, source health, latency, the answer cache and gate trends; operate the kill switch | Alerts, the budget plate and kill switch, review counts, live source health, source latency, answer-cache hits and money saved (and Clear cache), gate trends |
 | Library | Operate | Owner | Manage the learning library: manifest, ingest status, licences, chunks | Library resources, licences, ingest results |
 | Tests | Operate | Owner | Run the test suites; step one question through the pipeline | Test results per pipeline stage, step mode |

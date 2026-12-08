@@ -478,6 +478,10 @@ def _render_run(view: RunView, cfg: runs.RunConfig) -> None:
     cited = sorted((p for p in view.passages if p.id in cited_ids and p.id in numbers),
                    key=lambda p: numbers[p.id])
 
+    if runs.guardrail_notice(view):
+        # Refused by a guardrail (pre-model screen, plan safety check, output
+        # check): the Ask page's notice, not the legacy hint or a blank page.
+        return
     if view.is_legacy and view.status != "halted":
         ui.empty_state("No process record", _LEGACY_HINT)
     if view.effective_status == "pending":

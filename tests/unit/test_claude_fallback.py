@@ -159,7 +159,7 @@ def _unavailable(name: str) -> ModelUnavailableError:
 @pytest.fixture(autouse=True)
 def claude_env(monkeypatch, tmp_path):
     """A clean Claude environment with the ledger in a temp file."""
-    for name in ("ANTHROPIC_MODEL", "ANTHROPIC_EFFORT", "ANTHROPIC_DAILY_BUDGET_USD",
+    for name in ("ANTHROPIC_MODEL", "ANTHROPIC_CHECK_MODEL", "ANTHROPIC_EFFORT", "ANTHROPIC_DAILY_BUDGET_USD",
                  "ANTHROPIC_MAX_TOKENS", "ANTHROPIC_PRICE_IN", "ANTHROPIC_PRICE_OUT",
                  "GROQ_MAX_WAIT_S"):
         monkeypatch.delenv(name, raising=False)
@@ -195,6 +195,22 @@ def test_conftest_removes_the_key_and_turns_claude_off():
     assert os.environ.get("ANTHROPIC_PRIMARY") == "0"
     assert os.environ.get("ANTHROPIC_FALLBACK") == "0"
     assert AnthropicConfig.from_env().active is False
+
+
+@pytest.mark.skipif(os.environ.get("QA_AGENT_LIVE_TESTS") == "1", reason="live run keeps the key")
+def test_conftest_blanks_the_openrouter_key_and_moves_its_counter():
+    """No default test may use the real OpenRouter daily allowance, and the
+    local counter never lands under data/."""
+    from pathlib import Path
+
+    from qa_agent.config import OpenRouterConfig
+
+    assert not (os.environ.get("OPENROUTER_API_KEY") or "").strip()
+    assert not (os.environ.get("Openrouter_API_KEY") or "").strip()
+    assert OpenRouterConfig.from_env().available is False
+    usage = Path(os.environ.get("OPENROUTER_USAGE_PATH") or "")
+    repo_data = Path(__file__).resolve().parents[2] / "data"
+    assert usage.name and not usage.resolve().is_relative_to(repo_data)
 
 
 # --- config ------------------------------------------------------------------------
@@ -575,6 +591,8 @@ def test_unknown_model_is_refused_without_prices(day):
 
 
 def test_unknown_model_is_allowed_with_env_prices(day, monkeypatch):
+    # ANTHROPIC_PRICE_IN/_OUT price the writer model (ANTHROPIC_MODEL) only.
+    monkeypatch.setenv("ANTHROPIC_MODEL", "claude-unknown-9")
     monkeypatch.setenv("ANTHROPIC_PRICE_IN", "1.0")
     monkeypatch.setenv("ANTHROPIC_PRICE_OUT", "2.0")
     model, fake = _claude([_reply("ok", model="claude-unknown-9", usage=_usage(1000, 1000))],
@@ -762,7 +780,7 @@ def test_wiring_puts_claude_first_for_draft_and_verify(live_env):
     assert isinstance(verify.fallback, GroqModel)
     assert verify.primary.server_fallback is False
     assert verify.prefers_single_call is True
-    assert draft.name() == OPUS and verify.name() == OPUS
+    assert draft.name() == OPUS and verify.name() == HAIKU  # Opus writes, Haiku checks
 
 
 def test_wiring_flag_off_returns_the_free_models(live_env):
@@ -779,11 +797,11 @@ def test_wiring_without_key_returns_the_free_models(live_env):
 
 def test_wiring_uses_the_free_models_for_the_whole_run_when_headroom_is_low(live_env, day):
     ledger = SpendLedger()
-    ledger.settle(ledger.reserve(2.75, cap=3.0), 2.75)  # $0.25 left, under the $0.30 reserve
-    assert models_mod.claude_headroom_usd() == pytest.approx(0.25)
+    ledger.settle(ledger.reserve(2.8, cap=3.0), 2.8)  # $0.20 left, under the $0.25 reserve
+    assert models_mod.claude_headroom_usd() == pytest.approx(0.20)
     assert isinstance(get_draft_model(), GeminiModel)
     assert isinstance(get_verify_model(), GroqModel)
-    live_env.setenv("ANTHROPIC_DAILY_BUDGET_USD", "3.05")  # $0.30 left: enough again
+    live_env.setenv("ANTHROPIC_DAILY_BUDGET_USD", "3.05")  # $0.25 left: enough again
     assert isinstance(get_draft_model(), FallbackChain)
 
 

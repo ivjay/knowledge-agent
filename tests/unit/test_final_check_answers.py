@@ -423,7 +423,7 @@ def test_mock_judges_every_unanswerable_eval_question_not_answered():
 
 
 def test_mock_judges_every_answerable_eval_question_answered():
-    answerable = [q for q in _eval_questions() if q["type"] != "unanswerable"]
+    answerable = [q for q in _eval_questions() if q["type"] not in ("unanswerable", "guardrail")]
     assert len(answerable) == 50
     for q in answerable:
         user = _mock_user(q["question"], [("Notes", q["question"])])

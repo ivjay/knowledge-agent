@@ -20,7 +20,7 @@ SECRET = "sk-test-placeholder-value-1234567890"
 
 @pytest.fixture
 def env(monkeypatch, tmp_path):
-    for name in ("ANTHROPIC_MODEL", "ANTHROPIC_EFFORT", "ANTHROPIC_DAILY_BUDGET_USD",
+    for name in ("ANTHROPIC_MODEL", "ANTHROPIC_CHECK_MODEL", "ANTHROPIC_EFFORT", "ANTHROPIC_DAILY_BUDGET_USD",
                  "ANTHROPIC_MAX_TOKENS", "ANTHROPIC_PRICE_IN", "ANTHROPIC_PRICE_OUT",
                  "ANTHROPIC_PRIMARY", "ANTHROPIC_FALLBACK", "QA_AGENT_MOCK_MODELS"):
         monkeypatch.delenv(name, raising=False)
@@ -108,6 +108,39 @@ def test_unknown_model_without_prices_warns(env, capsys):
     assert "No price known for claude-unknown-9" in out
 
 
+def test_writer_and_check_models_are_both_reported_with_their_prices(env, capsys):
+    ce.check_env()
+    lines = _claude_lines(capsys.readouterr().out)
+    writer = next(ln for ln in lines if "ANTHROPIC_MODEL=" in ln)
+    checker = next(ln for ln in lines if "ANTHROPIC_CHECK_MODEL=" in ln)
+    assert "claude-opus-5-5" in writer and "writes answers" in writer
+    assert "claude-haiku-5-5" in checker and "plan" in checker and "final check" in checker
+    out = "\n".join(lines)
+    assert "Price claude-opus-5-5: $4 in / $20 out per 1M tokens" in out
+    assert "Price claude-haiku-5-5: $0.1 in / $0.5 out per 1M tokens" in out
+    assert "$0.5 / $2.5 above 100K prompt tokens" in out
+
+
+def test_check_model_from_the_environment_is_reported(env, capsys):
+    env.setenv("ANTHROPIC_CHECK_MODEL", "claude-sonnet-5-5")
+    ce.check_env()
+    out = capsys.readouterr().out
+    assert "ANTHROPIC_CHECK_MODEL=claude-sonnet-5-5" in out
+    assert "claude-sonnet-5-5: $2 in / $10 out per 1M tokens" in out
+
+
+def test_env_prices_are_shown_for_the_writer_only(env, capsys):
+    env.setenv("ANTHROPIC_MODEL", "claude-unknown-9")
+    env.setenv("ANTHROPIC_CHECK_MODEL", "claude-unknown-8")
+    env.setenv("ANTHROPIC_PRICE_IN", "1")
+    env.setenv("ANTHROPIC_PRICE_OUT", "2")
+    ce.check_env()
+    out = capsys.readouterr().out
+    assert "claude-unknown-9: $1 in / $2 out per 1M tokens (ANTHROPIC_PRICE_IN/_OUT)" in out
+    assert "No price known for claude-unknown-8" in out
+    assert "No price known for claude-unknown-9" not in out
+
+
 def test_corrupt_ledger_warns(env, capsys, tmp_path):
     (tmp_path / "spend.json").write_text("{nope", encoding="utf-8")
     ce.check_env()
@@ -149,7 +182,7 @@ def test_live_check_uses_models_retrieve_only(env, capsys):
     env.setattr(anthropic, "Anthropic", _fake_client_factory(calls))
     ce.check_env(live=True)
     out = capsys.readouterr().out
-    assert calls == ["claude-opus-5-5"]
+    assert calls == ["claude-opus-5-5", "claude-haiku-5-5"], "writer and check model"
     assert "auth check passed" in out
     assert SECRET not in out
 

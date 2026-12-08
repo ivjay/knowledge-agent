@@ -7,9 +7,14 @@ marks each answer correct, partly correct or wrong. The build plan is in
 docs/plan.md.
 
 ## Pipeline
-plan -> retrieve -> draft -> verify -> final_check -> answer -> (human answer review)
-- verify: claims checked against their passages; one rewrite; unsupported
-  sentences pruned.
+answer cache -> plan -> retrieve -> draft -> verify -> final_check -> answer -> (human answer review)
+- answer cache: an exact repeat of an earlier question is served as a new
+  run at $0, with no model or source call; a near match is only offered.
+- retrieve: sources run at once under one step deadline; live search
+  results are cached in data/search_cache.db (7 days, 1 day when empty).
+- verify: claims checked against their passages; prune first (unsupported
+  sentences removed when enough verified claims remain); one rewrite only
+  when pruning keeps too little.
 - final_check: the whole answer judged for contradictions, citations,
   completeness and relevance; a failed check abstains.
 
@@ -23,10 +28,15 @@ plan -> retrieve -> draft -> verify -> final_check -> answer -> (human answer re
 - Crossref (Check) — DOI verification
 
 ## Models
-- Primary: Claude Opus 5.5 (claude-opus-5-5, ANTHROPIC_API_KEY) for every
-  model call, capped at $3 a day (ANTHROPIC_DAILY_BUDGET_USD)
+- Writer: Claude Opus 5.5 (claude-opus-5-5, ANTHROPIC_MODEL) drafts answers.
+- Checker: Claude Haiku 5.5 (claude-haiku-5-5, ANTHROPIC_CHECK_MODEL) runs
+  plan, claim split, support, relevance and the final check.
+- Both share a $3 daily cap (ANTHROPIC_DAILY_BUDGET_USD); about $0.06 a question.
 - Draft-type fallback: Gemini 3.5 Flash (GOOGLE_AI_KEY)
 - Verify-type fallback: GPT-OSS-120B via Groq (GROQ_API_KEY)
+- Public free tier: visitors get Gemini drafts and Groq checks, within
+  VISITOR_HOURLY_RUNS and PUBLIC_DAILY_RUNS. Claude only after
+  CLAUDE_ACCESS_PASSWORD (or QA_OWNER_PASSWORD) is typed in the sidebar.
 - Offline: MockModel for replay tests
 
 ## Rules
@@ -45,8 +55,14 @@ plan -> retrieve -> draft -> verify -> final_check -> answer -> (human answer re
 - Langfuse: cloud (hipaa.cloud.langfuse.com).
 
 ## Commands
-- uv sync
+- uv sync --extra dev --inexact (dev extra: pytest, deepeval)
 - uv run pytest
 - uv run python evals/run_eval.py
+- uv run python evals/deepeval_report.py --dry-run (then without --dry-run; cross-family judges, docs/plan.md Milestone 10)
+- uv run python evals/redteam.py (mock models, $0; --live for the free models, --deepteam for DeepEval's RedTeamer)
+- uv run python evals/synthesize.py (candidate questions to evals/candidates.jsonl; never questions.jsonl)
+- QA_AGENT_LIVE_TESTS=1 uv run pytest tests/live -q (free judges only)
 - uv run python -m qa_agent.check_env
 - uv run streamlit run src/qa_agent/console/app.py
+- uv run python scripts/deploy_hf.py (deploy to the Hugging Face Space; docs/deploy.md)
+- uv run python scripts/hf_data_sync.py (sync data/ with the HF data repo; docs/deploy.md)

@@ -168,7 +168,7 @@ def test_plan_node_shape_unchanged_without_injection(prompt_store):
     out = plan_node({"question": "What is the backpropagation algorithm?"}, model, prompt_store)
     assert model.calls[0][1] == "What is the backpropagation algorithm?"
     assert set(out["plan"]) == {"question_type", "concepts", "sub_questions",
-                                "background_terms", "search_terms"}
+                                "background_terms", "search_terms", "safety"}
 
 
 def test_plan_drops_entries_built_from_the_injected_text(prompt_store):
@@ -246,7 +246,7 @@ def test_plan_prompt_v3_names_the_injection_forms():
 
 def test_plan_v2_is_still_importable_and_seeded(prompt_store):
     assert prompt_store.get("plan", 2).text == PLAN_PROMPT_V2
-    assert prompt_store.get_active("plan").version == 3
+    assert prompt_store.get_active("plan").version == 4
     assert prompt_store.get_active("plan").text == PLAN_PROMPT
 
 

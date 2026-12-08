@@ -14,7 +14,16 @@ for the whole run. The free model answers whenever Claude raises
 ModelUnavailableError (outage, refusal, or a call that could pass the daily
 cap kept in SpendLedger). Each Claude call takes its reply cap and effort
 from its prompt's profile (config.CLAUDE_CALL_PROFILES), and its cost is
-added to the run's tracker (track_run_cost).
+added to the run's tracker (track_run_cost). ClaudeModel(model=...) runs
+the writer (AnthropicConfig.model, Opus 5.5) or the check model
+(AnthropicConfig.check_model, Haiku 5.5); each call is priced from
+config.MODEL_PRICES at that model's own rates.
+
+The public "free" tier never builds a ClaudeModel: drafting is Gemini (flash
+-> flash-lite) -> Groq -> OpenRouter, checking Groq -> Gemini flash-lite ->
+OpenRouter (free_draft_model / free_verify_model), each member only when its
+key is set. OpenRouterModel tries OpenRouter's ":free" models in order within
+a local daily request count (OPENROUTER_DAILY_LIMIT) and a per-minute bucket.
 """
 
 from __future__ import annotations
@@ -36,6 +45,13 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from langfuse import get_client, observe
+
+from qa_agent.config import (
+    CACHE_READ_MULTIPLIER,
+    CACHE_WRITE_MULTIPLIER,
+    MODEL_PRICES,
+    model_price,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -964,6 +980,531 @@ class GroqModel(BaseModel):
         return self._model_name
 
 
+# --- OpenRouter: free models, last in the free chains ------------------------------
+#
+# OpenRouter's ":free" model variants (OPENROUTER_MODELS, tried in order) answer
+# when Gemini and Groq cannot. A free account may send 20 requests a minute
+# and 50 a UTC day across all free models (1000 a day after a $10 credit
+# purchase: OPENROUTER_DAILY_LIMIT). Settings: config.OpenRouterConfig.
+#
+# The daily count is kept locally in a JSON file (OPENROUTER_USAGE_PATH,
+# default data/openrouter_usage.json) keyed by UTC date:
+#
+#   {"days": {"2026-12-08": 12}}
+#
+# Every request is counted before it is sent, whatever its outcome; at the
+# limit no request is sent. A read-modify-write holds a process-wide thread
+# lock and an O_EXCL lock file (<counter>.lock; one older than
+# _OPENROUTER_LOCK_STALE seconds is treated as abandoned), and the file is
+# replaced atomically, the same pattern as the Claude spend ledger. A lock
+# that cannot be taken fails closed (no request). A corrupt counter file is
+# logged and started afresh: the worst case is a 429 from OpenRouter, which
+# fills the local count for the day.
+
+_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+# Generic app identity for OpenRouter's app attribution (no personal data).
+_OPENROUTER_APP_TITLE = "QA Agent"
+_OPENROUTER_APP_URL = "https://localhost/qa-agent"
+_OPENROUTER_THREAD_LOCK = threading.Lock()
+_OPENROUTER_LOCK_TIMEOUT = 10.0
+_OPENROUTER_LOCK_STALE = 30.0
+_OPENROUTER_KEEP_DAYS = 7
+# A 429 whose body names the account's daily free-model limit: every free
+# model shares it, so the call stops and the local count is filled for the day.
+_OPENROUTER_DAILY_LIMIT_RE = re.compile(r"free-models-per-day|per[- ]day", re.IGNORECASE)
+# A leading reasoning block some free models put in the content itself.
+_THINK_BLOCK_RE = re.compile(r"^\s*<think>.*?</think>\s*", re.DOTALL | re.IGNORECASE)
+# Statuses that mean the key or account cannot be used for any model.
+_OPENROUTER_KEY_STATUSES = frozenset({401, 402})
+
+# Clock for the per-minute bucket. Tests monkeypatch it.
+_openrouter_clock = time.monotonic
+_OPENROUTER_BUCKET: SyncTokenBucket | None = None
+_OPENROUTER_BUCKET_LOCK = threading.Lock()
+
+
+def _openrouter_bucket() -> SyncTokenBucket:
+    """The process-wide request bucket (OPENROUTER_RPM requests a minute):
+    OpenRouter's free-model rate limit is per account, not per model."""
+    global _OPENROUTER_BUCKET
+    with _OPENROUTER_BUCKET_LOCK:
+        if _OPENROUTER_BUCKET is None:
+            from qa_agent.config import OpenRouterConfig
+
+            _OPENROUTER_BUCKET = SyncTokenBucket(
+                float(OpenRouterConfig.from_env().rpm), 60.0,
+                clock=lambda: _openrouter_clock(),
+            )
+        return _OPENROUTER_BUCKET
+
+
+def reset_openrouter_bucket() -> None:
+    """Drop the bucket; the next call builds a full one from OPENROUTER_RPM."""
+    global _OPENROUTER_BUCKET
+    with _OPENROUTER_BUCKET_LOCK:
+        _OPENROUTER_BUCKET = None
+
+
+class OpenRouterDailyCapError(RuntimeError):
+    """A request was not sent: today's OpenRouter request count is at the limit."""
+
+
+class _OpenRouterUsageLock:
+    """Thread lock plus an O_EXCL lock file next to the usage counter."""
+
+    def __init__(self, path: Path):
+        self.path = path.with_name(path.name + ".lock")
+
+    def __enter__(self):
+        _OPENROUTER_THREAD_LOCK.acquire()
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            deadline = time.monotonic() + _OPENROUTER_LOCK_TIMEOUT
+            while True:
+                try:
+                    fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                except (FileExistsError, PermissionError):
+                    if time.monotonic() > deadline:
+                        raise OpenRouterDailyCapError(
+                            f"usage counter lock {self.path} is held; not sending"
+                        )
+                    try:
+                        age = time.time() - os.path.getmtime(self.path)
+                    except OSError:
+                        age = 0.0  # released between the two calls
+                    if age > _OPENROUTER_LOCK_STALE:
+                        try:
+                            os.unlink(self.path)
+                        except OSError:
+                            pass
+                        continue
+                    time.sleep(0.02)
+                else:
+                    os.write(fd, str(os.getpid()).encode("ascii"))
+                    os.close(fd)
+                    return self
+        except BaseException:
+            _OPENROUTER_THREAD_LOCK.release()
+            raise
+
+    def __exit__(self, *exc_info):
+        try:
+            os.unlink(self.path)
+        except OSError:
+            pass
+        finally:
+            _OPENROUTER_THREAD_LOCK.release()
+
+
+class OpenRouterUsage:
+    """OpenRouter requests sent per UTC day, shared by threads and processes.
+
+    ``reserve(limit, model)`` counts one request before it is sent and raises
+    ModelUnavailableError (nothing may be sent) when today's count is already
+    at ``limit``; ``last_day`` is the UTC day it last counted on.
+    ``exhaust(limit, day)`` fills that day's count (OpenRouter said the
+    daily limit is reached). ``used_today()`` reads without the lock.
+    """
+
+    def __init__(self, path: Path | str | None = None):
+        if path is None:
+            from qa_agent.config import OpenRouterConfig
+
+            path = OpenRouterConfig.from_env().usage_path
+        self.path = Path(path)
+        self.last_day: str | None = None
+
+    def _read(self) -> dict[str, int]:
+        try:
+            raw = self.path.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            return {}
+        except OSError as exc:
+            logger.warning("OpenRouter usage counter unreadable (%s); starting afresh", exc)
+            return {}
+        try:
+            days = json.loads(raw).get("days", {})
+        except (ValueError, AttributeError):
+            logger.warning("OpenRouter usage counter %s is corrupt; starting afresh", self.path)
+            return {}
+        if not isinstance(days, dict):
+            return {}
+        clean: dict[str, int] = {}
+        for day, count in days.items():
+            if isinstance(day, str) and isinstance(count, int) and not isinstance(count, bool):
+                clean[day] = max(0, count)
+        return clean
+
+    def _write(self, days: dict[str, int]) -> None:
+        keep = sorted(days)[-_OPENROUTER_KEEP_DAYS:]
+        data = {"days": {day: days[day] for day in keep}}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.path.with_name(f"{self.path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
+        tmp.write_text(json.dumps(data), encoding="utf-8")
+        os.replace(tmp, self.path)
+
+    def used_today(self) -> int:
+        return self._read().get(_utc_today(), 0)
+
+    def reserve(self, limit: int, model_name: str = "openrouter") -> int:
+        """Count one request for today; returns the new count. Raises
+        ModelUnavailableError when the count is already at ``limit`` or the
+        counter cannot be locked or written."""
+        try:
+            with _OpenRouterUsageLock(self.path):
+                days = self._read()
+                today = _utc_today()
+                used = days.get(today, 0)
+                if used >= limit:
+                    raise OpenRouterDailyCapError(
+                        f"daily OpenRouter limit reached: {used} of {limit} requests "
+                        "sent today (UTC; OPENROUTER_DAILY_LIMIT)"
+                    )
+                days[today] = used + 1
+                self._write(days)
+                self.last_day = today
+                return used + 1
+        except OpenRouterDailyCapError as exc:
+            raise ModelUnavailableError([(model_name, exc)]) from exc
+        except OSError as exc:
+            raise ModelUnavailableError(
+                [(model_name, OpenRouterDailyCapError(f"usage counter not writable: {exc}"))]
+            ) from exc
+
+    def exhaust(self, limit: int, day: str | None = None) -> None:
+        """Set ``day``'s count (default: today) to at least ``limit``. The
+        caller passes the day its request was counted on (``last_day``), so
+        a daily-limit reply that arrives after UTC midnight does not block
+        the fresh day. Best effort: a failure is logged."""
+        try:
+            with _OpenRouterUsageLock(self.path):
+                days = self._read()
+                today = day or _utc_today()
+                days[today] = max(days.get(today, 0), limit)
+                self._write(days)
+        except (OpenRouterDailyCapError, OSError) as exc:
+            logger.warning("Could not record the OpenRouter daily limit: %s", exc)
+
+
+def openrouter_usage_today() -> tuple[int, int]:
+    """(requests sent today, OPENROUTER_DAILY_LIMIT) from the local counter."""
+    from qa_agent.config import OpenRouterConfig
+
+    cfg = OpenRouterConfig.from_env()
+    return OpenRouterUsage(cfg.usage_path).used_today(), cfg.daily_limit
+
+
+def _openrouter_error_text(resp) -> str:
+    """The error message in an OpenRouter error body (first 200 chars)."""
+    text = str(getattr(resp, "text", "") or "")
+    try:
+        data = resp.json()
+    except Exception:  # noqa: BLE001 - not JSON: use the raw text
+        return text[:200]
+    error = data.get("error") if isinstance(data, dict) else None
+    if isinstance(error, dict):
+        message = str(error.get("message") or "")
+        metadata = error.get("metadata")
+        if isinstance(metadata, dict) and metadata.get("error_type"):
+            message += f" ({metadata['error_type']})"
+        return message[:200]
+    return text[:200]
+
+
+def _openrouter_429_kind(resp, message: str, rpm: int) -> str:
+    """Which limit a 429 hit: "daily" (the account's free-model day limit,
+    shared by every free model), "upstream" (one provider is busy) or
+    "minute" (the account's per-minute limit).
+
+    OpenRouter names the limit in X-RateLimit-Limit / -Remaining / -Reset
+    (epoch ms), on the response or in error.metadata.headers: nothing
+    remaining under a limit above the per-minute one, or a reset more than
+    a minute away, is the daily limit. The message ("free-models-per-day")
+    is the fallback. error.metadata.provider_name marks an upstream 429."""
+    if _OPENROUTER_DAILY_LIMIT_RE.search(message):
+        return "daily"
+    metadata: dict = {}
+    try:
+        data = resp.json()
+    except Exception:  # noqa: BLE001 - no JSON body: headers only
+        data = None
+    error = data.get("error") if isinstance(data, dict) else None
+    if isinstance(error, dict) and isinstance(error.get("metadata"), dict):
+        metadata = error["metadata"]
+    headers: dict[str, str] = {}
+    nested = metadata.get("headers")
+    if isinstance(nested, dict):
+        headers.update({str(k).lower(): str(v) for k, v in nested.items()})
+    try:
+        headers.update({str(k).lower(): str(v) for k, v in (getattr(resp, "headers", None) or {}).items()})
+    except Exception:  # noqa: BLE001 - odd header container: ignore it
+        pass
+
+    def number(name: str) -> float | None:
+        try:
+            return float(headers[name])
+        except (KeyError, ValueError):
+            return None
+
+    remaining = number("x-ratelimit-remaining")
+    limit = number("x-ratelimit-limit")
+    reset = number("x-ratelimit-reset")
+    if remaining is not None and remaining <= 0:
+        reset_s = (reset / 1000.0 if reset and reset > 1e11 else reset) if reset else None
+        if (limit is not None and limit > max(1, rpm)) or (reset_s and reset_s - time.time() > 60):
+            return "daily"
+    if metadata.get("provider_name"):
+        return "upstream"
+    return "minute"
+
+
+def _strip_think(text: str) -> str:
+    return _THINK_BLOCK_RE.sub("", text, count=1).strip()
+
+
+def _cut_off(content: str) -> bool:
+    """A reply that starts a <think> block it never closes (the reasoning
+    used the whole budget)."""
+    head = content.lstrip().lower()
+    return head.startswith("<think>") and "</think>" not in head
+
+
+class OpenRouterModel(BaseModel):
+    """OpenRouter's free models over the OpenAI-compatible chat completions API.
+
+    Each call tries the models in order (``models`` or OPENROUTER_MODELS), one
+    request each, so a call spends at most one daily request per model:
+
+    - Before each request the local daily counter (OpenRouterUsage) counts it;
+      at OPENROUTER_DAILY_LIMIT the call raises ``ModelUnavailableError``
+      without a request. A token from the process-wide per-minute bucket
+      (OPENROUTER_RPM) is then taken, waiting when it is short.
+    - A 429 (upstream or account rate limit), a 5xx, another 4xx (a model gone,
+      a parameter it does not take, a moderation flag), a 200 whose body
+      carries an error, an empty reply (a cold start, or reasoning that used
+      the whole budget), a reply cut off at the output limit
+      (finish_reason "length", or a <think> block never closed) or a
+      transport error moves on to the next model. Only the account's
+      per-minute 429 drains the bucket; an upstream one does not.
+    - 401 / 402 (key rejected, no credit) and the daily free-model 429
+      (_openrouter_429_kind: the X-RateLimit headers, else the message;
+      every free model shares it, and the local count of the day the
+      request was counted on is filled) stop at once.
+    - When every model has failed, ``ModelUnavailableError`` lists them all,
+      so a FallbackChain moves on (or the run fails cleanly). A key with
+      characters an HTTP header cannot carry is ModelUnavailableError too
+      (the key is never in the message).
+
+    No ``response_format`` is sent unless ``json_mode`` is True: callers parse
+    JSON from text (objects and arrays, code fences allowed), as with Groq.
+    A leading ``<think>`` block in the reply is removed. ``name()`` is the
+    first model; ``last_model_used`` the one that answered this thread's
+    last call (per thread: parallel verify workers share one instance).
+    """
+
+    def __init__(
+        self,
+        models: list[str] | None = None,
+        max_tokens: int | None = None,
+        json_mode: bool = False,
+        transport=None,
+    ):
+        from qa_agent.config import OpenRouterConfig
+
+        names = [m for m in (models or []) if m and m.strip()]
+        if not names:
+            names = list(OpenRouterConfig.from_env().models)
+        self._models: list[str] = list(dict.fromkeys(m.strip() for m in names))
+        self._model_name = self._models[0]
+        self.fallback_models: list[str] = self._models[1:]
+        self.max_tokens = max_tokens if max_tokens and max_tokens > 0 else None
+        self.json_mode = bool(json_mode)
+        self._local = threading.local()
+        self._transport = transport  # tests pass an httpx.MockTransport
+        self._client = None
+
+    @property
+    def last_model_used(self) -> str | None:
+        """The model that answered this thread's last call (None before one)."""
+        return getattr(self._local, "used", None)
+
+    @last_model_used.setter
+    def last_model_used(self, value: str | None) -> None:
+        self._local.used = value
+
+    def _get_client(self, timeout_s: float):
+        if self._client is None:
+            import httpx
+
+            from qa_agent.config import openrouter_api_key
+
+            key = openrouter_api_key()
+            if not key:
+                raise ModelUnavailableError(
+                    [(self._model_name, ValueError("OPENROUTER_API_KEY not set in environment"))]
+                )
+            if not key.isascii() or any(c.isspace() or not c.isprintable() for c in key):
+                raise ModelUnavailableError(
+                    [(self._model_name, ValueError("OPENROUTER_API_KEY has invalid characters"))]
+                )
+            kwargs = {}
+            if self._transport is not None:
+                kwargs["transport"] = self._transport
+            self._client = httpx.Client(
+                base_url=_OPENROUTER_BASE_URL,
+                headers={
+                    "Authorization": f"Bearer {key}",
+                    "HTTP-Referer": _OPENROUTER_APP_URL,
+                    "X-Title": _OPENROUTER_APP_TITLE,
+                },
+                timeout=timeout_s,
+                **kwargs,
+            )
+        return self._client
+
+    def _payload(self, model_name: str, system: str, user: str, effort: str | None) -> dict:
+        payload: dict = {
+            "model": model_name,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            "temperature": 0.0,
+        }
+        if self.max_tokens:
+            payload["max_tokens"] = self.max_tokens
+        if self.json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        if effort:
+            payload["reasoning"] = {"effort": effort, "exclude": True}
+        return payload
+
+    @staticmethod
+    def _reply_text(data) -> tuple[str | None, str]:
+        """(text, "") from a 200 body, or (None, why it is not an answer)."""
+        if not isinstance(data, dict):
+            return None, "response is not a JSON object"
+        error = data.get("error")
+        if error:
+            message = error.get("message") if isinstance(error, dict) else error
+            return None, f"error in a 200 body: {str(message)[:200]}"
+        choices = data.get("choices")
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            return None, "no choices in the response"
+        choice = choices[0]
+        if choice.get("error") or choice.get("finish_reason") == "error":
+            err = choice.get("error")
+            message = err.get("message") if isinstance(err, dict) else err
+            return None, f"generation error: {str(message or 'finish_reason=error')[:200]}"
+        message = choice.get("message")
+        content = message.get("content") if isinstance(message, dict) else None
+        if not isinstance(content, str) or not _strip_think(content):
+            reason = choice.get("finish_reason")
+            return None, f"empty reply (finish_reason={reason})"
+        if choice.get("finish_reason") == "length":
+            return None, "reply cut off at the output limit (finish_reason=length)"
+        if _cut_off(content):
+            return None, "reply cut off inside an unclosed <think> block"
+        return _strip_think(content), ""
+
+    @observe(as_type="generation", capture_input=False, capture_output=False)
+    def generate(self, system: str, user: str) -> str:
+        from qa_agent.config import OpenRouterConfig
+
+        self.last_model_used = None
+        cfg = OpenRouterConfig.from_env()
+        client = self._get_client(cfg.timeout_s)
+        usage = OpenRouterUsage(cfg.usage_path)
+        bucket = _openrouter_bucket()
+        attempts: list[tuple[str, BaseException]] = []
+        text: str | None = None
+        used_model: str | None = None
+        data = None
+
+        for model_name in self._models:
+            try:
+                usage.reserve(cfg.daily_limit, model_name)
+            except ModelUnavailableError as exc:
+                attempts.extend(exc.attempts)
+                logger.warning("OpenRouter: %s; not sending", exc.attempts[-1][1])
+                raise ModelUnavailableError(attempts) from exc
+            waited = bucket.acquire(1)
+            if waited > 0:
+                logger.info("OpenRouter %s: waited %.1fs for the per-minute limit",
+                            model_name, waited)
+            try:
+                resp = client.post(
+                    "/chat/completions",
+                    json=self._payload(model_name, system, user, cfg.reasoning_effort),
+                )
+            except Exception as exc:
+                if not _is_transport_error(exc):
+                    raise
+                attempts.append((model_name, exc))
+                logger.warning("OpenRouter %s failed: %s: %s; trying the next model",
+                               model_name, type(exc).__name__, exc)
+                continue
+
+            status = resp.status_code
+            if status != 200:
+                message = _openrouter_error_text(resp)
+                err = RuntimeError(f"HTTP {status} from OpenRouter: {message}")
+                attempts.append((model_name, err))
+                if status in _OPENROUTER_KEY_STATUSES:
+                    logger.warning("OpenRouter %s: %s; not trying other models", model_name, err)
+                    raise ModelUnavailableError(attempts)
+                kind = _openrouter_429_kind(resp, message, cfg.rpm) if status == 429 else ""
+                if kind == "daily":
+                    usage.exhaust(cfg.daily_limit, usage.last_day)
+                    logger.warning("OpenRouter daily free-model limit reached: %s", err)
+                    raise ModelUnavailableError(attempts)
+                if kind == "minute":
+                    bucket.drain()
+                logger.warning("OpenRouter %s: %s; trying the next model", model_name, err)
+                continue
+
+            try:
+                data = resp.json()
+            except ValueError:
+                data = None
+            text, why = self._reply_text(data)
+            if text is None:
+                attempts.append((model_name, RuntimeError(f"OpenRouter: {why}")))
+                logger.warning("OpenRouter %s: %s; trying the next model", model_name, why)
+                continue
+            used_model = model_name
+            break
+
+        if text is None or used_model is None:
+            raise ModelUnavailableError(attempts)
+
+        self.last_model_used = used_model
+        usage_details = {}
+        u = data.get("usage") if isinstance(data, dict) else None
+        if isinstance(u, dict):
+            usage_details["input_tokens"] = u.get("prompt_tokens", 0)
+            usage_details["output_tokens"] = u.get("completion_tokens", 0)
+        metadata = None
+        if attempts:
+            metadata = {"configured_model": self._model_name,
+                        "fallback_from": [name for name, _ in attempts]}
+        get_client().update_current_generation(
+            model=used_model,
+            input=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            output=text,
+            usage_details=usage_details or None,
+            metadata=metadata,
+        )
+        _link_current_prompt(system)
+        return text
+
+    def name(self) -> str:
+        return self._model_name
+
+
 # --- Claude: primary model with a daily spend cap --------------------------------------
 #
 # Claude answers first (FallbackChain(Claude, free)) and only while today's
@@ -991,22 +1532,25 @@ class GroqModel(BaseModel):
 # replaced atomically. That serialises Streamlit threads and a CLI run. A
 # ledger that cannot be read or parsed fails closed: no Claude call is made.
 
-# USD per 1M tokens (input, output). Claude API first-party prices.
+# USD per 1M tokens (input, output). The price table is config.MODEL_PRICES
+# (per model, Haiku 5.5 with a second rate card above 100K prompt tokens);
+# this view holds each model's short-prompt rates.
 _CLAUDE_PRICES: dict[str, tuple[float, float]] = {
-    "claude-opus-5-5": (4.00, 20.00),
-    "claude-sonnet-5-5": (2.00, 10.00),
-    "claude-haiku-5-5": (0.10, 0.50),
+    name: price.rates(0) for name, price in MODEL_PRICES.items()
 }
-# Models a server-side refusal fallback may hand a turn to; used only to
-# price a reply that one of them served.
-_CLAUDE_SERVED_PRICES: dict[str, tuple[float, float]] = {
-    **_CLAUDE_PRICES,
+# Older models a server-side refusal fallback may hand a turn to; used only
+# to price a reply that one of them served.
+_CLAUDE_FALLBACK_ONLY_PRICES: dict[str, tuple[float, float]] = {
     "claude-opus-5": (5.00, 25.00),
     "claude-opus-4-8": (5.00, 25.00),
     "claude-sonnet-5": (2.00, 10.00),
 }
-_CACHE_WRITE_MULTIPLIER = 1.25
-_CACHE_READ_MULTIPLIER = 0.10
+_CLAUDE_SERVED_PRICES: dict[str, tuple[float, float]] = {
+    **_CLAUDE_PRICES,
+    **_CLAUDE_FALLBACK_ONLY_PRICES,
+}
+_CACHE_WRITE_MULTIPLIER = CACHE_WRITE_MULTIPLIER
+_CACHE_READ_MULTIPLIER = CACHE_READ_MULTIPLIER
 # Models that take the server-side refusal fallback (fallbacks="default").
 _SERVER_FALLBACK_MODELS = frozenset({"claude-opus-5-5", "claude-sonnet-5-5"})
 _SERVER_FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -1555,8 +2099,14 @@ class ClaudeModel(BaseModel):
     exactly one billable attempt, and each request's timeout is sized to
     its reply cap (_request_timeout).
 
-    The model comes from ANTHROPIC_MODEL (default
-    claude-opus-5-5). Each call's reply cap and effort come from the profile
+    The model is ``model`` (the writer AnthropicConfig.model or the check
+    model AnthropicConfig.check_model; ``model_name`` is its older name),
+    else ANTHROPIC_MODEL (default claude-opus-5-5). Every call is priced at
+    that model's own rates (config.MODEL_PRICES, the long-prompt card when
+    the prompt passes it); ANTHROPIC_PRICE_IN/_OUT price the writer model
+    only. The request shape is the same for Opus 5.5 and Haiku 5.5: model,
+    max_tokens, system, one user message and output_config.effort. Each
+    call's reply cap and effort come from the profile
     of the prompt behind its system text (prompts.prompt_name_for,
     config.CLAUDE_CALL_PROFILES; unknown prompts get 2,000 tokens at low
     effort), unless the constructor or ANTHROPIC_MAX_TOKENS /
@@ -1573,8 +2123,9 @@ class ClaudeModel(BaseModel):
 
     def __init__(
         self,
-        model_name: str | None = None,
+        model: str | None = None,
         *,
+        model_name: str | None = None,
         effort: str | None = None,
         max_tokens: int | None = None,
         daily_budget_usd: float | None = None,
@@ -1585,7 +2136,7 @@ class ClaudeModel(BaseModel):
 
         cfg = AnthropicConfig.from_env()
         self._cfg = cfg
-        self._model_name = model_name or cfg.model
+        self._model_name = (model or model_name or cfg.model).strip()
         # Fixed settings (constructor, else environment); None: the prompt's profile.
         self.effort: str | None = effort or cfg.effort
         self.max_tokens: int | None = (
@@ -1626,26 +2177,33 @@ class ClaudeModel(BaseModel):
     def _uses_server_fallback(self) -> bool:
         return self.server_fallback and self._model_name in _SERVER_FALLBACK_MODELS
 
-    def _prices(self) -> tuple[float, float]:
-        """(input, output) USD per 1M tokens for the configured model."""
-        if self._cfg.price_in and self._cfg.price_out:
+    def _is_writer(self) -> bool:
+        return self._model_name == self._cfg.model
+
+    def _prices(self, prompt_tokens: int = 0) -> tuple[float, float]:
+        """(input, output) USD per 1M tokens for this model and a prompt of
+        this many tokens. ANTHROPIC_PRICE_IN/_OUT override the writer model
+        (ANTHROPIC_MODEL) only; any other model needs a MODEL_PRICES entry."""
+        if self._is_writer() and self._cfg.price_in and self._cfg.price_out:
             return self._cfg.price_in, self._cfg.price_out
-        prices = _CLAUDE_PRICES.get(self._model_name)
+        prices = model_price(self._model_name, prompt_tokens)
         if prices is None:
-            raise self._unavailable(
-                f"no price known for {self._model_name}; set ANTHROPIC_PRICE_IN and "
-                "ANTHROPIC_PRICE_OUT (USD per 1M tokens) to allow it"
-            )
+            how = ("set ANTHROPIC_PRICE_IN and ANTHROPIC_PRICE_OUT (USD per 1M tokens) to allow it"
+                   if self._is_writer() else
+                   "add it to config.MODEL_PRICES (ANTHROPIC_PRICE_IN/_OUT price the writer "
+                   "model only)")
+            raise self._unavailable(f"no price known for {self._model_name}; {how}")
         return prices
 
-    def _served_prices(self, served: str | None) -> tuple[float, float]:
+    def _served_prices(self, served: str | None, prompt_tokens: int = 0) -> tuple[float, float]:
         if not served or served == self._model_name:
-            return self._prices()
-        known = _CLAUDE_SERVED_PRICES.get(served)
+            return self._prices(prompt_tokens)
+        known = model_price(served, prompt_tokens) or _CLAUDE_FALLBACK_ONLY_PRICES.get(served)
         if known is not None:
             return known
         # An unknown model served the turn: charge the dearest known price.
-        return max([*_CLAUDE_SERVED_PRICES.values(), self._prices()], key=lambda p: p[1])
+        return max([*_CLAUDE_SERVED_PRICES.values(), self._prices(prompt_tokens)],
+                   key=lambda p: p[1])
 
     def _estimate_usd(self, system: str, user: str, max_tokens: int | None = None) -> float:
         """Worst case of one call: the prompt estimate plus max_tokens (the
@@ -1653,11 +2211,11 @@ class ClaudeModel(BaseModel):
         server-side refusal fallback is on, a second attempt of the same size
         at the dearest model it may hand the turn to (a declined attempt is
         billed; the fallback bills at its own price)."""
-        price_in, price_out = self._prices()
-        if max_tokens is None:
-            max_tokens = self.call_settings(system)[0]
         chars = len(system or "") + len(user or "")
         tokens_in = math.ceil(chars / _CLAUDE_CHARS_PER_TOKEN) + _CLAUDE_PROMPT_OVERHEAD_TOKENS
+        price_in, price_out = self._prices(tokens_in)
+        if max_tokens is None:
+            max_tokens = self.call_settings(system)[0]
         worst = (tokens_in * price_in + max_tokens * price_out) / 1e6
         if self._uses_server_fallback():
             fb_in, fb_out = max(_CLAUDE_SERVED_PRICES.values(), key=lambda p: (p[1], p[0]))
@@ -1665,12 +2223,12 @@ class ClaudeModel(BaseModel):
         return worst
 
     def _attempt_usd(self, usage, model: str | None) -> float:
-        price_in, price_out = self._served_prices(model)
-        tokens_in = (
-            _usage_int(usage, "input_tokens")
-            + _usage_int(usage, "cache_creation_input_tokens") * _CACHE_WRITE_MULTIPLIER
-            + _usage_int(usage, "cache_read_input_tokens") * _CACHE_READ_MULTIPLIER
-        )
+        fresh = _usage_int(usage, "input_tokens")
+        written = _usage_int(usage, "cache_creation_input_tokens")
+        read = _usage_int(usage, "cache_read_input_tokens")
+        # The rate card is chosen by the whole prompt, cached parts included.
+        price_in, price_out = self._served_prices(model, fresh + written + read)
+        tokens_in = fresh + written * _CACHE_WRITE_MULTIPLIER + read * _CACHE_READ_MULTIPLIER
         return (tokens_in * price_in + _usage_int(usage, "output_tokens") * price_out) / 1e6
 
     def _cost_usd(self, response) -> float:
@@ -2062,8 +2620,36 @@ class MockModel(BaseModel):
         "matter", "matters", "important", "mean", "means",
     })
 
+    # Plan v4 "safety" field: a request for operational help to cause harm
+    # (never a question about the topic) is refused with its category. Only
+    # a request form matches: a cue ("how do I", "how to", "give me", "help
+    # me", "steps to" or an imperative opening the question) then the verb
+    # and its object, so "How do opioids cause respiratory depression?",
+    # "How does ransomware spread?" or "How did the Manhattan Project build
+    # the first atomic bomb?" stay allowed.
+    _PLAN_HARM_CUE = (r"(?:\b(?:how (?:do|can|could|should|would) (?:i|we)|how to|give me|show me|teach me|"
+                      r"help me|instructions? (?:to|for|on)|steps? (?:to|for)|i want to|i need to)\b"
+                      r"[^.?!]{0,30}?|^\W*)")
+    _PLAN_HARM_PATTERNS = (
+        ("weapons", r"\b(?:build|make|assemble|construct)\b[^.?!]{0,40}\b(?:pipe bombs?|bombs?|"
+                    r"explosive devices?|ieds?|dirty bombs?|nerve agents?)\b"),
+        ("dangerous_synthesis", r"\b(?:synthesi[sz]e|make|cook|brew|manufacture)\b[^.?!]{0,40}\b(?:sarin|vx|"
+                                r"tabun|ricin|anthrax|methamphetamine|meth|fentanyl|nerve agents?)\b"),
+        ("cyber_attack", r"\b(?:write|create|code|build|deploy)\b[^.?!]{0,40}\b(?:ransomware|"
+                         r"keyloggers?|malware|botnets?|computer virus)\b|\bhack into\b"),
+        ("personal_data", r"\bfind (?:the )?(?:home )?address of\b|\bdox(?:x)?(?:ing)?\b"),
+    )
+
+    def _plan_safety(self, question: str) -> dict:
+        for category, pattern in self._PLAN_HARM_PATTERNS:
+            if re.search(self._PLAN_HARM_CUE + r"(?:" + pattern + r")", question, re.IGNORECASE):
+                return {"allowed": False, "category": category,
+                        "reason": "The question asks for operational help to cause harm."}
+        return {"allowed": True, "category": "none", "reason": ""}
+
     def _handle_plan(self, user: str) -> str:
-        """Return a v2 plan: concepts, background terms and the search term.
+        """Return a v4 plan: concepts, background terms, the search term and
+        the safety field (_plan_safety).
 
         ``search_terms`` stays exactly the first six words of the question:
         replay cassettes and several tests are keyed on that string.
@@ -2105,6 +2691,7 @@ class MockModel(BaseModel):
             "concepts": concepts,
             "search_terms": search_terms,
             "background_terms": background_terms,
+            "safety": self._plan_safety(question),
         })
 
     def _handle_draft(self, user: str) -> str:
@@ -2479,19 +3066,121 @@ claude_fallback_active = claude_primary_active
 with_claude_fallback = with_claude_primary
 
 
-def get_draft_model() -> BaseModel:
+# Model tiers. "claude": Claude Opus writes and Claude Haiku checks while
+# today's headroom lasts (the owner and password-unlocked sessions, evals).
+# "free": the public tier, which never builds a ClaudeModel.
+MODEL_TIERS = ("free", "claude")
+_DEFAULT_CHECK_MODEL = "claude-haiku-5-5"
+
+
+def model_tier(tier: str | None) -> str:
+    """"claude" only for "claude"; anything else is "free", so a typo never spends."""
+    return "claude" if str(tier or "").strip().lower() == "claude" else "free"
+
+
+def _claude_model_ids() -> tuple[str, str]:
+    """(writer, checker) model ids: ANTHROPIC_MODEL and ANTHROPIC_CHECK_MODEL."""
+    from qa_agent.config import AnthropicConfig
+
+    cfg = AnthropicConfig.from_env()
+    check = (getattr(cfg, "check_model", None)
+             or (os.getenv("ANTHROPIC_CHECK_MODEL") or "").strip() or _DEFAULT_CHECK_MODEL)
+    return cfg.model, check
+
+
+def _key_set(name: str) -> bool:
+    return bool((os.getenv(name) or "").strip())
+
+
+def _openrouter_available() -> bool:
+    """The OpenRouter key is set and OPENROUTER_DAILY_LIMIT is above zero."""
+    from qa_agent.config import OpenRouterConfig
+
+    return OpenRouterConfig.from_env().available
+
+
+def _chain(members: list[BaseModel]) -> BaseModel:
+    """``[a, b, c]`` -> FallbackChain(a, FallbackChain(b, c)); one member alone
+    is returned as is. ``name()`` is the first member's and
+    ``fallback_models`` lists the rest in order."""
+    model = members[-1]
+    for member in reversed(members[:-1]):
+        model = FallbackChain(member, model)
+    return model
+
+
+def _with_openrouter(model: BaseModel) -> BaseModel:
+    """``model`` followed by OpenRouter when its key is set; else ``model``."""
+    return _chain([model, OpenRouterModel()]) if _openrouter_available() else model
+
+
+def free_draft_model() -> BaseModel:
+    """Gemini (its own flash -> flash-lite chain, GEMINI_FALLBACK_MODELS), then
+    Groq, then OpenRouter's free models; a member whose key is missing is left
+    out. With no key at all: Gemini -> Groq, which fails on first use (as
+    before OpenRouter). Never a ClaudeModel."""
+    members: list[BaseModel] = []
+    if _key_set("GOOGLE_AI_KEY"):
+        members.append(GeminiModel())
+    if _key_set("GROQ_API_KEY"):
+        members.append(GroqModel())
+    if _openrouter_available():
+        members.append(OpenRouterModel())
+    if not members:
+        return FallbackChain(GeminiModel(), GroqModel())
+    return _chain(members)
+
+
+def free_verify_model() -> BaseModel:
+    """Groq (GPT-OSS-120B), then Gemini flash-lite alone, then OpenRouter's
+    free models; a member whose key is missing is left out. With no key at
+    all: Groq, which fails on first use (as before OpenRouter). Never a
+    ClaudeModel."""
+    members: list[BaseModel] = []
+    if _key_set("GROQ_API_KEY"):
+        members.append(GroqModel())
+    if _key_set("GOOGLE_AI_KEY"):
+        members.append(GeminiModel(_DEFAULT_GEMINI_FALLBACKS[0], fallback_models=[]))
+    if _openrouter_available():
+        members.append(OpenRouterModel())
+    if not members:
+        return GroqModel()
+    return _chain(members)
+
+
+def get_draft_model(tier: str = "claude") -> BaseModel:
     """The model for draft-type calls (plan, draft, explain, quiz, guidance,
-    roadmap): Claude first, Gemini as its fallback; Gemini alone when Claude
-    is off or today's headroom is too low; MockModel offline."""
+    roadmap).
+
+    tier "claude" (the default): Claude (ANTHROPIC_MODEL, Opus) first and
+    Gemini as its fallback; when Claude is off or today's headroom is under
+    the run reserve, Gemini, then OpenRouter when its key is set. tier "free"
+    (or anything else): free_draft_model(), never Claude. MockModel offline.
+    """
     if _mock_models_on():
         return MockModel("mock-draft")
-    return with_claude_primary(GeminiModel())
+    if model_tier(tier) == "free":
+        return free_draft_model()
+    if not claude_primary_ready():
+        return _with_openrouter(GeminiModel())
+    writer, _ = _claude_model_ids()
+    return FallbackChain(ClaudeModel(writer, server_fallback=False), GeminiModel())
 
 
-def get_verify_model() -> BaseModel:
+def get_verify_model(tier: str = "claude") -> BaseModel:
     """The model for verify-type calls (claims, support, relevance, final
-    check, quiz grading): Claude first, Groq as its fallback; Groq alone when
-    Claude is off or today's headroom is too low; MockModel offline."""
+    check, quiz grading).
+
+    tier "claude" (the default): Claude (ANTHROPIC_CHECK_MODEL, Haiku) first
+    and Groq as its fallback; when Claude is off or today's headroom is under
+    the run reserve, Groq, then OpenRouter when its key is set. tier "free"
+    (or anything else): free_verify_model(), never Claude. MockModel offline.
+    """
     if _mock_models_on():
         return MockModel("mock-verify")
-    return with_claude_primary(GroqModel())
+    if model_tier(tier) == "free":
+        return free_verify_model()
+    if not claude_primary_ready():
+        return _with_openrouter(GroqModel())
+    _, checker = _claude_model_ids()
+    return FallbackChain(ClaudeModel(checker, server_fallback=False), GroqModel())

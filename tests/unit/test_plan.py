@@ -102,7 +102,7 @@ def test_full_v2_json_parsed_with_caps_and_dedupe(prompt_store):
     assert plan["sub_questions"][0] == "What is tokenization?"
     assert plan["sub_questions"][-1] == QUESTION
     assert set(plan) == {"question_type", "concepts", "sub_questions",
-                         "background_terms", "search_terms"}
+                         "background_terms", "search_terms", "safety"}
 
 
 def test_v1_shaped_json_still_works(prompt_store):
@@ -304,7 +304,7 @@ def test_v3_draft_prompt_forbids_sentences_about_the_passages():
 
 # --- Prompt seeding -------------------------------------------------------------
 
-LATEST = {"plan": 3, "draft": 4}
+LATEST = {"plan": 4, "draft": 4}
 
 
 @pytest.mark.parametrize("name,latest_text", [("plan", PLAN_PROMPT), ("draft", DRAFT_PROMPT)])

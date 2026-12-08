@@ -26,15 +26,25 @@ Rate limits are enforced by ``qa_agent.servers.ratelimit`` (awaited, never
   deadline (ratelimit.start_deadline); a 429 without one is not retried.
   When it gives up it pauses S2 (ratelimit.start_cooldown: Retry-After,
   else S2_COOLDOWN_DEFAULT = 60 s, at most S2_COOLDOWN_MAX); retrieve skips
-  S2 until the pause ends. Measured 2026-12-06: with the x-api-key header
+  S2 until the pause ends. Without SEMANTIC_SCHOLAR_API_KEY a 429 also
+  starts a shared cooldown of S2_ANON_COOLDOWN (600 s) in a file every
+  process reads (S2_COOLDOWN_PATH, default data/s2_cooldown.json):
+  anonymous S2 answered 429 to the first call of 9 of 9 live runs
+  (2026-12-07), so later runs skip it instead of spending a call; the file
+  is ignored once a key is set. Measured 2026-12-06: with the x-api-key header
   sent, S2 answered 429 ("Too Many Requests", the same body as anonymous,
   no Retry-After) on both /paper/search and /paper/search/bulk at 4 s
   spacing, and 200 after a 60 s pause: a blind retry only spends a request.
 - Europe PMC: search with synonym=false (its default MeSH synonym
   expansion widens every term and adds server work) and resultType=core
-  (abstracts in the same request). Measured 2026-12-06 its latency is the
-  service's, not the query's: 1.3 to 40 s per search and 25 s for a single
-  DOI lookup, lite no faster than core.
+  (abstracts in the same request), over titles and abstracts only
+  (``TITLE:(terms) OR ABSTRACT:(terms)``, _europe_pmc_query). A plain query
+  also searches the full text of open-access articles. Measured 2026-12-08
+  ("backpropagation neural network", pageSize 3, core): plain 14.2 s and
+  23,243 hits, title/abstract 4.9 s and 2,280 hits with the same top
+  papers; three other terms gave 8.7 s plain against 0.8 to 10 s
+  title/abstract. The service stays variable (1.3 to 40 s seen on
+  2026-12-06, lite no faster than core).
 - arXiv: one request every 3 s
 - CORE: 10 requests per 10 minutes without CORE_API_KEY (5 per 10 s with
   one). A 429 starts a cooldown of its Retry-After (default 600 s) kept in
@@ -125,6 +135,11 @@ CORE_COOLDOWN_PATH = Path(
     os.getenv("CORE_COOLDOWN_PATH")
     or Path(__file__).resolve().parents[3] / "data" / "core_cooldown.json"
 )
+# Semantic Scholar's shared cooldown after an anonymous 429 (no key): wall-
+# clock expiry in a file every process reads; S2_COOLDOWN_PATH is read on
+# every use (tests point it at a temp file).
+S2_ANON_COOLDOWN = 600.0
+S2_COOLDOWN_DEFAULT_PATH = Path(__file__).resolve().parents[3] / "data" / "s2_cooldown.json"
 # Retry-After values are clamped to this range (seconds).
 RETRY_AFTER_MIN = 1.0
 RETRY_AFTER_MAX = 3600.0
@@ -232,32 +247,94 @@ def _retry_after_seconds(response: httpx.Response) -> float | None:
     return min(RETRY_AFTER_MAX, max(RETRY_AFTER_MIN, seconds))
 
 
-def core_cooldown_remaining() -> float:
-    """Seconds left of CORE's shared cooldown; 0 when none (an unreadable
+def _file_cooldown_remaining(path: Path) -> float:
+    """Seconds left of a shared cooldown file; 0 when none (an unreadable
     file counts as none)."""
     try:
-        data = json.loads(Path(CORE_COOLDOWN_PATH).read_text(encoding="utf-8"))
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
         until = float(data.get("until", 0)) if isinstance(data, dict) else 0.0
     except FileNotFoundError:
         return 0.0
     except (OSError, ValueError, TypeError) as exc:
-        logger.debug("ignoring CORE cooldown file %s: %s", CORE_COOLDOWN_PATH, exc)
+        logger.debug("ignoring cooldown file %s: %s", path, exc)
         return 0.0
     return max(0.0, until - _wall_now())
 
 
-def start_core_cooldown(seconds: float, reason: str = "HTTP 429") -> None:
-    """Pause CORE for ``seconds`` in every process (written atomically)."""
-    path = Path(CORE_COOLDOWN_PATH)
+# os.replace onto a cooldown file another process has open for reading
+# fails on Windows (PermissionError): retried this many times, sleeping
+# _REPLACE_BACKOFF_S, then twice that, and so on (at most about 0.3 s).
+_REPLACE_TRIES = 5
+_REPLACE_BACKOFF_S = 0.02
+
+
+def _replace_with_retry(tmp: Path, path: Path) -> None:
+    """os.replace(tmp, path), retried while it raises PermissionError."""
+    for attempt in range(_REPLACE_TRIES):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == _REPLACE_TRIES - 1:
+                raise
+            time.sleep(_REPLACE_BACKOFF_S * (2 ** attempt))
+
+
+def _write_file_cooldown(path: Path, seconds: float, reason: str) -> None:
+    """Write a shared cooldown of ``seconds`` from now (atomically). A longer
+    cooldown already in place is kept (never shortened). The replace is
+    retried while another process holds the file open, and the temp file
+    never stays behind."""
+    path = Path(path)
+    if _file_cooldown_remaining(path) >= float(seconds):
+        return
     now = _wall_now()
     payload = {"until": now + float(seconds), "set_at": now, "seconds": float(seconds), "reason": reason}
+    tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
         tmp.write_text(json.dumps(payload), encoding="utf-8")
-        os.replace(tmp, path)
-    except OSError as exc:  # pragma: no cover - disk trouble should not block search
-        logger.warning("could not write the CORE cooldown to %s: %s", path, exc)
+        _replace_with_retry(tmp, path)
+    except OSError as exc:  # disk trouble or a held file should not block search
+        logger.warning("could not write the cooldown to %s: %s", path, exc)
+    finally:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError as exc:  # pragma: no cover - nothing more to do
+            logger.debug("could not remove %s: %s", tmp, exc)
+
+
+def core_cooldown_remaining() -> float:
+    """Seconds left of CORE's shared cooldown; 0 when none (an unreadable
+    file counts as none)."""
+    return _file_cooldown_remaining(Path(CORE_COOLDOWN_PATH))
+
+
+def start_core_cooldown(seconds: float, reason: str = "HTTP 429") -> None:
+    """Pause CORE for ``seconds`` in every process (written atomically)."""
+    _write_file_cooldown(Path(CORE_COOLDOWN_PATH), seconds, reason)
+
+
+def _s2_cooldown_path() -> Path:
+    raw = os.getenv("S2_COOLDOWN_PATH", "").strip()
+    return Path(raw) if raw else S2_COOLDOWN_DEFAULT_PATH
+
+
+def _s2_has_key() -> bool:
+    return bool(os.getenv("SEMANTIC_SCHOLAR_API_KEY", "").strip())
+
+
+def s2_cooldown_remaining() -> float:
+    """Seconds left of Semantic Scholar's shared anonymous cooldown; 0 when
+    none, or when a key is set (the cooldown is for anonymous calls)."""
+    if _s2_has_key():
+        return 0.0
+    return _file_cooldown_remaining(_s2_cooldown_path())
+
+
+def start_s2_cooldown(seconds: float = S2_ANON_COOLDOWN, reason: str = "HTTP 429") -> None:
+    """Pause anonymous Semantic Scholar calls in every process."""
+    _write_file_cooldown(_s2_cooldown_path(), seconds, reason)
 
 async def _get(client: httpx.AsyncClient, source: str, url: str, **kwargs) -> httpx.Response:
     """GET that turns transport failures into SourceError (SourceTimeout for
@@ -792,10 +869,13 @@ async def _s2_get(path: str, params: dict, attempts: int = S2_ATTEMPTS) -> httpx
 
 
 def _s2_cool_down(retry_after: float | None) -> None:
-    """Pause S2 for its Retry-After, else S2_COOLDOWN_DEFAULT (capped)."""
+    """Pause S2 for its Retry-After, else S2_COOLDOWN_DEFAULT (capped); an
+    anonymous client also pauses every process for S2_ANON_COOLDOWN."""
     seconds = min(retry_after if retry_after is not None else S2_COOLDOWN_DEFAULT, S2_COOLDOWN_MAX)
     ratelimit.start_cooldown("semantic_scholar", seconds)
     logger.info("Semantic Scholar rate-limited us; pausing it for %.0f s", seconds)
+    if not _s2_has_key():
+        start_s2_cooldown(max(S2_ANON_COOLDOWN, seconds), "HTTP 429 without an API key")
 
 
 @server.tool(
@@ -904,6 +984,25 @@ async def search_arxiv(query: str, max_results: int = 5) -> list[dict]:
 # Europe PMC
 # ---------------------------------------------------------------------------
 
+_EPMC_WORD_RE = re.compile(r"[^\W_]+(?:[-'][^\W_]+)*")
+_EPMC_OPERATORS = frozenset({"AND", "OR", "NOT"})
+
+
+def _europe_pmc_query(query: str) -> str:
+    """``TITLE:(words) OR ABSTRACT:(words)`` for a free-text query.
+
+    Only word characters (inner hyphens and apostrophes kept) reach the
+    query syntax, so brackets, quotes or field names in the text cannot
+    change it; the operator words AND, OR and NOT are lower-cased (plain
+    words). A query without words is sent as it is.
+    """
+    words = [w.lower() if w in _EPMC_OPERATORS else w for w in _EPMC_WORD_RE.findall(query or "")]
+    if not words:
+        return query
+    terms = " ".join(words)
+    return f"TITLE:({terms}) OR ABSTRACT:({terms})"
+
+
 @server.tool(
     name="search_europe_pmc",
     description="Search Europe PMC for biomedical literature. Free, no API key required. Tier 1 (peer-reviewed).",
@@ -918,9 +1017,10 @@ async def search_europe_pmc(query: str, max_results: int = 5) -> list[dict]:
     max_results = min(max_results, 15)
 
     # synonym=false: no MeSH synonym expansion (wider terms, more server
-    # work); core: the abstract comes in the same request.
+    # work); core: the abstract comes in the same request; titles and
+    # abstracts only (see the module docstring).
     params = {
-        "query": query,
+        "query": _europe_pmc_query(query),
         "resultType": "core",
         "synonym": "false",
         "format": "json",
@@ -1056,6 +1156,26 @@ def _wikipedia_headers() -> dict[str, str]:
     return {"Accept": "application/json", "User-Agent": USER_AGENT}
 
 
+async def _wikipedia_summary(title: str) -> tuple[str, str | None]:
+    """(extract, revision) from the REST summary, which gives the extract
+    and the revision it was built from in one call; ("", None) on any
+    failure (the caller falls back to the search snippet)."""
+    title_path = title.replace(" ", "_")
+    try:
+        response = await _get(
+            _client(), "wikipedia",
+            f"{WIKIPEDIA_BASE}/page/summary/{quote(title_path, safe='')}",
+            headers=_wikipedia_headers(), timeout=ratelimit.request_timeout(15.0),
+        )
+        if response.status_code != 200:
+            return "", None
+        data = response.json()
+        rev = data.get("revision")
+        return data.get("extract", "") or "", str(rev) if rev else None
+    except Exception:  # noqa: BLE001 - the snippet stands in
+        return "", None
+
+
 @server.tool(
     name="search_wikipedia",
     description="Search Wikipedia for background information on established concepts. Background tier source; cited by exact revision.",
@@ -1086,29 +1206,13 @@ async def search_wikipedia(query: str, max_results: int = 3) -> list[dict]:
 
     data = _json_body(response, "wikipedia")
     search_results = (data.get("query", {}) or {}).get("search", []) or []
+    # The summaries are fetched side by side (at most 5, one per hit).
+    summaries = await asyncio.gather(*(_wikipedia_summary(item.get("title", "")) for item in search_results))
 
     results = []
-    for item in search_results:
+    for item, (summary, revision) in zip(search_results, summaries):
         title = item.get("title", "")
         title_path = title.replace(" ", "_")
-
-        # The REST summary gives the extract and the revision it was built
-        # from in one call. Summary failures fall back to the search snippet.
-        summary = ""
-        revision: str | None = None
-        try:
-            summary_resp = await _get(
-                _client(), "wikipedia",
-                f"{WIKIPEDIA_BASE}/page/summary/{quote(title_path, safe='')}",
-                headers=_wikipedia_headers(), timeout=ratelimit.request_timeout(15.0),
-            )
-            if summary_resp.status_code == 200:
-                summary_data = summary_resp.json()
-                summary = summary_data.get("extract", "") or ""
-                rev = summary_data.get("revision")
-                revision = str(rev) if rev else None
-        except Exception:
-            summary = ""
         if not summary:
             summary = re.sub(r"<[^>]+>", "", item.get("snippet", "") or "")
 

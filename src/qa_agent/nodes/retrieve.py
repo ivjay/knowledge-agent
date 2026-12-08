@@ -20,10 +20,13 @@ Plus, locally:
   EvidenceIndex.search accepts a ``where`` filter; otherwise, or when that
   finds nothing, the store's LIKE search is used.
 
-Sources run concurrently in one event loop (asyncio.gather, one task per
-source); one source's terms run one after another. The library index search
-runs alongside them in a worker thread. After a source's first timeout or
-HTTP 429 its remaining terms are not called; they are listed in
+Sources run concurrently in one event loop (one task per source). OpenAlex
+and Europe PMC (PARALLEL_TERM_SOURCES: no limiter of ours) send their terms
+side by side; every other source runs its terms one after another behind its
+limiter. The library index search runs alongside them in a worker thread;
+it encodes the question once and that vector serves the run's other index
+searches too. After a serial source's first timeout or HTTP 429 its
+remaining terms are not called; they are listed in
 retrieval_stats["skipped_calls"] (not tool errors). A timeout is either the
 call's deadline or the tool's own httpx timeout (scholar.SourceTimeout,
 which fires first against a source that accepts the connection and never
@@ -37,16 +40,39 @@ limiter then lets it through without a second wait), and only then starts
 the call's deadline: queueing for a slot is not the source being slow. A
 slot more than RETRIEVE_MAX_QUEUE_WAIT seconds away (env, default 30) skips
 the call. The deadline is per source (SOURCE_TIMEOUTS: OpenAlex 25 s,
-Europe PMC and Semantic Scholar 15 s, others DEFAULT_SOURCE_TIMEOUT = 10 s;
+Semantic Scholar 15 s, Europe PMC 8 s, others DEFAULT_SOURCE_TIMEOUT = 10 s;
 RETRIEVE_TIMEOUT_<SOURCE> overrides one source, RETRIEVE_SOURCE_TIMEOUT
 every source without its own variable). A call still running then is
 cancelled and recorded as a tool error; the tools cut their httpx timeouts
 to just under it. While CORE's shared cooldown (scholar.core_cooldown_
 remaining, after a 429) lasts, CORE calls that would reach the network are
-skipped and "core" is listed in skipped_sources; the same holds for any
+skipped and "core" is listed in skipped_sources; the same holds for
+anonymous Semantic Scholar during its shared cooldown (scholar.
+s2_cooldown_remaining, 10 minutes after a 429 without a key) and for any
 source paused with ratelimit.start_cooldown (Semantic Scholar after a 429
 it would not lift). Replay never takes slots and ignores the cooldowns, so
 replays stay deterministic.
+
+The step's overall deadline (live mode only; _cut_policy). Once the library
+leg and OpenAlex, or any CUT_MIN_SOURCES (3) sources, have answered (a
+source has answered when its task is done and at least one of its calls
+returned a result; a source whose calls were all skipped, for a cooldown or
+a slot too far away, or all failed has not), the
+sources still running get CUT_GRACE_SECONDS (3 s, RETRIEVE_CUT_GRACE) more;
+nothing runs past HARD_CAP_SECONDS (12 s, RETRIEVE_HARD_CAP) from the start.
+Then the remaining source tasks are cancelled (and awaited, so no task is
+left behind; the HTTP client is still closed): a call that was in flight is
+"cut short" (retrieval_stats["cut_short"] and ["cut_short_calls"]; not a
+tool error, and source_health counts it as neither success nor failure), a
+planned call not started yet is a skipped call. The library leg is never
+cut. Replay, record and record_missing wait for every call, so recordings
+are complete and replays deterministic; RETRIEVE_CUT=0 switches the cut off.
+
+Search cache (evidence.search_cache, live mode only). A live call whose
+result is cached (7 days, empty results 1 day) is answered from the cache:
+no rate-limit slot, no OpenAlex budget, no CORE quota, and not a tool call
+(retrieval_stats["cache_hits"]). Successful live results are cached;
+failures never are.
 
 Rate limits are the source's, not ours. An HTTP 429 from a source in
 RATE_LIMIT_OPTIONAL_SOURCES (Semantic Scholar: it answers 429 even to a
@@ -61,9 +87,15 @@ Results are merged in a fixed order -- source order, then term order, with
 the library before Wikipedia -- so deduplication (first title wins) and
 ranking do not depend on which call finished first.
 
-Every stored passage is indexed under this run's id, then the run's
-passages are ranked with the hybrid index against the question and the
-top RETRIEVE_TOP_K (env, default 12) are candidates for state["passages"],
+Every passage is stored in one batch (store.add_passages) and indexed under
+this run's id, then the run's passages are ranked with the hybrid index
+against the question, reusing the question's vector from the library leg:
+a search with top_k = RETRIEVE_TOP_K + text-less count ranks the draft's
+candidates (reciprocal-rank fusion over longer legs is not prefix-stable,
+so a longer search would change them), and, when the run has more passages
+than that, a second search over all of them gives the recall ranking. The
+top RETRIEVE_TOP_K (env, default 12) are candidates for
+state["passages"],
 after the named papers (a paper whose whole title the question or a search
 term names, with text) which go first.
 select_relevant_passages then drops off-topic ones (a weak vector match, no
@@ -103,7 +135,16 @@ passage text):
    not made (after the source's timeout or 429, cooldown, slot too far),
  "rate_limited_calls": [{"tool", "args", "source", "error", "status"}] --
    optional sources' 429s while other sources answered (not tool errors),
- "tool_calls": int -- calls made, "calls_by_source": {source: calls made},
+ "tool_calls": int -- calls made, "calls_by_source": {source: calls made}
+   (search-cache hits and skipped calls are not calls; cut-short ones are),
+ "cache_hits": {source: calls the search cache answered},
+ "cut_short": {source: in-flight calls the overall deadline cancelled},
+ "cut_short_calls": [{"tool", "args", "source", "seconds"}],
+ "call_timings": [{"source", "tool", "query", "seconds", "outcome"}] -- every
+   planned call in call order; seconds from the request (after the slot) to
+   its end, None when no request was made; outcome "ok", "error",
+   "timeout", "rate_limited", "skipped", "cut_short" or "cache_hit",
+ "fetch_seconds": float -- the network phase, wall clock,
  "scholar_mode": the scholar's mode ("live", "replay", ...) or None,
  "tool_errors": [{"tool", "args", "error", "status"}],
  "raw_samples": {source: {"passage_id": id, "raw": {field: value}}} -- the
@@ -142,7 +183,9 @@ from langfuse import get_client, observe
 
 from mcp.server.mcpserver.exceptions import ToolError
 
+from qa_agent import guardrails
 from qa_agent.config import get_settings
+from qa_agent.evidence import search_cache
 from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.evidence.tiers import get_tier
@@ -189,10 +232,22 @@ BACKGROUND_MAX_RESULTS = 3
 DEFAULT_SOURCE_TIMEOUT = 10.0
 # Per-source call deadlines (seconds, from the granted rate-limit slot);
 # sources not listed get DEFAULT_SOURCE_TIMEOUT.
-# Europe PMC: 15 s. Measured 2026-12-06 a healthy search answers in 1 to
-# 13 s; when the service is slow (25 s for a single DOI lookup, 30 to 45+ s
-# per search) no deadline saves the call, so a shorter one only caps the wait.
-SOURCE_TIMEOUTS: dict[str, float] = {"openalex": 25.0, "europe_pmc": 15.0, "semantic_scholar": 15.0}
+# Europe PMC: 8 s. It timed out at 15 s on 9 of 9 live runs (2026-12-07)
+# while searching full text; over titles and abstracts (scholar.
+# _europe_pmc_query) searches answered in 0.8 to 10 s (2026-12-08). When the
+# service is slow no deadline saves the call, so a shorter one caps the wait.
+SOURCE_TIMEOUTS: dict[str, float] = {"openalex": 25.0, "europe_pmc": 8.0, "semantic_scholar": 15.0}
+# Sources without a rate limiter of ours: their terms are sent side by side.
+# Semantic Scholar, arXiv and CORE keep one term at a time behind their limiters.
+PARALLEL_TERM_SOURCES: frozenset[str] = frozenset({"openalex", "europe_pmc"})
+# The step's overall deadline (live mode only, see _cut_policy): once the
+# library leg and OpenAlex, or any CUT_MIN_SOURCES sources, have returned,
+# the others get CUT_GRACE_SECONDS more (RETRIEVE_CUT_GRACE); no source runs
+# past HARD_CAP_SECONDS from the start (RETRIEVE_HARD_CAP). RETRIEVE_CUT=0
+# switches the cut off.
+CUT_GRACE_SECONDS = 3.0
+HARD_CAP_SECONDS = 12.0
+CUT_MIN_SOURCES = 3
 # Sources whose HTTP 429 is not a tool error while other sources answered.
 RATE_LIMIT_OPTIONAL_SOURCES: frozenset[str] = frozenset({"semantic_scholar"})
 # Longest wait for a rate-limit slot before the call is skipped.
@@ -298,26 +353,53 @@ def _plan_calls(
     return calls
 
 
-def _index_supports_where(index: EvidenceIndex) -> bool:
-    """True when index.search declares a ``where`` parameter."""
+def _search_accepts(index: Any, name: str) -> bool:
+    """True when index.search declares a parameter called ``name``."""
     try:
-        return "where" in inspect.signature(index.search).parameters
-    except (TypeError, ValueError):
+        return name in inspect.signature(index.search).parameters
+    except (TypeError, ValueError, AttributeError):
         return False
 
 
-def _library_index_hits(index: EvidenceIndex, question: str) -> list[dict] | None:
+def _index_supports_where(index: EvidenceIndex) -> bool:
+    """True when index.search declares a ``where`` parameter."""
+    return _search_accepts(index, "where")
+
+
+def _encode_question(index: Any, question: str) -> Any:
+    """The question's embedding for every search of this run (one encoding),
+    or None when the index cannot take one (each search then encodes)."""
+    encode = getattr(index, "encode_query", None)
+    if not callable(encode) or not _search_accepts(index, "query_embedding"):
+        return None
+    try:
+        return encode(question)
+    except Exception as exc:  # noqa: BLE001 - each search can still encode
+        logger.warning("Encoding the question failed: %s: %s", type(exc).__name__, exc)
+        return None
+
+
+def _embedding_kwargs(index: Any, embedding: Any) -> dict:
+    """{"query_embedding": embedding} when there is one and search takes it."""
+    if embedding is None or not _search_accepts(index, "query_embedding"):
+        return {}
+    return {"query_embedding": embedding}
+
+
+def _library_index_hits(index: EvidenceIndex, question: str, embedding: Any = None) -> list[dict] | None:
     """Library chunks from the hybrid index, or None when it cannot filter.
 
     Runs in a worker thread, next to the network calls. Hits carrying a
     run_id are passages an earlier run stored, not library chunks.
+    ``embedding`` is the question's vector when already computed.
     """
     if not _index_supports_where(index):
         return None
+    extra = _embedding_kwargs(index, embedding)
     chunks: list[dict] = []
     for factor in _LIBRARY_OVERFETCH:
         want = LIBRARY_TOP_K * factor
-        hits = list(index.search(question, top_k=want, where=dict(LIBRARY_WHERE)) or [])
+        hits = list(index.search(question, top_k=want, where=dict(LIBRARY_WHERE), **extra) or [])
         chunks = [h for h in hits if isinstance(h, dict) and h.get("id") and not h.get("run_id")]
         if len(chunks) >= LIBRARY_TOP_K or len(hits) < want:
             break
@@ -371,10 +453,62 @@ class _Skipped:
 _UNSET = object()
 
 
+@dataclass(frozen=True)
+class _CutShort:
+    """A call still running when the step's overall deadline cut its source
+    off: cancelled after ``seconds``. Not a tool error and not a failure."""
+
+    reason: str
+    seconds: float | None = None
+
+
+@dataclass(frozen=True)
+class _CutPolicy:
+    """The step's overall deadline: ``grace`` seconds once enough sources
+    answered, never more than ``cap`` seconds in all."""
+
+    grace: float
+    cap: float
+
+
+def _cut_policy(scholar: Any) -> _CutPolicy | None:
+    """The overall deadline for this scholar, or None (no cut). Live mode
+    only: replay is fast and must stay deterministic, and record /
+    record_missing must record every call."""
+    if getattr(scholar, "mode", None) != "live":
+        return None
+    if os.getenv("RETRIEVE_CUT", "").strip().lower() in {"0", "false", "no", "off"}:
+        return None
+    grace = _env_seconds("RETRIEVE_CUT_GRACE")
+    cap = _env_seconds("RETRIEVE_HARD_CAP")
+    return _CutPolicy(grace=CUT_GRACE_SECONDS if grace is None else grace,
+                      cap=HARD_CAP_SECONDS if cap is None else cap)
+
+
+def _cached_result(scholar: Any, call: _Call) -> list | None:
+    """The search cache's result for this call (live mode only), or None."""
+    if not search_cache.active(getattr(scholar, "mode", None)):
+        return None
+    return search_cache.get(call.tool, call.args)
+
+
+def _cache_result(scholar: Any, call: _Call, result: Any) -> None:
+    """Keep a live call's successful result (search_cache.put refuses failures)."""
+    if search_cache.active(getattr(scholar, "mode", None)):
+        search_cache.put(call.tool, call.args, result)
+
+
 def _would_hit_network(scholar: Any, call: _Call) -> bool:
-    """True when this call reaches the source: scholar mode live or record,
-    or record_missing without a cassette. Replay (and a stub with no mode)
-    never does."""
+    """True when this call reaches the source: scholar mode live (unless the
+    search cache has the result) or record, or record_missing without a
+    cassette. Replay (and a stub with no mode) never does."""
+    if _cached_result(scholar, call) is not None:
+        return False
+    return _reaches_source(scholar, call)
+
+
+def _reaches_source(scholar: Any, call: _Call) -> bool:
+    """_would_hit_network without the search cache."""
     mode = getattr(scholar, "mode", None)
     if mode in ("live", "record"):
         return True
@@ -428,26 +562,49 @@ def _stops_source(result: Any) -> bool:
     return src is not None and (src.status == 429 or isinstance(src, scholar_tools.SourceTimeout))
 
 
-async def _call_one(scholar: ReplayableServer, call: _Call, timeout: float,
-                    max_wait: float | None = None) -> Any:
-    """One tool call. A call that reaches the network first takes its
-    source's rate-limit slot (or is skipped: CORE cooling down, slot more
-    than ``max_wait`` s away); its deadline of ``timeout`` seconds starts
-    once the slot is granted."""
-    if _would_hit_network(scholar, call):
-        if call.source == "core":
-            left = scholar_tools.core_cooldown_remaining()
-            if left > 0:
-                return _Skipped(f"CORE cooldown after a rate limit ({left:.0f} s left)", cooldown=True)
-        left = ratelimit.cooldown_remaining(call.source)
+def _cooldown_skip(call: _Call) -> _Skipped | None:
+    """A skip when the call's source is paused after a rate limit: CORE's
+    or anonymous Semantic Scholar's shared cooldown file, or the process's
+    ratelimit cooldown."""
+    if call.source == "core":
+        left = scholar_tools.core_cooldown_remaining()
         if left > 0:
-            return _Skipped(f"{call.source} cooldown after a rate limit ({left:.0f} s left)", cooldown=True)
+            return _Skipped(f"CORE cooldown after a rate limit ({left:.0f} s left)", cooldown=True)
+    if call.source == "semantic_scholar":
+        left = scholar_tools.s2_cooldown_remaining()
+        if left > 0:
+            return _Skipped(f"Semantic Scholar shared cooldown after an anonymous rate limit "
+                            f"({left:.0f} s left)", cooldown=True)
+    left = ratelimit.cooldown_remaining(call.source)
+    if left > 0:
+        return _Skipped(f"{call.source} cooldown after a rate limit ({left:.0f} s left)", cooldown=True)
+    return None
+
+
+async def _call_one(scholar: ReplayableServer, call: _Call, timeout: float,
+                    max_wait: float | None = None, info: dict | None = None) -> Any:
+    """One tool call. A live call the search cache has is answered from it
+    (no slot, no request). A call that reaches the network first takes its
+    source's rate-limit slot (or is skipped: a cooldown, slot more than
+    ``max_wait`` s away); its deadline of ``timeout`` seconds starts once
+    the slot is granted. ``info`` (when given) receives "cache_hit",
+    "started" (perf_counter at the request) and "seconds" (its duration)."""
+    info = {} if info is None else info
+    cached = _cached_result(scholar, call)
+    if cached is not None:
+        info.update(cache_hit=True, seconds=0.0)
+        return cached
+    if _reaches_source(scholar, call):
+        skip = _cooldown_skip(call)
+        if skip is not None:
+            return skip
         if not await ratelimit.acquire_slot(call.source, max_wait=max_wait):
             wait = ratelimit.slot_wait(call.source)
             return _Skipped(f"rate limit: next {call.source} slot in {wait:.0f} s")
     ratelimit.start_deadline(timeout)
+    started = info["started"] = time.perf_counter()
     try:
-        return await asyncio.wait_for(scholar.call_tool(call.tool, call.args), timeout)
+        result = await asyncio.wait_for(scholar.call_tool(call.tool, call.args), timeout)
     except asyncio.TimeoutError:
         raise TimeoutError(f"no reply within {timeout:g} s") from None
     except Exception as exc:
@@ -457,8 +614,22 @@ async def _call_one(scholar: ReplayableServer, call: _Call, timeout: float,
             raise TimeoutError(str(src)) from exc
         raise
     finally:
+        info["seconds"] = round(time.perf_counter() - started, 3)
         ratelimit.clear_deadline()
         ratelimit.clear_granted()
+    _cache_result(scholar, call, result)
+    return result
+
+
+async def _run_call(scholar: ReplayableServer, i: int, call: _Call, timeout: float,
+                    max_wait: float | None, results: list[Any], infos: list[dict]) -> Any:
+    """One call; its result (or exception) goes to results[i] and is returned."""
+    try:
+        result = await _call_one(scholar, call, timeout, max_wait, infos[i])
+    except Exception as exc:  # noqa: BLE001 - recorded as a tool error
+        result = exc
+    results[i] = result
+    return result
 
 
 async def _run_source(
@@ -467,19 +638,24 @@ async def _run_source(
     timeout: float,
     max_wait: float | None,
     results: list[Any],
+    infos: list[dict] | None = None,
 ) -> None:
-    """One source's calls in term order; after a timeout or 429 (or a
-    skipped slot) the rest are skipped. Results go to their call positions."""
+    """One source's calls. A source in PARALLEL_TERM_SOURCES sends its terms
+    side by side; any other runs them in term order and, after a timeout or
+    429 (or a skipped slot), skips the rest. Results go to their call
+    positions, call details to ``infos`` (see _call_one)."""
+    if infos is None:
+        infos = [{} for _ in results]
+    if len(items) > 1 and items[0][1].source in PARALLEL_TERM_SOURCES:
+        await asyncio.gather(*(_run_call(scholar, i, call, timeout, max_wait, results, infos)
+                               for i, call in items))
+        return
     stop: _Skipped | None = None
     for i, call in items:
         if stop is not None:
             results[i] = stop
             continue
-        try:
-            result = await _call_one(scholar, call, timeout, max_wait)
-        except Exception as exc:  # noqa: BLE001 - recorded as a tool error
-            result = exc
-        results[i] = result
+        result = await _run_call(scholar, i, call, timeout, max_wait, results, infos)
         if _stops_source(result):
             stop = result if isinstance(result, _Skipped) else _Skipped(
                 f"skipped after {_describe_error(result)[0][:200]}"
@@ -493,6 +669,61 @@ async def _close_http_client() -> None:
         logger.debug("Closing the scholar HTTP client failed: %s", exc)
 
 
+def _enough_answered(tasks: dict[str, asyncio.Future], library: asyncio.Future,
+                     by_source: dict[str, list[tuple[int, Any]]], results: list[Any]) -> bool:
+    """The library leg and OpenAlex have answered, or CUT_MIN_SOURCES sources
+    have. A source has answered when its task is done and one of its calls
+    returned a result (a list, empty or not): all skips or all failures are
+    not an answer, so they never start the grace."""
+    answered = {
+        source for source, task in tasks.items()
+        if task.done() and any(isinstance(results[i], list) for i, _call in by_source.get(source, []))
+    }
+    return (library.done() and "openalex" in answered) or len(answered) >= CUT_MIN_SOURCES
+
+
+async def _wait_for_sources(tasks: dict[str, asyncio.Future], library: asyncio.Future,
+                            policy: _CutPolicy | None,
+                            by_source: dict[str, list[tuple[int, Any]]] | None = None,
+                            results: list[Any] | None = None) -> None:
+    """Wait until every source task is done, or (with a policy) until the
+    grace after _enough_answered or the hard cap ends, whichever is first.
+    The library leg is watched (it starts the grace), never cut. by_source
+    and results (the calls' positions and results) tell which sources have
+    answered; without them no source counts as answered."""
+    pending = {task for task in tasks.values() if not task.done()}
+    if not pending:
+        return
+    if policy is None:
+        await asyncio.wait(pending)
+        return
+    loop = asyncio.get_running_loop()
+    hard_end = loop.time() + policy.cap
+    grace_end: float | None = None
+    while pending:
+        if grace_end is None and _enough_answered(tasks, library, by_source or {}, results or []):
+            grace_end = loop.time() + policy.grace
+        end = hard_end if grace_end is None else min(hard_end, grace_end)
+        left = end - loop.time()
+        if left <= 0:
+            return
+        watch = set(pending)
+        if grace_end is None and not library.done():
+            watch.add(library)
+        done, _ = await asyncio.wait(watch, timeout=left, return_when=asyncio.FIRST_COMPLETED)
+        if not done:
+            return
+        pending = {task for task in pending if not task.done()}
+
+
+def _library_leg(index: EvidenceIndex, question: str, extras: dict) -> list[dict] | None:
+    """The library index search (worker thread). Encodes the question first
+    and leaves the vector in extras["embedding"] for the run's other searches."""
+    embedding = _encode_question(index, question)
+    extras["embedding"] = embedding
+    return _library_index_hits(index, question, embedding)
+
+
 async def _gather_all(
     scholar: ReplayableServer,
     calls: list[_Call],
@@ -500,16 +731,26 @@ async def _gather_all(
     question: str,
     timeout: float | dict[str, float],
     max_wait: float | None = None,
+    extras: dict | None = None,
 ) -> tuple[list[Any], Any]:
-    """Run every source (its calls in sequence) and the library index
-    search concurrently.
+    """Run every source and the library index search concurrently.
 
     Results come back in ``calls`` order; an exception (a call cut off at
     its source's deadline raises TimeoutError) is returned in place of its
     result, never raised, and a call that was not made is a ``_Skipped``.
     ``timeout`` is one deadline for every source or {source: seconds}.
+
+    In live mode the step's overall deadline (_cut_policy) applies: the
+    sources still running are cancelled; a call that was in flight comes
+    back as ``_CutShort``, one not started yet as ``_Skipped``. Every task
+    is finished and the loop's HTTP client closed before this returns.
+    ``extras`` (when given) receives "infos" (per call, see _call_one),
+    "embedding" (the question's vector, or None) and "cut_sources".
     """
+    extras = {} if extras is None else extras
     results: list[Any] = [_UNSET] * len(calls)
+    infos: list[dict] = [{} for _ in calls]
+    extras["infos"] = infos
     by_source: dict[str, list[tuple[int, _Call]]] = {}
     for i, call in enumerate(calls):
         by_source.setdefault(call.source, []).append((i, call))
@@ -519,16 +760,35 @@ async def _gather_all(
             return float(timeout.get(source, DEFAULT_SOURCE_TIMEOUT))
         return float(timeout)
 
-    library = asyncio.to_thread(_library_index_hits, index, question)
+    library = asyncio.ensure_future(asyncio.to_thread(_library_leg, index, question, extras))
+    tasks = {source: asyncio.ensure_future(_run_source(scholar, items, deadline(source), max_wait,
+                                                       results, infos))
+             for source, items in by_source.items()}
     try:
-        *outcomes, library_result = await asyncio.gather(
-            *(_run_source(scholar, items, deadline(source), max_wait, results)
-              for source, items in by_source.items()),
-            library, return_exceptions=True,
-        )
+        await _wait_for_sources(tasks, library, _cut_policy(scholar), by_source, results)
     finally:
+        cut = [source for source, task in tasks.items() if not task.done()]
+        for task in tasks.values():
+            task.cancel()  # a no-op for a finished task
+        outcomes = await asyncio.gather(*tasks.values(), return_exceptions=True)
+        cut_at = time.perf_counter()
+        library_result = (await asyncio.gather(library, return_exceptions=True))[0]
         await _close_http_client()
+    extras["cut_sources"] = cut
     for (source, items), outcome in zip(by_source.items(), outcomes):
+        if source in cut:
+            for i, call in items:
+                if results[i] is not _UNSET:
+                    continue
+                started = infos[i].get("started")
+                if started is None:
+                    results[i] = _Skipped("cut short: the step's overall deadline passed first")
+                else:
+                    seconds = round(cut_at - started, 3)
+                    infos[i]["seconds"] = seconds
+                    results[i] = _CutShort(f"cut short after {seconds:g} s: the step's overall "
+                                           "deadline passed", seconds)
+            continue
         _reraise_fatal(outcome)
         if isinstance(outcome, BaseException):
             for i, _call in items:
@@ -558,17 +818,24 @@ def _reraise_fatal(result: Any) -> None:
 
 def _papers_from(
     result: Any, call: _Call, errors: list[dict], skipped: list[dict] | None = None,
-    rate_limited: list[dict] | None = None,
+    rate_limited: list[dict] | None = None, cut_short: list[dict] | None = None,
 ) -> list[dict]:
     """A tool result as a list of papers; failures are recorded, never raised.
 
     Errors (exceptions, including the replayer's FileNotFoundError for a
     missing cassette, and {"error": ...} replies) are logged and appended
     to ``errors``; a call that was not made (``_Skipped``) goes to
-    ``skipped``. When ``rate_limited`` is given, an HTTP 429 from a source
-    in RATE_LIMIT_OPTIONAL_SOURCES goes there instead of ``errors``.
+    ``skipped``; a call the step's deadline cancelled (``_CutShort``) goes
+    to ``cut_short``. When ``rate_limited`` is given, an HTTP 429 from a
+    source in RATE_LIMIT_OPTIONAL_SOURCES goes there instead of ``errors``.
     """
     _reraise_fatal(result)
+    if isinstance(result, _CutShort):
+        logger.info("Tool %s(%s) %s", call.tool, _short(call.args), result.reason)
+        if cut_short is not None:
+            cut_short.append({"tool": call.tool, "args": call.args, "source": call.source,
+                              "seconds": result.seconds})
+        return []
     if isinstance(result, _Skipped):
         logger.info("Tool %s(%s) skipped: %s", call.tool, _short(call.args), result.reason)
         if skipped is not None:
@@ -642,7 +909,9 @@ def _store_passage(
     paper: dict,
     seen_titles: set[str],
 ) -> dict | None:
-    """Store a paper as a passage, returning the passage dict or None if duplicate."""
+    """A paper as a passage dict, or None for a duplicate title. Nothing is
+    written yet: the store row waits under "_row" for _persist_passages
+    (one batch per run); "id" is None until then."""
     title = (paper.get("title") or "").strip()
     if not title or title.lower() in seen_titles:
         return None
@@ -658,22 +927,22 @@ def _store_passage(
     )
     venue = _venue_of(source, paper)
 
-    pid = store.add_passage(
-        run_id=run_id,
-        source=source,
-        tier=tier,
-        title=title,
-        text=text,
-        doi=paper.get("doi"),
-        url=url,
-        authors=json.dumps(authors),
-        year=paper.get("publication_year"),
-        cited_by_count=paper.get("cited_by_count", 0),
-    )
+    row = {
+        "source": source,
+        "tier": tier,
+        "title": title,
+        "text": text,
+        "doi": paper.get("doi"),
+        "url": url,
+        "authors": json.dumps(authors),
+        "year": paper.get("publication_year"),
+        "cited_by_count": paper.get("cited_by_count", 0),
+    }
 
     # State dict: authors stay a list here (stored as JSON in the DB).
     return {
-        "id": pid,
+        "_row": row,
+        "id": None,
         "source": source,
         "tier": tier,
         "title": title,
@@ -685,6 +954,39 @@ def _store_passage(
         "year": paper.get("publication_year"),
         "cited_by_count": paper.get("cited_by_count", 0),
     }
+
+
+def _persist_passages(store: EvidenceStore, run_id: str, passages: list[dict]) -> None:
+    """Write the run's passages in one transaction (store.add_passages) and
+    give each its id; a store without add_passages gets them one by one."""
+    rows = [p.pop("_row") for p in passages]
+    if not rows:
+        return
+    add_many = getattr(store, "add_passages", None)
+    if callable(add_many):
+        ids = add_many(run_id, rows)
+    else:
+        ids = [store.add_passage(run_id=run_id, **row) for row in rows]
+    for passage, pid in zip(passages, ids):
+        passage["id"] = pid
+
+
+def _call_outcome(result: Any, info: dict) -> str:
+    """One word for a call's fate in retrieval_stats["call_timings"]."""
+    if info.get("cache_hit"):
+        return "cache_hit"
+    if isinstance(result, _CutShort):
+        return "cut_short"
+    if isinstance(result, _Skipped):
+        return "skipped"
+    if isinstance(result, TimeoutError):
+        return "timeout"
+    if isinstance(result, BaseException):
+        src = _source_error(result)
+        return "rate_limited" if src is not None and src.status == 429 else "error"
+    if isinstance(result, dict) and result.get("error"):
+        return "error"
+    return "ok"
 
 
 def _author_list(raw: Any) -> list[str]:
@@ -745,10 +1047,12 @@ def _index_entry(run_id: str, p: dict) -> dict:
     }
 
 
-def _search_run(index: EvidenceIndex, question: str, run_id: str, top_k: int) -> list[dict]:
-    """The hybrid index's hits for this run's passages ([] on failure)."""
+def _search_run(index: EvidenceIndex, question: str, run_id: str, top_k: int,
+                embedding: Any = None) -> list[dict]:
+    """The hybrid index's hits for this run's passages ([] on failure).
+    ``embedding`` is the question's vector when already computed."""
     try:
-        hits = index.search(question, top_k=top_k, run_id=run_id)
+        hits = index.search(question, top_k=top_k, run_id=run_id, **_embedding_kwargs(index, embedding))
     except Exception as exc:  # noqa: BLE001 - ranking is best effort
         logger.warning("Index ranking failed for run %s: %s: %s", run_id, type(exc).__name__, exc)
         return []
@@ -1168,7 +1472,7 @@ def _library_passage(
     chunk: dict,
     resources: dict[str, dict | None],
 ) -> dict:
-    """Store a library chunk as a passage and return the state dict."""
+    """A library chunk as a passage dict (stored later, see _store_passage)."""
     resource_id = chunk.get("resource_id")
     resource = None
     if resource_id and not (chunk.get("resource_name") and (chunk.get("resource_url") or chunk.get("url"))):
@@ -1182,16 +1486,11 @@ def _library_passage(
     url = chunk.get("resource_url") or chunk.get("url") or (resource or {}).get("url")
     text = (chunk.get("text") or "").strip()
     tier = get_tier("library")
-    pid = store.add_passage(
-        run_id=run_id,
-        source="library",
-        tier=tier,
-        title=f"{title} - {chunk.get('section') or ''}".strip(" -"),
-        text=text,
-        url=url,
-    )
+    row = {"source": "library", "tier": tier, "text": text, "url": url,
+           "title": f"{title} - {chunk.get('section') or ''}".strip(" -")}
     return {
-        "id": pid,
+        "_row": row,
+        "id": None,
         "source": "library",
         "tier": tier,
         "title": title,
@@ -1219,9 +1518,14 @@ def retrieve_node(
     Output: {"passages": ranked list[dict] (at most RETRIEVE_TOP_K),
              "tool_errors": list[{"tool", "args", "error"}],
              "retrieval_stats": see the module docstring}
+
+    The question searched and ranked on is guardrails.model_question: the
+    plan's sanitized need when the plan removed embedded instructions, so
+    a removed span ("<script>...", "[SYSTEM: ...]") neither reaches a
+    source nor pulls its own passages to the top.
     """
     run_id = state["run_id"]
-    question = state["question"]
+    question = guardrails.model_question(state) or state["question"]
     search_terms = _unique_strings(state.get("search_terms")) or [question]
     background_terms = _background_terms(state)
     all_passages: list[dict] = []
@@ -1244,14 +1548,28 @@ def retrieve_node(
 
     source_timeouts = {s: _source_timeout(s) for s in dict.fromkeys(c.source for c in calls)}
     started = time.perf_counter()
+    extras: dict[str, Any] = {}
     results, library_result = _run_async(
-        _gather_all(scholar, calls, index, question, source_timeouts, _max_queue_wait())
+        _gather_all(scholar, calls, index, question, source_timeouts, _max_queue_wait(), extras)
     )
     fetch_seconds = round(time.perf_counter() - started, 3)
+    infos: list[dict] = extras.get("infos") or [{} for _ in calls]
+    embedding = extras.get("embedding")
     skipped_calls: list[dict] = []
+    cut_short_calls: list[dict] = []
     calls_by_source: dict[str, int] = {s: 0 for s in SWITCHABLE_SOURCES if enabled[s]}
-    for call, result in zip(calls, results):
-        if not isinstance(result, _Skipped):
+    cache_hits: dict[str, int] = {}
+    cut_short: dict[str, int] = {}
+    call_timings: list[dict] = []
+    for call, result, info in zip(calls, results, infos):
+        outcome = _call_outcome(result, info)
+        call_timings.append({"source": call.source, "tool": call.tool, "query": call.query,
+                             "seconds": info.get("seconds"), "outcome": outcome})
+        if outcome == "cache_hit":
+            cache_hits[call.source] = cache_hits.get(call.source, 0) + 1
+        elif outcome == "cut_short":
+            cut_short[call.source] = cut_short.get(call.source, 0) + 1
+        if outcome not in ("cache_hit", "skipped"):
             calls_by_source[call.source] = calls_by_source.get(call.source, 0) + 1
     for source in SWITCHABLE_SOURCES:
         planned = [r for c, r in zip(calls, results) if c.source == source]
@@ -1269,7 +1587,8 @@ def retrieve_node(
             by_source = term_counts.setdefault(query, {})
             by_source[source] = by_source.get(source, 0) + 1
         if source not in raw_samples:
-            raw_samples[source] = {"passage_id": passage["id"], "raw": _raw_sample(raw)}
+            # The id comes with the batch insert (_persist_passages).
+            raw_samples[source] = {"passage": passage, "raw": _raw_sample(raw)}
 
     # A rate-limited optional source is not a failure while others answered.
     rate_limited_calls: list[dict] = []
@@ -1282,7 +1601,7 @@ def retrieve_node(
             question_calls.append((call, result))
             continue
         for paper in _papers_from(result, call, tool_errors, skipped_calls,
-                                  rate_limited_calls if rate_limits_optional else None):
+                                  rate_limited_calls if rate_limits_optional else None, cut_short_calls):
             add(_store_passage(store, run_id, call.source, paper, seen_titles), call.query, paper)
 
     # --- Library (Tier 1, local) -- curated educational content ---
@@ -1324,13 +1643,16 @@ def retrieve_node(
 
     # --- Background (Wikipedia), one call per background term ---
     for call, result in question_calls:
-        papers = _papers_from(result, call, tool_errors, skipped_calls)
+        papers = _papers_from(result, call, tool_errors, skipped_calls, cut_short=cut_short_calls)
         if background_terms:
             papers = _pick_background(papers, call.query)
         for paper in papers:
             add(_store_passage(store, run_id, call.source, paper, seen_titles), call.query, paper)
 
-    # --- Index under this run, then rank the run's passages ---
+    # --- Store the run's passages in one batch, then index them under this run ---
+    _persist_passages(store, run_id, all_passages)
+    raw_samples = {source: {"passage_id": sample["passage"]["id"], "raw": sample["raw"]}
+                   for source, sample in raw_samples.items()}
     index_entries = [_index_entry(run_id, p) for p in all_passages]
     if index_entries:
         try:
@@ -1347,8 +1669,21 @@ def retrieve_node(
     textless_dropped = [p["id"] for p in all_passages if not (p.get("text") or "").strip()]
     textless_count = len(textless_dropped)
 
+    # The draft's candidates come from a top_k + textless search, as they
+    # always have: reciprocal-rank fusion over longer legs is not
+    # prefix-stable, so the head of a longer search ranks differently. The
+    # recall ranking below needs every passage of the run, so a run with
+    # more passages than that gets a second search; both reuse the
+    # question's vector from the library leg (and the index's cached
+    # filtered BM25 and embedding matrix for the run).
     top_k = _top_k()
-    hits = _search_run(index, question, run_id, top_k + textless_count) if with_text else []
+    draft_n = top_k + textless_count
+    draft_hits = _search_run(index, question, run_id, draft_n, embedding) if all_passages else []
+    hits = draft_hits if with_text else []
+    if len(all_passages) <= draft_n:
+        all_hits = draft_hits
+    else:
+        all_hits = _search_run(index, question, run_id, len(all_passages), embedding)
     ranked, ranked_hits = _rank(index, question, run_id, with_text, top_k, hits=hits) if hits else ([], [])
     # Papers the question or the plan's search terms name go first (see
     # named_papers); text-less ones only count for recall.
@@ -1363,14 +1698,11 @@ def retrieve_node(
         search_terms=search_terms, background_terms=background_terms, keep_ids=named_ids,
     )
     # The recall ranking orders every stored passage of the run: the draft's
-    # search above asks for top_k (+ text-less) hits only, and library chunks
-    # and Wikipedia articles would use up that budget before recall_ranking
-    # leaves them out (review of 2026-12-07: 16 of 30 replay questions scored
-    # fewer than 10 papers). The draft's ranking is not changed by this.
-    if hits and len(hits) >= len(all_passages):
-        recall_hits = hits
-    else:
-        recall_hits = _search_run(index, question, run_id, len(all_passages)) if all_passages else []
+    # top_k (+ text-less) hits alone would let library chunks and Wikipedia
+    # articles use up that budget before recall_ranking leaves them out
+    # (review of 2026-12-07: 16 of 30 replay questions scored fewer than 10
+    # papers), so it reads the whole search above.
+    recall_hits = all_hits
     dropped_ids = {d.get("id") for d in relevance_filter.get("dropped") or []}
     recall_named = [p for p in named if p["id"] not in dropped_ids]
     kept_ids = {p["id"] for p in passages}
@@ -1411,6 +1743,11 @@ def retrieve_node(
         "rate_limited_calls": [dict(c) for c in rate_limited_calls],
         "tool_calls": sum(calls_by_source.values()),
         "calls_by_source": calls_by_source,
+        "cache_hits": cache_hits,
+        "cut_short": cut_short,
+        "cut_short_calls": cut_short_calls,
+        "call_timings": call_timings,
+        "fetch_seconds": fetch_seconds,
         "scholar_mode": getattr(scholar, "mode", None),
         "tool_errors": [dict(e) for e in tool_errors],
         "raw_samples": raw_samples,
@@ -1438,6 +1775,8 @@ def retrieve_node(
             "skipped_sources": skipped_sources,
             "skipped_call_count": len(skipped_calls),
             "rate_limited_call_count": len(rate_limited_calls),
+            "cache_hit_count": sum(cache_hits.values()),
+            "cut_short_count": sum(cut_short.values()),
             "tool_error_count": len(tool_errors),
             "tool_errors": [e["tool"] for e in tool_errors],
             "fetch_seconds": fetch_seconds,

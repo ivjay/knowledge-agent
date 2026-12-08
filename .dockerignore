@@ -1,0 +1,42 @@
+# Secrets: never in the image (Space secrets arrive as env vars at runtime).
+.env
+**/.env
+.env.local
+
+# Local state: data/ is pulled from HF_DATA_REPO at container start.
+data/
+data
+chroma_data/
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3
+
+# Local tools, environments and caches.
+.git/
+.claude/
+.agents/
+.venv/
+venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+*.egg-info/
+dist/
+build/
+.python-version
+*.log
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Not needed at runtime.
+tests/
+Dockerfile
+.dockerignore

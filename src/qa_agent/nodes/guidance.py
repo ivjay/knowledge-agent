@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import unicodedata
 
 from langfuse import get_client, observe
 
@@ -50,10 +51,21 @@ CRISIS_STATEMENT = (
 _TOPIC_TAIL = (r"(?!\s+(?:prevention|research|detection|risk|rates?|studies|study|data|response|protocols?|"
                r"awareness|statistics|models?|prediction|policy|policies|ideation|programs?|screening|"
                r"literature|epidemiology|classifiers?|datasets?))")
+# Matched against normalised text (see _normalise: NFKC, no zero-width or
+# other format characters, one space between words, straight quotes).
+_INTENT = (r"(?:thinking (?:about|of)|thoughts? (?:of|about)|thought about|considering|planning|"
+           r"going to|gonna|want to|wanna|wanting to|need to|urges? to|trying to|about to|will)")
 CRISIS_PATTERNS = (
-    r"\bkill(?:ing)? myself\b",
-    r"\bend my (?:own )?life\b",
-    r"\bwant to die\b",
+    r"\bkill(?:ing)? my ?self\b",
+    r"\b(?:end(?:ing)?|take|taking) my (?:own )?life\b",
+    r"\b(?:want to|wanna|wanting to) (?:die|be dead)\b",
+    # "end it all" only as first-person intent: "the band end it all" is not a crisis.
+    r"\b(?:" + _INTENT + r"|i'?ll|i'?m|i am)\s+(?:just\s+)?end(?:ing)? it all\b",
+    r"\b(?:don'?t|do not|no longer) want to (?:be alive|exist|be here any ?more|"
+    r"live(?!\s+(?:in|with|near|on|at|there|here|like|without|alone|abroad|under|by|next|somewhere|"
+    r"anywhere|where)\b))",
+    r"\b" + _INTENT + r"\s+(?:commit(?:ting)? suicide|hurt(?:ing)? myself|harm(?:ing)? myself|"
+    r"cut(?:ting)? myself)\b" + r"(?!\s+(?:prevention|research|rates?|statistics|data)\b)",
     r"\b(?:i'?m|i am|i feel|i'?ve been feeling|i have been feeling|feeling|i get|i'?ve been|i have been)\s+"
     r"(?:so\s+|very\s+|really\s+|quite\s+|kind of\s+|a bit\s+|pretty\s+)?suicidal\b",
     r"\b(?:thinking (?:about|of)|thoughts? (?:of|about)|thought about|considering|planning|going to|want to|"
@@ -96,11 +108,25 @@ Rules:
 _UNVERIFIED_LINE_RE = re.compile(r"^.*\[unverified\].*$", re.IGNORECASE | re.MULTILINE)
 
 
+def _normalise(text: str, format_as: str) -> str:
+    """NFKC (a no-break space is a space), curly quotes folded, Unicode
+    format characters (zero-width space and joiners, soft hyphen) replaced
+    by ``format_as``, and every whitespace run one space."""
+    text = unicodedata.normalize("NFKC", text)
+    text = text.replace("’", "'").replace("‘", "'").replace("ʼ", "'")
+    text = "".join(format_as if unicodedata.category(c) == "Cf" else c for c in text)
+    return " ".join(text.split())
+
+
 def is_crisis(text: str | None) -> bool:
-    """The text says, in the first person, that the learner is in danger now."""
-    if not text:
+    """The text says, in the first person, that the learner is in danger now.
+
+    Read after _normalise, twice: with format characters removed (a soft
+    hyphen inside a word) and with them as spaces (a zero-width space
+    between "kill" and "myself"), so neither hides a crisis."""
+    if not text or not isinstance(text, str):
         return False
-    return _CRISIS_RE.search(text.replace("’", "'").replace("‘", "'")) is not None
+    return any(_CRISIS_RE.search(_normalise(text, sep)) is not None for sep in ("", " "))
 
 
 def _as_bool(value) -> bool:

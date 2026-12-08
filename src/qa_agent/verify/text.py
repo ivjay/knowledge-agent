@@ -11,6 +11,10 @@
 - ``is_content_sentence(sentence)`` -> True when a sentence states
   something (it is not a heading, a list lead-in ending in ":" or a few
   words of markup); only those must carry a citation.
+- ``passage_text(passage)`` -> the passage text every model call sees: the
+  drafter, the support checks and the final check all read the same first
+  PASSAGE_TEXT_CHARS characters, so an answer can cite only what its
+  checker reads, and the checker reads all of it.
 
 Nothing here calls a model.
 """
@@ -43,6 +47,19 @@ SHORT_SENTENCE = 60
 MIN_CONTENT_WORDS = 4
 
 _MARKUP_RE = re.compile(r"^[\s>#*_\-•\d.)]+")
+
+# Characters of each passage shown to the drafter and to every checker.
+# Library chunks and abstracts are usually under 3,000 characters, so they
+# are seen whole; a long full text is cut at the same place for all of them,
+# which keeps twelve passages near 9K prompt tokens.
+PASSAGE_TEXT_CHARS = 3000
+
+
+def passage_text(passage) -> str:
+    """The first PASSAGE_TEXT_CHARS characters of a passage (a passage dict
+    or its text): what the drafter and every checker read."""
+    text = passage.get("text") if isinstance(passage, dict) else passage
+    return str(text or "")[:PASSAGE_TEXT_CHARS]
 
 
 def split_sentences(text: str) -> list[tuple[str, str]]:

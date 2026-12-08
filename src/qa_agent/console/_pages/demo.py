@@ -20,8 +20,42 @@ record (evidence.runview.load_run):
 
 Collapsed bodies render only when open. Run settings (offline replay, the
 model line with today's Claude spend) and the workbench link exist only in
-owner mode; in public mode ``?run=<id>`` opens only runs started in this
-browser session.
+owner mode; in public mode ``?run=<id>`` opens runs started in this browser
+session and answers the cache made public (access.can_view_run).
+
+Answer cache (evidence.answer_cache), for live runs (the scholar's mode is
+"live"; offline replay never uses it). Before a run starts the page calls
+answer_cache.lookup:
+
+- exact hit: the run is started anyway and iter_pipeline serves it (a new
+  run with runs.cached_from, cost 0, no model call); no quota is checked
+  or counted;
+- near hit: no run starts; "Answered before: <question>" offers "Show that
+  answer" (opens the cached source run, counts a hit) and "Ask anyway" (a
+  new run);
+- miss: access.quota_status() must allow it, access.record_new_question()
+  counts it, and the run uses runs.build_models(access.current_tier()).
+
+Guardrails (qa_agent.guardrails): a question the pre-model screen refuses
+(crisis, over QUESTION_MAX_CHARS, not English) skips the cache and the
+model quota and starts its $0 run at once (iter_pipeline refuses it with
+no model call), within a per-visitor refusal cap (quota.REFUSALS_PER_HOUR,
+access.refusal_allowed / record_refusal); past the cap the notice shows
+with no run row. A passing question is redacted (emails, phones, ID
+numbers) before the cache lookup, and a visitor's near hits are pinned
+answers only (answer_cache.lookup pinned_only). A refused run (pre-model, the plan's safety
+check, an output check) shows only its notice: the crisis one with the
+Guide page's st.warning and guidance.CRISIS_STATEMENT, the others with
+what to change or why nothing is answered. Under an answer, the
+health / legal / financial notice of the final check
+(final_check["advice_notice"], kept out of the answer text) is a caption,
+and a redacted question gets a caption saying so.
+
+A cached answer carries "Answered earlier on <date> · from cache" and an
+"Ask again fresh" button (iter_pipeline fresh=True, a counted new run);
+on the Claude tier a free-tier cached answer also offers "Re-answer with
+Claude". Those buttons queue the run in session state (PENDING_KEY) and
+the next rerun starts it.
 
 The shell sets the page in the 48rem Read measure (ui.read_column()). Model
 and source text reaches the page only through the escaping ui helpers.
@@ -31,10 +65,13 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Mapping
+from typing import Any
 
 import streamlit as st
 
+from qa_agent import guardrails
 from qa_agent.console import access, runs, ui
+from qa_agent.evidence import answer_cache
 from qa_agent.evidence.runview import PassageView, RunView, load_run
 from qa_agent.nodes.final_check import FINAL_CHECK_FAILED, FINAL_COMPLETENESS_GATE
 from qa_agent.nodes.verify import FAITHFULNESS_GATE
@@ -53,6 +90,31 @@ PASSAGES_KEY = "demo_passages"
 OFFLINE_LABEL = "Use recorded answers (offline, no live models)"
 WORKBENCH_LABEL = "Open this run in the workbench"
 
+# Answer cache: a queued run ({question, fresh, skip_near}), the near-hit
+# suggestion ({asked, question, run_id, similarity, created_at}), the source
+# run opened from a suggestion, and the buttons.
+PENDING_KEY = "demo_pending"
+SUGGEST_KEY = "demo_suggest"
+FROM_CACHE_KEY = "demo_from_cache"
+FRESH_KEY = "demo_fresh"
+CLAUDE_KEY = "demo_reanswer_claude"
+SHOW_KEY = "demo_show_cached"
+ANYWAY_KEY = "demo_ask_anyway"
+# Set when a refused question past the refusal cap showed its notice with no run.
+INLINE_REFUSAL_KEY = "demo_inline_refusal"
+# Guardrails (qa_agent.guardrails): the notice a refused run shows, the
+# note under an answer whose question was redacted.
+CRISIS_TITLE = runs.CRISIS_TITLE
+REFUSED_TITLE = runs.REFUSED_TITLE
+SAFETY_TITLE = runs.SAFETY_TITLE
+WITHHELD_TITLE = runs.WITHHELD_TITLE
+REDACTED_NOTE = ("Personal details in the question (an email, phone or ID number) were removed "
+                 "before it was processed.")
+FRESH_LABEL = "Ask again fresh"
+CLAUDE_LABEL = "Re-answer with Claude"
+SHOW_LABEL = "Show that answer"
+ANYWAY_LABEL = "Ask anyway"
+
 # Rail steps fed by step rows (Learn's explain step is the draft step).
 _RAIL_NODES = ui.STAGES
 _ANSWERED = frozenset({"answered", "verified"})
@@ -62,11 +124,12 @@ _LEGACY_HINT = "This run predates step recording; its passages and claims come f
 def render() -> None:
     owner = access.is_owner()
     ui.masthead()
+    store = runs.resources().store
 
     run_id = runs.current_run_id()
-    if run_id and not access.allow_run(run_id):
-        run_id = None  # public mode: only runs started in this session
-    shown = load_run(runs.resources().store, run_id) if run_id else None
+    if run_id and not access.can_view_run(store, run_id):
+        run_id = None  # public mode: runs of this session and public cached answers only
+    shown = load_run(store, run_id) if run_id else None
     if shown is not None and QUESTION_KEY not in st.session_state:
         # A reopened run keeps its question in the field, so the reader
         # sees what was asked and a retry is one tap.
@@ -84,20 +147,165 @@ def render() -> None:
             "Get a cited answer", type="primary", width="content", key=SUBMIT_KEY,
         )
 
-    animate = False
+    tier = access.current_tier()
+    pending = st.session_state.pop(PENDING_KEY, None)
+    new_id: str | None = None
     if submitted:
         text = (question or "").strip()
+        st.session_state.pop(SUGGEST_KEY, None)
         if not text:
             hint.markdown(":red[:material/error: Type a question first.]")
         else:
-            new_id = _run_with_rail(text, cfg)
-            if new_id:
-                shown = load_run(runs.resources().store, new_id)
-                animate = True
+            new_id = _ask(text, cfg, tier, hint)
+    elif pending:
+        new_id = _ask(str(pending.get("question") or ""), cfg, tier, hint,
+                      fresh=bool(pending.get("fresh")), skip_near=bool(pending.get("skip_near")))
 
+    animate = False
+    if new_id:
+        shown = load_run(store, new_id)
+        animate = True
+    if st.session_state.pop(INLINE_REFUSAL_KEY, False):
+        return  # the refusal notice is shown above; no run behind it
+
+    if _suggestion():
+        return
     if shown is None:
         return
     _render_result(shown, owner=owner, animate=animate)
+    _cache_actions(store, shown, tier)
+
+
+# ---------------------------------------------------------------------------
+# Asking: the answer cache first, then the quota, then the run
+# ---------------------------------------------------------------------------
+
+
+def _ask(question: str, cfg: runs.RunConfig, tier: str, hint: Any, *, fresh: bool = False,
+         skip_near: bool = False) -> str | None:
+    """Answer ``question``: from the cache (exact hit), as a suggestion (near
+    hit, no run: returns None) or as a new run the quota allows. Returns
+    the run id shown next."""
+    if not question:
+        return None
+    store = runs.resources().store
+    scholar = runs.build_scholar(cfg)
+    screened = guardrails.screen_question(question)
+    if screened.refusal is not None:
+        # A guardrail refusal (crisis, too long, not English) is a $0 run
+        # with no model call: no cache lookup, no model quota. It has its
+        # own per-visitor cap (quota.REFUSALS_PER_HOUR); past it no run row
+        # is created and the notice is shown here (the crisis one too).
+        if not access.refusal_allowed():
+            runs.refusal_notice(screened.refusal)
+            st.session_state[INLINE_REFUSAL_KEY] = True
+            return None
+        access.record_refusal()
+        draft_model, verify_model = runs.build_models(cfg) if cfg.offline else runs.build_models(tier)
+        return _run_with_rail(question, draft_model, verify_model, scholar, tier=tier, fresh=fresh)
+    question = screened.question  # personal data redacted before the cache sees it
+    cached = False
+    if _cache_on(scholar) and not fresh:
+        # A visitor is offered only pinned (reviewed, public) answers as near
+        # hits, as on the FAQ: never another visitor's unreviewed question.
+        found = answer_cache.lookup(store, question, embed=False if skip_near else None,
+                                    pinned_only=not access.is_owner())
+        if found.kind == "near" and found.entry is not None:
+            st.session_state[SUGGEST_KEY] = {
+                "asked": question, "question": found.entry.get("question") or "",
+                "run_id": found.entry["run_id"], "key": found.entry["key"],
+                "similarity": found.similarity, "created_at": found.entry.get("created_at"),
+            }
+            return None
+        cached = found.kind == "exact"
+    if not cached:
+        quota = access.quota_status()
+        if not getattr(quota, "allowed", True):
+            reason = getattr(quota, "reason", None) or "The question limit is reached for now."
+            hint.markdown(f":red[:material/block: {reason}]")
+            return None
+        access.record_new_question()
+    draft_model, verify_model = runs.build_models(cfg) if cfg.offline else runs.build_models(tier)
+    return _run_with_rail(question, draft_model, verify_model, scholar, tier=tier, fresh=fresh)
+
+
+def _cache_on(scholar: Any) -> bool:
+    """The cache serves live runs only (iter_pipeline applies the same rule)."""
+    return getattr(scholar, "mode", None) == answer_cache.LIVE_MODE and answer_cache.enabled()
+
+
+def _suggestion() -> bool:
+    """The near-hit box ("Answered before: ...", Show that answer / Ask
+    anyway); True when it was shown (the page shows nothing else below)."""
+    suggest = st.session_state.get(SUGGEST_KEY)
+    if not suggest:
+        return False
+    with st.container(border=True, key="demo_suggestion"):
+        st.markdown("**Answered before**")
+        st.text(suggest.get("question") or "")
+        bits = []
+        if isinstance(suggest.get("similarity"), (int, float)):
+            bits.append(f"{suggest['similarity']:.0%} similar to your question")
+        if suggest.get("created_at"):
+            bits.append(f"answered on {_day(suggest['created_at'])}")
+        if bits:
+            st.caption(" · ".join(bits))
+        show_col, ask_col = st.columns(2)
+        with show_col:
+            st.button(SHOW_LABEL, key=SHOW_KEY, type="primary", on_click=_show_suggested,
+                      icon=":material/history:", width="stretch")
+        with ask_col:
+            st.button(ANYWAY_LABEL, key=ANYWAY_KEY, on_click=_ask_anyway,
+                      icon=":material/send:", width="stretch")
+    return True
+
+
+def _show_suggested() -> None:
+    """Open the suggested cached answer (its source run): free, no quota."""
+    suggest = st.session_state.pop(SUGGEST_KEY, None) or {}
+    run_id = suggest.get("run_id")
+    if not run_id:
+        return
+    answer_cache.record_hit(runs.resources().store, suggest.get("key") or "")
+    access.remember_run(run_id)
+    runs.set_current_run(run_id)
+    st.session_state[FROM_CACHE_KEY] = run_id
+    st.session_state[QUESTION_KEY] = suggest.get("question") or st.session_state.get(QUESTION_KEY, "")
+
+
+def _ask_anyway() -> None:
+    suggest = st.session_state.pop(SUGGEST_KEY, None) or {}
+    st.session_state[PENDING_KEY] = {"question": suggest.get("asked") or "", "skip_near": True}
+
+
+def _queue_fresh(question: str) -> None:
+    st.session_state.pop(FROM_CACHE_KEY, None)
+    st.session_state[PENDING_KEY] = {"question": question, "fresh": True}
+
+
+def _day(value: Any) -> str:
+    """"8 Dec 2026" from an ISO time."""
+    return ui.fmt_time(value).split(",")[0]
+
+
+def _cache_actions(store: Any, view: RunView, tier: str) -> None:
+    """For a cached answer: when it was answered, Ask again fresh and, on
+    the Claude tier for a free-tier answer, Re-answer with Claude."""
+    source_id = view.cached_from or (view.run_id if st.session_state.get(FROM_CACHE_KEY) == view.run_id else None)
+    if not source_id:
+        return
+    source = store.get_run(source_id) or {}
+    st.caption(f"Answered earlier on {_day(source.get('finished_at') or source.get('started_at'))} · from cache")
+    entry = answer_cache.entry_for_run(store, source_id) or {}
+    claude = tier == "claude" and entry.get("model_tier") == "free"
+    cols = st.columns(2 if claude else 1)
+    with cols[0]:
+        st.button(FRESH_LABEL, key=FRESH_KEY, on_click=_queue_fresh, args=(view.question,),
+                  icon=":material/refresh:", width="stretch" if claude else "content")
+    if claude:
+        with cols[1]:
+            st.button(CLAUDE_LABEL, key=CLAUDE_KEY, on_click=_queue_fresh, args=(view.question,),
+                      icon=":material/auto_awesome:", width="stretch")
 
 
 # ---------------------------------------------------------------------------
@@ -130,19 +338,19 @@ def _run_settings(owner: bool) -> runs.RunConfig:
     return runs.config_for(offline)
 
 
-def _run_with_rail(question: str, cfg: runs.RunConfig) -> str | None:
+def _run_with_rail(question: str, draft_model: Any, verify_model: Any, scholar: Any, *,
+                   tier: str | None = None, fresh: bool = False) -> str | None:
     """Run the real pipeline, showing only the rail with status words.
 
     The run is recorded exactly as runs.start_run records it (same
     generator, same store); only the progress display differs. A failure
     is already written to the run row, so it is logged, not shown here:
-    the result block states it in plain words.
+    the result block states it in plain words. An exact cache hit ends
+    with one final event and no rail step.
     """
     from qa_agent.graph import iter_pipeline
 
     res = runs.resources()
-    draft_model, verify_model = runs.build_models(cfg)
-    scholar = runs.build_scholar(cfg)
     store = runs._WatchedStore(res.store)
     states: dict[str, str] = {"plan": "active"}
     slot = st.empty()
@@ -150,7 +358,7 @@ def _run_with_rail(question: str, cfg: runs.RunConfig) -> str | None:
     folded: dict = {"question": question}
     events = iter_pipeline(
         question, draft_model, scholar, store, res.index, res.prompt_store,
-        verify_model=verify_model, origin="manual", flow="ask",
+        verify_model=verify_model, origin="manual", flow="ask", fresh=fresh, model_tier=tier,
     )
     try:
         for event in events:
@@ -179,6 +387,7 @@ def _run_with_rail(question: str, cfg: runs.RunConfig) -> str | None:
         return None
     runs.set_current_run(run_id)
     st.session_state[runs.LAST_STARTED_KEY] = {"run_id": run_id, "page": "demo"}
+    st.session_state.pop(FROM_CACHE_KEY, None)
     access.remember_run(run_id)
     return run_id
 
@@ -281,6 +490,11 @@ def _render_result(view: RunView, *, owner: bool, animate: bool) -> None:
         st.caption("This answer is still being checked. Reload the page in a moment to read it.")
         return
 
+    if _guardrail_notice(view):
+        if owner:
+            runs.page_link("observe", view.run_id, label=WORKBENCH_LABEL)
+        return
+
     claims = view.claims
     supported = sum(1 for c in claims if c.get("verdict") == "supported")
     references = [
@@ -298,6 +512,11 @@ def _render_result(view: RunView, *, owner: bool, animate: bool) -> None:
         animate=animate,
         check_line=_check_line(view) if outcome in _ANSWERED else None,
     )
+    notice = (view.final_check or {}).get("advice_notice")
+    if outcome in _ANSWERED and notice:
+        st.caption(str(notice))
+    if guardrails.has_redactions(view.question):
+        st.caption(REDACTED_NOTE)
     runs.show_retrieval_note(view)
 
     if view.passages and outcome in _ANSWERED:
@@ -317,6 +536,13 @@ def _render_result(view: RunView, *, owner: bool, animate: bool) -> None:
 
     if owner:
         runs.page_link("observe", view.run_id, label=WORKBENCH_LABEL)
+
+
+def _guardrail_notice(view: RunView) -> bool:
+    """A run a guardrail refused: the notice alone (runs.guardrail_notice,
+    shared with the Learn page), nothing of the machinery below. True when
+    shown."""
+    return runs.guardrail_notice(view)
 
 
 def _all_passages(passages: list[PassageView], numbering: Mapping[str, int]) -> None:

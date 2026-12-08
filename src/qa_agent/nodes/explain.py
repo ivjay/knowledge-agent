@@ -20,6 +20,7 @@ from typing import Any
 
 from langfuse import get_client, observe
 
+from qa_agent import guardrails
 from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.evidence.tiers import passage_label
@@ -27,6 +28,7 @@ from qa_agent.models import BaseModel, ModelUnavailableError
 from qa_agent.nodes.retrieve import retrieve_node
 from qa_agent.nodes.verify import verify_node
 from qa_agent.prompts import PromptStore
+from qa_agent.verify.text import passage_text
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +118,10 @@ def _fill_template(text: str, **values: str) -> str:
 
 
 def _format_passages(passages: list[dict]) -> str:
-    """Passages for the prompt with "[P<n> id=<id>]" headers (MockModel parses them)."""
+    """Passages for the prompt with "[P<n> id=<id>]" headers (MockModel parses them).
+
+    Each body is verify.text.passage_text, what the verify node's checks read.
+    """
     parts: list[str] = []
     for idx, p in enumerate(passages, start=1):
         pid = p.get("id", "unknown")
@@ -124,7 +129,7 @@ def _format_passages(passages: list[dict]) -> str:
         header = f"[P{idx} id={pid}] {passage_label(p)} | {title}"
         if p.get("source"):
             header += f" (source: {p['source']})"
-        parts.append(f"{header}\n{p.get('text', '')}\n")
+        parts.append(f"{header}\n{passage_text(p)}\n")
     return "\n".join(parts)
 
 
@@ -370,7 +375,7 @@ def explain_step_node(
     humour, level, topic and rewrite_count=1 (Learn has no rewrite, so a
     failed check is final and verify abstains on it).
     """
-    question = (state.get("question") or "").strip()
+    question = guardrails.model_question(state).strip()
     topic = (state.get("topic") or "").strip() or question
     level, humour = learner_level(state, store)
     passages = list(state.get("passages") or [])

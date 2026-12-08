@@ -8,8 +8,8 @@ rewrite scenario is exercised exactly as the plan describes it:
   with one search term: Semantic Scholar, arXiv, Europe PMC, CORE).
 - ScriptedDraftModel(draft_plan): plan and draft; draft call n cites the
   passage named by draft_plan[n] ("wiki" or "tier1").
-- ScriptedVerifyModel(support_verdicts, final_check=None): claim split,
-  support check (the verdicts are consumed in order, then "supported"),
+- ScriptedVerifyModel(support_verdicts, final_check=None): plan (the
+  plan runs on the verify model), claim split, support check (the verdicts are consumed in order, then "supported"),
   relevance (yes) and the final answer check (default: nothing
   contradicted, every concept covered, relevant; ``final_check`` replaces
   that reply: a dict sent as JSON, or a string sent as is).
@@ -86,7 +86,8 @@ def _passage_ids_by_tier(user_message: str) -> dict[str, str]:
 
 class ScriptedDraftModel(BaseModel):
     """Plan and draft. Each draft call cites the passage named in
-    ``draft_plan`` ("wiki" or "tier1"), in order."""
+    ``draft_plan`` ("wiki" or "tier1"), in order; "prunable" writes four
+    tier-1 sentences, the last about unicorns (see PruningVerifyModel)."""
 
     def __init__(self, draft_plan: list[str]):
         self.draft_plan = list(draft_plan)
@@ -104,6 +105,12 @@ class ScriptedDraftModel(BaseModel):
             self.draft_messages.append(user)
             if target == "wiki":
                 return f"Attention weighs the importance of each part of an input [{ids['0']}]."
+            if target == "prunable":
+                t1 = ids["1"]
+                return (f"The Transformer uses self-attention to weigh every token [{t1}]. "
+                        f"Self-attention compares every token with every other token [{t1}]. "
+                        f"The Transformer needs no recurrence and no convolution [{t1}]. "
+                        f"Unicorns first proposed attention in 1850 [{t1}].")
             return (
                 "The Transformer uses self-attention to weigh every token against "
                 f"every other token [{ids['1']}]."
@@ -129,6 +136,8 @@ class ScriptedVerifyModel(BaseModel):
     def generate(self, system: str, user: str) -> str:
         self.calls += 1
         s = system.lower()
+        if "research planner" in s:
+            return json.dumps({"search_terms": ["transformer attention"]})
         if "final answer judge" in s:
             self.final_check_messages.append(user)
             if self.final_check is not None:
@@ -156,6 +165,28 @@ class ScriptedVerifyModel(BaseModel):
 
     def name(self) -> str:
         return "scripted-verify"
+
+
+class PruningVerifyModel(ScriptedVerifyModel):
+    """ScriptedVerifyModel whose support check (single or batched) finds
+    every claim except one mentioning unicorns, so a "prunable" draft fails
+    on one sentence that pruning can drop."""
+
+    def generate(self, system: str, user: str) -> str:
+        if "verification judge" not in system.lower():
+            return super().generate(system, user)
+        self.calls += 1
+        head, passage = user.split("Passage:", 1)
+        span = " ".join(passage.split()[:6])
+
+        def verdict(claim: str) -> dict:
+            bad = "unicorn" in claim.lower()
+            return {"verdict": "not_found" if bad else "supported", "span": "" if bad else span}
+
+        if head.startswith("Claims:"):
+            numbered = re.findall(r"(?m)^(\d+)\. (.*)$", head)
+            return json.dumps({"results": [dict(verdict(c), claim_index=int(n)) for n, c in numbered]})
+        return json.dumps(verdict(head))
 
 
 # The cassette-backed question that ends "answered" with MockModel in replay

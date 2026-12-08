@@ -383,8 +383,10 @@ def test_recall_ranking_holds_ten_scholarly_ids_when_wikipedia_ranks_first(tmp_p
     ids = stats["recall_ranking"]
     assert all(sources[i] not in {"library", "wikipedia"} for i in ids)
     assert len(ids) == 12, "every stored paper ranks; none loses its slot to Wikipedia"
-    # The draft's own search is unchanged: it still asks for top_k hits.
-    assert index.calls[0] == 6
+    # The draft's own search is unchanged (top_k hits: RRF over longer legs
+    # is not prefix-stable); a second search covers every stored passage
+    # (12 papers and 3 articles) for the recall ranking.
+    assert index.calls == [6, 15]
     assert len(result["passages"]) <= 6
 
 

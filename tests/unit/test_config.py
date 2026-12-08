@@ -163,7 +163,7 @@ def claude_env(monkeypatch):
 def test_claude_budget_defaults_to_three_dollars(claude_env):
     assert AnthropicConfig.from_env().daily_budget_usd == pytest.approx(3.00)
     assert AnthropicConfig().daily_budget_usd == pytest.approx(3.00)
-    assert CLAUDE_RUN_RESERVE_USD == pytest.approx(0.30)
+    assert CLAUDE_RUN_RESERVE_USD == pytest.approx(0.25)
 
 
 @pytest.mark.parametrize("raw, enabled", [

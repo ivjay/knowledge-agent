@@ -29,12 +29,20 @@ evidence, then history):
   definition as its nav count: eval runs left out), and the newest verdict
   per run counted as correct, partly correct and wrong, with human answer
   accuracy.
+- Answer cache (evidence.answer_cache.stats): unexpired entries, cache
+  hits, the hit rate over live ask runs and the money saved (each entry's
+  source run cost_usd times its hits), with a "Clear cache" button for the
+  owner only (access.require_owner before it deletes).
 - Source health: per source, calls, success, errors, rate-limited calls
   (HTTP 429, the source's limit: counted apart from errors), timeouts,
   skipped calls and the last error over the live runs of the last 7 days
   (evidence.source_health; replayed and eval runs left out). The tool-call
   gate and alert count the runs' tool errors, which leave out a Semantic
   Scholar 429 while other sources answered (nodes.retrieve).
+- Source latency: per source, the median, 90th percentile and slowest call
+  over the same live runs, with the calls retrieve's overall deadline cut
+  short and the calls the search cache answered
+  (evidence.source_health.latency_by_source).
 - Gates over a window of the last 20, 50 or 200 finished ask runs (the
   Window control sits under the section head and states the window once):
   median time to draft (plan: under 60 s), tool-call success (rate and gate
@@ -78,8 +86,9 @@ from qa_agent.console._pages.analyze import (
     status_label,
     table_height,
 )
+from qa_agent.evidence import answer_cache
 from qa_agent.evidence.runview import ASK_ORIGINS, load_run, status_group
-from qa_agent.evidence.source_health import source_health
+from qa_agent.evidence.source_health import latency_by_source, source_health
 from qa_agent.evidence.store import REVIEW_ORIGINS, EvidenceStore
 from qa_agent.graph import kill_switch_on
 from qa_agent.nodes.final_check import FINAL_COMPLETENESS_GATE
@@ -100,6 +109,8 @@ CITATION_VALIDITY_GATE = 1.0
 KILL_KEY = "monitor_kill_switch"
 _WINDOW_KEY = "monitor_window"
 _REFUSED_KEY = "monitor_refused"
+CLEAR_CACHE_KEY = "monitor_clear_cache"
+_CACHE_NOTE_KEY = "monitor_cache_note"
 
 
 # ---------------------------------------------------------------------------
@@ -360,6 +371,39 @@ def _reviews(store: EvidenceStore) -> None:
     ])
 
 
+def _clear_cache() -> None:
+    """Delete every answer-cache entry (owner only)."""
+    try:
+        access.require_owner("Clearing the answer cache")
+    except access.OwnerRequired as exc:
+        st.session_state[_CACHE_NOTE_KEY] = ("error", str(exc))
+        return
+    removed = answer_cache.clear(runs.resources().store)
+    st.session_state[_CACHE_NOTE_KEY] = ("success", f"Cleared {ui.fmt_count(removed, 'cached answer')}.")
+
+
+def _answer_cache(store: EvidenceStore) -> None:
+    ui.section("Answer cache", caption="A question asked again is served from the cache at no cost. "
+                                       "Money saved = each answer's original cost × its cache hits.")
+    s = answer_cache.stats(store)
+    ui.gate_readouts([
+        {"label": "Cached answers", "value": s["entries"], "fmt": "{:,}".format,
+         "note": f"{s['answered']:,} answered · {s['abstained']:,} abstained · {s['pinned']:,} pinned"},
+        {"label": "Cache hits", "value": s["hits"], "fmt": "{:,}".format, "note": "questions served from the cache"},
+        {"label": "Hit rate", "value": s["hit_rate"], "fmt": ui.fmt_score,
+         "note": (f"of {ui.fmt_count(s['live_runs'], 'live question')}" if s["hit_rate"] is not None
+                  else "no live question yet")},
+        {"label": "Money saved", "value": s["saved_usd"], "fmt": ui.fmt_usd, "note": "estimated"},
+    ])
+    if access.is_owner():
+        st.button("Clear cache", key=CLEAR_CACHE_KEY, on_click=_clear_cache, icon=":material/delete_sweep:",
+                  disabled=not s["entries"], help="Delete every cached answer. Later questions run again.")
+    note = st.session_state.pop(_CACHE_NOTE_KEY, None)
+    if note:
+        kind, text = note
+        (st.error if kind == "error" else st.success)(text, icon=":material/cached:")
+
+
 def _source_health(store: EvidenceStore) -> None:
     ui.section("Source health", caption=f"Live runs of the last {HEALTH_DAYS} days. Replayed and eval runs "
                                         "never reach the sources, so they are left out.")
@@ -403,6 +447,62 @@ def _source_health(store: EvidenceStore) -> None:
             "Last error": st.column_config.TextColumn("Last error", width="medium"),
             "When": st.column_config.DatetimeColumn("When", format="D MMM, HH:mm", width="small",
                                                     help="Start of the run with the newest error (UTC)."),
+        },
+    )
+
+
+def latency_rows(latency: dict[str, dict]) -> list[dict]:
+    """One row per source with timed, cut-short or cached calls (the Source
+    latency table), in the latency map's order."""
+    return [
+        {"source": source, "n": row["n"], "p50": row["p50"], "p90": row["p90"], "max": row["max"],
+         "cut_short": row.get("cut_short", 0), "cache_hits": row.get("cache_hits", 0)}
+        for source, row in latency.items()
+        if row["n"] or row.get("cut_short") or row.get("cache_hits")
+    ]
+
+
+def _source_latency(store: EvidenceStore) -> None:
+    """Source latency: per source, how long its calls took (median, 90th
+    percentile, slowest) over the live runs of the last HEALTH_DAYS days,
+    with the calls retrieve's overall deadline cut short and the calls the
+    search cache answered (evidence.source_health.latency_by_source)."""
+    ui.section("Source latency", caption=f"Live runs of the last {HEALTH_DAYS} days. Calls that ran to the "
+                                         "end; cut-short calls and cache hits are counted apart.")
+    since = datetime.now(timezone.utc) - timedelta(days=HEALTH_DAYS)
+    rows = latency_rows(latency_by_source(store, since=since, live_only=True))
+    if not rows:
+        ui.empty_state("No timed source calls", "Runs record call durations from now on; none in the "
+                                                f"last {HEALTH_DAYS} days yet.")
+        return
+    frame = pd.DataFrame({
+        "Source": [ui.source_name(r["source"]) for r in rows],
+        "Calls": [r["n"] for r in rows],
+        "Median": [r["p50"] for r in rows],
+        "90th pct": [r["p90"] for r in rows],
+        "Slowest": [r["max"] for r in rows],
+        "Cut short": [r["cut_short"] for r in rows],
+        "Cache hits": [r["cache_hits"] for r in rows],
+    })
+    seconds = {"format": "%.1f s", "width": "small"}
+    st.dataframe(
+        frame, hide_index=True, row_height=35, height=table_height(len(frame), len(frame)), placeholder="—",
+        alt=f"Median, 90th percentile and slowest call time of {len(frame)} sources",
+        column_config={
+            "Source": st.column_config.TextColumn("Source", width=130),
+            "Calls": st.column_config.NumberColumn("Calls", format="%d", width="small",
+                                                   help="Calls that ran to the end: answered, failed, "
+                                                        "timed out or rate limited."),
+            "Median": st.column_config.NumberColumn("Median", **seconds),
+            "90th pct": st.column_config.NumberColumn("90th pct", **seconds),
+            "Slowest": st.column_config.NumberColumn("Slowest", **seconds),
+            "Cut short": st.column_config.NumberColumn(
+                "Cut short", format="%d", width="small",
+                help="Calls still running when retrieve's overall deadline (3 s after enough sources "
+                     "answered, 12 s at most) cancelled them. Not errors."),
+            "Cache hits": st.column_config.NumberColumn(
+                "Cache hits", format="%d", width="small",
+                help="Planned calls the search cache answered without a request."),
         },
     )
 
@@ -577,7 +677,9 @@ def _render_page() -> None:
     _alerts(store, kill, eval_id, eval_metrics, spend)
     _safety(store, spend)
     _reviews(store)
+    _answer_cache(store)
     _source_health(store)
+    _source_latency(store)
 
     window: Any = st.session_state.get(_WINDOW_KEY) or DEFAULT_WINDOW
     rows = _window_rows(store, int(window))

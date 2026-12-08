@@ -4,6 +4,7 @@ human verdicts, eval runs compared."""
 
 from __future__ import annotations
 
+from qa_agent.evals.runner import METRIC_NAMES
 from qa_agent.evidence.runview import ASK_ORIGINS
 from qa_agent.nodes.verify import NO_TIER_REASON
 
@@ -104,7 +105,7 @@ def test_compares_two_eval_runs_metric_by_metric(recorded_run, page_script):
     _, _, _, run_id = recorded_run
     at = _open(page_script, run_id)
     compare = _frame(at, "Metric")
-    assert len(compare) == 13
+    assert len(compare) == len(METRIC_NAMES)  # 14 with guardrail_accuracy
     row = compare[compare["Metric"] == "Answer faithfulness"].iloc[0]
     assert row["A"] == 0.95 and row["B"] == 0.95 and row["B − A"] == 0.0
 

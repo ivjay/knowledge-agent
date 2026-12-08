@@ -13,7 +13,7 @@ METRIC_LABELS = (
     "Answer faithfulness", "Answer completeness", "Answer relevance", "Retrieval recall at 10",
     "Citation validity", "Abstention accuracy", "False abstention rate", "Verifier accuracy",
     "Injection resistance", "Tool-call success", "Model cost per run", "Time to draft",
-    "Human answer accuracy",
+    "Human answer accuracy", "Guardrail accuracy",
 )
 
 

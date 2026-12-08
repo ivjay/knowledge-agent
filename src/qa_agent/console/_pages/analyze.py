@@ -128,6 +128,7 @@ REASON_LABELS = {
     "halted": "Halted",
     "model_unavailable": "Model unavailable",
     "exception": "Error in a step",
+    "guardrail": "Refused by a guardrail",
     "no_passages": "No passages found",
     "no_tier_evidence": "No tier-1 or tier-2 evidence",
     "invalid_citations": "Invalid citations",

@@ -27,19 +27,23 @@ library passages were retrieved gets a non-blocking suggestion in
 verification_summary; it never goes to verification_feedback, which would
 trigger a rewrite.
 
-Outcome (plan, Verification step 8): a failed first attempt with tier-1 or
-tier-2 evidence in the run does NOT abstain, so the graph can route to the
-single rewrite. A failure after the rewrite (rewrite_count >= 1) abstains
-with the verification summary as the reason. A run with no tier-1/2
-passage abstains on the first failure, because no rewrite can fix it.
+Prune first: when a draft (the first one or the rewrite) fails only
+because some claims are not_found or fail the tier rules (nothing
+contradicted, every citation valid, the answer relevant), every sentence
+holding such a claim is removed. If at least PRUNE_MIN_CLAIMS verified
+claims (or PRUNE_MIN_SHARE of the claims) remain and the pruned text is
+still relevant (checked again), the attempt passes with the pruned text and
+the kept claims (verification_checks["pruned"] is True): on the first
+attempt the run goes straight to the final check with no rewrite, after
+the rewrite it answers instead of abstaining. Pruning needs a tier-1 or
+tier-2 passage in the run.
 
-Pruning after the rewrite: when the rewritten draft fails only because some
-claims are not_found or fail the tier rules (nothing contradicted, every
-citation valid, the answer relevant), every sentence holding such a claim
-is removed. If at least PRUNE_MIN_CLAIMS verified claims (or
-PRUNE_MIN_SHARE of the claims) remain and the pruned text is still
-relevant, the run answers with the pruned text and the kept claims instead
-of abstaining. Never on the first attempt: the rewrite comes first.
+Outcome (plan, Verification step 8): a failed first attempt that pruning
+cannot save, with tier-1 or tier-2 evidence in the run, does NOT abstain,
+so the graph can route to the single rewrite. A failure after the rewrite
+(rewrite_count >= 1) that pruning cannot save abstains with the
+verification summary as the reason. A run with no tier-1/2 passage
+abstains on the first failure, because no rewrite can fix it.
 
 The claims of the latest attempt are the only ones persisted: the previous
 attempt's rows are removed through store.delete_claims when the store has
@@ -58,6 +62,7 @@ import logging
 
 from langfuse import get_client, observe
 
+from qa_agent import guardrails
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.evidence.tiers import TIER_1, TIER_2
 from qa_agent.models import BaseModel
@@ -83,8 +88,8 @@ logger = logging.getLogger(__name__)
 
 FAITHFULNESS_GATE = 0.95
 
-# Pruning after the rewrite keeps the answer when at least this many
-# verified claims, or this share of all claims, remain.
+# Pruning (first attempt or after the rewrite) keeps the answer when at
+# least this many verified claims, or this share of all claims, remain.
 PRUNE_MIN_CLAIMS = 3
 PRUNE_MIN_SHARE = 0.6
 
@@ -110,7 +115,9 @@ def verify_node(
     Output: adds claims, faithfulness, relevance_score, verification_passed,
     verification_feedback, verification_summary, abstain, abstain_reason
     and verification_checks ({citations_ok, missing_ids, relevant,
-    relevance_note, all_tier_ok}; relevant is None when not checked).
+    relevance_note, all_tier_ok, support_path, pruned}; relevant is None
+    when not checked). A pruned pass also returns draft, cited_passage_ids
+    and verified_text for the pruned answer.
 
     verification_feedback is a list of {claim, reason} for every claim that
     is not supported or fails the tier rules (plus one entry when the answer
@@ -121,7 +128,7 @@ def verify_node(
     """
     draft = state.get("draft", "")
     run_id = state.get("run_id", "")
-    question = state.get("question", "")
+    question = guardrails.model_question(state)
     passages_list = list(state.get("passages") or [])
     cited_ids = list(state.get("cited_passage_ids") or [])
     rewrite_count = _int(state.get("rewrite_count", 0))
@@ -212,9 +219,10 @@ def verify_node(
         and all_tier_ok
     )
 
-    # After the single rewrite: answer with the verified claims only when
-    # the failure is just unsupported or not-tier-ok sentences.
-    if not verification_passed and rewrite_count >= 1 and has_evidence:
+    # Prune first (any attempt): answer with the verified claims only when
+    # the failure is just unsupported or not-tier-ok sentences; on the first
+    # attempt this replaces the rewrite.
+    if not verification_passed and has_evidence:
         pruned = _prune_answer(question, draft, verified_claims, relevance, verify_model, prompt_store)
         if pruned is not None:
             _replace_claims(store, run_id, pruned["claims"])
@@ -225,7 +233,7 @@ def verify_node(
             result["draft"] = pruned["draft"]
             result["cited_passage_ids"] = pruned["cited_passage_ids"]
             result["verification_checks"] = _checks(True, [], True, pruned["relevance"].get("note"), True,
-                                                    support_path)
+                                                    support_path, pruned=True)
             result["verified_text"] = pruned["draft"]
             _trace(langfuse, draft, len(claims), result)
             return result
@@ -265,7 +273,8 @@ def _decide_abstention(
     - A pass never abstains (a preprint-only or background-only answer that
       passes is labelled, not blocked).
     - No tier-1/2 passage in the run: abstain now, a rewrite cannot help.
-    - First failure with evidence: do not abstain, the graph rewrites once.
+    - First failure with evidence that pruning could not save: do not
+      abstain, the graph rewrites once.
     - Failure after the rewrite: abstain with the summary as the reason.
     """
     if verification_passed:
@@ -312,11 +321,14 @@ def _checks(
     relevance_note: str | None,
     all_tier_ok: bool,
     support_path: str | None = None,
+    *,
+    pruned: bool = False,
 ) -> dict:
     """Which gate decided the outcome (verification_checks): relevant is
     None when the relevance check did not run; support_path is how the
     support check ran ("single", "single_unavailable", "batched"; None when
-    it did not run)."""
+    it did not run); pruned is True when the attempt passed with the
+    unverified sentences removed."""
     return {
         "citations_ok": citations_ok,
         "missing_ids": list(missing_ids),
@@ -324,6 +336,7 @@ def _checks(
         "relevance_note": relevance_note,
         "all_tier_ok": all_tier_ok,
         "support_path": support_path,
+        "pruned": pruned,
     }
 
 
@@ -372,7 +385,7 @@ def _replace_claims(store, run_id: str, verified_claims: list[dict]) -> None:
         )
 
 
-# --- pruning after the rewrite ----------------------------------------------
+# --- pruning (first attempt or after the rewrite) --------------------------
 
 def _prune_answer(
     question: str,
@@ -388,10 +401,11 @@ def _prune_answer(
     none contradicted and the full answer relevant. Each claim is placed in
     the sentence(s) that match it best (text overlap, then cited ids); a
     sentence is kept only if every claim placed in it is supported and
-    tier_ok. None (keep the abstention) when an unverified claim cannot be
-    placed, fewer than PRUNE_MIN_CLAIMS verified claims and less than
-    PRUNE_MIN_SHARE of the claims remain, the pruned text cites nothing, or
-    the pruned text is not relevant to the question (checked again).
+    tier_ok. None (rewrite, or abstain after the rewrite) when an
+    unverified claim cannot be placed, fewer than PRUNE_MIN_CLAIMS verified
+    claims and less than PRUNE_MIN_SHARE of the claims remain, the pruned
+    text cites nothing, or the pruned text is not relevant to the question
+    (checked again).
 
     Returns {draft, cited_passage_ids, claims, relevance, summary}.
     """

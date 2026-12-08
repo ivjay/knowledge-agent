@@ -12,13 +12,17 @@ model used, status ok/error and a compact JSON of the node's output
 from those rows with evidence.runview.load_run.
 
 The graph state flows through each node. Each node reads from and writes
-to the shared state dict. After verify the graph branches: a failed
-verification goes back to draft once (the single rewrite the plan allows),
-then on to final_check, which checks the whole answer (contradictions,
-coverage of the plan's concepts, relevance, every sentence cited) and
-skips a run that abstained or failed verification. A run that passes ends
-"answered" with the answer stored on the runs row (runs.answer,
-runs.answer_passage_ids); a failed final check abstains.
+to the shared state dict. The draft model (the writer) only drafts or
+explains; the plan, every verify check and the final check run on the
+verify model (the cheaper check model). After verify the graph branches:
+verify prunes a failing draft itself when enough verified claims remain
+(the attempt then passes, so no rewrite); a failed verification goes back
+to draft once (the single rewrite the plan allows), then on to
+final_check, which checks the whole answer (contradictions, coverage of the
+plan's concepts, relevance, every sentence cited) and skips a run that
+abstained or failed verification. A run that passes ends "answered" with
+the answer stored on the runs row (runs.answer, runs.answer_passage_ids); a
+failed final check abstains.
 
 Every run is wrapped in models.track_run_cost: each step records the
 Claude spend of its own calls as output["cost_usd"] and finish_run stores
@@ -40,6 +44,30 @@ a normal finish, a kill-switch halt, an exception (``failed`` /
 (``failed``, "interrupted: run abandoned after <node>") or
 ``StepRunner.stop()``.
 
+iter_pipeline reads and writes the answer cache (evidence.answer_cache) for
+live ask runs that are not evals: an exact hit of an earlier question is
+served as a new run (runs.cached_from, cost 0, no model or source call),
+and a finished run is offered to answer_cache.maybe_store.
+
+Guardrails (qa_agent.guardrails):
+
+- pre-model: iter_pipeline (and StepRunner) screen the question first
+  (guardrails.screen_question). Personal data is redacted before the run
+  row, Langfuse or any model sees it; an empty, crisis, over-long or
+  non-English question ends at once as "abstained" with a
+  "Refused before any model call [<kind>]: <message>" reason, cost 0, no
+  graph, model or source, nothing cached (before the kill switch and the
+  answer cache);
+- safety: the plan's safety field (plan prompt v4) may refuse; the plan
+  node then sets abstain and route_after_plan ends the run before
+  retrieval ("Refused by the safety check [<category>]: ...");
+- output: after a passed final check, guardrails.apply_output_checks
+  strips URLs that are not a cited passage's, abstains on secret-like text
+  or prompt leakage ("Output check failed [<kind>]: ...") and records the
+  health / legal / financial notice as final_check["advice_notice"].
+
+No guardrail refusal is ever stored in the answer cache.
+
 LangGraph silently drops any key a node returns that is not declared in
 PipelineState, so every state key the nodes use is declared there.
 """
@@ -56,7 +84,9 @@ from langfuse import get_client, observe, propagate_attributes
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from qa_agent import guardrails
 from qa_agent.config import get_settings
+from qa_agent.evidence import answer_cache
 from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.evidence.tiers import TIER_1, TIER_2
@@ -156,6 +186,9 @@ class PipelineState(TypedDict, total=False):
     final_check: dict
     answer: str
     answer_passage_ids: list[str]
+    # Guardrails: {"redactions": {...}} and, on a pre-model refusal,
+    # stage / kind / message (guardrails.Screened.record)
+    guardrail: dict
 
 
 # --- controls -------------------------------------------------------------------
@@ -361,9 +394,9 @@ class StepRecorder:
         self.last: tuple[str, int, float] | None = None
 
     def model_for(self, node: str) -> str | None:
-        if node in ("verify", "final_check"):
+        if node in ("plan", "verify", "final_check"):
             return model_name(self.verify_model)
-        if node in ("plan", "draft", "explain"):
+        if node in ("draft", "explain"):
             return model_name(self.draft_model)
         return None
 
@@ -417,12 +450,23 @@ class StepRecorder:
 # --- graph ------------------------------------------------------------------------
 
 
+def route_after_plan(state: dict) -> Literal["retrieve", "end"]:
+    """After plan: a question the plan's safety field refused ends the run
+    (no retrieval, no draft); everything else goes on to retrieve."""
+    if state.get("abstain") and guardrails.safety_refused(state.get("plan")):
+        return "end"
+    return "retrieve"
+
+
 def route_after_verify(state: dict) -> Literal["draft", "final_check"]:
     """Decide where the graph goes after verify.
 
-    - verification passed -> final_check
-    - first failure, with feedback to act on and at least one tier-1 or
-      tier-2 passage in the run -> draft (the single rewrite)
+    - verification passed -> final_check; this includes a first attempt
+      that verify pruned (prune first: verification_checks["pruned"]), so
+      a prunable draft is never rewritten
+    - first failure that pruning could not save, with feedback to act on
+      and at least one tier-1 or tier-2 passage in the run -> draft (the
+      single rewrite)
     - otherwise -> final_check, which skips a failed run
     """
     if state.get("verification_passed"):
@@ -454,7 +498,8 @@ def build_graph(
 
     flow "ask" wires: plan -> retrieve -> draft -> verify -> (draft once |
     final_check) -> END. flow "learn" wires: plan -> retrieve -> explain ->
-    verify.
+    verify. ``draft_model`` (the writer) runs draft and explain only;
+    ``verify_model`` (the check model) runs plan, verify and final_check.
     A checkpointer plus interrupt_before=NODE_ORDER gives step mode. With a
     recorder every node execution is written to run_steps.
     """
@@ -465,7 +510,7 @@ def build_graph(
         graph.add_node(name, recorder.wrap(name, fn) if recorder is not None else fn)
 
     def _plan(state: PipelineState) -> dict:
-        return plan_node(state, draft_model, prompt_store)
+        return plan_node(state, verify_model, prompt_store)
 
     def _retrieve(state: PipelineState) -> dict:
         return retrieve_node(state, scholar, store, index)
@@ -477,7 +522,9 @@ def build_graph(
         return verify_node(state, verify_model, store, prompt_store)
 
     def _final_check(state: PipelineState) -> dict:
-        return final_check_node(state, verify_model, store, prompt_store)
+        # The output checks run on a passed final check, in the same step.
+        update = final_check_node(state, verify_model, store, prompt_store)
+        return guardrails.apply_output_checks(dict(state), update, store)
 
     def _explain(state: PipelineState) -> dict:
         return explain_step_node(state, draft_model, store, prompt_store)
@@ -489,7 +536,7 @@ def build_graph(
                          ("verify", _verify)):
             _add(graph, name, fn)
         graph.add_edge(START, "plan")
-        graph.add_edge("plan", "retrieve")
+        graph.add_conditional_edges("plan", route_after_plan, {"retrieve": "retrieve", "end": END})
         graph.add_edge("retrieve", "explain")
         graph.add_edge("explain", "verify")
         graph.add_edge("verify", END)
@@ -503,7 +550,7 @@ def build_graph(
         _add(graph, name, fn)
 
     graph.add_edge(START, "plan")
-    graph.add_edge("plan", "retrieve")
+    graph.add_conditional_edges("plan", route_after_plan, {"retrieve": "retrieve", "end": END})
     graph.add_edge("retrieve", "draft")
     graph.add_edge("draft", "verify")
     graph.add_conditional_edges(
@@ -578,7 +625,10 @@ def _non_answer_reason(result: dict, status: str) -> str:
 
 
 def _graph_complete(state: dict, flow: str) -> bool:
-    """True when the flow's last node already ran."""
+    """True when the flow's last node already ran (a safety refusal ends
+    the run after plan)."""
+    if state.get("abstain") and guardrails.safety_refused(state.get("plan")):
+        return True
     if flow == "learn":
         return "explanation" in state and "verification_passed" in state
     return "final_check" in state
@@ -743,6 +793,39 @@ def _span_output(langfuse: Any, state: dict, status: str, reason: str | None,
     langfuse.flush()
 
 
+def _cache_applies(flow: str, origin: str, mode: str) -> bool:
+    """The answer cache serves and stores live ask runs that are not evals."""
+    return (flow == "ask" and (origin or "manual") not in answer_cache.EXCLUDED_ORIGINS
+            and mode == answer_cache.LIVE_MODE)
+
+
+def _exact_cache_entry(store: Any, question: str, flow: str, origin: str, mode: str,
+                       fresh: bool) -> dict | None:
+    """The exact answer-cache entry this run is served from, None when it computes."""
+    if fresh or not _cache_applies(flow, origin, mode):
+        return None
+    result = answer_cache.lookup(store, question, embed=False)
+    return result.entry if result.kind == "exact" else None
+
+
+def _served_state(store: Any, run_id: str, entry: dict, state: dict) -> tuple[dict, str, str | None]:
+    """(final state, status, reason) of a run served from the cache entry."""
+    served = answer_cache.serve(store, run_id, entry, finish=False)
+    status = served["status"]
+    abstained = status != "answered"
+    out = dict(state)
+    out.update({
+        "answer": served["answer"],
+        "answer_passage_ids": list(served["answer_passage_ids"]),
+        "abstain": abstained,
+        "abstain_reason": (served["reason"] or "") if abstained else "",
+        "cached_from": served["source_run_id"],
+        "cache_hit": {"question": entry.get("question"), "run_id": entry.get("run_id"), "similarity": 1.0,
+                      "created_at": entry.get("created_at"), "model_tier": entry.get("model_tier")},
+    })
+    return out, status, served["reason"]
+
+
 @observe(name="qa-pipeline", capture_input=False, capture_output=False)
 def iter_pipeline(
     question: str,
@@ -760,6 +843,8 @@ def iter_pipeline(
     *,
     flow: str = "ask",
     extra_state: dict | None = None,
+    fresh: bool = False,
+    model_tier: str | None = None,
 ) -> Iterator[PipelineEvent]:
     """Run the pipeline for a question, yielding an event per completed node.
 
@@ -786,10 +871,33 @@ def iter_pipeline(
     graph runs inside models.track_run_cost (set only while a node runs,
     never across a yield); the total is stored as runs.cost_usd.
 
+    Guardrails come first (guardrails.screen_question): the question is
+    redacted (emails, phones, card / ID numbers) before the run row is
+    created, and an empty, crisis, over-long or non-English question is
+    finished "abstained" with a "Refused before any model call [<kind>]:
+    <message>" reason and a single final event whose state carries
+    abstain, abstain_reason, answer "" and guardrail ({stage, kind,
+    message, redactions}); no graph, model or source is touched, cost 0,
+    nothing cached, and this happens before the kill switch so a crisis
+    notice always shows.
+
     When the kill switch is on (store control "kill_switch" == "1" or env
     KILL_SWITCH) the run is created, finished as halted and a single final
     event with an abstaining state is yielded; no graph, model or source is
     touched.
+
+    Answer cache (evidence.answer_cache), for a live ask run whose origin
+    is not eval: unless fresh=True, an unexpired exact entry for the
+    question (normalized) is served after the kill-switch check: the new
+    run gets runs.cached_from = the source run, the source's status,
+    reason, answer and answer_passage_ids, cost_usd 0, and a single final
+    event is yielded whose state carries answer, answer_passage_ids,
+    abstain, abstain_reason, cached_from and cache_hit ({question, run_id,
+    similarity, created_at, model_tier}); no graph, model or source is
+    touched. Near hits are not looked up here: a page calls
+    answer_cache.lookup before it starts a run and offers the suggestion.
+    A run that finishes normally is offered to answer_cache.maybe_store
+    with model_tier ("claude" | "free"; None: judged from the model names).
 
     A ModelUnavailableError finishes the run failed_model_unavailable, any
     other exception finishes it failed with the error as reason; both are
@@ -807,6 +915,12 @@ def iter_pipeline(
     ps = _resolve_prompt_store(prompt_store, prompt_overrides)
     versions = _prompt_versions(ps, prompt_overrides)
 
+    # Guardrails first: from here on the question is the redacted one (the
+    # run row, Langfuse, the models and the answer cache never see the
+    # personal data it carried).
+    screened = guardrails.screen_question(question)
+    question = screened.question
+
     run_started = time.perf_counter()
     run_id = store.create_run(
         question, mode=mode, origin=origin, dataset_version=dataset_version, eval_run_id=eval_run_id
@@ -819,6 +933,8 @@ def iter_pipeline(
         k: v for k, v in (extra_state or {}).items() if k not in _RESERVED_STATE_KEYS
     }
     state.update({"question": question, "run_id": run_id, "mode": mode})
+    if screened.redactions:
+        state["guardrail"] = screened.record()
 
     with propagate_attributes(
         tags=["qa-pipeline"] if flow == "ask" else ["qa-pipeline", "learn"],
@@ -826,6 +942,18 @@ def iter_pipeline(
                   "draft_model": draft_model.name()},
     ):
         langfuse.update_current_span(input={"question": question, "mode": mode})
+
+        if screened.refusal is not None:
+            refusal = screened.refusal
+            logger.info("Run %s refused before any model call (%s)", run_id, refusal.kind)
+            refused = _halted_state(question, run_id, mode, refusal.reason)
+            refused.update(answer="", answer_passage_ids=[], guardrail=screened.record())
+            recorder.finish("abstained", refusal.reason, refused, _trace_id(langfuse))
+            langfuse.update_current_span(output={"status": "abstained", "reason": refusal.reason,
+                                                 "guardrail": refusal.kind, "cost_usd": 0.0})
+            langfuse.flush()
+            yield ("final", refused, "abstained")
+            return
 
         if kill_switch_on(store):
             logger.warning("Run %s halted: %s", run_id, KILL_SWITCH_REASON)
@@ -838,6 +966,16 @@ def iter_pipeline(
             )
             langfuse.flush()
             yield ("final", halted, "halted")
+            return
+
+        entry = _exact_cache_entry(store, question, flow, origin, mode, fresh)
+        if entry is not None:
+            served, status, reason = _served_state(store, run_id, entry, state)
+            recorder.finish(status, reason, served, _trace_id(langfuse))
+            langfuse.update_current_span(output={"status": status, "reason": reason, "cost_usd": 0.0,
+                                                 "cached_from": served["cached_from"]})
+            langfuse.flush()
+            yield ("final", served, status)
             return
 
         app = build_graph(draft_model, verify_model, scholar, store, index, ps,
@@ -890,6 +1028,10 @@ def iter_pipeline(
             raise
 
         status, reason = recorder.finish_final(state, _trace_id(langfuse))
+        # A guardrail refusal (safety, output check) is never cached.
+        if _cache_applies(flow, origin, mode) and not guardrails.is_guardrail_reason(reason):
+            answer_cache.maybe_store(store, run_id, state=state, model_tier=model_tier,
+                                     model_names=[model_name(draft_model), model_name(verify_model)])
         _span_output(langfuse, state, status, reason, _usd(run_cost.usd))
 
     yield ("final", state, status)
@@ -911,6 +1053,8 @@ def run_pipeline(
     *,
     flow: str = "ask",
     extra_state: dict | None = None,
+    fresh: bool = False,
+    model_tier: str | None = None,
 ) -> PipelineState:
     """Run the full pipeline for a question. Returns the final state.
 
@@ -923,6 +1067,7 @@ def run_pipeline(
         verify_model=verify_model, mode=mode, origin=origin,
         dataset_version=dataset_version, eval_run_id=eval_run_id,
         prompt_overrides=prompt_overrides, flow=flow, extra_state=extra_state,
+        fresh=fresh, model_tier=model_tier,
     ):
         if event[0] == "final":
             final = event[1]
@@ -939,7 +1084,7 @@ class StepRunner:
     steps (for Streamlit: in st.session_state), the checkpoints live in it.
 
     - start() -> name of the first node to run (None when the kill switch
-      halted the run)
+      halted the run or a pre-model guardrail refused it: "abstained")
     - next() -> (node_name, update) after running exactly one node; None
       when the run is already complete
     - next_node() -> the node that would run next, None when finished
@@ -974,6 +1119,10 @@ class StepRunner:
         eval_run_id: str | None = None,
         prompt_overrides: dict | None = None,
     ) -> None:
+        # Guardrails as in iter_pipeline: the run row gets the redacted
+        # question; a refusal finishes the run in start().
+        self.screened = guardrails.screen_question(question)
+        question = self.screened.question
         self.question = question
         self.mode = mode or "step"
         self.store = store
@@ -1008,6 +1157,14 @@ class StepRunner:
         if self._started:
             return self.next_node()
         self._started = True
+        refusal = self.screened.refusal
+        if refusal is not None:
+            logger.info("Run %s refused before any model call (%s)", self.run_id, refusal.kind)
+            refused = _halted_state(self.question, self.run_id, self.mode, refusal.reason)
+            refused.update(answer="", answer_passage_ids=[], guardrail=self.screened.record())
+            self._state.update(refused)
+            self._recorder.finish("abstained", refusal.reason, self._state)
+            return None
         if kill_switch_on(self.store):
             logger.warning("Run %s halted: %s", self.run_id, KILL_SWITCH_REASON)
             halted = _halted_state(self.question, self.run_id, self.mode, KILL_SWITCH_REASON)

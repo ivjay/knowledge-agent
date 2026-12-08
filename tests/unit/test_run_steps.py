@@ -89,8 +89,9 @@ def test_rewrite_run_records_seven_steps_in_order(store, index, prompt_store):
     assert all(s["status"] == "ok" and s["error"] is None for s in steps)
     assert all(s["elapsed_s"] >= 0 and s["started_at"] <= s["finished_at"] for s in steps)
     models = {s["node"]: s["model"] for s in steps}
-    assert models["plan"] == models["draft"] == "scripted-draft"
-    assert models["verify"] == models["final_check"] == "scripted-verify"
+    assert models["draft"] == "scripted-draft"
+    # The plan runs on the check model, with verify and the final check.
+    assert models["plan"] == models["verify"] == models["final_check"] == "scripted-verify"
     assert models["retrieve"] is None
     assert all(s["output"]["cost_usd"] == 0.0 for s in steps), "free models: every step costs 0"
 
@@ -126,7 +127,7 @@ def test_step_records_carry_each_node_output(store, index, prompt_store):
     assert v2["claim_count"] == 1 and v2["supported_count"] == 1
     assert v2["verification_checks"] == {"citations_ok": True, "missing_ids": [], "relevant": True,
                                          "relevance_note": None, "all_tier_ok": True,
-                                         "support_path": "batched"}
+                                         "support_path": "batched", "pruned": False}
     assert v2["verified_text"] == second["draft"]
 
     final = by["final_check"][0]

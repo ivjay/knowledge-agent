@@ -13,6 +13,11 @@ Runs of the retired post pipeline keep their raw status
 them to "answered" for display (``view.effective_status``) and their
 answer is the pruned draft verify kept, else the last draft.
 
+A run served from the answer cache (evidence.answer_cache) has
+``runs.cached_from`` set: its own row (status, answer, cost 0, review) is
+kept, and its steps, passages and claims are read from that source run, so
+it renders fully; ``view.cached_from`` names the source run.
+
 ``reason_category(view)`` names why a run gave no answer (Analyze and
 Monitor); ``status_group(status, origin)`` maps a status to the closed
 vocabulary's groups.
@@ -71,6 +76,7 @@ REASON_CATEGORIES = (
     "halted",
     "model_unavailable",
     "exception",
+    "guardrail",
     "no_passages",
     "no_tier_evidence",
     "invalid_citations",
@@ -176,6 +182,7 @@ class RunView:
     cost_usd: float | None = None
     answer_passage_ids: list[str] = field(default_factory=list)
     extra: dict = field(default_factory=dict)
+    cached_from: str | None = None  # the source run of a run served from the answer cache
 
     @property
     def run_id(self) -> str:
@@ -227,6 +234,7 @@ class RunView:
             "answer_passage_ids": self.answer_passage_ids,
             "review": self.review,
             "cost_usd": self.cost_usd,
+            "cached_from": self.cached_from,
         }
         return json.loads(json.dumps(data, default=str))
 
@@ -340,6 +348,9 @@ def load_run(store: EvidenceStore, run_id: str, now: datetime | None = None) -> 
     run = store.get_run(run_id)
     if run is None:
         return None
+    cached_from = run.get("cached_from") or None
+    # A served run's process record is its source run's (when that still exists).
+    record_id = cached_from if cached_from and store.get_run(cached_from) is not None else run_id
 
     steps = [
         RunStep(
@@ -348,7 +359,7 @@ def load_run(store: EvidenceStore, run_id: str, now: datetime | None = None) -> 
             elapsed_s=float(r.get("elapsed_s") or 0.0), status=r.get("status") or "ok",
             error=r.get("error"), model=r.get("model"), output=dict(r.get("output") or {}),
         )
-        for r in store.get_run_steps(run_id)
+        for r in store.get_run_steps(record_id)
     ]
     by_node: dict[str, list[RunStep]] = {}
     for s in steps:
@@ -397,7 +408,7 @@ def load_run(store: EvidenceStore, run_id: str, now: datetime | None = None) -> 
     if verification is not None:
         claims = [dict(c) for c in verification.get("claims") or []]
     else:
-        claims = _legacy_claims(store.get_claims(run_id))
+        claims = _legacy_claims(store.get_claims(record_id))
 
     # The answer: runs.answer, else what the final check let through; a run
     # of the post pipeline that answered (STATUS_ALIASES) answered with its
@@ -415,7 +426,7 @@ def load_run(store: EvidenceStore, run_id: str, now: datetime | None = None) -> 
         final_cited = answer_ids
 
     # Passages with what the process did with them.
-    views = [_passage_view(r) for r in store.get_passages(run_id)]
+    views = [_passage_view(r) for r in store.get_passages(record_id)]
     ranks = {r.get("id"): r for r in (retrieval or {}).get("ranked") or [] if isinstance(r, dict)}
     kept_ids = set((retrieval or {}).get("passage_ids") or [])
     if final_cited is not None:
@@ -478,6 +489,7 @@ def load_run(store: EvidenceStore, run_id: str, now: datetime | None = None) -> 
         review=_review(store, run_id),
         cost_usd=run.get("cost_usd"),
         answer_passage_ids=answer_ids if answer else [],
+        cached_from=cached_from,
     )
 
 
@@ -522,6 +534,12 @@ def reason_category(view: RunView) -> str | None:
         return "model_unavailable"
     if status == "failed":
         return "exception"
+    from qa_agent.guardrails import parse_refusal  # local: keeps this module light
+
+    if parse_refusal(reason) is not None:
+        # Refused by a guardrail (pre-model screen, plan safety check, output
+        # check): not a retrieval or verification failure.
+        return "guardrail"
 
     if reason.startswith(_FINAL_CHECK_FAILED):
         return "final_check_failed"

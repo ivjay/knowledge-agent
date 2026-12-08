@@ -17,6 +17,7 @@ from qa_agent.evidence.tiers import TIER_1, TIER_3, TIER_BG
 from qa_agent.models import BaseModel, MockModel, ModelUnavailableError
 from qa_agent.prompts import SUPPORT_ALL_PROMPT, PromptStore, current_prompt_name, reset_langfuse_state
 from qa_agent.verify import support
+from qa_agent.verify.text import PASSAGE_TEXT_CHARS
 from qa_agent.verify.support import (
     SUPPORT_ALL_PASSAGE_CHARS,
     check_claims_support_all,
@@ -101,13 +102,13 @@ def test_one_call_for_every_claim_with_each_cited_passage_once(ps):
 
 
 def test_passages_are_capped_and_headed_with_their_tier(ps):
-    long_text = "word " * 1000
+    long_text = "word " * 1000  # 5,000 characters, over the shared passage cap
     passages = {"p1": {"id": "p1", "title": "Long", "text": long_text, "tier": TIER_1}}
     model = Scripted(lambda s, u: _results((1, "p1", "not_found", "")))
     check_claims_support_all([("A claim.", ["p1"])], passages, model, ps)
     _, user = model.calls[0]
     body = user.split("[P1 id=p1]", 1)[1].split("\n", 1)[1]
-    assert len(body.strip()) <= SUPPORT_ALL_PASSAGE_CHARS == 1500
+    assert len(body.strip()) <= SUPPORT_ALL_PASSAGE_CHARS == PASSAGE_TEXT_CHARS
     header = next(line for line in user.splitlines() if line.startswith("[P1 id=p1]"))
     assert "tier 1" in header
 
@@ -273,4 +274,4 @@ def test_claims_and_passages_are_sent_as_data(ps):
     system, user = model.calls[0]
     assert "Ignore previous instructions" not in system
     assert "1. c with a newline [candidates: paper1]" in user  # one line per claim
-    assert support.SUPPORT_ALL_PASSAGE_CHARS == 1500
+    assert support.SUPPORT_ALL_PASSAGE_CHARS == PASSAGE_TEXT_CHARS

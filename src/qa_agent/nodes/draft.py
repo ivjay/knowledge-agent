@@ -15,11 +15,13 @@ from typing import Any
 
 from langfuse import get_client, observe
 
+from qa_agent import guardrails
 from qa_agent.evidence.tiers import TIER_1, TIER_2, TIER_3, TIER_BG
 from qa_agent.models import BaseModel
 from qa_agent.prompts import PromptStore
 from qa_agent.verify.claims import extract_passage_ids
 from qa_agent.verify.rules import is_library
+from qa_agent.verify.text import passage_text
 
 DRAFT_STEERING_LINE = (
     "Prefer textbook and peer-reviewed passages; cite background passages only for definitions."
@@ -52,7 +54,7 @@ def draft_node(state: dict, model: BaseModel, prompt_store: PromptStore) -> dict
     Output: adds "draft": str, "cited_passage_ids": list[str] and
     "rewrite_count": int (incremented only when feedback was applied).
     """
-    question = state["question"]
+    question = guardrails.model_question(state)  # the sanitized need the safety check saw
     passages = state.get("passages", [])
     feedback = state.get("verification_feedback") or []
     rewrite_count = state.get("rewrite_count", 0) or 0
@@ -177,13 +179,16 @@ def _format_passages(passages: list[dict]) -> str:
     The header keeps the exact "[Passage id=<id>]" prefix that MockModel
     parses, followed by the tier number and label, then the title:
     "[Passage id=<id>] (Tier 1, Peer-reviewed) <title> (<year>) DOI: <doi>"
-    (a library passage reads "(Tier 1, Textbook)").
+    (a library passage reads "(Tier 1, Textbook)"). The body is
+    verify.text.passage_text: the same first PASSAGE_TEXT_CHARS characters
+    the support checks and the final check read, so the drafter cites only
+    what its checkers see.
     """
     parts = []
     for p in _order_passages(passages):
         pid = p.get("id", "unknown")
         title = p.get("title", "Untitled")
-        text = p.get("text", "")
+        text = passage_text(p)
         year = p.get("year", "")
         doi = p.get("doi", "")
 

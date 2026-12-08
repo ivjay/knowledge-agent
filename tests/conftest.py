@@ -19,7 +19,9 @@ tests fail under it by design.
 from __future__ import annotations
 
 import os
+import shutil
 import tempfile
+import uuid
 from pathlib import Path
 
 import httpx
@@ -55,6 +57,49 @@ if os.environ.get("QA_AGENT_LIVE_TESTS") != "1":
     os.environ["ANTHROPIC_SPEND_PATH"] = str(
         Path(tempfile.gettempdir()) / f"qa_agent_test_anthropic_spend_{os.getpid()}.json"
     )
+
+# OpenRouter's free models are the free tier's last fallback; their daily
+# allowance is small (50 requests). Blank both key names (blank, not deleted,
+# so load_dotenv never refills them) and keep the local daily counter in a
+# temp file, never data/openrouter_usage.json. Tests that need the key set
+# their own fake one.
+if os.environ.get("QA_AGENT_LIVE_TESTS") != "1":
+    os.environ["OPENROUTER_API_KEY"] = ""
+    os.environ["Openrouter_API_KEY"] = ""
+    os.environ["OPENROUTER_USAGE_PATH"] = str(
+        Path(tempfile.gettempdir()) / f"qa_agent_test_openrouter_usage_{os.getpid()}.json"
+    )
+
+# Retrieve's search-result cache and Semantic Scholar's shared cooldown are
+# files under data/ by default. Point both at temp files for the whole session
+# (a safety net for code that runs outside a test function) and at a fresh
+# per-test path below, so no test reads another's cached results or cooldown.
+_SEARCH_TMP = Path(tempfile.gettempdir()) / f"qa_agent_test_search_{os.getpid()}"
+if os.environ.get("QA_AGENT_LIVE_TESTS") != "1":
+    os.environ["SEARCH_CACHE_PATH"] = str(_SEARCH_TMP / "search_cache.db")
+    os.environ["S2_COOLDOWN_PATH"] = str(_SEARCH_TMP / "s2_cooldown.json")
+
+
+@pytest.fixture(autouse=True)
+def _isolated_search_files(monkeypatch):
+    """A per-test search cache and S2 cooldown file (neither is created until
+    written). Live tests keep the .env paths."""
+    if os.environ.get("QA_AGENT_LIVE_TESTS") == "1":
+        yield
+        return
+    folder = _SEARCH_TMP / uuid.uuid4().hex
+    monkeypatch.setenv("SEARCH_CACHE_PATH", str(folder / "search_cache.db"))
+    monkeypatch.setenv("S2_COOLDOWN_PATH", str(folder / "s2_cooldown.json"))
+    yield
+    if folder.exists():
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+# The hosted app's visitor quota (console/quota.py) never writes under data/:
+# tests that count questions use a temp file (tests may still set their own).
+os.environ.setdefault("QA_AGENT_QUOTA_DB", str(
+    Path(tempfile.gettempdir()) / f"qa_agent_test_visitor_quota_{os.getpid()}.db"
+))
 
 LIVE_TEST_NODE_IDS = frozenset({
     "tests/unit/test_langfuse_trace.py::test_create_trace",

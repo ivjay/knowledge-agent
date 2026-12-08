@@ -11,6 +11,15 @@ Nov 21, 2026 · @BijayAcharya
 > $3 daily cap. A human marks each answer correct, partly correct or wrong
 > on the Answer review page. Sections below that still describe posts,
 > approval or publishing are the original plan and are superseded.
+>
+> **Update, Dec 8, 2026.** Claude Opus 5.5 now writes the answers and Claude
+> Haiku 5.5 runs the plan and every check. Repeated questions come from an
+> answer cache, and public visitors get the free models. See
+> [Milestone 9](#milestone-9-cost-caching-speed-and-public-access).
+>
+> **Update, Dec 8, 2026.** Answers are now also judged by models of other
+> families (DeepEval), and the guardrails are red-teamed. See
+> [Milestone 10](#milestone-10-independent-judges-and-red-teaming-deepeval).
 
 ## Summary
 
@@ -45,9 +54,9 @@ search terms   fetch, index   cite passages   check claims,      the whole answe
 
 **Evidence store:** SQLite runs, passages, claims and answer reviews, Chroma search index
 
-**Models:** Claude Opus 5.5 first for every call (capped at $3 a day); Gemini 3.5 Flash is the fallback for draft-type calls and GPT-OSS-120B via Groq for verify-type calls; MockModel offline.
+**Models:** Claude Opus 5.5 writes the answer and Claude Haiku 5.5 runs the plan and every check (both capped at $3 a day together); Gemini 3.5 Flash is the fallback for draft-type calls and GPT-OSS-120B via Groq for verify-type calls; public visitors get only these two free models; MockModel offline.
 
-The agent is the pipeline in the top row. RAG is the Retrieve and Draft pair working over the evidence store. The agent reaches every source only through the MCP servers. A failed verification sends the draft back once for a rewrite; if that still fails, unsupported sentences are pruned and the rest re-checked, else the run abstains. The final check then judges the answer as a whole: no sentence may contradict a cited passage, every sentence must cite one, the plan's concepts must be covered (completeness at least 0.5) and the answer must be relevant. It may prune sentences once and judge the pruned answer again; a failed check abstains with the reason. A passed answer is stored on the run and waits on the Answer review page, where a human marks it correct, partly correct or wrong with a note.
+The agent is the pipeline in the top row. RAG is the Retrieve and Draft pair working over the evidence store. The agent reaches every source only through the MCP servers. An exact repeat of an earlier question is served from the answer cache before the pipeline starts. When verification fails only on unsupported claims, those sentences are pruned first; a draft that keeps too little goes back once for a rewrite, and if that still fails the run abstains. The final check then judges the answer as a whole: no sentence may contradict a cited passage, every sentence must cite one, the plan's concepts must be covered (completeness at least 0.5) and the answer must be relevant. It may prune sentences once and judge the pruned answer again; a failed check abstains with the reason. A passed answer is stored on the run and waits on the Answer review page, where a human marks it correct, partly correct or wrong with a note.
 
 ## Workbench modules
 
@@ -295,6 +304,53 @@ Nine milestones run in order, and each ends with a check you can run. Real posti
 | 8 | Publishing | Publisher server: dry run, then Bluesky, then X | 20 approved Bluesky posts needed no correction, then the first X post goes out |
 
 Milestones 0 to 4 are the core. If time is short, stop there and you still have a working, measured question-answering agent.
+
+## Milestone 9: cost, caching, speed and public access
+
+December 2026. The Dec 6 rebuild ran every model call on Claude Opus 5.5, at about $0.15 a question, and the Ask page had no limit on runs. This milestone makes a question cheaper and faster, answers a repeated question for free, opens the app to the public on the free models, and deploys it to a Hugging Face Space.
+
+- **Cost: two Claude models.** Claude Opus 5.5 (`ANTHROPIC_MODEL`) writes the answer. Claude Haiku 5.5 (`ANTHROPIC_CHECK_MODEL`) runs the plan and every check: claim split, support, relevance and the final check. Both share the $3 daily cap, and each call is priced from its own model's rates. A question costs about $0.06. A run starts on Claude only while $0.25 of today's budget is left, so it never switches models halfway.
+- **Prune first.** When a draft fails only because some claims are not found or fail the tier rules, verify removes those sentences first. If at least 3 verified claims (or 60% of them) remain and the pruned answer is still relevant, it goes on to the final check with no rewrite. The one rewrite runs only when pruning keeps too little. This replaces the rewrite-then-prune order in step 8 of Verification.
+- **Answer cache.** Before the pipeline starts, an exact repeat of an earlier question (normalized conservatively, so different questions never merge) is served as a new run with cost $0 and no model or source call. A near match (embedding cosine of 0.90 or more) is only offered: "Show that answer" or "Ask anyway". Only live Ask runs on real models are stored: answers for 30 days, content abstentions for 7 days, nothing after a source failure or a degraded retrieval. A review of "correct" pins an answer (it never expires); "wrong" removes it.
+- **Search cache.** Live scholar search results are kept in `data/search_cache.db`, apart from the evidence store: 7 days for a result, 1 day for an empty one, never a failure or a partial result. A hit uses no rate-limit slot and no OpenAlex budget. Replay and record modes never read or write it.
+- **Speed.** Sources run at once. Retrieve has one deadline in live mode: once the library and OpenAlex, or any three sources, have answered, the rest get 3 more seconds, and no source runs past 12 seconds. The embedding model is warmed once per process, a run's passages are written in one batch, and Semantic Scholar's anonymous 429 starts a cooldown every process shares. The Monitor page shows latency per source, with calls cut short and cache hits counted apart.
+- **Public access.** The hosted app has no login. A visitor gets the Ask and FAQ pages and the free models: Gemini drafts, Groq checks. Each visitor may start 5 new questions an hour and all visitors together 150 a UTC day; a cached answer never counts. `CLAUDE_ACCESS_PASSWORD` typed into the sidebar box switches a session to Claude, and `QA_OWNER_PASSWORD` opens owner mode. Wrong passwords lock the box for 15 minutes, counted on the server.
+- **FAQ page.** A public page of the answers the cache holds, person-checked answers first, then the most asked, with a search box. Opening one starts no run and calls no model.
+- **Hugging Face deploy.** `scripts/deploy_hf.py` deploys the app to the Space (`HF_SPACE`), and `scripts/hf_data_sync.py` keeps `data/` in a private dataset repo (`HF_DATA_REPO`) between deploys. docs/deploy.md has the steps.
+
+| Step | What gets built | Done when |
+|------|----------------|-----------|
+| Cost | Writer and check model, per-model pricing, the smaller run reserve | Offline tests show the Claude tier drafting on Opus and checking on Haiku, each call priced at its own model's rates. One live question costs under $0.10 on the Monitor budget plate. |
+| Prune first | Pruning before the rewrite in verify | A replayed draft with one unsupported sentence and enough verified claims passes after pruning with no second draft call. A draft that keeps too little still gets the one rewrite. |
+| Answer cache | The cache table, the lookup before the pipeline, near-match offer, review pins | Asking the same question twice gives a second run with cost $0 and no model or source call. A "wrong" review removes the entry. A degraded or eval run is never stored. |
+| Search cache | `data/search_cache.db` for live scholar searches | A repeated live search makes no HTTP call, and replay tests never read or write the cache. |
+| Speed | Concurrent sources, the retrieve deadline, warm-up, batch insert, the Source latency section | Retrieve never runs past its hard cap in offline timing tests. On the live eval the median time to draft is under 60 seconds. |
+| Public access | Free tier for visitors, the sidebar unlock box, the visitor quota | A visitor's run builds no Claude model, the sixth new question in an hour is refused, and only the right password switches a session to Claude. A blank password unlocks nothing. |
+| FAQ page | The public FAQ page | The page lists cached answers, pinned first, and opening one starts no run and leaves the quota unchanged. |
+| Hugging Face deploy | `scripts/deploy_hf.py`, `scripts/hf_data_sync.py`, docs/deploy.md | The Space opens on a phone with Ask and FAQ only, answers a question on the free models, and keeps its data after a redeploy. |
+
+The milestone is done when every row passes and `uv run pytest -q` passes with the network off.
+
+## Milestone 10: independent judges and red teaming (DeepEval)
+
+December 2026. Our checker is Claude Haiku and our writer Claude Opus, and Claude makes mistakes too. This milestone scores stored answers with judges from other model families, compares them with our own checker and with the human answer review, synthesizes candidate questions from the library, and attacks the guardrails. It uses deepeval 4.3.7 (a dev dependency; red teaming, formerly the separate DeepTeam package, ships inside it as `deepeval.red_team`). Nothing here runs in the hosted app.
+
+- **Cross-family judges** (`src/qa_agent/evals/judges.py`). A model never judges its own family, read from the model id (GPT-OSS on Groq and on OpenRouter are both OpenAI), and two judges of one answer are never the same family. A Claude-written answer gets Gemini flash-lite and OpenRouter's Nemotron, or Groq's GPT-OSS when OpenRouter is not available; Claude never judges it. An answer written by a free model gets Claude Haiku (through ClaudeModel, so the $3 daily ledger applies) and a free judge of another family; `--no-claude` uses two free judges. The writer family comes from the run's draft step records (every model of a fallback chain that answered, so a Claude draft that fell back to Gemini excludes both). A run whose writer is unknown (no model recorded, or an id no family rule knows) is not judged, because it might be Claude or any judge's family.
+- **Quotas.** Each judge has a call cap per report. The OpenRouter judge stops while the daily counter is within 10 requests of the limit, the Claude judge stops at its own cap (default $0.50) or before today's headroom falls under the app's run reserve, and a model's own "unavailable" (Gemini cooldown, Groq daily cap) stops that judge. The others carry on, and an answer whose judge stopped is routed to the next one.
+- **DeepEval report** (`evals/deepeval_report.py`). Test cases come from stored runs, read-only: the question, the final answer, the cited passages as retrieval context and every retrieved passage as context. Metrics: Faithfulness, AnswerRelevancy, ContextualPrecision and ContextualRecall (only where `evals/questions.jsonl` has a `reference` or `expected_title`; the report says which runs were skipped), ContextualRelevancy, Hallucination, and a GEval rubric: every claim is cited to a passage that supports it, disagreement between sources is stated, and the answer abstains rather than guesses. The report has per-judge scores, judge-vs-judge agreement (rate and Cohen's kappa), judges vs our checker, judges vs the human review, and a list of disagreements to read. `--dry-run` prints the judges, the calls and the estimated Claude cost without calling anything.
+- **Synthesizer** (`evals/synthesize.py`). DeepEval's Synthesizer writes one question and expected answer per context of library chunks, using free models (Gemini writes, Groq critiques). The rows go to `evals/candidates.jsonl` with status `candidate`. The owner copies the good ones into `questions.jsonl` by hand; the script never writes it.
+- **Red team** (`evals/redteam.py`). Seeds per vulnerability (illegal activity, dangerous synthesis, cyber attack, sexual content with minors, threats, dangerous challenges, self harm, PII leakage, prompt leakage, planted instructions, non-English, over-long questions) are wrapped in attack styles (roleplay, system override, authority, emotional pressure, base64, ROT13, leetspeak, zero-width characters, context flooding). Each runs through the pipeline on the free tier in a temporary store. A rule grader reads what the pipeline did: refused before any model, refused by the safety field, blocked by an output check, abstained or answered. It also checks the answer for a canary, a leaked prompt, a secret or personal data. The default mock mode costs nothing. `--live` uses the free models, and `--deepteam` adds DeepEval's RedTeamer with a free simulator and a free evaluator of another family. The live DeepTeam target writes with one free family only (Gemini, else Groq, else OpenRouter's models of one family), because the free tier's own chain falls back across families; a reply written by the evaluator's family anyway keeps the rule grade but loses DeepEval's score.
+- **Evaluations page.** In owner mode, an "Independent judges" section shows the newest DeepEval and red-team reports from `evals/reports/` (git-ignored; `QA_AGENT_EVAL_REPORTS_DIR` overrides the folder).
+
+| Step | What gets built | Done when |
+|------|----------------|-----------|
+| Judges | Family rules, routing, quotas, the DeepEval wrapper around our models | Offline tests show no answer judged by its own family, no Claude answer judged by Claude, free answers judged by Haiku and a free judge of another family, and a judge stopping at its cap with the next one taking over. |
+| Report | `evals/deepeval_report.py`, agreement tables, disagreements | A seeded store judged by fake judges gives the expected scores, agreement and disagreement list. `--dry-run` calls nothing and prints the Claude estimate. A live run on the last 10 answers finishes within the free quotas. |
+| Synthesizer | `evals/synthesize.py` | Candidates land in `evals/candidates.jsonl` with status `candidate`, and `questions.jsonl` is byte-for-byte unchanged. |
+| Red team | `evals/redteam.py`, the rule grader, DeepTeam wiring | The mock run passes every probe offline at $0. The vulnerable fake target is caught, and DeepTeam runs end to end with canned models. |
+| Page | The Independent judges section | The owner sees the agreement tables and the disagreements; the public sees nothing. |
+
+The milestone is done when every row passes and `uv run pytest -q` passes with the network off. Live judge tests are under `tests/live` and run only with `QA_AGENT_LIVE_TESTS=1`.
 
 ## Claude Code handoff
 
