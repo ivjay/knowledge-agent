@@ -1757,11 +1757,13 @@ def test_too_few_remaining_claims_keep_the_abstention(store, prompt_store):
 
 def test_sixty_percent_of_the_claims_is_enough(store, prompt_store):
     # 3 claims, 1 unsupported: 2 left (fewer than 3 but 67% of the claims).
-    state, model, ids, sentences = _prune_setup(store, n=3, bad=(0,))
+    # (The last one: removing the first would take "It requires ..." with it,
+    # see test_prune_coherence.py.)
+    state, model, ids, sentences = _prune_setup(store, n=3, bad=(2,))
     result = verify_node(state, model, store, prompt_store)
     assert result["verification_passed"] is True
-    assert result["draft"] == " ".join(sentences[1:])
-    assert result["cited_passage_ids"] == ids[1:]
+    assert result["draft"] == " ".join(sentences[:2])
+    assert result["cited_passage_ids"] == ids[:2]
 
 
 def test_pruned_answer_must_still_be_relevant(store, prompt_store):

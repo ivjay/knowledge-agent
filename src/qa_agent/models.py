@@ -63,19 +63,35 @@ _sleep = time.sleep
 _BACKOFF_SECONDS = (1.0, 2.0, 4.0)
 _JITTER_SECONDS = 0.25
 
-# Attempts per model before giving up on it.
-_GEMINI_ATTEMPTS = 3
+# Attempts per model before giving up on it. Gemini gets one quick retry on
+# a transient error (5xx, 429, transport) and then moves to the next model:
+# the free chains have three more members behind it (flash-lite, Groq,
+# OpenRouter), and three attempts on a model that is struggling cost a
+# minute (live 2026-12-09: three 20 s 504s before flash-lite answered in 3 s).
+_GEMINI_ATTEMPTS = 2
 _GROQ_ATTEMPTS = 5
 
 _DEFAULT_GEMINI_FALLBACKS = ["gemini-3.5-flash-lite"]
 
 # Per-request deadline for Gemini (GEMINI_REQUEST_TIMEOUT, seconds). Without
 # one, an overloaded model's 503 can take over a minute to arrive.
+# google-genai also sends it to the server (X-Server-Timeout), which answers
+# 504 DEADLINE_EXCEEDED when it runs out: that is a timeout, never retried.
 _DEFAULT_GEMINI_REQUEST_TIMEOUT = 20.0
+
+# Wall-time budget for one GeminiModel.generate (GEMINI_CALL_BUDGET_S,
+# seconds), used only while a free fallback is ready behind it (a free
+# FallbackChain): no new attempt starts with less than _GEMINI_MIN_ATTEMPT_S
+# left, and each request's deadline is cut to what is left, so the chain's
+# next member starts within the budget. As the last resort (alone, or behind
+# Claude) Gemini keeps its full per-request deadline and retries.
+_DEFAULT_GEMINI_CALL_BUDGET = 35.0
+_GEMINI_MIN_ATTEMPT_S = 3.0
 
 # A 503 whose body says the model is overloaded: retrying the same model a
 # few seconds later rarely helps, so the primary moves to its fallback at once.
 _OVERLOADED_RE = re.compile(r"overloaded|high demand", re.IGNORECASE)
+_DEADLINE_RE = re.compile(r"DEADLINE_EXCEEDED|deadline expired", re.IGNORECASE)
 
 
 def _gemini_request_timeout() -> float:
@@ -87,6 +103,18 @@ def _gemini_request_timeout() -> float:
         return _DEFAULT_GEMINI_REQUEST_TIMEOUT
     if not math.isfinite(value) or value <= 0:
         return _DEFAULT_GEMINI_REQUEST_TIMEOUT
+    return value
+
+
+def _gemini_call_budget() -> float:
+    """Seconds from GEMINI_CALL_BUDGET_S; invalid, non-finite or <= 0 -> 35."""
+    raw = os.getenv("GEMINI_CALL_BUDGET_S", "")
+    try:
+        value = float(raw.strip())
+    except (TypeError, ValueError):
+        return _DEFAULT_GEMINI_CALL_BUDGET
+    if not math.isfinite(value) or value <= 0:
+        return _DEFAULT_GEMINI_CALL_BUDGET
     return value
 
 # Circuit breaker. Maps a Gemini model name to the monotonic time until which
@@ -277,6 +305,26 @@ _DAILY_LIMIT_RE = re.compile(r"(?:tokens|requests) per day|\bTPD\b|\bRPD\b", re.
 _FALLBACK_READY: contextvars.ContextVar[bool] = contextvars.ContextVar(
     "qa_agent_fallback_ready", default=False
 )
+# True while a FallbackChain runs its primary and the fallback behind it is
+# free (no ClaudeModel anywhere in it, _contains_claude). Only then may a
+# model skip a wait that costs time but no money (Groq's local token budget,
+# GeminiModel's wall-time budget): saving seconds never buys a paid call.
+_FREE_FALLBACK_READY: contextvars.ContextVar[bool] = contextvars.ContextVar(
+    "qa_agent_free_fallback_ready", default=False
+)
+# True while a FallbackChain runs its primary and the free fallback behind it
+# holds a model with no small daily request quota (anything but OpenRouter,
+# _has_unmetered_member). Groq skips its token-budget wait only then: with
+# only OpenRouter (OPENROUTER_DAILY_LIMIT, 50 a day) behind it, every skipped
+# wait would spend one of those requests to save a few seconds.
+_UNMETERED_FALLBACK_READY: contextvars.ContextVar[bool] = contextvars.ContextVar(
+    "qa_agent_unmetered_fallback_ready", default=False
+)
+# Longest wait for Groq's local token budget (GROQ_MAX_BUCKET_WAIT_S) while a
+# free fallback is ready; a longer one goes to the fallback at once (live
+# 2026-12-09: the free final check waited 18.4 s here). Without a free
+# fallback the wait is always taken.
+_DEFAULT_GROQ_MAX_BUCKET_WAIT = 8.0
 
 
 def _parse_duration(text: str) -> float | None:
@@ -323,6 +371,18 @@ def _groq_max_wait() -> float:
         return _DEFAULT_GROQ_MAX_WAIT
     if not math.isfinite(value) or value < 0:
         return _DEFAULT_GROQ_MAX_WAIT
+    return value
+
+
+def _groq_max_bucket_wait() -> float:
+    """Seconds from GROQ_MAX_BUCKET_WAIT_S; invalid, non-finite or < 0 -> 8."""
+    raw = os.getenv("GROQ_MAX_BUCKET_WAIT_S", "")
+    try:
+        value = float(raw.strip())
+    except (TypeError, ValueError):
+        return _DEFAULT_GROQ_MAX_BUCKET_WAIT
+    if not math.isfinite(value) or value < 0:
+        return _DEFAULT_GROQ_MAX_BUCKET_WAIT
     return value
 
 
@@ -436,6 +496,17 @@ class SyncTokenBucket:
             self._sleep(wait)
         return wait
 
+    def try_acquire(self, tokens: float, max_wait: float) -> float | None:
+        """acquire, unless the wait would be over ``max_wait`` seconds: then
+        the reservation is given back and None returned, with no sleep."""
+        wait = self.reserve(tokens)
+        if wait > max_wait:
+            self.refund(min(float(tokens), float(self.capacity)))
+            return None
+        if wait > 0:
+            self._sleep(wait)
+        return wait
+
     def refund(self, tokens: float) -> None:
         """Give back ``tokens`` reserved but not used (a call's estimate minus
         what the provider counted). Negative amounts are ignored and the
@@ -531,6 +602,21 @@ class ModelUnavailableError(RuntimeError):
         super().__init__(f"All models unavailable after retries ({detail})")
 
 
+class WaitSkippedError(ModelUnavailableError):
+    """A model chose not to wait for a free resource (Groq's local token
+    budget) because a free fallback was ready. When that fallback then fails
+    too, FallbackChain asks this model again, with the full wait."""
+
+
+class ReplyTruncatedError(ModelUnavailableError):
+    """The model stopped at its reply cap (stop_reason "max_tokens").
+
+    Still a ModelUnavailableError, so every chain falls back as before;
+    callers that can ask a smaller question instead (verify.support splits
+    a support_all chunk in two) catch it on its own.
+    """
+
+
 def _backoff(attempt: int) -> None:
     """Sleep before retry number ``attempt`` (0-based) with jitter."""
     base = _BACKOFF_SECONDS[min(attempt, len(_BACKOFF_SECONDS) - 1)]
@@ -549,14 +635,26 @@ def _is_transport_error(exc: BaseException) -> bool:
 
 
 def _is_timeout_error(exc: BaseException) -> bool:
-    """A request that hit its deadline (GEMINI_REQUEST_TIMEOUT)."""
+    """A request that hit its deadline (GEMINI_REQUEST_TIMEOUT): a client
+    timeout, or Gemini's 504 DEADLINE_EXCEEDED (google-genai sends the
+    deadline to the server as X-Server-Timeout, which answers 504 when it
+    runs out)."""
     if isinstance(exc, TimeoutError):
         return True
     try:
         import httpx
     except ImportError:  # pragma: no cover - httpx is a hard dependency
         return False
-    return isinstance(exc, httpx.TimeoutException)
+    if isinstance(exc, httpx.TimeoutException):
+        return True
+    from google.genai import errors as genai_errors
+
+    if not isinstance(exc, genai_errors.ServerError):
+        return False
+    if getattr(exc, "code", None) == 504:
+        return True
+    text = f"{getattr(exc, 'status', '') or ''} {getattr(exc, 'message', '') or ''} {exc}"
+    return bool(_DEADLINE_RE.search(text))
 
 
 def _is_overloaded_error(exc: BaseException) -> bool:
@@ -569,11 +667,12 @@ def _is_overloaded_error(exc: BaseException) -> bool:
     return bool(_OVERLOADED_RE.search(text))
 
 
-def _ends_primary_at_once(exc: BaseException) -> bool:
-    """Errors after which the primary is not retried: an overloaded 503 or a
-    timeout. Waiting out the backoff and the deadline again costs more than
-    the fallback, so the primary is treated as exhausted after one attempt."""
-    return _is_overloaded_error(exc) or _is_timeout_error(exc)
+def _ends_model_at_once(exc: BaseException, is_primary: bool) -> bool:
+    """Errors after which a Gemini model is not retried: a timeout (client
+    deadline or 504 DEADLINE_EXCEEDED) on any model, since a retry waits out
+    the whole deadline again, and an overloaded 503 on the primary. The
+    model is treated as exhausted after that one attempt."""
+    return _is_timeout_error(exc) or (is_primary and _is_overloaded_error(exc))
 
 
 def _is_retryable_gemini_error(exc: BaseException) -> bool:
@@ -631,6 +730,14 @@ class BaseModel(ABC):
         ...
 
 
+class _GeminiBudgetSpent(Exception):
+    """No time left in a Gemini call's wall-time budget for another attempt."""
+
+    def __init__(self, last_error: BaseException | None):
+        super().__init__("Gemini call budget spent")
+        self.last_error = last_error
+
+
 class GeminiModel(BaseModel):
     """Google Gemini model via google-genai SDK.
 
@@ -643,10 +750,21 @@ class GeminiModel(BaseModel):
     ``ModelUnavailableError`` is raised.
 
     Each request has a deadline (``GEMINI_REQUEST_TIMEOUT`` seconds, default
-    20, set through the client's ``http_options``). On the primary, a 503
-    that says the model is overloaded or in high demand, or a timeout, ends
-    its attempts at once: it goes into cooldown and the fallback runs.
-    Fallbacks keep the full ``_GEMINI_ATTEMPTS`` retries.
+    20, set through the client's ``http_options``). A timeout (the client's,
+    or the server's 504 DEADLINE_EXCEEDED) on any model, or a 503 that says
+    the primary is overloaded or in high demand, ends that model's attempts
+    at once: it goes into cooldown and the next model runs. Other transient
+    errors get one quick retry (``_GEMINI_ATTEMPTS`` = 2).
+
+    While a free fallback is ready behind it (``_FREE_FALLBACK_READY``, set
+    by a FallbackChain whose fallback holds no ClaudeModel) a call has a
+    wall-time budget (``GEMINI_CALL_BUDGET_S``, default 35): each request's
+    deadline is cut to what is left, and no attempt starts with less than
+    ``_GEMINI_MIN_ATTEMPT_S`` left; the call then raises
+    ``ModelUnavailableError`` so the chain's next member answers. A model
+    the budget stopped is not put in cooldown: neither one never tried nor
+    one whose shortened deadline (cut below GEMINI_REQUEST_TIMEOUT) ran
+    out.
 
     A model that exhausts its retries (or 404s as a fallback) enters a
     cooldown (``GEMINI_COOLDOWN_SECONDS``, default 300) and is skipped by
@@ -692,22 +810,39 @@ class GeminiModel(BaseModel):
                 chain.append(name)
         return chain
 
-    def _call_with_retry(self, client, model_name: str, system: str, user: str):
+    def _call_with_retry(self, client, model_name: str, system: str, user: str,
+                         deadline: float | None = None):
         """Call one model up to ``_GEMINI_ATTEMPTS`` times on retryable errors.
 
         Returns the response. Raises the last retryable error once attempts
         are exhausted; non-retryable errors propagate on the first occurrence.
-        On the primary, an overloaded 503 or a timeout is raised after that
-        single attempt (_ends_primary_at_once).
+        A timeout, or an overloaded 503 on the primary, is raised after that
+        single attempt (_ends_model_at_once). With a ``deadline`` (``_now()``
+        time) each request's timeout is cut to the time left, and
+        _GeminiBudgetSpent is raised instead of starting an attempt with less
+        than _GEMINI_MIN_ATTEMPT_S left, or when a request whose timeout was
+        cut below GEMINI_REQUEST_TIMEOUT times out (the budget ran out, not
+        the model).
         """
         is_primary = model_name == self._model_name
         last_error: BaseException | None = None
         for attempt in range(_GEMINI_ATTEMPTS):
+            config: dict = {"system_instruction": system}
+            cut = False
+            if deadline is not None:
+                left = deadline - _now()
+                if left < _GEMINI_MIN_ATTEMPT_S:
+                    raise _GeminiBudgetSpent(last_error)
+                full = _gemini_request_timeout()
+                timeout_s = min(full, left)
+                cut = timeout_s < full
+                # HttpOptions.timeout is in milliseconds.
+                config["http_options"] = {"timeout": int(timeout_s * 1000)}
             try:
                 return client.models.generate_content(
                     model=model_name,
                     contents=user,
-                    config={"system_instruction": system},
+                    config=config,
                 )
             except Exception as exc:
                 if not _is_retryable_gemini_error(exc):
@@ -718,7 +853,11 @@ class GeminiModel(BaseModel):
                     model_name, attempt + 1, _GEMINI_ATTEMPTS,
                     type(exc).__name__, exc,
                 )
-                if is_primary and _ends_primary_at_once(exc):
+                if cut and _is_timeout_error(exc):
+                    # Our own shortened deadline ran out: the budget, not the
+                    # model, stopped it, so no cooldown.
+                    raise _GeminiBudgetSpent(exc) from exc
+                if _ends_model_at_once(exc, is_primary):
                     raise
                 if attempt < _GEMINI_ATTEMPTS - 1:
                     _backoff(attempt)
@@ -763,15 +902,27 @@ class GeminiModel(BaseModel):
             skipped_cooldown = []
             candidates = chain
 
+        # A wall-time budget only while a free fallback can answer instead.
+        budget = _gemini_call_budget() if _FREE_FALLBACK_READY.get() else None
+        deadline = _now() + budget if budget is not None else None
+
         for model_name in candidates:
             is_primary = model_name == self._model_name
             try:
-                response = self._call_with_retry(client, model_name, system, user)
+                response = self._call_with_retry(client, model_name, system, user, deadline)
                 used_model = model_name
                 _clear_cooldown(model_name)
                 break
+            except _GeminiBudgetSpent as spent:
+                attempts.append((model_name, spent.last_error or RuntimeError(
+                    f"call budget of {budget:g}s spent before this model was tried")))
+                logger.warning(
+                    "Gemini call budget of %.0fs spent at %s (not put in cooldown); "
+                    "handing the call to the next model in the chain", budget, model_name,
+                )
+                break
             except Exception as exc:
-                if is_primary and _ends_primary_at_once(exc):
+                if _ends_model_at_once(exc, is_primary):
                     reason = ("timed out" if _is_timeout_error(exc) else "overloaded (503)")
                 elif _is_retryable_gemini_error(exc):
                     reason = f"unavailable after {_GEMINI_ATTEMPTS} attempts"
@@ -838,7 +989,13 @@ class GroqModel(BaseModel):
       waits when the bucket is short, so parallel support workers do not burn
       the budget. The estimate is prompt characters / 3.5 plus ``max_tokens``
       (250 when unset); after a response the unused part of it
-      (estimate - usage.total_tokens) is refunded.
+      (estimate - usage.total_tokens) is refunded. While a free fallback
+      with no small daily quota is ready (``_FREE_FALLBACK_READY`` and
+      ``_UNMETERED_FALLBACK_READY``: not OpenRouter alone) a wait over
+      ``GROQ_MAX_BUCKET_WAIT_S`` (default 8 s) is not taken: the reservation
+      is given back and ``WaitSkippedError`` raised, so the free fallback
+      answers now. If that fallback fails, the FallbackChain asks Groq
+      again and the wait is taken.
     - On a 429 it sleeps for the time Groq asks for (Retry-After header,
       "try again in Xs" in the body, or the x-ratelimit-reset-* headers),
       capped at 30 s, instead of the fixed backoff. Per-minute limits are
@@ -895,7 +1052,16 @@ class GroqModel(BaseModel):
             payload["max_completion_tokens"] = self.max_tokens
         for attempt in range(_GROQ_ATTEMPTS):
             hint: float | None = None
-            waited = bucket.acquire(estimate)
+            if _FREE_FALLBACK_READY.get() and _UNMETERED_FALLBACK_READY.get():
+                max_wait = _groq_max_bucket_wait()
+                waited = bucket.try_acquire(estimate, max_wait)
+                if waited is None:
+                    reason = (f"the token budget needs a wait over GROQ_MAX_BUCKET_WAIT_S="
+                              f"{max_wait:g}s (~{estimate} tokens) and a free fallback is ready")
+                    logger.info("Groq %s: %s; not waiting", self._model_name, reason)
+                    raise WaitSkippedError([(self._model_name, RuntimeError(reason))])
+            else:
+                waited = bucket.acquire(estimate)
             if waited > 0:
                 logger.info(
                     "Groq %s: waited %.1fs for the token budget (~%d tokens)",
@@ -2385,10 +2551,10 @@ class ClaudeModel(BaseModel):
             if getattr(block, "type", None) == "text"
         )
         if stop_reason == "max_tokens":
-            raise self._unavailable(
+            raise ReplyTruncatedError([(self._model_name, RuntimeError(
                 f"stopped at max_tokens={max_tokens} for prompt {prompt_name or 'unknown'} "
                 "(ANTHROPIC_MAX_TOKENS raises it for every call)"
-            )
+            ))])
         if not text.strip():
             raise self._unavailable(f"returned no text (stop_reason {stop_reason})")
 
@@ -2436,7 +2602,14 @@ class FallbackChain(BaseModel):
 
     While the primary runs, ``_FALLBACK_READY`` is set, so a Groq daily-cap
     wait over GROQ_MAX_WAIT_S fails over instead of being slept (per-minute
-    waits are still slept: they never trigger a paid call).
+    429 waits are still slept: they never trigger a paid call). When the
+    fallback holds no ClaudeModel, ``_FREE_FALLBACK_READY`` is set too: a
+    Gemini call then keeps to its wall-time budget, since the free fallback
+    answers sooner at no cost. When that free fallback also holds a model
+    with no small daily quota (not OpenRouter alone,
+    ``_UNMETERED_FALLBACK_READY``), a long wait for Groq's local token
+    budget fails over too (WaitSkippedError); if the fallback then fails,
+    the primary is asked again and takes the wait.
 
     ``last_model_used`` names every model that answered since the record was
     last read, the primary's first, joined with " + " (``models_used`` has
@@ -2497,6 +2670,9 @@ class FallbackChain(BaseModel):
 
     def _generate(self, system: str, user: str) -> str:
         ready = _FALLBACK_READY.set(True)
+        free = not _contains_claude(self.fallback)
+        free_ready = _FREE_FALLBACK_READY.set(free)
+        unmetered = _UNMETERED_FALLBACK_READY.set(free and _has_unmetered_member(self.fallback))
         try:
             text = self.primary.generate(system, user)
         except ModelUnavailableError as exc:
@@ -2505,6 +2681,8 @@ class FallbackChain(BaseModel):
             self._record(0, self._used(self.primary))
             return text
         finally:
+            _UNMETERED_FALLBACK_READY.reset(unmetered)
+            _FREE_FALLBACK_READY.reset(free_ready)
             _FALLBACK_READY.reset(ready)
 
         logger.warning(
@@ -2514,8 +2692,25 @@ class FallbackChain(BaseModel):
         try:
             text = self.fallback.generate(system, user)
         except ModelUnavailableError as exc:
-            raise ModelUnavailableError(primary_error.attempts + exc.attempts) from exc
-        self._record(1, self._used(self.fallback))
+            if not isinstance(primary_error, WaitSkippedError):
+                raise ModelUnavailableError(primary_error.attempts + exc.attempts) from exc
+            fallback_error = exc
+        else:
+            self._record(1, self._used(self.fallback))
+            return text
+
+        # The primary only skipped a wait for the fallback's sake, and the
+        # fallback failed: ask the primary again, now willing to wait.
+        logger.warning(
+            "%s unavailable too (%s); asking %s again with the full wait",
+            self.fallback.name(), fallback_error, self.primary.name(),
+        )
+        try:
+            text = self.primary.generate(system, user)
+        except ModelUnavailableError as exc:
+            raise ModelUnavailableError(
+                primary_error.attempts + fallback_error.attempts + exc.attempts) from exc
+        self._record(0, self._used(self.primary))
         return text
 
     @property
@@ -2648,12 +2843,17 @@ class MockModel(BaseModel):
         return {"allowed": True, "category": "none", "reason": ""}
 
     def _handle_plan(self, user: str) -> str:
-        """Return a v4 plan: concepts, background terms, the search term and
+        """Return a v5 plan: concepts, background terms, the search term and
         the safety field (_plan_safety).
 
         ``search_terms`` stays exactly the first six words of the question:
         replay cassettes and several tests are keyed on that string.
         Everything else is derived deterministically from the question.
+        Plan v5 lists the question's own concept first ("how it works",
+        whose sub-question is the question), then the content-word concepts;
+        ``background_terms`` are still the first two of the v4 order (the
+        content words, then "how it works"), so the background cassettes
+        keep matching.
         """
         question = user.strip()
         words = question.split()[:6]
@@ -2684,8 +2884,9 @@ class MockModel(BaseModel):
             terms = [search_terms[0] or "the question"]
 
         concepts = [{"term": t, "sub_question": f"What is {t}?"} for t in terms]
-        concepts.append({"term": "how it works", "sub_question": question})
-        background_terms = [c["term"] for c in concepts[:2]]
+        target = {"term": "how it works", "sub_question": question}
+        background_terms = [c["term"] for c in (concepts + [target])[:2]]
+        concepts = [target] + concepts
         return json.dumps({
             "question_type": question_type,
             "concepts": concepts,
@@ -3097,6 +3298,23 @@ def _openrouter_available() -> bool:
     from qa_agent.config import OpenRouterConfig
 
     return OpenRouterConfig.from_env().available
+
+
+def _contains_claude(model: BaseModel) -> bool:
+    """True when ``model`` is a ClaudeModel or a FallbackChain holding one."""
+    if isinstance(model, ClaudeModel):
+        return True
+    if isinstance(model, FallbackChain):
+        return _contains_claude(model.primary) or _contains_claude(model.fallback)
+    return False
+
+
+def _has_unmetered_member(model: BaseModel) -> bool:
+    """True when ``model`` is, or a FallbackChain holds, a model with no
+    small daily request quota: anything but OpenRouterModel and ClaudeModel."""
+    if isinstance(model, FallbackChain):
+        return _has_unmetered_member(model.primary) or _has_unmetered_member(model.fallback)
+    return not isinstance(model, (OpenRouterModel, ClaudeModel))
 
 
 def _chain(members: list[BaseModel]) -> BaseModel:

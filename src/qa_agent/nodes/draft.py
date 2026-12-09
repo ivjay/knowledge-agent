@@ -1,5 +1,13 @@
 """Draft node: writes a cited answer using retrieved passages.
 
+Answer first (draft prompt v5, live check 2026-12-09): the answer opens with
+a direct, cited answer to the question in 1-3 sentences before any label,
+then covers only the concepts this question needs, defining each before it
+is used, with no closing restatement. The outline from the plan lists the
+question's own concept first (plan v5); a v4 plan lists it last, so
+_format_outline moves the concept whose sub-question is the question to the
+front.
+
 Tier steering (plan, Sources: "A background citation is enough for a
 definition or a textbook fact. A number, a recent result or a contested
 claim still needs a tier-1 source"): the passages are shown library first,
@@ -11,6 +19,7 @@ textbook and peer-reviewed passages.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 from langfuse import get_client, observe
@@ -48,9 +57,9 @@ def draft_node(state: dict, model: BaseModel, prompt_store: PromptStore) -> dict
     Input state: {"question": str, "passages": list[dict]} plus, on a
     rewrite, "verification_feedback": list[{claim, reason}] and
     "rewrite_count": int. An optional "plan" dict (from the plan node) with
-    a non-empty "concepts" list adds an Outline section to the prompt so
-    the answer is built concept by concept; without it the prompt is
-    unchanged.
+    a non-empty "concepts" list adds an Outline section to the prompt: the
+    question's own concept first, then the concepts the answer needs;
+    without it the prompt is unchanged.
     Output: adds "draft": str, "cited_passage_ids": list[str] and
     "rewrite_count": int (incremented only when feedback was applied).
     """
@@ -72,7 +81,7 @@ def draft_node(state: dict, model: BaseModel, prompt_store: PromptStore) -> dict
     # Build the passages context for the model (strongest tiers first)
     passage_text = _format_passages(passages)
     user_message = f"Question: {question}\n\n"
-    outline = _format_outline(state.get("plan"))
+    outline = _format_outline(state.get("plan"), question)
     if outline:
         user_message += outline + "\n\n"
     user_message += f"{DRAFT_STEERING_LINE}\n\nPassages:\n{passage_text}"
@@ -95,15 +104,27 @@ def draft_node(state: dict, model: BaseModel, prompt_store: PromptStore) -> dict
     return {"draft": draft, "cited_passage_ids": unique_ids, "rewrite_count": rewrite_count}
 
 
-def _format_outline(plan: Any) -> str:
-    """Outline section listing the plan's concepts in order, or "" without one.
+OUTLINE_INSTRUCTION = (
+    "Open with a direct answer to the question in 1-3 sentences, each cited, before any "
+    "heading or label. Then cover the other items the answer needs, in order, defining each "
+    "concept before using it; skip an item that is only a general field the question does "
+    "not ask about. Do not end with a summary that repeats the opening."
+)
+
+
+def _format_outline(plan: Any, question: str | None = None) -> str:
+    """Outline section listing the plan's concepts, or "" without one.
 
     The plan node emits ``plan["concepts"]`` as ordered ``{"term",
-    "sub_question"}`` dicts from prerequisite to target.
+    "sub_question"}`` dicts: plan v5 puts the question's own subject first,
+    v4 listed concepts from prerequisite to target with the question last.
+    With ``question`` given, the first concept whose sub-question is the
+    question (case, spacing and punctuation aside) moves to the front, so
+    either plan gives an answer-first outline; the rest keep their order.
     """
     if not isinstance(plan, dict):
         return ""
-    concepts = plan.get("concepts") or []
+    concepts = _question_first(list(plan.get("concepts") or []), question)
     lines = []
     for concept in concepts:
         if isinstance(concept, dict):
@@ -117,8 +138,25 @@ def _format_outline(plan: Any) -> str:
                      else f"{len(lines) + 1}. {term}")
     if not lines:
         return ""
-    return ("Outline:\n" + "\n".join(lines)
-            + "\nAnswer in this order, defining each concept before using it.")
+    return "Outline:\n" + "\n".join(lines) + "\n" + OUTLINE_INSTRUCTION
+
+
+def _question_first(concepts: list, question: str | None) -> list:
+    """``concepts`` with the one whose sub-question is ``question`` first."""
+    key = _match_key(question)
+    if not key:
+        return concepts
+    for i, concept in enumerate(concepts):
+        if isinstance(concept, dict) and _match_key(concept.get("sub_question")) == key:
+            return [concept] + concepts[:i] + concepts[i + 1:] if i else concepts
+    return concepts
+
+
+def _match_key(value: Any) -> str:
+    """Lower-case words of ``value`` (punctuation and spacing ignored)."""
+    if not isinstance(value, str):
+        return ""
+    return " ".join(re.findall(r"[a-z0-9']+", value.lower()))
 
 
 def _outline_text(value: Any) -> str:

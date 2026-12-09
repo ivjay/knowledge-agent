@@ -204,11 +204,14 @@ def test_effort_and_max_tokens_override_only_when_set(claude_env):
 
 
 def test_call_profiles_match_the_cost_model():
+    # Check caps (Haiku) at least twice the largest replies seen live on
+    # 2026-12-09, thinking included (tests/unit/test_speed_limits.py).
     expected = {
-        "plan": (1500, "low"), "draft": (3000, "medium"), "claim_split": (2000, "low"),
-        "support_all": (3000, "low"), "relevance": (1024, "low"), "final_check": (2000, "low"),
+        "plan": (3000, "low"), "draft": (3000, "medium"), "claim_split": (6000, "low"),
+        "support_check": (3000, "low"), "support_batch": (4000, "low"),
+        "support_all": (8000, "low"), "relevance": (2000, "low"), "final_check": (3000, "low"),
         "explain": (3000, "low"), "quiz": (2500, "low"), "guidance": (2000, "low"),
-        "roadmap": (1500, "low"), "quiz_judge": (300, "low"),
+        "roadmap": (1500, "low"), "quiz_judge": (1500, "low"),
     }
     for name, (max_tokens, effort) in expected.items():
         profile = CLAUDE_CALL_PROFILES[name]

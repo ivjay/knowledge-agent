@@ -3,12 +3,14 @@
 - ``check_support(items, passages_by_id, model, prompt_store)`` picks the
   support path for a model: a model that prefers a single call (a
   FallbackChain with Claude first) gets check_claims_support_all on its
-  primary, with the whole chain for the claims the single reply leaves
-  open; when the single call itself is unavailable, every claim goes
-  through check_claims_support_batched on the whole chain, so the free
-  fallback (Groq) never gets the single large prompt. Any other model
-  uses the batched path. Returns (results, path) with path "single",
-  "single_unavailable" or "batched".
+  primary (one call per chunk of claims, chunks in parallel; a chunk whose
+  reply hit its cap is split in two, not checked claim by claim), with the
+  whole chain for the claims the replies leave open; when every chunk's
+  call is unavailable, every claim goes through
+  check_claims_support_batched on the whole chain, so the free fallback
+  (Groq) never gets the large prompt. Any other model uses the batched
+  path. Returns (results, path) with path "single", "single_unavailable"
+  or "batched".
 - ``recheck_text(text, passages_by_id, verify_model, prompt_store)`` runs
   the claim split, support, span and tier checks on a text (an answer the
   owner edited in step mode after verify checked it; formerly the post

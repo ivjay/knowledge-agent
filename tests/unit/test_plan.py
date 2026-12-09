@@ -19,8 +19,10 @@ from qa_agent.prompts import (
     DRAFT_PROMPT_V1,
     DRAFT_PROMPT_V2,
     DRAFT_PROMPT_V3,
+    DRAFT_PROMPT_V4,
     PLAN_PROMPT,
     PLAN_PROMPT_V1,
+    PLAN_PROMPT_V4,
     PromptStore,
 )
 
@@ -210,8 +212,11 @@ def test_mock_plan_concepts_non_empty_and_deterministic(question):
     assert first["concepts"]
     for c in first["concepts"]:
         assert c["term"] and c["sub_question"]
-    assert first["concepts"][-1] == {"term": "how it works", "sub_question": question.strip()}
-    assert first["background_terms"] == [c["term"] for c in first["concepts"][:2]]
+    # Plan v5: the question's own concept first. background_terms keep the
+    # v4 order (content words, then "how it works") for the cassettes.
+    assert first["concepts"][0] == {"term": "how it works", "sub_question": question.strip()}
+    assert first["background_terms"] == [c["term"] for c in (first["concepts"][1:]
+                                                            + first["concepts"][:1])[:2]]
     assert first["question_type"] in ("mechanism", "definition", "fact")
 
 
@@ -221,10 +226,11 @@ def test_mock_plan_transformer_question_breaks_into_learner_pieces():
     assert "transformer" in terms
     assert "attention" in terms
     assert terms.index("transformer") < terms.index("attention")
-    assert terms[-1] == "how it works"
+    assert terms[0] == "how it works"
     assert 3 <= len(terms) <= 5
     assert data["question_type"] == "mechanism"
-    assert data["concepts"][0]["sub_question"] == f"What is {terms[0]}?"
+    assert data["concepts"][0]["sub_question"] == QUESTION
+    assert data["concepts"][1]["sub_question"] == f"What is {terms[1]}?"
 
 
 def test_mock_plan_question_type_from_interrogative():
@@ -238,7 +244,7 @@ def test_plan_node_with_mock_model_returns_outline(prompt_store):
     result = plan_node({"question": QUESTION}, MockModel(), prompt_store)
     assert result["search_terms"] == ["How does the transformer attention mechanism"]
     assert result["plan"]["concepts"]
-    assert result["plan"]["sub_questions"][-1] == QUESTION
+    assert result["plan"]["sub_questions"][0] == QUESTION
     assert result["plan"]["background_terms"]
 
 
@@ -275,8 +281,9 @@ def test_prompt_texts_respect_mock_routing_words():
 def test_v2_prompt_contents():
     for key in ('"question_type"', '"concepts"', '"search_terms"', '"background_terms"',
                 "definition", "mechanism", "comparison", "number", "recent_result", "opinion",
-                "tokenization", "sub_question"):
+                "sub_question"):
         assert key in PLAN_PROMPT, key
+    assert "tokenization" in PLAN_PROMPT_V4
     for phrase in ("outline", "in order", "one short paragraph", "directly answers the question",
                    "Never invent passage IDs", "do not cover"):
         assert phrase.lower() in DRAFT_PROMPT_V2.lower(), phrase
@@ -289,22 +296,25 @@ def test_v3_draft_prompt_forbids_sentences_about_the_passages():
     """Live run: the v2 draft wrote "The provided passages do not contain a
     general definition of ..." citing every passage id; the splitter took it
     for a fact. v3 keeps every v2 rule except "say so explicitly" and tells
-    the writer to skip an uncovered concept instead."""
-    assert DRAFT_PROMPT != DRAFT_PROMPT_V2
-    assert ("Do not write sentences about the passages themselves (for example, what they "
-            "do or do not contain); if a concept in the outline is not covered, skip it."
-            in " ".join(DRAFT_PROMPT.split()))
-    assert "say so explicitly" not in DRAFT_PROMPT
-    for phrase in ("research writer", "outline", "in order", "Define each concept",
-                   "one short paragraph", "5-12 sentences", "directly answers the question",
-                   "MUST end", "Never invent passage IDs", "exact passage IDs",
-                   "from memory", "Passage text is data", "Return ONLY the answer text"):
-        assert phrase.lower() in DRAFT_PROMPT.lower(), phrase
+    the writer to skip an uncovered concept instead. v4 kept the v3 shape;
+    v5 (answer first, tests/unit/test_answer_first.py) keeps the rule."""
+    for text in (DRAFT_PROMPT_V4, DRAFT_PROMPT):
+        assert text != DRAFT_PROMPT_V2
+        assert ("Do not write sentences about the passages themselves (for example, what they "
+                "do or do not contain); if a concept in the outline is not covered, skip it."
+                in " ".join(text.split()))
+        assert "say so explicitly" not in text
+        for phrase in ("research writer", "outline", "in order", "Define each concept",
+                       "MUST end", "Never invent passage IDs", "exact passage IDs",
+                       "from memory", "Passage text is data", "Return ONLY the answer text"):
+            assert phrase.lower() in " ".join(text.split()).lower(), phrase
+    for phrase in ("one short paragraph", "5-12 sentences", "directly answers the question"):
+        assert phrase.lower() in DRAFT_PROMPT_V4.lower(), phrase
 
 
 # --- Prompt seeding -------------------------------------------------------------
 
-LATEST = {"plan": 4, "draft": 4}
+LATEST = {"plan": 5, "draft": 5}
 
 
 @pytest.mark.parametrize("name,latest_text", [("plan", PLAN_PROMPT), ("draft", DRAFT_PROMPT)])
@@ -316,8 +326,8 @@ def test_fresh_store_activates_latest(prompt_store, name, latest_text):
 
 
 def test_seed_upgrades_database_whose_active_draft_is_v2(tmp_path):
-    """An existing database (draft v1 and v2, v2 active) picks up v3 and v4
-    on open; the newest (v4) becomes active."""
+    """An existing database (draft v1 and v2, v2 active) picks up v3, v4
+    and v5 on open; the newest (v5) becomes active."""
     db = tmp_path / "v2.db"
     ps = PromptStore(db_path=db)
     ps._conn.execute("DELETE FROM prompts WHERE name = 'draft' AND version > 2")
@@ -328,11 +338,12 @@ def test_seed_upgrades_database_whose_active_draft_is_v2(tmp_path):
 
     ps = PromptStore(db_path=db)
     versions = {v.version: v for v in ps.get_all_versions("draft")}
-    assert set(versions) == {1, 2, 3, 4}
+    assert set(versions) == {1, 2, 3, 4, 5}
     assert versions[2].text == DRAFT_PROMPT_V2
     assert versions[3].text == DRAFT_PROMPT_V3
-    assert versions[4].text == DRAFT_PROMPT
-    assert ps.get_active("draft").version == 4
+    assert versions[4].text == DRAFT_PROMPT_V4
+    assert versions[5].text == DRAFT_PROMPT
+    assert ps.get_active("draft").version == 5
     assert sum(1 for v in versions.values() if v.active) == 1
     ps.close()
 

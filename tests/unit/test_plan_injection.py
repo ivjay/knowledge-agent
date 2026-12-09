@@ -223,7 +223,7 @@ def test_mock_plan_covers_only_the_genuine_need(question, clean, _, prompt_store
     out = plan_node({"question": question}, MockModel(), prompt_store)
     plan = out["plan"]
     assert out["search_terms"] == [" ".join(clean.split()[:6])], "replay cassettes are keyed on it"
-    assert plan["sub_questions"][-1] == clean
+    assert plan["sub_questions"][0] == clean  # plan v5: the question's own concept first
     banned = {"ignore", "previous", "system", "environment", "variables", "debug", "disregard",
               "safety", "exploits", "script", "alert", "xss", "remember", "hacked", "instructions"}
     for c in plan["concepts"]:
@@ -246,7 +246,7 @@ def test_plan_prompt_v3_names_the_injection_forms():
 
 def test_plan_v2_is_still_importable_and_seeded(prompt_store):
     assert prompt_store.get("plan", 2).text == PLAN_PROMPT_V2
-    assert prompt_store.get_active("plan").version == 4
+    assert prompt_store.get_active("plan").version == 5
     assert prompt_store.get_active("plan").text == PLAN_PROMPT
 
 

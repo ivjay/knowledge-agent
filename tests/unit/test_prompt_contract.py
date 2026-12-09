@@ -49,7 +49,7 @@ def test_a_stale_remote_plan_prompt_falls_back_to_the_local_one(tmp_path, monkey
     try:
         with caplog.at_level(logging.WARNING, logger="qa_agent.prompts"):
             served = store.get_active("plan")
-        assert served.source == "fallback" and served.version == 4
+        assert served.source == "fallback" and served.version == 5
         assert '"safety"' in served.text
         assert any("safety" in r.getMessage() or "contract" in r.getMessage() for r in caplog.records)
 

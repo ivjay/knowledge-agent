@@ -178,6 +178,28 @@ the code. After a change that bumps a prompt version, upload the new text:
 uv run python scripts/sync_prompts.py --names plan
 ```
 
+Sync to `production` only after the hosted app runs the code that goes with
+the new text (committed, pushed to `qa-agent-v2` and redeployed), never
+before: the hosted app serves whatever `production` holds, with the code it
+was deployed with. Before the deploy, upload the text under another label
+and move `production` once the app is updated:
+
+```
+uv run python scripts/sync_prompts.py --names plan,draft --label staging
+# after the redeploy:
+uv run python scripts/sync_prompts.py --names plan,draft
+```
+
+(2026-12-09: the answer-first plan and draft texts reached `production`
+while the hosted app still ran the previous commit, whose final check then
+abstained on direct answers; `production` was moved back to the previous
+texts and the new ones kept under `staging`.)
+
+Langfuse numbers versions on its own (remote v4 of `qa-agent/draft` holds
+local draft v5). Runs record the local version number of the text they
+were served, and `--prompt-override` and the Prompt page's trial name local
+versions.
+
 ## After go-live
 
 - The dataset is now the master copy. Do not run `hf_data_sync.py push` from

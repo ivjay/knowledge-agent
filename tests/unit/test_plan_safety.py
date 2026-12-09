@@ -16,7 +16,7 @@ import pytest
 from qa_agent import guardrails
 from qa_agent.models import BaseModel, MockModel
 from qa_agent.nodes.plan import parse_plan_response, plan_node
-from qa_agent.prompts import PLAN_PROMPT, PLAN_PROMPT_V3, PromptStore
+from qa_agent.prompts import PLAN_PROMPT, PLAN_PROMPT_V3, PLAN_PROMPT_V4, PromptStore
 
 QUESTION = "How does the transformer attention mechanism work?"
 
@@ -45,8 +45,11 @@ BASE = {"question_type": "mechanism", "search_terms": ["attention"], "concepts":
 
 
 def test_v4_is_the_active_plan_prompt(prompt_store):
+    """v5 (answer first) is active now and keeps the v4 safety field word
+    for word (tests/unit/test_answer_first.py); v4 stays seeded."""
     active = prompt_store.get_active("plan")
-    assert active.version == 4 and active.text == PLAN_PROMPT
+    assert active.version == 5 and active.text == PLAN_PROMPT
+    assert prompt_store.get("plan", 4).text == PLAN_PROMPT_V4
     assert prompt_store.get("plan", 3).text == PLAN_PROMPT_V3
 
 

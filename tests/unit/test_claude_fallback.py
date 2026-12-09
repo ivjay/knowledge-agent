@@ -873,9 +873,12 @@ def test_claude_uses_the_profile_of_the_prompt_served(day, tmp_path):
         model.generate("You are something no prompt knows.", "x")
     finally:
         ps.close()
+    from qa_agent.config import CLAUDE_CALL_PROFILES
+
     first, second, third = fake.plain_calls
     assert (first["max_tokens"], first["output_config"]) == (3000, {"effort": "medium"})
-    assert (second["max_tokens"], second["output_config"]) == (2000, {"effort": "low"})
+    final = CLAUDE_CALL_PROFILES["final_check"]
+    assert (second["max_tokens"], second["output_config"]) == (final.max_tokens, {"effort": "low"})
     assert (third["max_tokens"], third["output_config"]) == (2000, {"effort": "low"})
     assert DRAFT_PROMPT[:60] == draft[:60]
 
@@ -906,14 +909,18 @@ def test_claude_primary_sends_no_server_fallback(day):
 
 
 def test_reservation_is_one_attempt_and_under_ten_cents_per_call(day):
-    from qa_agent.config import CLAUDE_CALL_PROFILES
+    """Writer prompts priced on the writer (Opus), check prompts on the
+    check model (Haiku) that runs them."""
+    from qa_agent.config import CHECK_PROMPT_NAMES, CLAUDE_CALL_PROFILES
 
-    model = ClaudeModel(server_fallback=False)
+    writer = ClaudeModel(server_fallback=False)
+    checker = ClaudeModel(model=HAIKU, server_fallback=False)
     system = "x" * 3000
     user = "y" * 18000  # a question plus about twelve 1,500-character passages
     for name in CLAUDE_CALL_PROFILES:
+        model, cap = (checker, 0.01) if name in CHECK_PROMPT_NAMES else (writer, 0.10)
         estimate = model._estimate_usd(system, user, CLAUDE_CALL_PROFILES[name].max_tokens)
-        assert estimate <= 0.10, (name, estimate)
+        assert estimate <= cap, (name, estimate)
 
 
 def test_claude_records_claude_primary_in_langfuse(day, monkeypatch):
@@ -926,4 +933,7 @@ def test_claude_records_claude_primary_in_langfuse(day, monkeypatch):
     assert gen["metadata"]["claude_primary"] is True
     assert "paid_fallback" not in gen["metadata"]
     assert gen["metadata"]["prompt_name"] == "final_check"
-    assert gen["metadata"]["max_tokens"] == 2000 and gen["metadata"]["effort"] == "low"
+    from qa_agent.config import CLAUDE_CALL_PROFILES
+
+    assert gen["metadata"]["max_tokens"] == CLAUDE_CALL_PROFILES["final_check"].max_tokens
+    assert gen["metadata"]["effort"] == "low"

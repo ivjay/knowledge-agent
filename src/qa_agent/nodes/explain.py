@@ -133,15 +133,36 @@ def _format_passages(passages: list[dict]) -> str:
     return "\n".join(parts)
 
 
-def _format_outline(plan: Any) -> str:
+def _format_outline(plan: Any, question: str | None = None) -> str:
+    """Outline of the plan's concepts, basics first, or "" without one.
+
+    Plan v5 lists the question's own concept first (the Ask draft answers
+    first); a learner is taught from the basics, so the concept whose
+    sub-question is ``question`` (case and punctuation aside) moves to the
+    end. A v4 plan already lists it last.
+    """
     if not isinstance(plan, dict):
         return ""
+    concepts = list(plan.get("concepts") or [])
+    key = _match_key(question)
+    if key:
+        for i, concept in enumerate(concepts):
+            if isinstance(concept, dict) and _match_key(concept.get("sub_question")) == key:
+                concepts = concepts[:i] + concepts[i + 1:] + [concept]
+                break
     lines = []
-    for concept in plan.get("concepts") or []:
+    for concept in concepts:
         term = concept.get("term") if isinstance(concept, dict) else concept
         if term:
             lines.append(f"{len(lines) + 1}. {str(term).replace('[', '(').replace(']', ')')}")
     return "Outline:\n" + "\n".join(lines) if lines else ""
+
+
+def _match_key(value: Any) -> str:
+    """Lower-case words of ``value`` (punctuation and spacing ignored)."""
+    if not isinstance(value, str):
+        return ""
+    return " ".join(re.findall(r"[a-z0-9']+", value.lower()))
 
 
 def _parse_json(raw: str) -> dict | None:
@@ -331,7 +352,7 @@ def draft_explanation(
     template = prompt.text if prompt and prompt.text else _DEFAULT_EXPLAIN_PROMPT
     system_text = _fill_template(template, level_descriptor=_LEVEL_DESCRIPTORS[_clamp(level, 1, 5, 3)])
     user_message = f"Topic: {topic}\nQuestion: {question}\n"
-    outline = _format_outline(plan)
+    outline = _format_outline(plan, question)
     if outline:
         user_message += outline + "\n"
     user_message += f"\nPassages:\n{_format_passages(passages)}"

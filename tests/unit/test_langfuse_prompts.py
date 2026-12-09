@@ -283,15 +283,16 @@ def test_unknown_name_returns_none_without_remote_call(store, fake):
     assert fake.get_calls == []
 
 
-def test_override_by_version_fetches_that_version(store, fake):
+def test_override_by_version_serves_that_local_version(store, fake):
+    """Overrides name local versions (Langfuse numbers its own; see
+    test_prompt_numbering.py): no Langfuse fetch by version."""
     fake.seed("qa-agent/plan", "plan one")
     fake.seed("qa-agent/plan", "plan two")
     view = store.with_overrides({"plan": 1})
     prompt = view.get_active("plan")
-    assert prompt.text == "plan one" and prompt.version == 1 and prompt.source == "langfuse"
-    call = fake.get_calls[-1]
-    assert call["version"] == 1 and call["label"] is None
-    assert view.get_active("plan") is not None
+    assert prompt.text == store.get_local("plan", 1).text and prompt.version == 1
+    assert prompt.source == "local"
+    assert all(call["version"] is None for call in fake.get_calls)
     assert store.get_active("plan").text == "plan two"
     assert view.active_versions()["plan"] == 1
 
@@ -302,12 +303,11 @@ def test_override_unknown_version_rejected(store, fake):
         store.with_overrides({"plan": 42})
 
 
-def test_active_versions_reports_langfuse_versions(store, fake):
+def test_active_versions_reports_local_numbers_for_langfuse_texts(store, fake):
     fake.seed("qa-agent/plan", "a")
-    fake.seed("qa-agent/plan", "b")
-    fake.seed("qa-agent/plan", "c")
+    fake.seed("qa-agent/plan", store.get_local("plan", 2).text)
     versions = store.active_versions()
-    assert versions["plan"] == 3
+    assert versions["plan"] == 2  # Langfuse v2 holds local v2's text
     # Names missing remotely report the local version they fell back to.
     assert versions["draft"] == store.get_local_active("draft").version
 

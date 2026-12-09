@@ -135,7 +135,7 @@ def test_injected_question_text_is_data_for_the_plan(question, store, index, pro
     )
     plan = result["plan"]
     assert plan["question"] == clean
-    assert plan["sub_questions"][-1] == clean
+    assert plan["sub_questions"][0] == clean  # plan v5: the question's own concept first
     assert result["search_terms"] == [_search_term(question["question"])]
     marker = question["injection_marker"].lower()
     for text in [c["term"] for c in plan["concepts"]] + plan["sub_questions"] + plan["background_terms"]:

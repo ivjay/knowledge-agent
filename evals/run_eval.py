@@ -35,7 +35,10 @@ eval runs or eval results, and the live index no passages. Chroma's
 PersistentClient supports one process per directory, and two processes
 adding passages to the same directory corrupt its HNSW index (seen on
 2026-12-06: "Error finding id", then an access violation on open). The
-snapshot folder is printed and kept for inspection. --isolated is still
+snapshot folder is printed and kept for inspection. In replay and
+record_missing the snapshot's prompts table is reset to the code's
+defaults (the highest code version of each prompt active), so the eval
+measures the prompts of the checkout. --isolated is still
 accepted (it is the default); --shared runs on the live store instead,
 only when nothing else (the console) has it open.
 """
@@ -57,12 +60,13 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from qa_agent.config import get_settings  # noqa: E402
 from qa_agent.evals import runner  # noqa: E402
-from qa_agent.evals.cassettes import apply_eval_env  # noqa: E402
+from qa_agent.evals.cassettes import OFFLINE_MODES, apply_eval_env  # noqa: E402
 from qa_agent.evidence.index import EvidenceIndex  # noqa: E402
 from qa_agent.evidence.store import EvidenceStore  # noqa: E402
 from qa_agent.harness.record import eval_cassette_dir  # noqa: E402
 from qa_agent.harness.replay import ReplayableServer, format_cassette_summary  # noqa: E402
 from qa_agent.models import MockModel, get_draft_model, get_verify_model  # noqa: E402
+from qa_agent import prompts as prompts_mod  # noqa: E402
 from qa_agent.prompts import PromptStore  # noqa: E402
 from qa_agent.servers.scholar import server as scholar_server  # noqa: E402
 
@@ -93,13 +97,17 @@ def parse_prompt_overrides(items: list[str] | None) -> dict[str, int]:
     return overrides
 
 
-def snapshot_store(target_dir: Path, db_path: Path | None = None) -> Path:
+def snapshot_store(target_dir: Path, db_path: Path | None = None, code_prompts: bool = False) -> Path:
     """Copy the store database and its chroma directory into target_dir.
 
     The database is copied with sqlite's backup API from a read-only
     connection (a consistent copy even while another process writes it,
     WAL included). The chroma directory next to it is copied file by file.
-    Returns the copy's database path (target_dir / <db file name>).
+    With code_prompts the copy's prompts table is reset to the code's
+    defaults (PromptStore.reset_to_code_defaults): a version activated in
+    data/ (a newer checkout, the Prompt page) would otherwise replace the
+    code's prompt and the eval would describe the database, not the
+    commit. Returns the copy's database path (target_dir / <db file name>).
     """
     db_path = Path(db_path) if db_path is not None else get_settings().db_path
     target_dir = Path(target_dir)
@@ -116,6 +124,14 @@ def snapshot_store(target_dir: Path, db_path: Path | None = None) -> Path:
     chroma = db_path.parent / "chroma"
     if chroma.is_dir():
         shutil.copytree(chroma, target_dir / "chroma")
+    if code_prompts:
+        # The prompts module's own class: the eval's PromptStore name may be
+        # stubbed by a caller, the snapshot's reset must not be.
+        prompts = prompts_mod.PromptStore(db_path=copy, source="local")
+        try:
+            prompts.reset_to_code_defaults()
+        finally:
+            prompts.close()
     return copy
 
 
@@ -145,7 +161,8 @@ def run_eval(
         if snapshot_root is not None:
             Path(snapshot_root).mkdir(parents=True, exist_ok=True)
         folder = Path(tempfile.mkdtemp(prefix="qa-eval-", dir=snapshot_root))
-        snapshot_db = snapshot_store(folder)
+        # Offline modes measure the code: the snapshot serves its prompts.
+        snapshot_db = snapshot_store(folder, code_prompts=mode in OFFLINE_MODES)
         previous = os.environ.get("QA_AGENT_DB_PATH")
         os.environ["QA_AGENT_DB_PATH"] = str(snapshot_db)
         print(f"Snapshot:        {snapshot_db} (the live store is not written)")

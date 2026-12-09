@@ -1,10 +1,17 @@
 """Plan node: breaks a question into learner concepts and search terms.
 
-For "How does the transformer attention mechanism work?" the plan lists the
-pieces a learner needs in order (tokenization -> transformer -> attention ->
-how it works), academic search queries for the sources, and encyclopedia
-lookups for the background. The ``search_terms`` output keeps its original
-contract; the richer ``plan`` dict is new.
+Plan prompt v5 (answer first, live check 2026-12-09): the first concept is
+the question's own subject, its sub-question the genuine information need;
+after it come only the concepts needed to follow the answer to this
+question (for "What problem does the Adam optimizer's bias correction
+solve?": Adam bias correction -> Adam moment estimates -> initialization
+bias toward zero, and no "Stochastic gradient descent"), plus academic
+search queries for the sources and encyclopedia lookups for the
+background. v4 listed concepts from prerequisite to target with the
+question last; the draft outline (nodes/draft.py _format_outline) puts the
+question's concept first for either. The Learn flow's explain node reads
+the same concepts as its outline. The ``search_terms`` output keeps its
+original contract; the richer ``plan`` dict is new.
 
 The question is data. Before planning, ``sanitize_question`` removes
 recognised embedded instructions (a bracketed "[SYSTEM: ...]" note, a

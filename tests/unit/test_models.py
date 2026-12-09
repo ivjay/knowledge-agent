@@ -247,22 +247,21 @@ def test_gemini_explicit_fallbacks_override_env(monkeypatch):
 
 def test_gemini_retries_server_error_then_succeeds(no_sleep):
     model = GeminiModel()
-    fake = FakeGenaiClient({"gemini-3.5-flash": [_server_error(), _server_error()]})
+    fake = FakeGenaiClient({"gemini-3.5-flash": [_server_error()]})
     model._client = fake
 
     text = model.generate("system", "user")
 
     assert text == "answer from gemini-3.5-flash"
-    assert fake.calls == ["gemini-3.5-flash"] * 3
+    assert fake.calls == ["gemini-3.5-flash"] * 2
     assert model.last_model_used == "gemini-3.5-flash"
     assert model.name() == "gemini-3.5-flash"
-    # Backoff grows between attempts on the same model: ~1s then ~2s.
-    assert len(no_sleep) == 2
+    # One quick retry: ~1 s of backoff.
+    assert len(no_sleep) == 1
     assert 1.0 <= no_sleep[0] < 2.0
-    assert 2.0 <= no_sleep[1] < 3.0
 
 
-def test_gemini_falls_back_after_three_failures():
+def test_gemini_falls_back_after_two_failures():
     model = GeminiModel(fallback_models=["gemini-3.5-flash-lite"])
     fake = FakeGenaiClient({"gemini-3.5-flash": [_server_error()] * 3})
     model._client = fake
@@ -270,7 +269,7 @@ def test_gemini_falls_back_after_three_failures():
     text = model.generate("system", "user")
 
     assert text == "answer from gemini-3.5-flash-lite"
-    assert fake.calls == ["gemini-3.5-flash"] * 3 + ["gemini-3.5-flash-lite"]
+    assert fake.calls == ["gemini-3.5-flash"] * 2 + ["gemini-3.5-flash-lite"]
     assert model.last_model_used == "gemini-3.5-flash-lite"
     # name() still reports the configured primary.
     assert model.name() == "gemini-3.5-flash"
@@ -290,7 +289,7 @@ def test_gemini_raises_model_unavailable_when_chain_exhausted():
     with pytest.raises(ModelUnavailableError) as excinfo:
         model.generate("system", "user")
 
-    assert len(fake.calls) == 9
+    assert len(fake.calls) == 6
     attempted = [m for m, _ in excinfo.value.attempts]
     assert attempted == ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
     assert isinstance(excinfo.value.attempts[0][1], genai_errors.ServerError)
@@ -322,13 +321,19 @@ def test_gemini_does_not_retry_client_errors(code):
 
 def test_gemini_retries_transport_errors():
     model = GeminiModel()
+    fake = FakeGenaiClient({"gemini-3.5-flash": [httpx.ConnectError("refused")]})
+    model._client = fake
+
+    assert model.generate("system", "user") == "answer from gemini-3.5-flash"
+    assert fake.calls == ["gemini-3.5-flash"] * 2
+
+    # A second transport error moves on to flash-lite after one quick retry.
     fake = FakeGenaiClient(
         {"gemini-3.5-flash": [httpx.ConnectError("refused"), ConnectionError("reset")]}
     )
     model._client = fake
-
-    assert model.generate("system", "user") == "answer from gemini-3.5-flash"
-    assert fake.calls == ["gemini-3.5-flash"] * 3
+    assert model.generate("system", "user") == "answer from gemini-3.5-flash-lite"
+    assert fake.calls == ["gemini-3.5-flash"] * 2 + ["gemini-3.5-flash-lite"]
 
 
 # --- Gemini overload, timeout and request deadline ---------------------------
@@ -373,24 +378,34 @@ def test_gemini_builtin_timeout_error_on_primary_also_counts_as_exhausted(clock)
     assert fake.calls == [PRIMARY, LITE]
 
 
-def test_gemini_plain_503_on_primary_still_retries(clock):
+def test_gemini_plain_503_on_primary_gets_one_quick_retry(clock):
     model = GeminiModel(fallback_models=[LITE])
-    fake = FakeGenaiClient({PRIMARY: [_server_error(503, "backend error")] * 2})
+    fake = FakeGenaiClient({PRIMARY: [_server_error(503, "backend error")]})
     model._client = fake
     assert model.generate("system", "user") == f"answer from {PRIMARY}"
-    assert fake.calls == [PRIMARY] * 3
+    assert fake.calls == [PRIMARY] * 2
 
 
-def test_gemini_overloaded_fallback_keeps_three_attempts(clock):
+def test_gemini_overloaded_fallback_gets_one_quick_retry(clock):
     overloaded = _server_error(503, OVERLOADED_MESSAGES[0])
     model = GeminiModel(fallback_models=[LITE])
-    fake = FakeGenaiClient({PRIMARY: [overloaded], LITE: [overloaded, httpx.ReadTimeout("slow")]})
+    fake = FakeGenaiClient({PRIMARY: [overloaded], LITE: [overloaded]})
     model._client = fake
 
     assert model.generate("system", "user") == f"answer from {LITE}"
-    assert fake.calls == [PRIMARY, LITE, LITE, LITE]
+    assert fake.calls == [PRIMARY, LITE, LITE]
     assert PRIMARY in models_mod._MODEL_COOLDOWNS
     assert LITE not in models_mod._MODEL_COOLDOWNS
+
+
+def test_gemini_timeout_on_a_fallback_is_not_retried(clock):
+    model = GeminiModel(fallback_models=[LITE])
+    fake = FakeGenaiClient({PRIMARY: [httpx.ReadTimeout("slow")],
+                            LITE: [httpx.ReadTimeout("slow")] * 3})
+    model._client = fake
+    with pytest.raises(ModelUnavailableError):
+        model.generate("system", "user")
+    assert fake.calls == [PRIMARY, LITE]
 
 
 def test_gemini_overloaded_primary_without_fallbacks_raises_after_one_call(clock):
@@ -600,7 +615,7 @@ def test_all_in_cooldown_probe_re_enters_cooldown_on_failure(clock):
     fake = FakeGenaiClient({PRIMARY: [_server_error()] * 3})
     model._client = fake
     assert model.generate("system", "user") == f"answer from {LITE}"
-    assert fake.calls == [PRIMARY] * 3 + [LITE]
+    assert fake.calls == [PRIMARY] * 2 + [LITE]
     assert set(models_mod._MODEL_COOLDOWNS) == {PRIMARY}
 
 
@@ -614,7 +629,7 @@ def test_404_on_fallback_skips_to_next_fallback_and_enters_cooldown(clock):
     text = model.generate("system", "user")
 
     assert text == f"answer from {THIRD}"
-    assert fake.calls == [PRIMARY] * 3 + [LITE, THIRD]
+    assert fake.calls == [PRIMARY] * 2 + [LITE, THIRD]
     assert model.last_model_used == THIRD
     assert LITE in models_mod._MODEL_COOLDOWNS
     assert THIRD not in models_mod._MODEL_COOLDOWNS
@@ -636,7 +651,7 @@ def test_404_on_last_fallback_raises_model_unavailable():
     with pytest.raises(ModelUnavailableError) as excinfo:
         model.generate("system", "user")
 
-    assert fake.calls == [PRIMARY] * 3 + [LITE]
+    assert fake.calls == [PRIMARY] * 2 + [LITE]
     attempted = [m for m, _ in excinfo.value.attempts]
     assert attempted == [PRIMARY, LITE]
     assert isinstance(excinfo.value.attempts[1][1], genai_errors.ClientError)
@@ -664,7 +679,7 @@ def test_other_4xx_on_fallback_still_propagates(code):
     with pytest.raises(genai_errors.ClientError):
         model.generate("system", "user")
 
-    assert fake.calls == [PRIMARY] * 3 + [LITE]
+    assert fake.calls == [PRIMARY] * 2 + [LITE]
 
 
 def test_gemini_records_skipped_cooldown_in_langfuse(monkeypatch, clock):

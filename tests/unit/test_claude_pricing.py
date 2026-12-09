@@ -168,7 +168,10 @@ def _run_reservations() -> tuple[float, float, float]:
     """(draft, checks without a rewrite, checks of the rewrite) worst cases:
     each call reserved at its full reply cap over twelve passages of
     PASSAGE_TEXT_CHARS, the draft on the writer, every check (plan, claim
-    split, support, relevance twice, final check) on the check model."""
+    split, support, relevance twice, final check) on the check model.
+    support_all counts once per chunk of a 30-claim answer, each chunk
+    (conservatively) sent every passage."""
+    from qa_agent.verify.support import SUPPORT_ALL_CHUNK_CLAIMS
     from qa_agent.verify.text import PASSAGE_TEXT_CHARS
 
     writer = ClaudeModel(server_fallback=False)
@@ -179,10 +182,12 @@ def _run_reservations() -> tuple[float, float, float]:
     def check(name: str) -> float:
         return checker._estimate_usd(system, passages, CLAUDE_CALL_PROFILES[name].max_tokens)
 
+    chunks = -(-30 // SUPPORT_ALL_CHUNK_CLAIMS)
     draft = writer._estimate_usd(system, passages, CLAUDE_CALL_PROFILES["draft"].max_tokens)
-    first = sum(check(n) for n in ("plan", "claim_split", "support_all", "relevance",
+    first = sum(check(n) for n in ("plan", "claim_split", *["support_all"] * chunks, "relevance",
                                    "relevance", "final_check"))
-    rewrite = sum(check(n) for n in ("claim_split", "support_all", "relevance", "relevance"))
+    rewrite = sum(check(n) for n in ("claim_split", *["support_all"] * chunks, "relevance",
+                                     "relevance"))
     return draft, first, rewrite
 
 

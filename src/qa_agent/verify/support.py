@@ -16,10 +16,13 @@ falling back to one call per claim for any claim the batched reply does
 not answer cleanly.
 
 check_claims_support_all (used when the verify model's primary is Claude,
-FallbackChain.prefers_single_call) sends every claim with its candidate
-passages in ONE call (prompt "support_all"; each cited passage once). Every
-answer gets the same span check and the same strongest-tier-first decision;
-a claim the reply does not settle goes through check_claims_support_batched.
+FallbackChain.prefers_single_call) sends the claims with their candidate
+passages in one call per chunk of up to SUPPORT_ALL_CHUNK_CLAIMS claims,
+chunks in parallel (prompt "support_all"; each cited passage once per
+chunk). A chunk whose reply hit the reply cap is split in two and asked
+again, never claim by claim. Every answer gets the same span check and the
+same strongest-tier-first decision; a claim the replies do not settle goes
+through check_claims_support_batched.
 
 Every path reads a passage through verify.text.passage_text: the same first
 PASSAGE_TEXT_CHARS characters the drafter saw, and the span check runs on
@@ -30,19 +33,28 @@ from __future__ import annotations
 
 import contextvars
 import json
+import logging
 import os
 import threading
 from concurrent.futures import FIRST_EXCEPTION, ThreadPoolExecutor, wait
 
 from qa_agent.evidence.tiers import TIER_1, TIER_2, TIER_3, TIER_BG
-from qa_agent.models import BaseModel
+from qa_agent.models import BaseModel, ModelUnavailableError, ReplyTruncatedError
 from qa_agent.prompts import SUPPORT_ALL_PROMPT, VERIFY_SUPPORT_BATCH_PROMPT, PromptStore
 from qa_agent.verify.text import PASSAGE_TEXT_CHARS, passage_text
+
+logger = logging.getLogger(__name__)
 
 VERDICTS = ("supported", "contradicted", "not_found")
 
 DEFAULT_SUPPORT_WORKERS = 4
 MAX_SUPPORT_WORKERS = 16
+
+# Claims per support_all call. Longer answers are cut into balanced chunks
+# checked in parallel: a 30-claim answer is two calls of 15, each well under
+# the support_all reply cap (config.CLAUDE_CALL_PROFILES) with Haiku's
+# thinking, and two shorter replies finish sooner than one long one.
+SUPPORT_ALL_CHUNK_CLAIMS = 15
 
 # Characters of each passage sent in the single support call: the shared
 # cap, so the checker sees exactly what the drafter saw.
@@ -382,15 +394,21 @@ def check_claims_support_all(
     *,
     fallback_model: BaseModel | None = None,
     workers: int | None = None,
+    chunk_claims: int | None = None,
 ) -> list[dict]:
-    """check_claims_support_batched in one model call for every claim.
+    """check_claims_support_batched in one model call per chunk of claims.
 
-    The user message numbers the claims that have candidate passages
-    ("<n>. <claim> [candidates: <id>, ...]", candidates strongest tier
-    first) and sends each of those passages once, as "[P<k> id=<id>]
-    (<tier>) <title>" and its passage_text (the first PASSAGE_TEXT_CHARS
-    characters, as the drafter saw them) on one line. The reply must be {"results": [{"claim_index", "passage_id",
-    "verdict", "span"}]}; a "P<k>" label is accepted as the id.
+    The claims that have candidate passages are cut, in order, into
+    balanced chunks of at most ``chunk_claims`` (default
+    SUPPORT_ALL_CHUNK_CLAIMS); the chunks run in parallel (at most
+    ``workers``, default support_workers(), at once), one model call each.
+    A chunk's user message numbers its claims from 1 ("<n>. <claim>
+    [candidates: <id>, ...]", candidates strongest tier first) and sends
+    each of their passages once, as "[P<k> id=<id>] (<tier>) <title>" and
+    its passage_text (the first PASSAGE_TEXT_CHARS characters, as the
+    drafter saw them) on one line. The reply must be {"results":
+    [{"claim_index", "passage_id", "verdict", "span"}]}; a "P<k>" label is
+    accepted as the id.
 
     Every answer gets the span check (_span_checked). A claim is decided
     from its answers walked in check order, exactly as the batched search
@@ -400,7 +418,14 @@ def check_claims_support_all(
     different answers for one passage, or a malformed reply) goes through
     check_claims_support_batched on ``fallback_model`` (default ``model``).
 
-    ModelUnavailableError from the single call propagates: the caller then
+    A chunk whose reply stopped at the reply cap (ReplyTruncatedError) is
+    split in two and both halves are asked again, in parallel; a half (or
+    a single claim) that still does not fit goes to the batched path. Only
+    one split: each support_all call is billed at its full reply cap, so a
+    model that keeps truncating costs at most three calls per chunk. A chunk that is
+    otherwise unavailable (ModelUnavailableError) sends its claims to the
+    batched path while the other chunks' answers are kept; when every
+    chunk is unavailable the first error propagates, and the caller then
     runs the batched path on its whole chain. Returns one result per item,
     in input order, shaped like check_claim_support's.
     """
@@ -411,21 +436,45 @@ def check_claims_support_all(
     if not asked:
         return results  # type: ignore[return-value]
 
-    labels: dict[str, str] = {}
-    for i in asked:
-        for pid, _ in candidates[i]:
-            labels.setdefault(pid, f"P{len(labels) + 1}")
-    claim_lines = "\n".join(
-        f"{n}. {' '.join(str(items[i][0]).split())} "
-        f"[candidates: {', '.join(pid for pid, _ in candidates[i])}]"
-        for n, i in enumerate(asked, 1)
-    )
-    passage_lines = "\n\n".join(_support_all_passage(label, pid, passages_by_id[pid])
-                                 for pid, label in labels.items())
-    response = model.generate(support_all_system_text(prompt_store),
-                              f"Claims:\n{claim_lines}\n\nPassages:\n{passage_lines}")
+    system_text = support_all_system_text(prompt_store)  # read in this thread
+    n_workers = workers or support_workers()
+    size = max(1, chunk_claims or SUPPORT_ALL_CHUNK_CLAIMS)
 
-    answers = _parse_support_all(response, asked, candidates, labels)
+    def ask(chunk: list[int], may_split: bool = True
+            ) -> tuple[dict[int, dict[str, dict]], list[int], list[BaseException]]:
+        """(answers, claims with no reply, unavailable errors) for one chunk.
+        A truncated chunk is split in two once (may_split); a half that
+        truncates again leaves its claims to the batched path."""
+        try:
+            return _support_all_call(chunk, items, candidates, passages_by_id, model,
+                                     system_text), [], []
+        except ReplyTruncatedError as exc:
+            if len(chunk) == 1 or not may_split:
+                logger.warning("support_all reply for %d claim(s) stopped at its reply cap (%s); "
+                               "checking them on the batched path", len(chunk), exc)
+                return {}, list(chunk), []
+            logger.warning("support_all reply for %d claims stopped at its reply cap; "
+                           "asking again in two halves", len(chunk))
+            answers: dict[int, dict[str, dict]] = {}
+            open_claims: list[int] = []
+            errors: list[BaseException] = []
+            halves = _balanced_chunks(chunk, (len(chunk) + 1) // 2)
+            for part in _map(lambda half: ask(half, may_split=False), halves, n_workers):
+                answers.update(part[0])
+                open_claims.extend(part[1])
+                errors.extend(part[2])
+            return answers, open_claims, errors
+        except ModelUnavailableError as exc:
+            return {}, list(chunk), [exc]
+
+    outcomes = _map(ask, _balanced_chunks(asked, size), n_workers)
+    errors = [err for _, _, errs in outcomes for err in errs]
+    answers: dict[int, dict[str, dict]] = {}
+    for part, _, _ in outcomes:
+        answers.update(part)
+    if errors and not answers:
+        raise errors[0]
+
     unresolved = []
     for i in asked:
         decided = _resolve_answers(candidates[i], answers.get(i, {}))
@@ -439,6 +488,44 @@ def check_claims_support_all(
         for i, result in zip(unresolved, rest):
             results[i] = result
     return results  # type: ignore[return-value]
+
+
+def _balanced_chunks(indices: list[int], size: int) -> list[list[int]]:
+    """``indices`` in order, cut into the fewest chunks of at most ``size``,
+    their lengths differing by at most one."""
+    count = -(-len(indices) // size)
+    base, extra = divmod(len(indices), count)
+    chunks, start = [], 0
+    for k in range(count):
+        end = start + base + (1 if k < extra else 0)
+        chunks.append(indices[start:end])
+        start = end
+    return chunks
+
+
+def _support_all_call(
+    chunk: list[int],
+    items: list[tuple[str, list[str]]],
+    candidates: list[list[tuple[str, dict]]],
+    passages_by_id: dict[str, dict],
+    model: BaseModel,
+    system_text: str,
+) -> dict[int, dict[str, dict]]:
+    """One support_all call for the claims at ``chunk``: span-checked answers
+    {item index: {passage id: result}}."""
+    labels: dict[str, str] = {}
+    for i in chunk:
+        for pid, _ in candidates[i]:
+            labels.setdefault(pid, f"P{len(labels) + 1}")
+    claim_lines = "\n".join(
+        f"{n}. {' '.join(str(items[i][0]).split())} "
+        f"[candidates: {', '.join(pid for pid, _ in candidates[i])}]"
+        for n, i in enumerate(chunk, 1)
+    )
+    passage_lines = "\n\n".join(_support_all_passage(label, pid, passages_by_id[pid])
+                                 for pid, label in labels.items())
+    response = model.generate(system_text, f"Claims:\n{claim_lines}\n\nPassages:\n{passage_lines}")
+    return _parse_support_all(response, chunk, candidates, labels)
 
 
 def _support_all_passage(label: str, pid: str, passage: dict) -> str:

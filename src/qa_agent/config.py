@@ -216,11 +216,12 @@ def model_price(model: str, prompt_tokens: int = 0) -> tuple[float, float] | Non
 # Each call reserves its worst case (prompt estimate at 3 characters a
 # token plus its full reply cap) and settles at its actual cost. With
 # twelve passages of up to 3,000 characters, a run without a rewrite
-# reserves at most about $0.13: the Opus draft about $0.12 (14K prompt
+# reserves at most about $0.15: the Opus draft about $0.12 (14K prompt
 # tokens at $4 plus 3,000 reply tokens at $20 per 1M) and the Haiku plan
-# and checks about $0.015. A rewrite reserves a second draft after the
-# first settled at its actual cost (about $0.05), about $0.22 in all.
-# $0.25 covers both with margin (two all-Opus runs needed $0.30 before).
+# and checks about $0.03 (support_all as two parallel chunks, each at its
+# 8,000-token cap). A rewrite reserves a second draft and its checks after
+# the first draft settled at its actual cost (about $0.05), about $0.24 in
+# all. $0.25 covers both (two all-Opus runs needed $0.30 before).
 CLAUDE_RUN_RESERVE_USD = 0.25
 
 
@@ -232,22 +233,38 @@ class ClaudeCallProfile:
     effort: str
 
 
+# Prompts the check model (ANTHROPIC_CHECK_MODEL, Haiku 5.5) runs; every
+# other prompt is the writer's (get_draft_model).
+CHECK_PROMPT_NAMES = frozenset({
+    "plan", "claim_split", "support_check", "support_batch", "support_all",
+    "relevance", "final_check", "quiz_judge",
+})
+
 # Per-prompt Claude settings, keyed by prompt name (prompts.PROMPT_NAMES),
 # for whichever Claude model makes the call. A question costs about $0.06:
 # one Opus 5.5 draft (about $0.05) plus the Haiku 5.5 plan and checks
-# (under $0.01); Haiku thinks within max_tokens too, so the caps stay.
+# (under $0.01). max_tokens covers thinking too, and Haiku 5.5 thinks even
+# at low effort: the 2026-12-09 Langfuse traces showed support_all at 612
+# text + 2,388 thinking tokens and at 1,476 + 1,524, both stopped at the old
+# 3,000 cap, while claim_split wrote up to 1,712 tokens for 22 claims and
+# final_check up to about 1,000. The check caps below are at least twice
+# what was seen (Haiku output costs $0.50 per 1M, so 8,000 tokens is $0.004
+# reserved); support_all is per chunk of at most
+# verify.support.SUPPORT_ALL_CHUNK_CLAIMS claims.
 CLAUDE_CALL_PROFILES: dict[str, ClaudeCallProfile] = {
-    "plan": ClaudeCallProfile(1500, "low"),
+    "plan": ClaudeCallProfile(3000, "low"),
     "draft": ClaudeCallProfile(3000, "medium"),
-    "claim_split": ClaudeCallProfile(2000, "low"),
-    "support_all": ClaudeCallProfile(3000, "low"),
-    "relevance": ClaudeCallProfile(1024, "low"),
-    "final_check": ClaudeCallProfile(2000, "low"),
+    "claim_split": ClaudeCallProfile(6000, "low"),
+    "support_check": ClaudeCallProfile(3000, "low"),
+    "support_batch": ClaudeCallProfile(4000, "low"),
+    "support_all": ClaudeCallProfile(8000, "low"),
+    "relevance": ClaudeCallProfile(2000, "low"),
+    "final_check": ClaudeCallProfile(3000, "low"),
     "explain": ClaudeCallProfile(3000, "low"),
     "quiz": ClaudeCallProfile(2500, "low"),  # 5 items plus 3 spares
     "guidance": ClaudeCallProfile(2000, "low"),
     "roadmap": ClaudeCallProfile(1500, "low"),
-    "quiz_judge": ClaudeCallProfile(300, "low"),
+    "quiz_judge": ClaudeCallProfile(1500, "low"),
 }
 # Any other prompt (or a system text no prompt name is known for).
 DEFAULT_CLAUDE_PROFILE = ClaudeCallProfile(2000, "low")

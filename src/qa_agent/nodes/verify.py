@@ -30,7 +30,13 @@ trigger a rewrite.
 Prune first: when a draft (the first one or the rewrite) fails only
 because some claims are not_found or fail the tier rules (nothing
 contradicted, every citation valid, the answer relevant), every sentence
-holding such a claim is removed. If at least PRUNE_MIN_CLAIMS verified
+holding such a claim is removed, with an uncited sentence no kept claim
+covers and the other half of an unsupported claim split over two
+sentences, then whatever no longer reads on its own (a sentence opening
+with "It"/"These"/"For this reason" after a removed one, a list lead-in
+left without items, a heading left without a section; see
+verify.text.cohere_removed). The claims of every removed sentence go with
+it. If at least PRUNE_MIN_CLAIMS verified
 claims (or PRUNE_MIN_SHARE of the claims) remain and the pruned text is
 still relevant (checked again), the attempt passes with the pruned text and
 the kept claims (verification_checks["pruned"] is True): on the first
@@ -78,6 +84,14 @@ from qa_agent.verify.rules import (
 )
 from qa_agent.verify.recheck import check_support
 from qa_agent.verify.text import (
+    BRACKET_RE,
+    LOCATE_MIN_OVERLAP,
+    WORD_RE,
+    cohere_removed as _cohere_removed,
+    content_words as _content_words,
+    heading_level as _heading_level,
+    is_heading_like as _is_heading_like,
+    is_content_sentence as _is_content_sentence,
     join_pieces as _join_pieces,
     locate_claim as _locate_claim,
     short_sentence as _short_sentence,
@@ -92,6 +106,24 @@ FAITHFULNESS_GATE = 0.95
 # least this many verified claims, or this share of all claims, remain.
 PRUNE_MIN_CLAIMS = 3
 PRUNE_MIN_SHARE = 0.6
+# A removed sentence's bold label ("**Overfitting.** ...") may stay to head
+# the kept sentence after it only when it reads as a heading: at most this
+# many words, none of _LABEL_VERBS or _LABEL_NEGATIONS (unless it opens with
+# how/why/...), no unverified claim placed in it, and every content word
+# vouched for by the question, a plan concept name or a kept verified claim
+# (unless it opens with how/why/...). "**Bias correction unnecessary in
+# practice.**" sums up its removed, unsupported sentence; kept, it would
+# read as an assertion carrying the next sentence's citation.
+PRUNE_LABEL_MAX_WORDS = 8
+_LABEL_VERBS = frozenset("""
+    is are was were be been being has have had does do did can cannot could will would should
+    may might must causes cause caused prevents prevent prevented reduces reduce reduced
+    increases increase increased improves improve improved leads lead makes make uses use
+    means mean shows show showed helps help works work needs need requires require
+    outperforms outperform beats beat gives give takes take
+""".split())
+_LABEL_LEADS = frozenset({"how", "why", "what", "when", "where", "which"})
+_LABEL_NEGATIONS = frozenset({"no", "not", "never", "none", "nothing", "nor", "neither", "cannot"})
 
 NO_EVIDENCE_REASON = "No evidence found for this question"
 NO_TIER_REASON = (
@@ -223,7 +255,8 @@ def verify_node(
     # the failure is just unsupported or not-tier-ok sentences; on the first
     # attempt this replaces the rewrite.
     if not verification_passed and has_evidence:
-        pruned = _prune_answer(question, draft, verified_claims, relevance, verify_model, prompt_store)
+        pruned = _prune_answer(question, draft, verified_claims, relevance, verify_model, prompt_store,
+                               plan=state.get("plan"))
         if pruned is not None:
             _replace_claims(store, run_id, pruned["claims"])
             result = _result(
@@ -394,6 +427,7 @@ def _prune_answer(
     relevance: dict,
     model: BaseModel,
     prompt_store: PromptStore,
+    plan: dict | None = None,
 ) -> dict | None:
     """The draft without the sentences holding unverified claims, or None.
 
@@ -401,11 +435,25 @@ def _prune_answer(
     none contradicted and the full answer relevant. Each claim is placed in
     the sentence(s) that match it best (text overlap, then cited ids); a
     sentence is kept only if every claim placed in it is supported and
-    tier_ok. None (rewrite, or abstain after the rewrite) when an
-    unverified claim cannot be placed, fewer than PRUNE_MIN_CLAIMS verified
-    claims and less than PRUNE_MIN_SHARE of the claims remain, the pruned
-    text cites nothing, or the pruned text is not relevant to the question
-    (checked again).
+    tier_ok. A statement no claim was placed in goes too when an unverified
+    claim placed in the sentence just before or after it covers at least
+    LOCATE_MIN_OVERLAP of its words (the other half of a claim split over
+    two sentences), or when it cites nothing and no kept claim covers it
+    that way (the final check would drop it as uncited, leaving what
+    follows it dangling). Then, until nothing changes, whatever no longer
+    reads on its own goes too (verify.text.cohere_removed: a "It ..." /
+    "These ..." / "For this reason ..." sentence after a removed one, a
+    lead-in without its list, a heading without its section), and its
+    claims are no longer kept. A removed sentence's bold label stays when
+    the next sentence on its line stays and _label_reads_as_heading (its
+    words vouched for by the question, the plan's concept names or a kept
+    claim). Pruning only removes text.
+
+    None (rewrite, or abstain after the rewrite) when an unverified claim
+    cannot be placed, fewer than PRUNE_MIN_CLAIMS verified claims and less
+    than PRUNE_MIN_SHARE of the claims remain, the pruned text cites
+    nothing, or the pruned text is not relevant to the question (checked
+    again).
 
     Returns {draft, cited_passage_ids, claims, relevance, summary}.
     """
@@ -425,12 +473,44 @@ def _prune_answer(
             if not where:
                 return None
             removed.update(where)
-    kept = [c for c, is_bad, where in zip(verified_claims, bad, placed)
-            if not is_bad and where and not removed.intersection(where)]
+    unsupported = set(removed)
+    words = [_content_words(BRACKET_RE.sub(" ", c.get("claim", "") or "")) for c in verified_claims]
+    bad_words = [w for w, is_bad in zip(words, bad) if is_bad]
+
+    def bad_next_to(i: int) -> list[set[str]]:
+        """Unverified claims placed in the sentence just before or after i."""
+        return [words[k] for k, is_bad in enumerate(bad)
+                if is_bad and any(abs(j - i) == 1 for j in placed[k])]
+
+    def kept_claims() -> list[int]:
+        return [k for k, (is_bad, where) in enumerate(zip(bad, placed))
+                if not is_bad and where and not removed.intersection(where)]
+
+    base_vocab = _content_words(question or "") | _plan_concept_words(plan)
+    labels: set[int] = set()
+    while True:
+        kept_ids = kept_claims()
+        holding = {i for k in kept_ids for i in placed[k]}
+        kept_words = [words[k] for k in kept_ids]
+        vocab = base_vocab.union(*kept_words)
+        unverified = {i for i, (sentence, _) in enumerate(pieces)
+                      if i not in removed and i not in holding and _is_content_sentence(sentence)
+                      and not _is_heading_like(pieces, i)
+                      and (_covered(sentence, bad_next_to(i))
+                           or (not extract_passage_ids(sentence) and not _covered(sentence, kept_words)))}
+        unsupported |= unverified
+        grown, labels = _cohere_removed(pieces, removed | unverified,
+                                        label_ok=lambda label: _label_reads_as_heading(
+                                            label, bad_words, vocab))
+        if grown == removed:
+            break
+        removed = grown
+
+    kept = [verified_claims[k] for k in kept_claims()]
     if not kept or (len(kept) < PRUNE_MIN_CLAIMS and len(kept) < PRUNE_MIN_SHARE * len(verified_claims)):
         return None
 
-    text = _join_pieces(pieces, removed)
+    text = _join_pieces(pieces, removed, labels)
     cited = extract_passage_ids(text)
     if not text or not cited:
         return None
@@ -438,14 +518,81 @@ def _prune_answer(
     if not pruned_relevance.get("relevant", False):
         return None
 
-    dropped = [_short_sentence(pieces[i][0]) for i in sorted(removed)]
-    listed = "; ".join(f'"{s}"' for s in dropped[:3])
-    if len(dropped) > 3:
-        listed += f" and {len(dropped) - 3} more"
+    dropped = [_short_sentence(pieces[i][0]) for i in sorted(unsupported)]
+    followers = [_short_sentence(pieces[i][0]) for i in sorted(removed - unsupported)
+                 if pieces[i][0].strip() and not _heading_level(pieces, i)]
     summary = (f"Answered with verified claims only; removed {len(dropped)} "
-               f"unsupported sentence(s): {listed}")
+               f"unsupported sentence(s): {_listed(dropped)}")
+    if followers:
+        summary += f"; removed {len(followers)} more that depended on them: {_listed(followers)}"
     return {"draft": text, "cited_passage_ids": cited, "claims": kept,
             "relevance": pruned_relevance, "summary": summary}
+
+
+def _covered(sentence: str, claim_words: list[set[str]]) -> bool:
+    """True when one claim holds at least LOCATE_MIN_OVERLAP of the
+    sentence's words: the sentence carries part of that claim (a claim
+    split over two sentences is placed in only one of them)."""
+    sentence_words = _content_words(BRACKET_RE.sub(" ", sentence))
+    return bool(sentence_words) and any(
+        len(sentence_words & cw) / len(sentence_words) >= LOCATE_MIN_OVERLAP for cw in claim_words)
+
+
+def _listed(sentences: list[str]) -> str:
+    listed = "; ".join(f'"{s}"' for s in sentences[:3])
+    if len(sentences) > 3:
+        listed += f" and {len(sentences) - 3} more"
+    return listed
+
+
+def _label_reads_as_heading(label: str, bad_words: list[set[str]],
+                            vocab: set[str] | None = None) -> bool:
+    """True when a removed sentence's bold label can stay as a heading: at
+    most PRUNE_LABEL_MAX_WORDS words, no _LABEL_VERBS or _LABEL_NEGATIONS
+    word unless it opens with how/why/..., no unverified claim placed in it
+    (at least LOCATE_MIN_OVERLAP of the claim's words in the label), and,
+    when ``vocab`` is given and it does not open with how/why/..., every
+    content word of it in ``vocab`` (the words of the question, the plan's
+    concept names and the kept verified claims; compared by _label_stem). A
+    label that only names what the kept text is about stays; one that
+    states something nothing kept vouches for ("Faster than SGD", "Bias
+    correction unnecessary in practice") goes with its sentence."""
+    words = WORD_RE.findall(BRACKET_RE.sub(" ", label).lower())
+    if not words or len(words) > PRUNE_LABEL_MAX_WORDS:
+        return False
+    leads = words[0] in _LABEL_LEADS
+    if not leads and set(words) & (_LABEL_VERBS | _LABEL_NEGATIONS):
+        return False
+    present = set(words)
+    if any(cw and len(cw & present) / len(cw) >= LOCATE_MIN_OVERLAP for cw in bad_words):
+        return False
+    if vocab is None or leads:
+        return True
+    known = {_label_stem(w) for w in vocab}
+    return all(_label_stem(w) in known for w in _content_words(BRACKET_RE.sub(" ", label)))
+
+
+def _label_stem(word: str) -> str:
+    """A crude stem for matching label words: no possessive, no plural."""
+    word = word.lower()
+    if word.endswith("'s"):
+        word = word[:-2]
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def _plan_concept_words(plan) -> set[str]:
+    """Content words of the plan's concept names (not its sub-questions)."""
+    words: set[str] = set()
+    concepts = plan.get("concepts") if isinstance(plan, dict) else None
+    for item in concepts or []:
+        term = item.get("term") if isinstance(item, dict) else item
+        if isinstance(term, str):
+            words |= _content_words(term)
+    return words
 
 
 # --- feedback and summary ---------------------------------------------------

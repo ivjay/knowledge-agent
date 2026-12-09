@@ -22,7 +22,13 @@ verification). Steps:
    one retry counts as a failure.
 
 The check passes when every sentence is cited, nothing is contradicted,
-the answer is relevant and completeness >= FINAL_COMPLETENESS_GATE.
+the answer is relevant and completeness >= FINAL_COMPLETENESS_GATE. The
+completeness gate is waived (record completeness_waived=True) when the
+judge says the passages answer the question directly and the question's
+own concept (the one whose sub-question is the question, case and
+punctuation aside) is covered: draft prompt v5 answers first and skips
+outline items the answer does not need (live run 9c4f2ef4852a abstained at
+0.40 with a direct, fully cited answer).
 
 When it fails only on uncited or contradicted sentences (or sentences that
 cite ids outside the run), those sentences are removed, with any heading,
@@ -58,6 +64,7 @@ from qa_agent.verify.claims import extract_passage_ids
 from qa_agent.verify.recheck import ranked_candidate_ids, recheck_text
 from qa_agent.verify.text import (
     PASSAGE_TEXT_CHARS,
+    cohere_removed,
     is_content_sentence,
     join_pieces,
     locate_claim,
@@ -173,12 +180,12 @@ def final_check_node(
                          sentence_count=len(code["numbered"]), **_code_fields(code))
         return _fail(langfuse, record, [MALFORMED_NOTE])
 
-    a = _assess(judged, concepts, code["numbered"])
+    a = _assess(judged, concepts, code["numbered"], question)
     fields = dict(
         coverage=a["coverage"], covered=a["covered"], concept_count=len(concepts),
         completeness=a["completeness"], contradictions=a["contradictions"],
         relevant=a["relevant"], relevance_score=a["relevance_score"],
-        answers_question=a["answers_question"],
+        answers_question=a["answers_question"], completeness_waived=a["completeness_waived"],
         sentence_count=len(code["numbered"]), recheck=recheck, **_code_fields(code),
     )
     problems = _problems(code, a)
@@ -191,8 +198,12 @@ def final_check_node(
         c["sentence"] for c in a["contradictions"]}
     if a["relevant"] and a["complete_ok"] and a["answers_ok"] and bad_sentences:
         bad = {code["numbered"][n - 1][0] for n in bad_sentences}
-        # A heading, label or list lead-in left with nothing under it goes too.
-        removed = bad | _orphaned_headers(pieces, bad, label_vocab)
+        # A sentence that points back at a removed one ("This forces ...")
+        # goes with it, as in verify's pruning (verify.text.cohere_removed);
+        # a heading, label or list lead-in left with nothing under it goes too.
+        grown, _ = cohere_removed(pieces, bad)
+        removed = grown | _orphaned_headers(pieces, grown, label_vocab)
+        followers = [short_sentence(pieces[i][0]) for i in sorted(grown - bad)]
         pruned = _prune(pieces, removed, claims, run_ids, label_vocab)
         if pruned is not None:
             dropped = [short_sentence(pieces[i][0]) for i in sorted(bad)]
@@ -214,11 +225,12 @@ def final_check_node(
                                  **prune_fields, **{**fields, **stale})
                 return _fail(langfuse, record, problems)
 
-            b = _assess(rejudged, concepts, p_code["numbered"])
+            b = _assess(rejudged, concepts, p_code["numbered"], question)
             fields.update(coverage=b["coverage"], covered=b["covered"],
                           completeness=b["completeness"], relevant=b["relevant"],
                           relevance_score=b["relevance_score"],
-                          answers_question=b["answers_question"])
+                          answers_question=b["answers_question"],
+                          completeness_waived=b["completeness_waived"])
             prune_fields["pruned_contradictions"] = b["contradictions"]
             later = _problems(p_code, b)
             if later:
@@ -231,6 +243,11 @@ def final_check_node(
                 listed += f" and {len(dropped) - 3} more"
             reason = (f"Answered after removing {len(dropped)} sentence(s) "
                       f"({'; '.join(problems)}): {listed}")
+            if followers:
+                more = "; ".join(f'"{s}"' for s in followers[:3])
+                if len(followers) > 3:
+                    more += f" and {len(followers) - 3} more"
+                reason += f"; removed {len(followers)} more that depended on them: {more}"
             record = _record(passed=True, reason=reason, **prune_fields, **fields)
             return _pass(langfuse, record, pruned["text"])
 
@@ -257,6 +274,7 @@ def _record(
     relevant: bool | None = None,
     relevance_score: float | None = None,
     answers_question: dict | None = None,
+    completeness_waived: bool = False,
     sentence_count: int | None = None,
     pruned: list[str] | None = None,
     kept_claims: int | None = None,
@@ -281,6 +299,7 @@ def _record(
         "relevant": relevant,
         "relevance_score": relevance_score,
         "answers_question": dict(answers_question) if answers_question else None,
+        "completeness_waived": completeness_waived,
         "sentence_count": sentence_count,
         "pruned": list(pruned or []),
         "kept_claims": kept_claims,
@@ -585,12 +604,15 @@ def _judge(verify_model: BaseModel, system: str, user: str, n_sentences: int,
     return None
 
 
-def _assess(judged: dict, concepts: list[dict], numbered: list[tuple[int, str]]) -> dict:
-    """{coverage, covered, completeness, complete_ok, contradictions (with
-    the sentence text), relevant, relevance_score, answers_question,
-    answers_ok} from one judgment. answers_ok is False on a "no" verdict or
-    a stated premise problem; a reply without the field (a v1 prompt) is
-    judged on the other checks alone."""
+def _assess(judged: dict, concepts: list[dict], numbered: list[tuple[int, str]],
+            question: str = "") -> dict:
+    """{coverage, covered, completeness, complete_ok, completeness_waived,
+    contradictions (with the sentence text), relevant, relevance_score,
+    answers_question, answers_ok} from one judgment. answers_ok is False on
+    a "no" verdict or a stated premise problem; a reply without the field
+    (a v1 prompt) is judged on the other checks alone. Below the gate,
+    complete_ok is still True (completeness_waived) when the verdict is
+    "direct" and the concept whose sub-question is ``question`` is covered."""
     coverage = [
         {"concept": n, "term": c["term"], "sub_question": c["sub_question"],
          "covered": bool(judged["coverage"].get(n, False))}
@@ -600,11 +622,17 @@ def _assess(judged: dict, concepts: list[dict], numbered: list[tuple[int, str]])
     completeness = covered / len(concepts) if concepts else None
     answers = judged.get("answers_question")
     answers_ok = answers is None or (answers["verdict"] != "no" and not answers["premise_problem"])
+    complete_ok = completeness is None or completeness >= FINAL_COMPLETENESS_GATE
+    key = _match_key(question)
+    waived = (not complete_ok and bool(key) and answers is not None
+              and answers["verdict"] == "direct" and not answers["premise_problem"]
+              and any(c["covered"] and _match_key(c["sub_question"]) == key for c in coverage))
     return {
         "coverage": coverage,
         "covered": covered,
         "completeness": completeness,
-        "complete_ok": completeness is None or completeness >= FINAL_COMPLETENESS_GATE,
+        "complete_ok": complete_ok or waived,
+        "completeness_waived": waived,
         "contradictions": [dict(c, text=short_sentence(numbered[c["sentence"] - 1][1]))
                            for c in judged["contradictions"]],
         "relevant": judged["relevant"],
@@ -612,6 +640,13 @@ def _assess(judged: dict, concepts: list[dict], numbered: list[tuple[int, str]])
         "answers_question": answers,
         "answers_ok": answers_ok,
     }
+
+
+def _match_key(value) -> str:
+    """Lower-case words of ``value`` (punctuation and spacing ignored)."""
+    if not isinstance(value, str):
+        return ""
+    return " ".join(re.findall(r"[a-z0-9']+", value.lower()))
 
 
 def _system_text(prompt_store: PromptStore) -> str:

@@ -388,7 +388,10 @@ _PLAN = {
 
 
 def test_draft_message_has_outline_in_concept_order_when_plan_present(prompt_store):
-    from qa_agent.nodes.draft import draft_node
+    """A v4-shape plan (question last): the question's concept moves first,
+    the rest keep their order, and the instruction is answer first (draft
+    v5, tests/unit/test_answer_first.py)."""
+    from qa_agent.nodes.draft import OUTLINE_INSTRUCTION, draft_node
 
     model = RecordingDraftModel()
     state = {"question": "How does the transformer attention mechanism work?",
@@ -400,17 +403,18 @@ def test_draft_message_has_outline_in_concept_order_when_plan_present(prompt_sto
     assert user.startswith("Question: How does the transformer attention mechanism work?\n\n")
     assert "Outline:\n" in user
     lines = [
-        "1. tokenization: What is tokenization?",
-        "2. transformer: What is a transformer?",
-        "3. attention: What is attention?",
-        "4. how it works: How does the transformer attention mechanism work?",
+        "1. how it works: How does the transformer attention mechanism work?",
+        "2. tokenization: What is tokenization?",
+        "3. transformer: What is a transformer?",
+        "4. attention: What is attention?",
     ]
     positions = [user.index(line) for line in lines]
     assert positions == sorted(positions)
-    assert "Answer in this order, defining each concept before using it." in user
+    assert OUTLINE_INSTRUCTION in user
+    assert "Answer in this order" not in user
     # Outline sits between the question and the passages; passage header unchanged
     assert user.index("Outline:") < user.index("Passages:\n")
-    assert user.index("Answer in this order") < user.index("Passages:\n")
+    assert user.index(OUTLINE_INSTRUCTION) < user.index("Passages:\n")
     assert "[Passage id=aaa111]" in user and "[Passage id=bbb222]" in user
 
 
@@ -610,10 +614,12 @@ def test_v4_draft_prompt_asks_for_a_citation_on_every_list_item(tmp_path):
     only. It keeps every v3 rule and the v3 opening (prompt_name_for reads
     the first 60 characters)."""
     from qa_agent.prompts import DRAFT_PROMPT, DRAFT_PROMPT_V3
+    from qa_agent.prompts import DRAFT_PROMPT_V4 as V4
 
-    text = " ".join(DRAFT_PROMPT.split())
-    assert DRAFT_PROMPT != DRAFT_PROMPT_V3
-    assert DRAFT_PROMPT[:60] == DRAFT_PROMPT_V3[:60]
+    # Draft v5 (answer first) keeps these v4 rules: tests/unit/test_answer_first.py.
+    text = " ".join(V4.split())
+    assert V4 != DRAFT_PROMPT_V3
+    assert V4[:60] == DRAFT_PROMPT_V3[:60] == DRAFT_PROMPT[:60]
     for phrase in ("every list item", "its own citation",
                    "does not cover the items under it",
                    "is deleted", "concept's name"):
@@ -622,12 +628,13 @@ def test_v4_draft_prompt_asks_for_a_citation_on_every_list_item(tmp_path):
     for rule in v3_rules:
         if "MUST end with a citation" in rule:
             continue  # v4 rewrites this rule
-        assert rule in DRAFT_PROMPT, rule
+        assert rule in V4, rule
 
     ps = PromptStore(db_path=tmp_path / "p.db")
     try:
         active = ps.get_active("draft")
-        assert active.version == 4 and active.text == DRAFT_PROMPT
+        assert active.version == 5 and active.text == DRAFT_PROMPT
+        assert ps.get_local("draft", 4).text == V4
         assert ps.get_local("draft", 3).text == DRAFT_PROMPT_V3
     finally:
         ps.close()
