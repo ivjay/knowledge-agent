@@ -31,8 +31,21 @@
       ],
       "publication_year": 2020,
       "source": "arXiv",
-      "cited_by_count": 8,
+      "cited_by_count": 9,
       "type": "preprint"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2166599391",
+      "title": "A backpropagation algorithm for neural networks based an 3D vector product",
+      "doi": "10.1109/ijcnn.1993.713984",
+      "abstract": "A 3D vector version of the backpropagation algorithm is proposed for multilayered neural networks in which vector product operation is performed, and whose weights, threshold values, input and output signals are all 3D real numbered vectors. This new algorithm can be used to learn patterns consisted of 3D vectors in a natural way. The XOR problem was used to successfully test the new formulation.",
+      "authors": [
+        "Tohru Nitta"
+      ],
+      "publication_year": 2005,
+      "source": "IEEE International Conference on Neural Networks/IEEE ... International Conference on Neural Networks",
+      "cited_by_count": 16,
+      "type": "conference-paper"
     },
     {
       "openalex_id": "https://openalex.org/W2335200906",
@@ -48,19 +61,6 @@
       "source": "International Journal of Computer Science and Information Technology",
       "cited_by_count": 38,
       "type": "article"
-    },
-    {
-      "openalex_id": "https://openalex.org/W2166599391",
-      "title": "A backpropagation algorithm for neural networks based an 3D vector product",
-      "doi": "10.1109/ijcnn.1993.713984",
-      "abstract": "A 3D vector version of the backpropagation algorithm is proposed for multilayered neural networks in which vector product operation is performed, and whose weights, threshold values, input and output signals are all 3D real numbered vectors. This new algorithm can be used to learn patterns consisted of 3D vectors in a natural way. The XOR problem was used to successfully test the new formulation.",
-      "authors": [
-        "Tohru Nitta"
-      ],
-      "publication_year": 2005,
-      "source": "IEEE International Conference on Neural Networks/IEEE ... International Conference on Neural Networks",
-      "cited_by_count": 16,
-      "type": "conference-paper"
     },
     {
       "openalex_id": "https://openalex.org/W7248924233",

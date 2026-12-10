@@ -20,42 +20,50 @@ from qa_agent.models import (
 def test_ollama_model_defaults(monkeypatch):
     monkeypatch.delenv("OLLAMA_MODEL", raising=False)
     monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
+    monkeypatch.delenv("OLLAMA_NUM_CTX", raising=False)
     model = OllamaModel()
     assert model.name() == "qwen2.5:7b"
-    assert model._base_url == "http://localhost:11434/v1"
+    assert model._base_url == "http://localhost:11434"
+    assert model._num_ctx == 16384
 
 
 def test_ollama_model_normalizes_v1_url():
-    model = OllamaModel(model_name="llama3.2:1b", base_url="http://localhost:11434/v1/")
+    model = OllamaModel(model_name="llama3.2:1b", base_url="http://localhost:11434/v1/", num_ctx=8192)
     assert model.name() == "llama3.2:1b"
-    assert model._base_url == "http://localhost:11434/v1"
+    assert model._base_url == "http://localhost:11434"
+    assert model._num_ctx == 8192
 
 
-def test_ollama_model_generate_uses_openai_chat_endpoint():
+def test_ollama_model_generate_uses_native_chat_endpoint():
     mock_response = MagicMock()
     mock_response.json.return_value = {
-        "choices": [{"message": {"content": json.dumps({"search_terms": ["attention"]})}}],
-        "usage": {"prompt_tokens": 12, "completion_tokens": 8},
+        "message": {"content": json.dumps({"search_terms": ["attention"]})},
+        "prompt_eval_count": 12,
+        "eval_count": 8,
     }
     mock_response.raise_for_status = MagicMock()
 
     mock_client = MagicMock()
     mock_client.post.return_value = mock_response
 
-    model = OllamaModel(model_name="qwen2.5:7b")
+    model = OllamaModel(model_name="qwen2.5:7b", num_ctx=16384)
     model._client = mock_client
 
     output = model.generate("Plan system prompt", "How does attention work?")
     assert json.loads(output) == {"search_terms": ["attention"]}
     mock_client.post.assert_called_once_with(
-        "/chat/completions",
+        "/api/chat",
         json={
             "model": "qwen2.5:7b",
             "messages": [
                 {"role": "system", "content": "Plan system prompt"},
                 {"role": "user", "content": "How does attention work?"},
             ],
-            "temperature": 0.0,
+            "stream": False,
+            "options": {
+                "temperature": 0.0,
+                "num_ctx": 16384,
+            },
         },
     )
 

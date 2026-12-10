@@ -4,5 +4,90 @@
     "query": "backpropagation algorithm definition",
     "max_results": 5
   },
-  "response": []
+  "response": [
+    {
+      "s2_id": "8b1cb784cc8a7462953b4ea30a6572f493de4d1e",
+      "title": "Research on Quantitative Inversion Characterization of High-Definition Electrical Imaging Logging in Oil-Based Mud Based on BPNN and MPGA-LM Algorithm",
+      "doi": "10.1190/geo2023-0468.1",
+      "arxiv_id": null,
+      "abstract": "Electrical imaging logging in OBM (oil-based mud) has been developed for some time and is gradually playing an important role in the description of deep carbonate and shale reservoirs. Quantitative characterization of reservoir rock parameters such as resistivity is one of the most innovative developments in this field. The development of this technology needs to address and resolve four core issues: a wide range of parameter variations, removal of mud-cake influence in low-resistivity formations, dielectric rollover in high-resistivity formations, and multi-frequency dielectric dispersion effects. To address the aforementioned issues, the joint use of a BPNN (Backpropagation neural network) and the MPGA (multiple population genetic algorithm)-LM (Levenberg-Marquardt) algorithm for high-resolution quantitative imaging is proposed. First, using the theory of physics model-driven approach, numerical simulation is utilized to calculate the well logging response data under the influence of multiple parameters, thereby establishing a forward response database. Then, within the forward response database, the instrument response function is fitted using BPNN, to compress the data volume. Next, based on the fitted response function, an inversion method for three parameters, including reservoir rock resistivity, permittivity, and plate standoff, is established using the LM algorithm optimized with MPGA. The results indicate that the use of a three-layer BPNN enables rapid and accurate calculation of the electrical imaging logging response in OBM. The calculation of a single point only requires 0.1 ms with an accuracy of over 99%. The MPGA-LM algorithm exhibits stronger stability and improved inversion accuracy, with a single point inversion time of only 2 ms, and contributes to the high-definition quantitative description of electrical imaging logging in OBM, which is important in characterizing formation structures, distinguishing formation fractures etc.",
+      "authors": [
+        "Jian-Shen Gao",
+        "Yani Ma",
+        "Liming Jiang",
+        "Chun-Li Lu",
+        "JunCheng Shi"
+      ],
+      "publication_year": 2024,
+      "venue": "Geophysics",
+      "cited_by_count": 4,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "eaf372e7ac796cefd2cfaedd25f1930ba83f2b8b",
+      "title": "Backpropagation algorithm with fractional derivatives",
+      "doi": "10.1051/ITMCONF/20182100004",
+      "arxiv_id": null,
+      "abstract": "The paper presents a model of a neural network with a novel backpropagation rule, which uses a fractional order derivative mechanism. Using the Grunwald Letnikow definition of the discrete approximation of the fractional derivative, the author proposed the smooth modeling of the transition functions of a single neuron. On this basis, a new concept of a modified backpropagation algorithm was proposed that uses the fractional derivative mechanism both for modeling the dynamics of individual neurons and for minimizing the error function. The description of the signal flow through the neural network and the mechanism of smooth shape control of the activation functions of individual neurons are given. The model of minimization of the error function is presented, which takes into account the possibility of changes in the characteristics of individual neurons. For the proposed network model, example courses of the learning processes are presented, which prove the convergence of the learning process for different shapes of the transition function. The proposed algorithm allows the learning process to be conducted with a smooth modification of the shape of the transition function without the need for modifying the IT model of the designed neural network. The proposed network model is a new tool that can be used in signal classification tasks.",
+      "authors": [
+        "Z. Gom\u00f3\u0142ka"
+      ],
+      "publication_year": 2018,
+      "venue": "",
+      "cited_by_count": 7,
+      "publication_types": null
+    },
+    {
+      "s2_id": "80063f6b0cde16ca299ad19b5b3e871b1729b5d9",
+      "title": "Design and Simulation of a Multilayer Chemical Neural Network That Learns via Backpropagation",
+      "doi": "10.1162/artl_a_00405",
+      "arxiv_id": null,
+      "abstract": "Abstract The design and implementation of adaptive chemical reaction networks, capable of adjusting their behavior over time in response to experience, is a key goal for the fields of molecular computing and DNA nanotechnology. Mainstream machine learning research offers powerful tools for implementing learning behavior that could one day be realized in a wet chemistry system. Here we develop an abstract chemical reaction network model that implements the backpropagation learning algorithm for a feedforward neural network whose nodes employ the nonlinear \u201cleaky rectified linear unit\u201d transfer function. Our network directly implements the mathematics behind this well-studied learning algorithm, and we demonstrate its capabilities by training the system to learn a linearly inseparable decision surface, specifically, the XOR logic function. We show that this simulation quantitatively follows the definition of the underlying algorithm. To implement this system, we also report ProBioSim, a simulator that enables arbitrary training protocols for simulated chemical reaction networks to be straightforwardly defined using constructs from the host programming language. This work thus provides new insight into the capabilities of learning chemical reaction networks and also develops new computational tools to simulate their behavior, which could be applied in the design and implementations of adaptive artificial life.",
+      "authors": [
+        "M. Lakin"
+      ],
+      "publication_year": 2023,
+      "venue": "Artificial Life",
+      "cited_by_count": 16,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "946f4d1a8d9a1b9e7cc8ef337984cd430a42902f",
+      "title": "In Search of Goodness: Large Scale Benchmarking of Goodness Functions for the Forward-Forward Algorithm",
+      "doi": "10.48550/arXiv.2511.18567",
+      "arxiv_id": "2511.18567",
+      "abstract": "The Forward-Forward (FF) algorithm offers a biologically plausible alternative to backpropagation, enabling neural networks to learn through local updates. However, FF's efficacy relies heavily on the definition of\"goodness\", which is a scalar measure of neural activity. While current implementations predominantly utilize a simple sum-of-squares metric, it remains unclear if this default choice is optimal. To address this, we benchmarked 21 distinct goodness functions across four standard image datasets (MNIST, FashionMNIST, CIFAR-10, STL-10), evaluating classification accuracy, energy consumption, and carbon footprint. We found that certain alternative goodness functions inspired from various domains significantly outperform the standard baseline. Specifically, \\texttt{game\\_theoretic\\_local} achieved 97.15\\% accuracy on MNIST, \\texttt{softmax\\_energy\\_margin\\_local} reached 82.84\\% on FashionMNIST, and \\texttt{triplet\\_margin\\_local} attained 37.69\\% on STL-10. Furthermore, we observed substantial variability in computational efficiency, highlighting a critical trade-off between predictive performance and environmental cost. These findings demonstrate that the goodness function is a pivotal hyperparameter in FF design. We release our code on \\href{https://github.com/aryashah2k/In-Search-of-Goodness}{Github} for reference and reproducibility.",
+      "authors": [
+        "Arya Shah",
+        "Vaibhav Tripathi"
+      ],
+      "publication_year": 2025,
+      "venue": "arXiv.org",
+      "cited_by_count": 2,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "a76e79bff7fa8e90cd6b2595cff6fb1b5665b084",
+      "title": "On the complex backpropagation algorithm",
+      "doi": "10.1109/78.127967",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "N. Benvenuto",
+        "F. Piazza"
+      ],
+      "publication_year": 1992,
+      "venue": "IEEE Transactions on Signal Processing",
+      "cited_by_count": 485,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
 }

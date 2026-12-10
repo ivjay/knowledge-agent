@@ -158,18 +158,22 @@ class GroqModel(BaseModel):
 
 
 class OllamaModel(BaseModel):
-    """Local model running via Ollama's OpenAI-compatible API."""
+    """Local model running via Ollama's native chat API with explicit context size."""
 
     def __init__(
         self,
         model_name: str | None = None,
         base_url: str | None = None,
-        timeout: float = 120.0,
+        timeout: float = 180.0,
+        num_ctx: int | None = None,
     ):
         self._model_name = model_name or os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
         raw_url = (base_url or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")).rstrip("/")
-        self._base_url = raw_url if raw_url.endswith("/v1") else f"{raw_url}/v1"
+        if raw_url.endswith("/v1"):
+            raw_url = raw_url[:-3]
+        self._base_url = raw_url
         self._timeout = timeout
+        self._num_ctx = num_ctx if num_ctx is not None else int(os.getenv("OLLAMA_NUM_CTX", "16384"))
         self._client = None
 
     def _get_client(self):
@@ -185,25 +189,28 @@ class OllamaModel(BaseModel):
     def generate(self, system: str, user: str) -> str:
         client = self._get_client()
         resp = client.post(
-            "/chat/completions",
+            "/api/chat",
             json={
                 "model": self._model_name,
                 "messages": [
                     {"role": "system", "content": system},
                     {"role": "user", "content": user},
                 ],
-                "temperature": 0.0,
+                "stream": False,
+                "options": {
+                    "temperature": 0.0,
+                    "num_ctx": self._num_ctx,
+                },
             },
         )
         resp.raise_for_status()
         data = resp.json()
-        text = data["choices"][0]["message"]["content"]
+        text = data["message"]["content"]
 
         usage = {}
-        if "usage" in data:
-            u = data["usage"]
-            usage["input_tokens"] = u.get("prompt_tokens", 0)
-            usage["output_tokens"] = u.get("completion_tokens", 0)
+        if "prompt_eval_count" in data or "eval_count" in data:
+            usage["input_tokens"] = data.get("prompt_eval_count", 0)
+            usage["output_tokens"] = data.get("eval_count", 0)
 
         _record_generation(self._model_name, system, user, text, usage)
         return text

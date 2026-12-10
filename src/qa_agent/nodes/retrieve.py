@@ -158,13 +158,26 @@ def retrieve_node(
             all_passages.append(p)
             source_counts["wikipedia"] = source_counts.get("wikipedia", 0) + 1
 
-    # Index all passages for hybrid search
+    # Index all passages for hybrid search and rank them for the question
     index_entries = [
         {"id": p["id"], "text": f"{p['title']}. {p['text']}", "source": p["source"], "tier": p["tier"]}
         for p in all_passages if p.get("text")
     ]
     if index_entries:
         index.add_passages(index_entries)
+        ranked = index.search(question, top_k=max(20, len(all_passages)))
+        by_id = {p["id"]: p for p in all_passages}
+        ordered: list[dict] = []
+        seen_ids: set[str] = set()
+        for hit in ranked:
+            pid = hit.get("id")
+            if pid in by_id and pid not in seen_ids:
+                ordered.append(by_id[pid])
+                seen_ids.add(pid)
+        for p in all_passages:
+            if p["id"] not in seen_ids:
+                ordered.append(p)
+        all_passages = ordered
 
     langfuse = get_client()
     langfuse.update_current_span(

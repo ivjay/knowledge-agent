@@ -104,6 +104,7 @@ def build_judge_model(
             model=ollama_model,
             base_url=clean_url,
             temperature=0.0,
+            generation_kwargs={"num_ctx": int(os.getenv("OLLAMA_NUM_CTX", "16384"))},
         )
     if provider == "gemini":
         from deepeval.models import GeminiModel as DeepEvalGeminiModel
@@ -119,15 +120,33 @@ def build_judge_model(
     raise ValueError(f"Unsupported judge provider: {judge_provider!r}")
 
 
-def build_test_case(question_item: dict[str, Any], pipeline_result: dict[str, Any]):
+def build_test_case(
+    question_item: dict[str, Any],
+    pipeline_result: dict[str, Any],
+    max_context_passages: int = 10,
+):
     """Convert a QA pipeline run result into a DeepEval LLMTestCase."""
     from deepeval.test_case import LLMTestCase
 
-    retrieval_context = [
-        p["text"]
+    # Match the top-ranked passages seen by draft_node (plus any cited IDs)
+    passages = [
+        p
         for p in pipeline_result.get("passages", [])
-        if isinstance(p, dict) and p.get("text")
+        if isinstance(p, dict) and (p.get("text") or "").strip()
     ]
+    cited_ids = set(pipeline_result.get("cited_passage_ids", []))
+    selected: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for p in passages[:max_context_passages]:
+        selected.append(p)
+        if p.get("id"):
+            seen_ids.add(p["id"])
+    for p in passages[max_context_passages:]:
+        if p.get("id") in cited_ids and p.get("id") not in seen_ids:
+            selected.append(p)
+            seen_ids.add(p["id"])
+
+    retrieval_context = [p["text"].strip() for p in selected]
     actual_output = pipeline_result.get("draft", "") or ""
 
     return LLMTestCase(

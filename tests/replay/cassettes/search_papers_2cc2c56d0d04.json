@@ -21,20 +21,6 @@
       "type": "book-chapter"
     },
     {
-      "openalex_id": "https://openalex.org/W4403705247",
-      "title": "Self-Attention Limits Working Memory Capacity of Transformer-Based Models",
-      "doi": "10.48550/arxiv.2409.10715",
-      "abstract": "Recent work on Transformer-based large language models (LLMs) has revealed striking limits in their working memory capacity, similar to what has been found in human behavioral studies. Specifically, these models' performance drops significantly on N-back tasks as N increases. However, there is still a lack of mechanistic interpretability as to why this phenomenon would arise. Inspired by the executive attention theory from behavioral sciences, we hypothesize that the self-attention mechanism within Transformer-based models might be responsible for their working memory capacity limits. To test this hypothesis, we train vanilla decoder-only transformers to perform N-back tasks and find that attention scores gradually aggregate to the N-back positions over training, suggesting that the model masters the task by learning a strategy to pay attention to the relationship between the current position and the N-back position. Critically, we find that the total entropy of the attention score matrix increases as N increases, suggesting that the dispersion of attention scores might be the cause of the capacity limit observed in N-back tasks. Our findings thus offer insights into the shared role of attention in both human and artificial intelligence. Moreover, the limitations of the self-attention mechanism revealed in the current study could inform future efforts to design more powerful model architectures with enhanced working memory capacity and cognitive capabilities.",
-      "authors": [
-        "Dongyu Gong",
-        "Hantao Zhang"
-      ],
-      "publication_year": 2024,
-      "source": "arXiv",
-      "cited_by_count": 12,
-      "type": "preprint"
-    },
-    {
       "openalex_id": "https://openalex.org/W2946567085",
       "title": "Adaptive Attention Span in Transformers",
       "doi": "10.18653/v1/p19-1032",
@@ -49,6 +35,20 @@
       "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
       "cited_by_count": 289,
       "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4403705247",
+      "title": "Self-Attention Limits Working Memory Capacity of Transformer-Based Models",
+      "doi": "10.48550/arxiv.2409.10715",
+      "abstract": "Recent work on Transformer-based large language models (LLMs) has revealed striking limits in their working memory capacity, similar to what has been found in human behavioral studies. Specifically, these models' performance drops significantly on N-back tasks as N increases. However, there is still a lack of mechanistic interpretability as to why this phenomenon would arise. Inspired by the executive attention theory from behavioral sciences, we hypothesize that the self-attention mechanism within Transformer-based models might be responsible for their working memory capacity limits. To test this hypothesis, we train vanilla decoder-only transformers to perform N-back tasks and find that attention scores gradually aggregate to the N-back positions over training, suggesting that the model masters the task by learning a strategy to pay attention to the relationship between the current position and the N-back position. Critically, we find that the total entropy of the attention score matrix increases as N increases, suggesting that the dispersion of attention scores might be the cause of the capacity limit observed in N-back tasks. Our findings thus offer insights into the shared role of attention in both human and artificial intelligence. Moreover, the limitations of the self-attention mechanism revealed in the current study could inform future efforts to design more powerful model architectures with enhanced working memory capacity and cognitive capabilities.",
+      "authors": [
+        "Dongyu Gong",
+        "Hantao Zhang"
+      ],
+      "publication_year": 2024,
+      "source": "arXiv",
+      "cited_by_count": 12,
+      "type": "preprint"
     },
     {
       "openalex_id": "https://openalex.org/W7171648951",
@@ -79,7 +79,7 @@
       ],
       "publication_year": 2021,
       "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
-      "cited_by_count": 1769,
+      "cited_by_count": 1778,
       "type": "conference-paper"
     }
   ]
