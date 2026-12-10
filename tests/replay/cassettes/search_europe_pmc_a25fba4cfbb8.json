@@ -1,0 +1,60 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "transformer attention mechanism explanation",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "PoSeViT-X: Explainable Multimodal Vision Transformer for AI-Assisted Yoga Pose Assessment and Corrective Feedback",
+      "doi": "10.21203/rs.3.rs-11731573/v1",
+      "abstract": "<title>Abstract</title>  <p>  Yoga has gradually evolved from meditative exercise to one of the most popular physical exercise regimes. With online platforms becoming the dominant mode of instruction for millions of Do-It-Yourself yogis, there is a clear need for postural correctness in terms of biomechanics for safe practice. Traditional AI-based posture assessment systems have relied heavily on fixed angular thresholding of skeleton key points, which are calculated from human body measurements a simple yet effective approach that works effectively for basic postures in controlled environments but fails in the face of the diversity of human body proportions, potential self-occlusion and subtle pose variations. We present  <bold>PoSeViT-X</bold>  , a posture assessment framework that integrates three closely coupled components: the MediaPipe BlazePose landmark extractor to represent the body pose as a structured geometry, a fine-tuned Vision Transformer (ViT-B/16) that jointly reasons over the appearance and geometry of the skeleton to classify postures, and a dual layer of explainability Grad-CAM attention saliency and Local Interpretable Model-agnostic Explanations (LIME) feature attribution to produce practitioner-understandable feedback. The methodological contribution of the framework is not any individual component, BlazePose, ViT, Grad-CAM, and LIME are all well-established methods it is the combination of these components, in which 196 image-patch embeddings and 33 explicit per-landmark tokens are concatenated prior to the first transformer block, such that each attention head in each transformer layer is provided access to both modalities, and a Corrective Feedback Decoder that takes the model's own Grad-CAM/LIME attribution scores (not a separate downstream heuristic) and serves to generate natural-language correction text, making the explanation mechanism a load-bearing element of the framework rather than a post-hoc add-on. The framework is designed to be evaluated on three different datasets: the hierarchical Yoga-82 benchmark, an in-the-wild Kaggle yoga corpus and YogaLab-1K dataset.  </p>",
+      "authors": [
+        "Vanitha G",
+        "Inturi S",
+        "Rajeswari R",
+        "B I."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "TransformerCas9: an interpretable multi-scale Transformer with hierarchical attention for CRISPR/Cas9 sgRNA activity prediction",
+      "doi": "10.21203/rs.3.rs-11574502/v1",
+      "abstract": "<title>Abstract</title>  <p>  Background  Accurate prediction of single-guide RNA (sgRNA) activity is critical for effective CRISPR/Cas9 genome editing. Despite substantial advances in computational modeling, existing approaches remain limited by suboptimal predictive performance, restricted generalizability across diverse Cas9 variants, and insufficient interpretability. Results  We present TransformerCas9, an interpretable Transformer-based framework that integrates multi-scale K-mer encoding with a hierarchical attention mechanism to simultaneously capture local sequence features and long-range contextual dependencies, offering a new framework for accurate sgRNA activity prediction. Systematic analyses of the contributions of key architectural components and biological features further demonstrate the effectiveness of the proposed framework. On the HT_Cas9_Test benchmark dataset, TransformerCas9 achieves a Spearman correlation coefficient of 0.788 and a Pearson correlation coefficient of 0.790, surpassing all evaluated baseline models. Furthermore, across seven datasets encompassing wild-type, high-fidelity, and PAM-flexible SpCas9 variants, TransformerCas9 consistently outperforms six state-of-the-art approaches, achieving the highest performance on five datasets and the best overall ranking among all evaluated methods. Interpretability analyses leveraging intrinsic attention weights, Integrated Gradients attribution paired with in silico perturbation, and complementary explanation approaches consistently highlight biologically relevant sequence determinants associated with sgRNA activity, supporting the biological plausibility of the learned representations. Conclusions  <bold>O</bold>  ur work introduces TransformerCas9 as an accurate, robust, and interpretable framework for sgRNA activity prediction, which adopts multi-scale K-mer encoding, multi-head self-attention mechanism and a tailored MLA module to learn comprehensive sequence representations, providing a practical tool for CRISPR guide RNA design.  </p>",
+      "authors": [
+        "Song Q",
+        "Li J",
+        "Liu H",
+        "Chen L",
+        "Zhai Z",
+        "Qi J",
+        "Cao J",
+        "Han B",
+        "Liu F."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Explainability in transformer-based models: methods, tools, and applications in natural language processing and bioinformatics.",
+      "doi": "10.1093/bib/bbag447",
+      "abstract": "In recent years, Transformer-based models have become state of the art in natural language processing (NLP) and have achieved exceptional performance in a wide range of tasks. Their impact has extended to critical domains such as healthcare and bioinformatics. Transformer models are nonlinear and complex, making it challenging for researchers to understand different aspects of model performance and decision-making processes. Given the widespread use of these models in data processing, particularly in applications related to human health, the need for interpretable and transparent models has become essential. The goal of this paper is to provide a comprehensive review of explainability methods for transformer models, as well as the interpretability tools commonly used in NLP and bioinformatics. First, interpretable methods in different domains are broadly categorized. It then presents a focused discussion on strategies for explaining transformer-based models. By analyzing and comparing these methods, their strengths, applicability to transformers, and limitations are highlighted. As model complexity increases, understanding model behavior becomes more challenging. Explainability techniques can help address this gap and support tasks such as error diagnostics, model improvement, and other applications. Greater clarity in a model's decision-making process can increase user confidence. Interpretable models are particularly important in critical applications such as drug design, where they can support deeper investigation and facilitate new discoveries. Finally, this paper outlines potential directions for future research.",
+      "authors": [
+        "Karimi NM",
+        "Rezaeian M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43016167",
+      "url": "https://europepmc.org/article/MED/43016167"
+    }
+  ]
+}

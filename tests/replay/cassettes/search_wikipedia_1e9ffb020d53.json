@@ -1,0 +1,33 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "What is the backpropagation algorithm?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Backpropagation",
+      "abstract": "In machine learning, backpropagation is a gradient computation method commonly used for training a neural network in computing parameter updates.",
+      "url": "https://en.wikipedia.org/wiki/Backpropagation",
+      "source": "wikipedia",
+      "word_count": 6051,
+      "timestamp": "2026-11-20T04:53:58Z"
+    },
+    {
+      "title": "Geoffrey Hinton",
+      "abstract": "Geoffrey Everest Hinton is a British-Canadian computer scientist, cognitive scientist, cognitive psychologist and Nobel Prize laureate known for his work on artificial neural networks, which earned him the title \"the Godfather of AI\".",
+      "url": "https://en.wikipedia.org/wiki/Geoffrey_Hinton",
+      "source": "wikipedia",
+      "word_count": 6854,
+      "timestamp": "2026-12-10T05:05:20Z"
+    },
+    {
+      "title": "Machine learning",
+      "abstract": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions.",
+      "url": "https://en.wikipedia.org/wiki/Machine_learning",
+      "source": "wikipedia",
+      "word_count": 16734,
+      "timestamp": "2026-12-03T23:15:58Z"
+    }
+  ]
+}

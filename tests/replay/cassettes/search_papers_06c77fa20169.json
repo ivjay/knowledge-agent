@@ -1,0 +1,82 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "transformer attention mechanism process",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4393970315",
+      "title": "Fault detection of complicated processes based on an enhanced transformer network with graph attention mechanism",
+      "doi": "10.1016/j.psep.2024.04.012",
+      "abstract": null,
+      "authors": [
+        "Yuping Cao",
+        "Xiaoguang Tang",
+        "Xiaogang Deng",
+        "Ping Wang"
+      ],
+      "publication_year": 2024,
+      "source": "Process Safety and Environmental Protection",
+      "cited_by_count": 35,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4386457673",
+      "title": "Reducing carbon emissions in the architectural design process via transformer with cross-attention mechanism",
+      "doi": "10.3389/fevo.2023.1249308",
+      "abstract": "Introduction The construction industry is one of the world\u2019s largest carbon emitters, accounting for around 40% of total emissions. Therefore, reducing carbon emissions from the construction sector is critical to global climate change mitigation. However, traditional architectural design methods have some limitations, such as difficulty in considering complex interaction relationships and a large amount of architectural data, so machine learning can assist architectural design in improving design efficiency and reducing carbon emissions. Methods This study aims to reduce carbon emissions in the architectural design by using a Transformer with a cross-attention mechanism model. We aim to use machine learning methods to generate optimized building designs that reduce carbon emissions during their use and construction. We train the model on the building design dataset and its associated carbon emissions dataset and use a cross-attention mechanism to let the model focus on different aspects of the building design to achieve the desired outcome. We also use predictive modelling to predict energy consumption and carbon emissions to help architects make more sustainable decisions. Results and discussion Experimental results demonstrate that our model can generate optimized building designs to reduce carbon emissions during their use and construction. Our model can also predict a building\u2019s energy consumption and carbon emissions, helping architects make more sustainable decisions. Using Transformers with cross-attention mechanism models to reduce carbon emissions in the building design process can contribute to climate change mitigation. This approach could help architects better account for carbon emissions and energy consumption and produce more sustainable building designs. In addition, the method can also guide future building design and decision-making by predicting building energy consumption and carbon emissions.",
+      "authors": [
+        "Huadong Li",
+        "Xia Yang",
+        "Hai Luo Zhu"
+      ],
+      "publication_year": 2023,
+      "source": "Frontiers in Ecology and Evolution",
+      "cited_by_count": 5,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W7241992792",
+      "title": "Hybrid Quantum-Classical Attention Mechanisms for Parameter-Efficient Transformers in Natural Language Processing",
+      "doi": "10.21203/rs.3.rs-11371769/v1",
+      "abstract": "Transformer architectures have become the foundation of modern natural language processing systems. Despite their empirical success, the standard self-attention mechanism suffers from quadratic computational complexity with respect to sequence length and accounts for a substantial fraction of trainable parameters. Quantum computing, through superposition, entanglement, and interference, offers a different computational paradigm that may supply novel inductive biases for representation learning and sequence modeling. We introduce the Hybrid Quantum-Classical Transformer (HQCT), which integrates variational quantum circuits into the multi-head attention mechanism of a classical Transformer. We investigate two designs: Quantum Projection (HQCT-P), which replaces the classical linear maps that produce queries and keys with parameterized quantum circuits, and Quantum Kernel Attention (HQCT-K), which retains classical projections but substitutes the scaled dot-product similarity with a quantum kernel defined by the squared fidelity of quantum states. In both cases the value projection, feed-forward sub-layers, and residual connections remain classical. Experiments on AG News, IMDB, SST-2, and MultiNLI show that HQCT-K matches or slightly exceeds the accuracy of a matched classical Transformer while using approximately fourteen percent fewer classical parameters. In a few-shot regime with only sixteen labeled examples per class, the quantum-kernel model exhibits a clear advantage. Ablation studies isolate the effects of qubit number, variational ansatz depth, and simulated depolarizing noise. The results indicate that hybrid quantum-classical attention is a realistic direction for bringing quantum resources into practical NLP systems in the NISQ era.",
+      "authors": [
+        "Amisha Singh"
+      ],
+      "publication_year": 2026,
+      "source": "Research Square",
+      "cited_by_count": 0,
+      "type": "preprint"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4393023609",
+      "title": "Twin Transformer using Gated Dynamic Learnable Attention mechanism for Fault Detection and Diagnosis in the Tennessee Eastman Process",
+      "doi": "10.48550/arxiv.2403.10842",
+      "abstract": "Fault detection and diagnosis (FDD) is a crucial task for ensuring the safety and efficiency of industrial processes. We propose a novel FDD methodology for the Tennessee Eastman Process (TEP), a widely used benchmark for chemical process control. The model employs two separate Transformer branches, enabling independent processing of input data and potential extraction of diverse information. A novel attention mechanism, Gated Dynamic Learnable Attention (GDLAttention), is introduced which integrates a gating mechanism and dynamic learning capabilities. The gating mechanism modulates the attention weights, allowing the model to focus on the most relevant parts of the input. The dynamic learning approach adapts the attention strategy during training, potentially leading to improved performance. The attention mechanism uses a bilinear similarity function, providing greater flexibility in capturing complex relationships between query and key vectors. In order to assess the effectiveness of our approach, we tested it against 21 and 18 distinct fault scenarios in TEP, and compared its performance with several established FDD techniques. The outcomes indicate that the method outperforms others in terms of accuracy, false alarm rate, and misclassification rate. This underscores the robustness and efficacy of the approach for FDD in intricate industrial processes.",
+      "authors": [
+        "Mohammad Ali Labbaf Khaniki",
+        "Mohammad Manthouri",
+        "Hanieh Ajami"
+      ],
+      "publication_year": 2024,
+      "source": "arXiv",
+      "cited_by_count": 10,
+      "type": "preprint"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4414020011",
+      "title": "TRANSFORMCMFD: A HYBRID CNN-TRANSFORMER MODEL WITH ATTENTION MECHANISM FOR ROBUST COPY-MOVE FORGERY DETECTION UNDER POST-PROCESSING AND GAN ATTACKS",
+      "doi": "10.56975/ijrar.v12i3.319855",
+      "abstract": "Copy-Move Forgery Detection (CMFD) is a crucial task in digital image forensics where a part of an image is duplicated and pasted within the same image to conceal or alter content. Detecting such manipulations becomes increasingly difficult under complex post-processing operations and adversarial attacks generated by Generative Adversarial Networks (GANs). This paper introduces TransformCMFD, a novel hybrid model that combines Convolutional Neural Networks (CNNs) with Transformer architecture and integrates an attention mechanism to enhance the model's ability to detect duplicated regions. The proposed method shows superior performance on multiple benchmark datasets, maintaining high robustness under challenging conditions such as compression, blurring, and GAN-based forgeries.",
+      "authors": [
+        "P. Muniasamy",
+        "Dipti Srinivasan"
+      ],
+      "publication_year": 2025,
+      "source": "INTERNATIONAL JOURNAL OF RESEARCH AND ANALYTICAL REVIEWS",
+      "cited_by_count": 0,
+      "type": "article"
+    }
+  ]
+}

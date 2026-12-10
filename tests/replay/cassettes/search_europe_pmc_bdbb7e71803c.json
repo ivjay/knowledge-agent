@@ -1,0 +1,66 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "steps in CNN for image classification",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Explainable ensemble deep learning with semantic searching for skin disease classification: a web-based system.",
+      "doi": "10.3389/fbioe.2026.1885944",
+      "abstract": "Skin diseases are becoming more common around the world. Diagnosing them at an early stage is challenging because of the similarity in shape of different types of lesions and because imaging conditions can vary. This study proposes a unified and lightweight framework for skin lesion classification using the International Skin Imaging Collaboration 2019 dataset by integrating deep learning, stacking ensemble learning, feature embedding-based semantic image retrieval, explainable AI (Grad-CAM and Grad-CAM++), and web-based deployment. The experimental results show that CNN and hybrid CNN-LSTM achieved an accuracy score of 0.9700 and 0.9500, with AUC scores of 0.9987 and 0.9888, respectively. The stacking ensemble achieved high-performance using a XGBoost meta-model, with an accuracy score of 0.9733 and an AUC of 0.9968. While this improvement is modest, the ensemble reduces variance and improves stability and generalization. The main contribution is the integration of classification, case-based semantic retrieval, visual explanation, and practical deployment in a single framework to enable the retrieval of similar images that share the same lesion features as supporting evidence for predictions. Semantic-based retrieval achieved a mAP@5 of 0.981, demonstrating strong feature representations. Since the lightweight architecture has 489,096 parameters, it enables real-time CPU inference and web-based deployment without GPU requirements. Overall, the proposed architecture provides an interpretable, evidence-supported, and practical system for skin lesion classification.",
+      "authors": [
+        "Hussein B",
+        "El-Rashidy N",
+        "Taloba A",
+        "Elmannai H",
+        "Alsehaim A",
+        "Mohamed M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43016520",
+      "url": "https://europepmc.org/article/MED/43016520"
+    },
+    {
+      "title": "Design of a feature-optimized hybrid CNN-Transformer model for melanoma-vs.-non-melanoma classification.",
+      "doi": "10.3389/frai.2026.1936676",
+      "abstract": "<h4>Introduction</h4>Accurate melanoma recognition from dermoscopic images is challenging because lesion appearance varies substantially across acquisition devices, skin backgrounds, and diagnostic categories.<h4>Methods</h4>This study presents Lesion-aware Hybrid CNN-Transformer Network (LHCT-Net), a lesion-aware hybrid CNN-Transformer framework for binary melanoma-vs.-non-melanoma classification on the 25,331-image ISIC 2019 training collection. The endpoint is defined explicitly as melanoma (positive class) vs. all remaining ISIC 2019 diagnostic categories (negative class); consequently, the reported results are not interpreted as benign-vs.-malignant or general skin-cancer detection performance. The pipeline combines fixed U-Net-based lesion localization, training-only mask-guided lesion augmentation, a boundary-aware EfficientNet-B0 branch for local morphology, a Swin Transformer branch for global context, attention-based local-global fusion, a Lightweight Feature Optimization Block (LFOB), and qualitative Grad-CAM++ visualization. The dataset was evaluated using a fixed 70:15:15 stratified image-level holdout split, with augmentation and hyperparameter selection restricted to the training and validation partitions and the test partition used only for final evaluation.<h4>Results</h4>On the locked test set, the confusion matrix contained 3,096 true negatives, 26 false positives, 29 false negatives, and 650 true positives, corresponding to 98.55% accuracy, 96.15% melanoma precision, 95.73% melanoma sensitivity, 99.17% specificity, 95.94% F1-score, 97.45% balanced accuracy, and an MCC of 0.951. The reported ROC-AUC was 0.98.<h4>Discussion</h4>These results indicate strong discrimination for the defined melanoma-vs.-non-melanoma task, while external validation, subgroup analysis, calibration, and expert validation of explanations remain necessary before clinical use.",
+      "authors": [
+        "Ramya R",
+        "Jaisankar N."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43022103",
+      "url": "https://europepmc.org/article/MED/43022103"
+    },
+    {
+      "title": "Automated Detection of Abnormal Pediatric Electroencephalograms Using Machine Learning: Retrospective Study.",
+      "doi": "10.2196/96601",
+      "abstract": "<h4>Background</h4>Electroencephalography (EEG) is widely used in medicine as a technique for the assessment of several brain-related pathologies. However, EEG interpretation requires specialized expertise and remains a labor-intensive task, particularly for prolonged recordings in intensive care, where timely expert review is often challenging.<h4>Objective</h4>The aim of this study is to address this problem by using AI methods to automate EEG interpretation and compare the performance of different modeling approaches.<h4>Methods</h4>A gradient boosting-based model, inspired by the work of Albaqami et al, was implemented and compared to deep learning (DL)-based models using convolutional neural networks to classify images generated from raw EEG signals. The models were trained and tested on pediatric EEGs acquired at the University Hospital in Essen.<h4>Results</h4>The DL model showed higher observed sensitivity (78.3%) and F<sub>1</sub>-score (80%) compared to the gradient boosting model (sensitivity: 65.2%; F<sub>1</sub>-score: 73.8%), indicating improved detection of abnormal EEGs. However, the gradient boosting approach achieved higher specificity (93% vs 89.6%), suggesting a stronger ability to recognize normal EEGs. Overall, both methods yielded promising results, with classification accuracies reaching up to 85.3%.<h4>Conclusions</h4>Both approaches show potential for automated EEG interpretation. Future improvements, including larger and more diverse datasets, refined DL architectures, and integration of explainable AI techniques, could further enhance performance.",
+      "authors": [
+        "Poggi L",
+        "Flaschel N",
+        "Becker SS",
+        "Nensa F",
+        "Kohnke J",
+        "Greve S",
+        "Paul L",
+        "Dohna-Schwake C",
+        "Felderhoff-M\u00fcser U",
+        "Della Marina A",
+        "Stein CJ",
+        "Hosch R",
+        "Bruns N."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43025848",
+      "url": "https://europepmc.org/article/MED/43025848"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "convolutional neural networks image classification process",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "3dbb621f1c35c659f3ce6efadad7aa16308fae13",
+      "title": "Breast cancer histopathological image classification using Convolutional Neural Networks",
+      "doi": "10.1109/IJCNN.2016.7727519",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "F. Spanhol",
+        "L. Oliveira",
+        "Caroline Petitjean",
+        "L. Heutte"
+      ],
+      "publication_year": 2016,
+      "venue": "IEEE International Joint Conference on Neural Network",
+      "cited_by_count": 877,
+      "publication_types": [
+        "JournalArticle",
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "ee23eb3585f77a85b728379b90d1c0386b878f25",
+      "title": "Semi-Active Convolutional Neural Networks for Hyperspectral Image Classification",
+      "doi": "10.1109/TGRS.2022.3206208",
+      "arxiv_id": null,
+      "abstract": "Owing to the powerful data representation ability of deep learning (DL) techniques, tremendous progress has been recently made in hyperspectral image (HSI) classification. Convolutional neural network (CNN), as a main part of the DL family, has been proven to be considerably effective to extract spatial\u2013spectral features for HSIs. Nevertheless, its classification performance, to a great extent, depends on the quality and quantity of samples in the network training process. To select those samples, either labeled or unlabeled, which can be used to enhance the generalization ability of CNNs and further improve the classification accuracy, we propose an iterative semi-supervised CNNs framework by means of active learning and superpixel segmentation techniques, dubbed as semi-active CNNs (SA-CNNs), for HSI classification. More specifically, we start to pretrain a CNN-based model on a small-scale unbiased labeled set and infer unlabeled data using the trained model, i.e., generating pseudolabels. Then, the reliable samples, which consist of two parts: high label homogeneity and most informativeness, are actively selected from superpixel segments. These selected labeled and unlabeled samples with their labels and pseudolabels are refed into the next-round network training. Moreover, three different schedules, i.e., log-, exp-, and linear-schedules, are progressively adopted to fully explore their potentials in sample selection, until a labeling budget is finally reached. Extensive experiments are conducted on three benchmark HSI datasets, demonstrating substantial performance improvements of the proposed SA-CNNs over other similar competitors.",
+      "authors": [
+        "Jing Yao",
+        "Xiangyong Cao",
+        "D. Hong",
+        "Xin Wu",
+        "De-Yu Meng",
+        "J. Chanussot",
+        "Zong-Ben Xu"
+      ],
+      "publication_year": 2022,
+      "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+      "cited_by_count": 66,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "9eca15b2417b7467a7a9147cd3f21276ca1eea90",
+      "title": "Morphological Convolutional Neural Networks for Hyperspectral Image Classification",
+      "doi": "10.1109/JSTARS.2021.3088228",
+      "arxiv_id": null,
+      "abstract": "Convolutional neural networks (CNNs) have become quite popular for solving many different tasks in remote sensing data processing. The convolution is a linear operation, which extracts features from the input data. However, nonlinear operations are able to better characterize the internal relationships and hidden patterns within complex remote sensing data, such as hyperspectral images (HSIs). Morphological operations are powerful nonlinear transformations for feature extraction that preserve the essential characteristics of the image, such as borders, shape, and structural information. In this article, a new end-to-end morphological deep learning framework (called MorphConvHyperNet) is introduced. The proposed approach efficiently models nonlinear information during the training process of HSI classification. Specifically, our method includes spectral and spatial morphological blocks to extract relevant features from the HSI input data. These morphological blocks consist of two basic 2-D morphological operators (erosion and dilation) in the respective layers, followed by a weighted combination of the feature maps. Both layers can successfully encode the nonlinear information related to shape and size, playing an important role in classification performance. Our experimental results, obtained on five widely used HSIs, reveal that our newly proposed MorphConvHyperNet offers comparable (and even superior) performance when compared to traditional 2-D and 3-D CNNs for HSI classification.",
+      "authors": [
+        "Swalpa Kumar Roy",
+        "R. Mondal",
+        "Mercedes Eugenia Paoletti",
+        "J. M. Haut",
+        "A. Plaza"
+      ],
+      "publication_year": 2021,
+      "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+      "cited_by_count": 98,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "eaebd38ddb7e41daf93e48e0bc743beeffa7c4b7",
+      "title": "Shallow hybrid quantum-classical convolutional neural network model for image classification",
+      "doi": "10.1007/s11128-023-04217-5",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Aijuan Wang",
+        "Jiang Hu",
+        "Shiyue Zhang",
+        "Lu-Si Li"
+      ],
+      "publication_year": 2024,
+      "venue": "Quantum Information Processing",
+      "cited_by_count": 52,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "9accd71d68cbe6c5817228f60093538595d18d33",
+      "title": "Advanced Meta-Heuristics, Convolutional Neural Networks, and Feature Selectors for Efficient COVID-19 X-Ray Chest Image Classification",
+      "doi": "10.1109/ACCESS.2021.3061058",
+      "arxiv_id": null,
+      "abstract": "The chest X-ray is considered a significant clinical utility for basic examination and diagnosis. The human lung area can be affected by various infections, such as bacteria and viruses, leading to pneumonia. Efficient and reliable classification method facilities the diagnosis of such infections. Deep transfer learning has been introduced for pneumonia detection from chest X-rays in different models. However, there is still a need for further improvements in the feature extraction and advanced classification stages. This paper proposes a classification method with two stages to classify different cases from the chest X-ray images based on a proposed Advanced Squirrel Search Optimization Algorithm (ASSOA). The first stage is the feature learning and extraction processes based on a Convolutional Neural Network (CNN) model named ResNet-50 with image augmentation and dropout processes. The ASSOA algorithm is then applied to the extracted features for the feature selection process. Finally, the Multi-layer Perceptron (MLP) Neural Network\u2019s connection weights are optimized by the proposed ASSOA algorithm (using the selected features) to classify input cases. A Kaggle chest X-ray images (Pneumonia) dataset consists of 5,863 X-rays is employed in the experiments. The proposed ASSOA algorithm is compared with the basic Squirrel Search (SS) optimization algorithm, Grey Wolf Optimizer (GWO), and Genetic Algorithm (GA) for feature selection to validate its efficiency. The proposed (ASSOA + MLP) is also compared with other classifiers, based on (SS + MLP), (GWO + MLP), and (GA + MLP), in performance metrics. The proposed (ASSOA + MLP) algorithm achieved a classification mean accuracy of (99.26%). The ASSOA + MLP algorithm also achieved a classification mean accuracy of (99.7%) for a chest X-ray COVID-19 dataset tested from GitHub. The results and statistical tests demonstrate the high effectiveness of the proposed method in determining the infected cases.",
+      "authors": [
+        "El-sayed M. El-kenawy",
+        "Seyedali Mirjalili",
+        "Abdelhameed F. Ibrahim",
+        "M. Alrahmawy",
+        "M. El-Said",
+        "Rokaia M. Zaki",
+        "M. Eid"
+      ],
+      "publication_year": 2021,
+      "venue": "IEEE Access",
+      "cited_by_count": 103,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

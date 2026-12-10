@@ -1,0 +1,83 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "backpropagation algorithm definition",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2048446345",
+      "title": "On the complex backpropagation algorithm",
+      "doi": "10.1109/78.127967",
+      "abstract": "A recursive algorithm for updating the coefficients of a neural network structure for complex signals is presented. Various complex activation functions are considered and a practical definition is proposed. The method, associated to a mean-square-error criterion, yields the complex form of the conventional backpropagation algorithm.>",
+      "authors": [
+        "Nevio Benvenuto",
+        "Francesco Piazza"
+      ],
+      "publication_year": 1992,
+      "source": "IEEE Transactions on Signal Processing",
+      "cited_by_count": 376,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4391682363",
+      "title": "Research on quantitative inversion characterization of high-definition electrical imaging logging in oil-based mud based on backpropagation neural network and multiple population genetic algorithm-Levenberg-Marquardt algorithm",
+      "doi": "10.1190/geo2023-0468.1",
+      "abstract": "Electrical imaging logging in oil-based mud (OBM) has been developed for some time and is gradually playing an important role in the description of deep carbonate and shale reservoirs. Quantitative characterization of reservoir rock parameters such as resistivity is one of the most innovative developments in this field. The development of this technology needs to address and resolve four core issues: a wide range of parameter variations, removal of mud-cake influence in low-resistivity formations, dielectric rollover in high-resistivity formations, and multifrequency dielectric dispersion effects. To address the aforementioned issues, the joint use of a backpropagation neural network (BPNN) and the multiple population genetic algorithm (MPGA)-Levenberg-Marquardt (LM) algorithm for high-resolution quantitative imaging is developed. First, the numerical simulation is used to calculate the well-logging response data under the influence of multiple parameters, thereby establishing a forward response database. Then, within the forward response database, the instrument response function is fitted using BPNN, to compress the data volume. Next, based on the fitted response function, an inversion method for three parameters, including reservoir rock resistivity, permittivity, and plate standoff, is established using the LM algorithm optimized with MPGA. The results indicate that the use of a three-layer BPNN enables rapid and accurate calculation of the electrical imaging logging response in OBM. The calculation of a single point only requires 0.1 ms with an accuracy of more than 99%. The MPGA-LM algorithm exhibits stronger stability and improved inversion accuracy, with a single point inversion time of only 2 ms, and contributes to the high-definition quantitative description of electrical imaging logging in OBM, which is important in characterizing formation structures, distinguishing formation fractures, etc.",
+      "authors": [
+        "Jianshen Gao",
+        "Ya-ni Ma",
+        "Liming Jiang",
+        "Chunli Lu",
+        "Juncheng Shi"
+      ],
+      "publication_year": 2024,
+      "source": "Geophysics",
+      "cited_by_count": 9,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2898042291",
+      "title": "Backpropagation algorithm with fractional derivatives",
+      "doi": "10.1051/itmconf/20182100004",
+      "abstract": "The paper presents a model of a neural network with a novel backpropagation rule, which uses a fractional order derivative mechanism. Using the Grunwald Letnikow definition of the discrete approximation of the fractional derivative, the author proposed the smooth modeling of the transition functions of a single neuron. On this basis, a new concept of a modified backpropagation algorithm was proposed that uses the fractional derivative mechanism both for modeling the dynamics of individual neurons and for minimizing the error function. The description of the signal flow through the neural network and the mechanism of smooth shape control of the activation functions of individual neurons are given. The model of minimization of the error function is presented, which takes into account the possibility of changes in the characteristics of individual neurons. For the proposed network model, example courses of the learning processes are presented, which prove the convergence of the learning process for different shapes of the transition function. The proposed algorithm allows the learning process to be conducted with a smooth modification of the shape of the transition function without the need for modifying the IT model of the designed neural network. The proposed network model is a new tool that can be used in signal classification tasks.",
+      "authors": [
+        "Zbigniew Gom\u00f3\u0142ka"
+      ],
+      "publication_year": 2018,
+      "source": "ITM Web of Conferences",
+      "cited_by_count": 12,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2604086949",
+      "title": "An Approximation of the Error Backpropagation Algorithm in a Predictive Coding Network with Local Hebbian Synaptic Plasticity",
+      "doi": "10.1162/neco_a_00949",
+      "abstract": "To efficiently learn from feedback, cortical networks need to update synaptic weights on multiple levels of cortical hierarchy. An effective and well-known algorithm for computing such changes in synaptic weights is the error backpropagation algorithm. However, in this algorithm, the change in synaptic weights is a complex function of weights and activities of neurons not directly connected with the synapse being modified, whereas the changes in biological synapses are determined only by the activity of presynaptic and postsynaptic neurons. Several models have been proposed that approximate the backpropagation algorithm with local synaptic plasticity, but these models require complex external control over the network or relatively complex plasticity rules. Here we show that a network developed in the predictive coding framework can efficiently perform supervised learning fully autonomously, employing only simple local Hebbian plasticity. Furthermore, for certain parameters, the weight change in the predictive coding model converges to that of the backpropagation algorithm. This suggests that it is possible for cortical networks with simple Hebbian synaptic plasticity to implement efficient learning algorithms in which synapses in areas on multiple levels of hierarchy are modified to minimize the error on the output.",
+      "authors": [
+        "James C. R. Whittington",
+        "Rafa\u0142 Bogacz"
+      ],
+      "publication_year": 2017,
+      "source": "Neural Computation",
+      "cited_by_count": 491,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4385484586",
+      "title": "The Backpropagation algorithm for a math student",
+      "doi": "10.1109/ijcnn54540.2023.10191596",
+      "abstract": "A Deep Neural Network (DNN) is a composite function of vector-valued functions, and in order to train a DNN, it is necessary to calculate the gradient of the loss function with respect to all parameters. This calculation can be a non-trivial task because the loss function of a DNN is a composition of several nonlinear functions, each with numerous parameters. The Backpropagation (BP) algorithm leverages the composite structure of the DNN to efficiently compute the gradient. As a result, the number of layers in the network does not significantly impact the complexity of the calculation. The objective of this paper is to express the gradient of the loss function in terms of a matrix multiplication using the Jacobian operator. This can be achieved by considering the total derivative of each layer with respect to its parameters and expressing it as a Jacobian matrix. The gradient can then be represented as the matrix product of these Jacobian matrices. This approach is valid because the chain rule can be applied to a composition of vector-valued functions, and the use of Jacobian matrices allows for the incorporation of multiple inputs and outputs. By providing concise mathematical justifications, the results can be made understandable and useful to a broad audience from various disciplines.",
+      "authors": [
+        "Saeed Damadi",
+        "Golnaz Moharrer",
+        "Mostafa Cham",
+        "Jinglai Shen"
+      ],
+      "publication_year": 2023,
+      "source": "International Joint Conference on Neural Networks (IJCNN)",
+      "cited_by_count": 19,
+      "type": "conference-paper"
+    }
+  ]
+}

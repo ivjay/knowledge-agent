@@ -1,0 +1,84 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "convolutional neural networks image classification process",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2948478927",
+      "title": "Waste Classification System Using Image Processing and Convolutional Neural Networks",
+      "doi": "10.1007/978-3-030-20518-8_30",
+      "abstract": null,
+      "authors": [
+        "Janusz Bobulski",
+        "Mariusz Kubanek"
+      ],
+      "publication_year": 2019,
+      "source": "Lecture notes in computer science",
+      "cited_by_count": 131,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2980931795",
+      "title": "Olive-Fruit Variety Classification by Means of Image Processing and Convolutional Neural Networks",
+      "doi": "10.1109/access.2019.2947160",
+      "abstract": "The automation of classification and grading of horticultural products attending to different features comprises a major challenge in food industry. Thus, focused on the olive sector, which boasts of a huge range of cultivars, it is proposed a methodology for olive-fruit variety classification, approaching it as an image classification problem. To that purpose, 2,800 fruits belonging to seven different olive varieties were photographed. After processing these initial captures by means of image processing techniques, the resulting set of images of individual fruits were used to train, and continuedly to externally validate, the implementations of six different Convolutional Neural Networks architectures. This, in order to compute the classifiers with which perform the variety categorization of the fruits. Remarkable hit rates were obtained after testing the classifiers on the corresponding external validation sets. Thus, it was yielded a top accuracy of 95.91% when using the Inception-ResnetV2 architecture. The results suggest that the proposed methodology, once integrated into industrial conveyor belts, promises to be an advanced solution to postharvest olive-fruit processing and classification.",
+      "authors": [
+        "Juan M. Ponce",
+        "Arturo Aquino",
+        "Jos\u00e9 Manuel And\u00fajar"
+      ],
+      "publication_year": 2019,
+      "source": "IEEE Access",
+      "cited_by_count": 100,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W3194258445",
+      "title": "Apple quality identification and classification by image processing based on convolutional neural networks",
+      "doi": "10.1038/s41598-021-96103-2",
+      "abstract": "This work researched apple quality identification and classification from real images containing complicated disturbance information (background was similar to the surface of the apples). This paper proposed a novel model based on convolutional neural networks (CNN) which aimed at accurate and fast grading of apple quality. Specific, complex, and useful image characteristics for detection and classification were captured by the proposed model. Compared with existing methods, the proposed model could better learn high-order features of two adjacent layers that were not in the same channel but were very related. The proposed model was trained and validated, with best training and validation accuracy of 99% and 98.98% at 2590th and 3000th step, respectively. The overall accuracy of the proposed model tested using an independent 300 apple dataset was 95.33%. The results showed that the training accuracy, overall test accuracy and training time of the proposed model were better than Google Inception v3 model and traditional imaging process method based on histogram of oriented gradient (HOG), gray level co-occurrence matrix (GLCM) features merging and support vector machine (SVM) classifier. The proposed model has great potential in Apple's quality detection and classification.",
+      "authors": [
+        "Yanfei Li",
+        "Xianying Feng",
+        "Yandong Liu",
+        "Xingchang Han"
+      ],
+      "publication_year": 2021,
+      "source": "Scientific Reports",
+      "cited_by_count": 145,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4200321698",
+      "title": "Application of image processing and convolutional neural networks for flood image classification and semantic segmentation",
+      "doi": "10.1016/j.envsoft.2021.105285",
+      "abstract": null,
+      "authors": [
+        "R. Pally",
+        "S. Samadi"
+      ],
+      "publication_year": 2021,
+      "source": "Environmental Modelling & Software",
+      "cited_by_count": 148,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2993705353",
+      "title": "Image Processing with Convolutional Neural Networks for Classification of Plant Diseases",
+      "doi": "10.1109/bracis.2019.00128",
+      "abstract": "Convolutional neural networks (CNNs) are one of the most promising techniques from computer vision that can generate substantial gains in the most varied classification problems. In that sense, this paper aims to perform the image processing on XDB plant disease database for enhancing the classification of 20 different diseases from 10 distinct plant species. This processing encompassed two pre-processing activities (image selection and resizing) and the application of two modified VGG architectures, VGG16 and VGG19, along with pre-trained weights from ImageNet database. A comparison study was carried out based on classification metrics, such as accuracy, precision, recall and F1-score. The obtained results demonstrated that for this particular database, a pre-trained CNN with depth equal or smaller than VGG16 can compute disease-sensitive features which aggregate more refinement to recognize plant pathologies, which justified the better performance of VGG16 against VGG19 on training, validation, and test data.",
+      "authors": [
+        "Vanessa Castro Rezende",
+        "Michel Costa",
+        "Adam Santos",
+        "Oliveira J\u00fanior"
+      ],
+      "publication_year": 2019,
+      "source": "Brazilian Conference on Intelligent Systems",
+      "cited_by_count": 13,
+      "type": "conference-paper"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "backpropagation algorithm explained",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W7128780185",
+      "title": "An explainable hyperparameter-optimized genetic algorithm\u2013backpropagation (GA\u2013BP) neural network model for medical software cost estimation",
+      "doi": "10.7717/peerj-cs.3477",
+      "abstract": "Background Accurate and transparent cost estimation is pivotal for medical software, where regulatory constraints and integration complexity amplify the risk of misestimation. Traditional models rarely encode domain drivers or provide audit-ready explanations. Methods We propose an explainable, hyperparameter-optimized Genetic Algorithm\u2013Backpropagation (GA\u2013BP) neural network with SHapley Additive exPlanations (SHAP), denoted GA\u2013BP+SHAP. Here, backpropagation (BP) refers to the standard feedforward neural network trained via error backpropagation, while SHAP provides interpretable feature attributions. A domain-aware feature set includes Compliance Rating (CR) and Clinical Workflow Coupling (CWC), the latter operationalized via process mining on directly-follows graphs. The dataset comprises $N = 1{,}200$ projects (670 Medical Information Mart for Intensive Care (MIMIC)-derived, 530 industry). We enforce leakage-safe preprocessing, a time-aware split (last 20% as holdout test), and group-aware nested cross-validation (company as group) for model selection. To address tail imbalance, we use within-fold Synthetic Minority Over-sampling with Gaussian Noise (SMOGN) and a quantile-weighted mean square error (MSE). A genetic algorithm tunes hidden units, activation, and learning rate under a matched evaluation budget. Interpretability uses KernelSHAP with expert review. Results The GA\u2013BP model outperforms strong baselines (Elastic-Net, Support Vector Regression (SVR), Random Forest, eXtreme Gradient Boost (XGBoost)/Light Gradient-Boosting Machine (LightGBM), plain BP), achieving test mean magnitude of relative error (MMRE) $\\approx$ 21.9% and PRED(25) $\\approx$ 83.3%, with gains significant after Holm\u2013Bonferroni correction. Calibration/residual diagnostics show reduced bias, especially in the high-cost tail. SHAP highlights CR and CWC as dominant drivers. Expert assessment reports substantial agreement with model attributions (Cohen\u2019s $\\kappa \\approx 0.73$, $p\\;\\lt\\; 0.001$). Conclusions Combining domain-specific features with metaheuristic tuning and validated explainable artificial intelligence (AI) yields estimates that are both accurate and auditable. The framework supports budgeting, risk triage, and stakeholder communication in regulated settings. Limitations include concentration in three vendors and dependence on log quality for CWC; future work targets prospective, cross-organization validation and multi-objective optimization (effort, schedule, rework risk).",
+      "authors": [
+        "Liangyu Li",
+        "Zulkefli Mansor",
+        "Xiaoyan Zhao",
+        "Xin Xiong",
+        "Xuwei Guo",
+        "Xinyue Li",
+        "Hao Sun"
+      ],
+      "publication_year": 2026,
+      "source": "PeerJ Computer Science",
+      "cited_by_count": 4,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2892242726",
+      "title": "Dendritic cortical microcircuits approximate the backpropagation algorithm",
+      "doi": "10.48550/arxiv.1810.11393",
+      "abstract": "Deep learning has seen remarkable developments over the last years, many of them inspired by neuroscience. However, the main learning mechanism behind these advances - error backpropagation - appears to be at odds with neurobiology. Here, we introduce a multilayer neuronal network model with simplified dendritic compartments in which error-driven synaptic plasticity adapts the network towards a global desired output. In contrast to previous work our model does not require separate phases and synaptic learning is driven by local dendritic prediction errors continuously in time. Such errors originate at apical dendrites and occur due to a mismatch between predictive input from lateral interneurons and activity from actual top-down feedback. Through the use of simple dendritic compartments and different cell-types our model can represent both error and normal activity within a pyramidal neuron. We demonstrate the learning capabilities of the model in regression and classification tasks, and show analytically that it approximates the error backpropagation algorithm. Moreover, our framework is consistent with recent observations of learning between brain areas and the architecture of cortical microcircuits. Overall, we introduce a novel view of learning on dendritic cortical circuits and on how the brain may solve the long-standing synaptic credit assignment problem.",
+      "authors": [
+        "Jo\u00e3o Sacramento",
+        "Rui Ponte Costa",
+        "Yoshua Bengio",
+        "Walter Senn"
+      ],
+      "publication_year": 2018,
+      "source": "neural information processing systems",
+      "cited_by_count": 295,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W3016391357",
+      "title": "Backpropagation and the brain",
+      "doi": "10.1038/s41583-020-0277-3",
+      "abstract": null,
+      "authors": [
+        "Timothy Lillicrap",
+        "Adam Santoro",
+        "Luke Marris",
+        "Colin J. Akerman",
+        "Geoffrey E. Hinton"
+      ],
+      "publication_year": 2020,
+      "source": "Nature reviews. Neuroscience",
+      "cited_by_count": 1441,
+      "type": "review"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2114367267",
+      "title": "Overfitting and neural networks: conjugate gradient and backpropagation",
+      "doi": "10.1109/ijcnn.2000.857823",
+      "abstract": "Methods for controlling the bias/variance tradeoff typically assume that overfitting or overtraining is a global phenomenon. For multi-layer perceptron (MLP) neural networks, global parameters such as the training time, network size, or the amount of weight decay are commonly used to control the bias/variance tradeoff. However, the degree of overfitting can vary significantly throughout the input space of the model. We show that overselection of the degrees of freedom for an MLP trained with backpropagation can improve the approximation in regions of underfitting, while not significantly overfitting in other regions. This can be a significant advantage over other models. Furthermore, we show that \"better\" learning algorithms such as conjugate gradient can in fact lead to worse generalization, because they can be more prone to creating varying degrees of overfitting in different regions of the input space. While experimental results can not cover all practical situations, our results do help to explain common behavior that does not agree with theoretical expectations. Our results suggest one important reason for the relative success of MLPs, bring into question common beliefs about neural network training regarding training algorithms, overfitting, and optimal network size, suggest alternate guidelines for practical use, and help to direct future work.",
+      "authors": [
+        "Steve Lawrence",
+        "Clyde Lee Giles"
+      ],
+      "publication_year": 2000,
+      "source": "International Joint Conference on Neural Networks (IJCNN)",
+      "cited_by_count": 530,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4404173140",
+      "title": "The backpropagation algorithm implemented on spiking neuromorphic hardware",
+      "doi": "10.1038/s41467-024-53827-9",
+      "abstract": "The capabilities of natural neural systems have inspired both new generations of machine learning algorithms as well as neuromorphic, very large-scale integrated circuits capable of fast, low-power information processing. However, it has been argued that most modern machine learning algorithms are not neurophysiologically plausible. In particular, the workhorse of modern deep learning, the backpropagation algorithm, has proven difficult to translate to neuromorphic hardware. This study presents a neuromorphic, spiking backpropagation algorithm based on synfire-gated dynamical information coordination and processing implemented on Intel's Loihi neuromorphic research processor. We demonstrate a proof-of-principle three-layer circuit that learns to classify digits and clothing items from the MNIST and Fashion MNIST datasets. To our knowledge, this is the first work to show a Spiking Neural Network implementation of the exact backpropagation algorithm that is fully on-chip without a computer in the loop. It is competitive in accuracy with off-chip trained SNNs and achieves an energy-delay product suitable for edge computing. This implementation shows a path for using in-memory, massively parallel neuromorphic processors for low-power, low-latency implementation of modern deep learning applications.",
+      "authors": [
+        "Alpha Renner",
+        "Forrest C. Sheldon",
+        "Anatoly V. Zlotnik",
+        "Louis Tao",
+        "Andrew T. Sornborger"
+      ],
+      "publication_year": 2024,
+      "source": "Nature Communications",
+      "cited_by_count": 97,
+      "type": "article"
+    }
+  ]
+}

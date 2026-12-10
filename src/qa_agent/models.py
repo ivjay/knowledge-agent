@@ -29,6 +29,26 @@ class BaseModel(ABC):
         ...
 
 
+def _record_generation(
+    model_name: str,
+    system: str,
+    user: str,
+    output: str,
+    usage: dict[str, int] | None = None,
+) -> None:
+    """Record generation details in Langfuse."""
+    langfuse = get_client()
+    langfuse.update_current_generation(
+        model=model_name,
+        input=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        output=output,
+        usage_details=usage or None,
+    )
+
+
 class GeminiModel(BaseModel):
     """Google Gemini model via google-genai SDK."""
 
@@ -55,7 +75,6 @@ class GeminiModel(BaseModel):
         )
         text = response.text
 
-        # Record generation details in Langfuse
         usage = {}
         if hasattr(response, "usage_metadata") and response.usage_metadata:
             um = response.usage_metadata
@@ -64,16 +83,7 @@ class GeminiModel(BaseModel):
             if hasattr(um, "candidates_token_count"):
                 usage["output_tokens"] = um.candidates_token_count
 
-        langfuse = get_client()
-        langfuse.update_current_generation(
-            model=self._model_name,
-            input=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            output=text,
-            usage_details=usage or None,
-        )
+        _record_generation(self._model_name, system, user, text, usage)
         return text
 
     def name(self) -> str:
@@ -134,23 +144,75 @@ class GroqModel(BaseModel):
 
         text = data["choices"][0]["message"]["content"]
 
-        # Record generation details in Langfuse
         usage = {}
         if "usage" in data:
             u = data["usage"]
             usage["input_tokens"] = u.get("prompt_tokens", 0)
             usage["output_tokens"] = u.get("completion_tokens", 0)
 
-        langfuse = get_client()
-        langfuse.update_current_generation(
-            model=self._model_name,
-            input=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            output=text,
-            usage_details=usage or None,
+        _record_generation(self._model_name, system, user, text, usage)
+        return text
+
+    def name(self) -> str:
+        return self._model_name
+
+
+class OllamaModel(BaseModel):
+    """Local model running via Ollama's native chat API with explicit context size."""
+
+    def __init__(
+        self,
+        model_name: str | None = None,
+        base_url: str | None = None,
+        timeout: float = 180.0,
+        num_ctx: int | None = None,
+    ):
+        self._model_name = model_name or os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
+        raw_url = (base_url or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")).rstrip("/")
+        if raw_url.endswith("/v1"):
+            raw_url = raw_url[:-3]
+        self._base_url = raw_url
+        self._timeout = timeout
+        self._num_ctx = num_ctx if num_ctx is not None else int(os.getenv("OLLAMA_NUM_CTX", "16384"))
+        self._client = None
+
+    def _get_client(self):
+        if self._client is None:
+            import httpx
+            self._client = httpx.Client(
+                base_url=self._base_url,
+                timeout=self._timeout,
+            )
+        return self._client
+
+    @observe(as_type="generation", capture_input=False, capture_output=False)
+    def generate(self, system: str, user: str) -> str:
+        client = self._get_client()
+        resp = client.post(
+            "/api/chat",
+            json={
+                "model": self._model_name,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                "stream": False,
+                "options": {
+                    "temperature": 0.0,
+                    "num_ctx": self._num_ctx,
+                },
+            },
         )
+        resp.raise_for_status()
+        data = resp.json()
+        text = data["message"]["content"]
+
+        usage = {}
+        if "prompt_eval_count" in data or "eval_count" in data:
+            usage["input_tokens"] = data.get("prompt_eval_count", 0)
+            usage["output_tokens"] = data.get("eval_count", 0)
+
+        _record_generation(self._model_name, system, user, text, usage)
         return text
 
     def name(self) -> str:
@@ -289,15 +351,41 @@ class MockModel(BaseModel):
         return self._name
 
 
+_DEFAULT_PROVIDERS = {
+    "draft": "gemini",
+    "verify": "groq",
+}
+
+
+def _resolve_model(role: str) -> BaseModel:
+    """Resolve the configured model for a pipeline role ('draft' or 'verify')."""
+    if os.getenv("QA_AGENT_MOCK_MODELS", "").lower() in ("1", "true", "yes"):
+        return MockModel(f"mock-{role}")
+
+    provider = (
+        os.getenv(f"QA_AGENT_{role.upper()}_PROVIDER")
+        or os.getenv("QA_AGENT_MODEL_PROVIDER")
+        or ("ollama" if os.getenv("QA_AGENT_USE_OLLAMA", "").lower() in ("1", "true", "yes") else "")
+        or _DEFAULT_PROVIDERS[role]
+    ).strip().lower()
+
+    if provider == "ollama":
+        model_name = os.getenv(f"OLLAMA_{role.upper()}_MODEL") or os.getenv("OLLAMA_MODEL") or None
+        return OllamaModel(model_name=model_name)
+    if provider == "gemini":
+        return GeminiModel()
+    if provider == "groq":
+        return GroqModel()
+    if provider == "mock":
+        return MockModel(f"mock-{role}")
+    raise ValueError(f"Unsupported model provider for {role}: {provider!r}")
+
+
 def get_draft_model() -> BaseModel:
     """Get the model used for drafting answers."""
-    if os.getenv("QA_AGENT_MOCK_MODELS", "").lower() in ("1", "true", "yes"):
-        return MockModel("mock-draft")
-    return GeminiModel()
+    return _resolve_model("draft")
 
 
 def get_verify_model() -> BaseModel:
     """Get the model used for verification (different from draft)."""
-    if os.getenv("QA_AGENT_MOCK_MODELS", "").lower() in ("1", "true", "yes"):
-        return MockModel("mock-verify")
-    return GroqModel()
+    return _resolve_model("verify")

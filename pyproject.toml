@@ -36,3 +36,9 @@ packages = ["src/qa_agent"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+
+[dependency-groups]
+dev = [
+    "deepeval>=4.3.7",
+    "ollama>=0.6.5",
+]

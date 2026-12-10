@@ -1,0 +1,62 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "backpropagation algorithm explained",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Predictive coding networks capture human neural representations missing in supervised DNNs",
+      "doi": "10.64898/2026.09.18.752626",
+      "abstract": "Neuroscientific learning theories propose that the brain acquires knowledge by constructing internal world models. Supervised learning, the dominant approach in deep neural networks (DNN), relies on external category labels, making it difficult to reconcile with biological learning. There is an increasing trend towards more biologically valid approaches, such as predictive (minimize future surprise) or contrastive (minimize response to expected, maximize to unexpected inputs) objectives, but these approaches typically rely on pretrained DNN models that vary widely in architecture, size, and hyperparameters, making direct comparisons difficult. Here, we isolate the effect of learning by comparing small, identical networks trained with predictive, contrastive, and supervised learning objectives, as well as local (layer-restricted) vs. global (full backpropagation) learning. Using representational similarity analysis of a previously acquired EEG dataset, we show that brain representations after statistical learning are better modeled by a predictive local learning than supervised or contrastive learning, and that during learning, the brain attenuates category-specific representations while retaining predictive ones. We additionally show that predictive objectives explain brain variance that standard supervised DNNs do not, and that this variance is tied to predictive rather than stimulus or mismatch processing. These findings demonstrate a controlled approach for testing the algorithmic basis of learning and identify prediction as a core learning mechanism.",
+      "authors": [
+        "G\u00fctlin D",
+        "Kittelmann D",
+        "Auksztulewicz R."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "Comparative Evaluation of Machine Learning-Assisted Statistical Modeling of Biopolymer Hydrogel Swelling for Material Optimization.",
+      "doi": "10.1021/acsomega.5c10279",
+      "abstract": "This study presents an in-depth examination of the swelling characteristics of biopolymeric hydrogels developed with sodium alginate, employing both conventional and modern modeling techniques to predict and optimize the process. Hydrogel swelling properties have found critical applications in controlled drug delivery, wound dressing, and food technology applications, and thus have developed a high demand for predictive and tuning strategies. In this case, different concentrations of polymers, cross-linkers, microalgal cells, and media volume are set with different compositional parameters. The measurements of experimental swelling degrees were conducted under controlled conditions to obtain both equilibrium and dynamic measurements. Initial data analysis was performed by response surface methodology (RSM) with a central composite design (CCD), which explained the effects of independent and interactive formulation factors. Then, an artificial neural network (ANN) model was implemented and trained on the same data set to elicit possible complex and nonlinear associations that are not considered in traditional approaches. The results of the two models were evaluated intensively based on the statistical parameters such as R<sup>2</sup>, RMSE, and the analysis of the residuals. The ANN model appeared more predictive and produced finer nonlinear trends in the swelling response when compared to RSM, which generated understandable equations and response surfaces required to develop mechanistic insight. It is found that the use of hybrid modeling is one of the possible future directions because the complementary strengths were evaluated in terms of comparative analysis. The results show that machine learning and statistical design are synergistic in the study and optimization of hydrogel systems. The article develops the methodological toolkit that can be used to study hydrogels as well as establishes a basis for intelligent material design with data-centric design, which is more likely to be practical with better functionality and performance.",
+      "authors": [
+        "Sharma Y",
+        "Roy SD",
+        "Das R",
+        "Manian R",
+        "Gurusamy A",
+        "Shankar V."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42569012",
+      "url": "https://europepmc.org/article/MED/42569012"
+    },
+    {
+      "title": "Machine learning-based analysis of heat and mass transfer in casson hybrid nanofluid flow over a variable porous riga plate",
+      "doi": null,
+      "abstract": null,
+      "authors": [
+        "Abbas S",
+        "Gilani S",
+        "Siddique I",
+        "Jan R",
+        "Hakimi M",
+        "Alharthi A",
+        "Toshpulatova M",
+        "Mahariq I."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

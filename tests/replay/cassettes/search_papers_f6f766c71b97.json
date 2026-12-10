@@ -1,0 +1,88 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "transformer attention mechanism explanation",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4393156092",
+      "title": "Attention Guided CAM: Visual Explanations of Vision Transformer Guided by Self-Attention",
+      "doi": "10.1609/aaai.v38i4.28077",
+      "abstract": "Vision Transformer(ViT) is one of the most widely used models in the computer vision field with its great performance on various tasks. In order to fully utilize the ViT-based architecture in various applications, proper visualization methods with a decent localization performance are necessary, but these methods employed in CNN-based models are still not available in ViT due to its unique structure. In this work, we propose an attention-guided visualization method applied to ViT that provides a high-level semantic explanation for its decision. Our method selectively aggregates the gradients directly propagated from the classification output to each self-attention, collecting the contribution of image features extracted from each location of the input image. These gradients are additionally guided by the normalized self-attention scores, which are the pairwise patch correlation scores. They are used to supplement the gradients on the patch-level context information efficiently detected by the self-attention mechanism. This approach of our method provides elaborate high-level semantic explanations with great localization performance only with the class labels. As a result, our method outperforms the previous leading explainability methods of ViT in the weakly-supervised localization task and presents great capability in capturing the full instances of the target class object. Meanwhile, our method provides a visualization that faithfully explains the model, which is demonstrated in the perturbation comparison test.",
+      "authors": [
+        "Saebom Leem",
+        "Hyunseok Seo"
+      ],
+      "publication_year": 2024,
+      "source": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "cited_by_count": 78,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4206361803",
+      "title": "On Exploring Attention-based Explanation for Transformer Models in Text Classification",
+      "doi": "10.1109/bigdata52589.2021.9671639",
+      "abstract": "The Transformer models have achieved unprecedented breakthroughs in text classification, and have become the foundation of most state-of-the-art NLP systems. The core function that drives the success is the attention mechanism, which provides the ability to dynamically focus on different parts of the input sequence when producing the predictions. Several previous works have investigated the usage of attention weights to explain the model predictions, because intuitively, attention weights reflect the importance of the input positions in the output. Specifically, the objective for explanation is to compute a relevance score for each input token, such that the key input words that are most important to the prediction can be identified. However, previous efforts produced mixed results. We find that the key reason why attention weights cannot be directly used as effective relevance indications is because they do not contain the directional information for relevance (i.e., whether the input tokens contribute towards or against the prediction). We then propose two novel explanation techniques, namely AGrad and RePAGrad, that produce directional relevance scores based on attention weights. To evaluate the explanation performance, we propose three properties that an effective explanation method should satisfy (i.e., faithfulness, resilience, and consistency), and design the corresponding test to quantify each property. Through extensive evaluations with Transformer models and pre-trained BERT models on multiple public text classification datasets, we show that AGrad and RePAGrad significantly outperform existing state-of-the-art explanation methods in faithfulness and consistency, at the cost of nominal degradation on resilience compared to attention weights. In addition, we reveal that elements of a model architecture can play an important role towards explainability.",
+      "authors": [
+        "Shengzhong Liu",
+        "Franck Le",
+        "Supriyo Chakraborty",
+        "Tarek Abdelzaher"
+      ],
+      "publication_year": 2021,
+      "source": "IEEE International Conference on Big Data (BigData)",
+      "cited_by_count": 45,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W7214931199",
+      "title": "ATTENTION MECHANISM AND TRANSFORMER FUNDAMENTALS",
+      "doi": "10.58532/nbennur3433c1",
+      "abstract": "Attention is a key mechanism that enables neural networks to identify and focus on the most relevant information within an input sequence. This chapter presents the working principles of attention-based learning and the Transformer architecture in a clear and structured manner. It introduces Query, Key, and Value representations and explains scaled dot-product attention, self-attention, causal attention, cross-attention, and multi-head attention. The chapter further describes the supporting components of Transformers, including token embedding, positional information, feed-forward networks, residual connections, normalization, and encoder-decoder architectures. The relationship between these components and next-token prediction is discussed to explain how Transformer models support Generative AI and Large Language Models. The chapter also highlights recent advancements and emerging applications of attention-based models, including generative modeling, language processing, and time-series synthesis. By combining conceptual explanations with practical examples and applications, the chapter provides a foundation for understanding how attention and Transformer architectures contribute to the development of modern intelligent systems.",
+      "authors": [
+        "Monica Sagar Dhotre",
+        "Soniya Ravindra Dhotre",
+        "Sachin Ramesh Ponde"
+      ],
+      "publication_year": 2026,
+      "source": "Iterative International Publishers eBooks",
+      "cited_by_count": 0,
+      "type": "book-chapter"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4387338457",
+      "title": "A survey of the vision transformers and their CNN-transformer based variants",
+      "doi": "10.1007/s10462-023-10595-0",
+      "abstract": null,
+      "authors": [
+        "Asifullah Khan",
+        "Zunaira Rauf",
+        "Anabia Sohail",
+        "Abdul Rehman Khan",
+        "Hifsa Asif",
+        "Aqsa Asif",
+        "Umair Farooq"
+      ],
+      "publication_year": 2023,
+      "source": "Artificial Intelligence Review",
+      "cited_by_count": 616,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4416243818",
+      "title": "Integrating attention into explanation frameworks for language and vision transformers",
+      "doi": "10.1007/s00521-026-12257-y",
+      "abstract": "The attention mechanism lies at the core of the transformer architecture, providing an interpretable model-internal signal that has motivated a growing interest in attention-based model explanations. Although attention weights do not directly determine model outputs, they reflect patterns of token influence that can inform and complement established explainability techniques. This work studies the potential of utilising the information encoded in attention weights to provide meaningful model explanations by integrating them into explainable AI (XAI) frameworks that target fundamentally different aspects of model behaviour. To this end, we develop two novel explanation methods applicable to both natural language processing and computer vision tasks. The first integrates attention weights into the Shapley value decomposition by redefining the characteristic function in terms of pairwise token interactions via attention weights, thus adapting this widely used game-theoretic solution concept to provide attention-driven attributions for local explanations. The second incorporates attention weights into token-level directional derivatives defined through concept activation vectors to measure concept sensitivity for global explanations. Our empirical evaluations on standard benchmarks and in a comparison study with widely used explanation methods show that attention weights can be meaningfully incorporated into the studied XAI frameworks, highlighting their value in enriching transformer explainability.",
+      "authors": [
+        "Marte Eggen",
+        "Jacob Lysn\u00e6s-Larsen",
+        "Inga Str\u00fcmke"
+      ],
+      "publication_year": 2026,
+      "source": "Neural Computing and Applications",
+      "cited_by_count": 3,
+      "type": "article"
+    }
+  ]
+}

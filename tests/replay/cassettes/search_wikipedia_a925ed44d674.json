@@ -1,0 +1,33 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "How do convolutional neural networks classify images?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Convolutional neural network",
+      "abstract": "A convolutional neural network (CNN) is a type of feedforward neural network that learns features via filter optimization. This type of deep learning network has been applied to process and make predictions from many different types of data including text, images and audio. CNNs are the de-facto standard in deep learning-based approaches to computer vision and image processing, and have only recently been replaced\u2014in some cases\u2014by newer architectures such as the transformer.",
+      "url": "https://en.wikipedia.org/wiki/Convolutional_neural_network",
+      "source": "wikipedia",
+      "word_count": 15622,
+      "timestamp": "2026-11-15T03:04:20Z"
+    },
+    {
+      "title": "Deep learning",
+      "abstract": "In machine learning, deep learning (DL) focuses on utilizing multilayered neural networks to perform tasks such as classification, regression, and representation learning. The field takes inspiration from biological neuroscience and revolves around stacking artificial neurons into layers and \"training\" them to process data. The adjective \"deep\" refers to the use of multiple layers in the network. Methods used can be supervised, semi-supervised or unsupervised.",
+      "url": "https://en.wikipedia.org/wiki/Deep_learning",
+      "source": "wikipedia",
+      "word_count": 17514,
+      "timestamp": "2026-12-09T20:41:49Z"
+    },
+    {
+      "title": "History of artificial neural networks",
+      "abstract": "Artificial neural networks (ANNs) are models created using machine learning to perform a number of tasks. While the computational implementations of ANNs relate to earlier discoveries in mathematics, their creation was inspired by biological neural circuitry. The first implementation of ANNs was the perceptron by Frank Rosenblatt. Despite the frequent claim that little research was conducted on ANNs in the 1970s and 1980s\u2014the AAAI calling this period an \"AI winter\"\u2014there was ongoing development of ANNs, especially connected to the development of specialized computers for simulating these networks.",
+      "url": "https://en.wikipedia.org/wiki/History_of_artificial_neural_networks",
+      "source": "wikipedia",
+      "word_count": 10161,
+      "timestamp": "2026-12-06T05:21:38Z"
+    }
+  ]
+}

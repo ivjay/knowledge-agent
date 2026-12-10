@@ -1,0 +1,55 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "working of transformer attention mechanism",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Transformer Mechanisms Mimic Frontostriatal Gating Operations When Trained on Human Working Memory Tasks.",
+      "doi": "10.1162/jocn.a.2679",
+      "abstract": "Working memory (WM) is thought to rely on sophisticated frontostriatal mechanisms for selective gating, supporting updating and readout of information to and from distinct memory \"addresses\" (neural populations). According to computational models, capacity limitations in WM arise due to challenges in \"role addressability\": learning to correctly bind items in memory to their respective roles and assigning credit to the corresponding gating operations. However, these conclusions are based on particular assumptions about biological neural networks, and it is unclear whether the principles generalize to other architectures. To address this question, we examine whether similar gating mechanisms emerge in Transformer neural network architectures, which have demonstrated success on tasks requiring executive function-the ability to represent, coordinate, and manage multiple subtasks-yet lack intentionally built-in gating mechanisms. We analyze the mechanisms that emerge within Transformers trained on human WM tasks explicitly designed to place demands on gating. We find that the Transformer's attention mechanism develops role-addressable input and output gating, but only when trained on task distributions that benefit from frontostriatal-like gating mechanisms. Moreover, these gating strategies support enhanced generalization and variable binding and increase the models' effective capacity to store and access multiple items in memory, resembling the constraints found in frontostriatal models. These results suggest that gating mechanisms serve a fundamental computational role in managing role addressability and binding and highlight opportunities for future research on computational similarities between modern artificial intelligence architectures and models of the human brain.",
+      "authors": [
+        "Soni A",
+        "Traylor A",
+        "Merullo J",
+        "Frank MJ",
+        "Pavlick E."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 4,
+      "pmid": "42525422",
+      "url": "https://europepmc.org/article/MED/42525422"
+    },
+    {
+      "title": "AeroGRT: Geometry-Aware Global-Local Routing Transformer with Query-Reliability Graphs for UAV Object Recognition in Complex Scenes.",
+      "doi": "10.3390/s26216743",
+      "abstract": "UAV visual perception is increasingly important for intelligent transportation monitoring, infrastructure inspection, emergency response, and low-altitude surveillance. However, reliable target localization remains challenging in complex scenes where targets are small, densely distributed, weakly textured, partially occluded, or visually similar to the background. Motivated by attention-based feature fusion and the routing attention design of AnisoNet, this paper proposes AeroGRT, a framework integrating global-local feature encoding and query-reliability graph attention for UAV visual perception in complex scenarios. The proposed framework combines a CNN-based local encoder, a Transformer-based global encoder, an adaptive global optimization module, a foreground-background fusion attention module, a cross-axis boundary attention mechanism, a query-reliability graph attention module, and a scale-altitude routing detection head. The architecture is designed to integrate local spatial detail with long-range semantic context, preserve target boundary information, and reduce unreliable query-key associations between foreground targets and background clutter. AeroGRT was evaluated on GOT-10k and TrackingNet for object tracking and on VisDrone and TinyPerson for small-object detection, using task-specific protocols and metrics. These evaluations assess performance under occlusion, deformation, low contrast, background clutter, and long-range observation. This study investigates the joint modeling of local detail, global context, boundary cues, and query reliability for accurate UAV target localization in challenging environments.",
+      "authors": [
+        "Zang Y",
+        "Ma X",
+        "Liu Z",
+        "Ma M."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43029543",
+      "url": "https://europepmc.org/article/MED/43029543"
+    },
+    {
+      "title": "Transformer-aided guard: A hybrid spatio-temporal framework for confidence-aware intrusion detection in cyber-physical systems.",
+      "doi": "10.1371/journal.pone.0361820",
+      "abstract": "In this age of ubiquitous networks, Cyber-Physical Systems (CPSs) have evolved into an essentail part of critical infrastructures like smart grids and Internet of Things (IoT) ecosystems. The interconnectedness of cyber and physical components, however, makes CPSs more vulnerability to sophisticated and stealthy cyber intrusions which are typically untraceable by conventional Intrusion Detection Systems (IDS). Even though Graph Neural Networks (GNNs) are adopted with the aim of strengthening the performance of IDS, there are several challenges noted with available models including limited accuracy. Also, their capacity to capture the dynamic and structured dependencies within CPS environments is insufficient. Within the background, the present study proposes the Transformer-Aided Guard (TAG) approach. This is a novel hybrid spatio-temporal framework, designed for confidence-aware and precise intrusion detection. Through the Swin Transformer and spatial relationship learning using a Spatio-Temporal Graph Neural Network (STGNN), the network leverages temporal sequence modelling. Spatial and temporal embeddings are integrated by a dual-stage infusion mechanism, making it possible to attain more complex learning. Furthermore, a post-hoc Bayesian inference layer based on Monte Carlo Dropout (MC-Dropout) is incorporated to measure prediction uncertainty and enhance decision reliability. Extensive evaluations performed on the benchmark datasets revealed effectiveness of the framework as a promising average accuracy of 98% is achieved. Applicability of the framework is also validated through its detection latency across diverse CPS environments, whereas the ablation study conducted validate the contribution of each architectural component. The findings testify TAG as a secure, scalable, and reliable intrusion detection framework for the next-generation CPS applications.",
+      "authors": [
+        "Aljohani A."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42981351",
+      "url": "https://europepmc.org/article/MED/42981351"
+    }
+  ]
+}
