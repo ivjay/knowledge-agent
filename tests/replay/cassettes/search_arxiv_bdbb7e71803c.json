@@ -1,0 +1,50 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "steps in CNN for image classification",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "1712.10152v1",
+      "title": "Exploring the significance of using perceptually relevant image decolorization method for scene classification",
+      "doi": "10.1117/1.JEI.26.6.063019",
+      "abstract": "A color image contains luminance and chrominance components representing the intensity and color information respectively. The objective of the work presented in this paper is to show the significance of incorporating the chrominance information for the task of scene classification. An improved color-to-grayscale image conversion algorithm by effectively incorporating the chrominance information is proposed using color-to-gay structure similarity index (C2G-SSIM) and singular value decomposition (SVD) to improve the perceptual quality of the converted grayscale images. The experimental result analysis based on the image quality assessment for image decolorization called C2G-SSIM and success rate (Cadik and COLOR250 datasets) shows that the proposed image decolorization technique performs better than 8 existing benchmark algorithms for image decolorization. In the second part of the paper, the effectiveness of incorporating the chrominance component in scene classification task is demonstrated using the deep belief network (DBN) based image classification system developed using dense scale invariant feature transform (SIFT) as features. The levels of chrominance information incorporated by the proposed image decolorization technique is confirmed by the improvement in the overall scene classification accuracy . Also, the overall scene classification performance is improved by the combination of models obtained using the proposed and the conventional decolorization methods.",
+      "authors": [
+        "V. Sowmya",
+        "D. Govind",
+        "K. P. Soman"
+      ],
+      "publication_year": 2017,
+      "url": "http://arxiv.org/abs/1712.10152v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2612.00227v1",
+      "title": "Comparative Evaluation of CNN, CNN-LSTM, and CNN-AGRU Architectures for Encrypted Network Traffic Classification",
+      "doi": null,
+      "abstract": "The increasing adoption of encryption protocols has made network traffic classification more challenging by limiting the effectiveness of traditional payload inspection techniques. Deep learning provides an alternative approach by learning discriminative patterns from available traffic representations without requiring decryption of application content. This study presents a comparative evaluation of three deep learning architectures for encrypted network traffic classification: Convolutional Neural Networks (CNNs), CNN combined with Long Short-Term Memory (CNN-LSTM), and CNN combined with an Attention-based Gated Recurrent Unit (CNN-AGRU). The experiments use the USTC-TFC2016 dataset and consider two traffic representations: Flow+L7 and Session+L7. Application-layer payload bytes are standardized to 784 bytes through truncation or zero-padding and transformed into 28 x 28 grayscale images for model training and evaluation. The classification tasks include binary classification of benign and malicious traffic and multi-class classification of individual application and malware categories. The results show that all three architectures achieve binary classification accuracy above 99.9% across both traffic representations. For multi-class classification, CNN-AGRU achieves the highest reported accuracy, reaching 94.60% with Flow+L7 and 91.34% with Session+L7. These findings indicate the potential of combining convolutional feature extraction with attention-based recurrent modelling for multi-class encrypted traffic classification. Further evaluation using independent datasets, controlled ablation experiments, and computational efficiency measurements is required to assess generalization and practical deployment suitability.",
+      "authors": [
+        "Venu Siddapura Govindaraju",
+        "Rujjal Sada",
+        "Imadaldin Berika"
+      ],
+      "publication_year": 2026,
+      "url": "http://arxiv.org/abs/2612.00227v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2102.10130v1",
+      "title": "Image Classification using CNN for Traffic Signs in Pakistan",
+      "doi": null,
+      "abstract": "The autonomous automotive industry is one of the largest and most conventional projects worldwide, with many technology companies effectively designing and orienting their products towards automobile safety and accuracy. These products are performing very well over the roads in developed countries. But can fail in the first minute in an underdeveloped country because there is much difference between a developed country environment and an underdeveloped country environment. The following study proposed to train these Artificial intelligence models in environment space in an underdeveloped country like Pakistan. The proposed approach on image classification uses convolutional neural networks for image classification for the model. For model pre-training German traffic signs data set was selected then fine-tuned on Pakistan's dataset. The experimental setup showed the best results and accuracy from the previously conducted experiments. In this work to increase the accuracy, more dataset was collected to increase the size of images in every class in the data set. In the future, a low number of classes are required to be further increased where more images for traffic signs are required to be collected to get more accuracy on the training of the model over traffic signs of Pakistan's most used and popular roads motorway and national highway, whose traffic signs color, size, and shapes are different from common traffic signs.",
+      "authors": [
+        "Abdul Azeem Sikander",
+        "Hamza Ali"
+      ],
+      "publication_year": 2021,
+      "url": "http://arxiv.org/abs/2102.10130v1",
+      "cited_by_count": 0
+    }
+  ]
+}

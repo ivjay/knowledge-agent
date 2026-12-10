@@ -1,0 +1,79 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "backpropagation algorithm in neural networks",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2114788806",
+      "title": "A successive overrelaxation backpropagation algorithm for neural-network training",
+      "doi": "10.1109/72.668881",
+      "abstract": "A variation of the classical backpropagation algorithm for neural network training is proposed and convergence is established using the perturbation results of Mangasarian and Solodov. The algorithm is similar to the successive overrelaxation (SOR) algorithm for systems of linear equations and linear complementary problems in using the most recently computed values of the weights to update the values on the remaining arcs.",
+      "authors": [
+        "Renato De Leone",
+        "R. Capparuccia",
+        "Emanuela Merelli"
+      ],
+      "publication_year": 1998,
+      "source": "IEEE Transactions on Neural Networks",
+      "cited_by_count": 20,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W3100889249",
+      "title": "ZORB: A Derivative-Free Backpropagation Algorithm for Neural Networks",
+      "doi": "10.48550/arxiv.2011.08895",
+      "abstract": "Gradient descent and backpropagation have enabled neural networks to achieve remarkable results in many real-world applications. Despite ongoing success, training a neural network with gradient descent can be a slow and strenuous affair. We present a simple yet faster training algorithm called Zeroth-Order Relaxed Backpropagation (ZORB). Instead of calculating gradients, ZORB uses the pseudoinverse of targets to backpropagate information. ZORB is designed to reduce the time required to train deep neural networks without penalizing performance. To illustrate the speed up, we trained a feed-forward neural network with 11 layers on MNIST and observed that ZORB converged 300 times faster than Adam while achieving a comparable error rate, without any hyperparameter tuning. We also broaden the scope of ZORB to convolutional neural networks, and apply it to subsamples of the CIFAR-10 dataset. Experiments on standard classification and regression benchmarks demonstrate ZORB's advantage over traditional backpropagation with Gradient Descent.",
+      "authors": [
+        "Varun Ranganathan",
+        "Alex Lewandowski"
+      ],
+      "publication_year": 2020,
+      "source": "arXiv",
+      "cited_by_count": 8,
+      "type": "preprint"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2335200906",
+      "title": "Comparative Study of Backpropagation Algorithms in Neural Network Based Identification of Power System",
+      "doi": "10.5121/ijcsit.2013.5407",
+      "abstract": "This paper explores the application of artificial neural networks for online identification of a multimachine power system.A recurrent neural network has been proposed as the identifier of the two area, four machine system which is a benchmark system for studying electromechanical oscillations in multimachine power systems. This neural identifier is trained using the static Backpropagation algorithm. The emphasis of the paper is on investigating the performance of the variants of the Backpropagation algorithm in training the neural identifier. The paper also compares the performances of the neural identifiers trained using variants of the Backpropagation algorithm over a wide range of operating conditions. The simulation results establish a satisfactory performance of the trained neural identifiers in identification of the test power system.",
+      "authors": [
+        "Sheela Tiwari",
+        "Ram Naresh",
+        "Rameshwar Jha"
+      ],
+      "publication_year": 2013,
+      "source": "International Journal of Computer Science and Information Technology",
+      "cited_by_count": 38,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2166599391",
+      "title": "A backpropagation algorithm for neural networks based an 3D vector product",
+      "doi": "10.1109/ijcnn.1993.713984",
+      "abstract": "A 3D vector version of the backpropagation algorithm is proposed for multilayered neural networks in which vector product operation is performed, and whose weights, threshold values, input and output signals are all 3D real numbered vectors. This new algorithm can be used to learn patterns consisted of 3D vectors in a natural way. The XOR problem was used to successfully test the new formulation.",
+      "authors": [
+        "Tohru Nitta"
+      ],
+      "publication_year": 2005,
+      "source": "IEEE International Conference on Neural Networks/IEEE ... International Conference on Neural Networks",
+      "cited_by_count": 16,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W7248924233",
+      "title": "Application of backpropagation algorithm for neural network training",
+      "doi": null,
+      "abstract": null,
+      "authors": [
+        "Ljubo Markovi\u0107"
+      ],
+      "publication_year": 2009,
+      "source": "zbMATH Open",
+      "cited_by_count": 0,
+      "type": "book-chapter"
+    }
+  ]
+}

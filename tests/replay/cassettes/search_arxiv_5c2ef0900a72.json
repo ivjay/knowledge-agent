@@ -1,0 +1,85 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "working of transformer attention mechanism",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2206.03003v2",
+      "title": "Transformer-based Personalized Attention Mechanism for Medical Images with Clinical Records",
+      "doi": null,
+      "abstract": "In medical image diagnosis, identifying the attention region, i.e., the region of interest for which the diagnosis is made, is an important task. Various methods have been developed to automatically identify target regions from given medical images. However, in actual medical practice, the diagnosis is made based not only on the images but also on a variety of clinical records. This means that pathologists examine medical images with some prior knowledge of the patients and that the attention regions may change depending on the clinical records. In this study, we propose a method called the Personalized Attention Mechanism (PersAM), by which the attention regions in medical images are adaptively changed according to the clinical records. The primary idea of the PersAM method is to encode the relationships between the medical images and clinical records using a variant of Transformer architecture. To demonstrate the effectiveness of the PersAM method, we applied it to a large-scale digital pathology problem of identifying the subtypes of 842 malignant lymphoma patients based on their gigapixel whole slide images and clinical records.",
+      "authors": [
+        "Yusuke Takagi",
+        "Noriaki Hashimoto",
+        "Hiroki Masuda",
+        "Hiroaki Miyoshi",
+        "Koichi Ohshima",
+        "Hidekata Hontani",
+        "Ichiro Takeuchi"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2206.03003v2",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2209.15001v3",
+      "title": "Dilated Neighborhood Attention Transformer",
+      "doi": null,
+      "abstract": "Transformers are quickly becoming one of the most heavily applied deep learning architectures across modalities, domains, and tasks. In vision, on top of ongoing efforts into plain transformers, hierarchical transformers have also gained significant attention, thanks to their performance and easy integration into existing frameworks. These models typically employ localized attention mechanisms, such as the sliding-window Neighborhood Attention (NA) or Swin Transformer's Shifted Window Self Attention. While effective at reducing self attention's quadratic complexity, local attention weakens two of the most desirable properties of self attention: long range inter-dependency modeling, and global receptive field. In this paper, we introduce Dilated Neighborhood Attention (DiNA), a natural, flexible and efficient extension to NA that can capture more global context and expand receptive fields exponentially at no additional cost. NA's local attention and DiNA's sparse global attention complement each other, and therefore we introduce Dilated Neighborhood Attention Transformer (DiNAT), a new hierarchical vision transformer built upon both. DiNAT variants enjoy significant improvements over strong baselines such as NAT, Swin, and ConvNeXt. Our large model is faster and ahead of its Swin counterpart by 1.6% box AP in COCO object detection, 1.4% mask AP in COCO instance segmentation, and 1.4% mIoU in ADE20K semantic segmentation. Paired with new frameworks, our large variant is the new state of the art panoptic segmentation model on COCO (58.5 PQ) and ADE20K (49.4 PQ), and instance segmentation model on Cityscapes (45.1 AP) and ADE20K (35.4 AP) (no extra data). It also matches the state of the art specialized semantic segmentation models on ADE20K (58.1 mIoU), and ranks second on Cityscapes (84.5 mIoU) (no extra data).",
+      "authors": [
+        "Ali Hassani",
+        "Humphrey Shi"
+      ],
+      "publication_year": 2022,
+      "url": "http://arxiv.org/abs/2209.15001v3",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "hep-ph/0610012v1",
+      "title": "Tevatron-for-LHC Report of the QCD Working Group",
+      "doi": null,
+      "abstract": "The experiments at Run 2 of the Tevatron have each accumulated over 1 inverse femtobarn of high-transverse momentum data. Such a dataset allows for the first precision (i.e. comparisons between theory and experiment at the few percent level) tests of QCD at a hadron collider. While the Large Hadron Collider has been designed as a discovery machine, basic QCD analyses will still need to be performed to understand the working environment. The Tevatron-for-LHC workshop was conceived as a communication link to pass on the expertise of the Tevatron and to test new analysis ideas coming from the LHC community. The TeV4LHC QCD Working Group focussed on important aspects of QCD at hadron colliders: jet definitions, extraction and use of Parton Distribution Functions, the underlying event, Monte Carlo tunes, and diffractive physics. This report summarizes some of the results achieved during this workshop.",
+      "authors": [
+        "TeV4LHC QCD Working Group",
+        "M. Albrow",
+        "M. Begel",
+        "D. Bourilkov",
+        "M. Campanelli",
+        "F. Chlebana",
+        "A. De Roeck",
+        "J. R. Dittmann",
+        "S. D. Ellis",
+        "B. Field",
+        "R. Field",
+        "M. Gallinaro",
+        "W. Giele",
+        "K. Goulianos",
+        "R. C. Group",
+        "K. Hatakeyama",
+        "Z. Hubacek",
+        "J. Huston",
+        "W. Kilgore",
+        "T. Kluge",
+        "S. W. Lee",
+        "A. Moraes",
+        "S. Mrenna",
+        "F. Olness",
+        "J. Proudfoot",
+        "K. Rabbertz",
+        "C. Royon",
+        "T. Sjostrand",
+        "P. Skands",
+        "J. Smith",
+        "W. K. Tung",
+        "M. R. Whalley",
+        "M. Wobisch",
+        "M. Zielinski"
+      ],
+      "publication_year": 2006,
+      "url": "http://arxiv.org/abs/hep-ph/0610012v1",
+      "cited_by_count": 0
+    }
+  ]
+}

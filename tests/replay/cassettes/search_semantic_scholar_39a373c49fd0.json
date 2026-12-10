@@ -1,0 +1,98 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "backpropagation algorithm explained",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "s2_id": "6644aef2916db230042fc2c0977f103f1c22a906",
+      "title": "Construction of a neural network for handwritten digits recognition based on TensorFlow library applying an error backpropagation algorithm",
+      "doi": "10.15587/1729-4061.2023.293682",
+      "arxiv_id": null,
+      "abstract": "The object of this study is a neural network for recognizing handwritten digits based on the TensorFlow library using the backpropagation algorithm.\nThe main problem addressed is the development of an effective model with high recognition accuracy. Working on such a task is important as it allows understanding how algorithms and models can effectively work with real data and helps improve machine learning techniques.\nIt has been determined that after 20 training epochs, the loss function is 0.105, and the recognition accuracy is 0.976, comparable to human recognition capability. The classification report indicates that the model is effectively trained on training data and demonstrates high accuracy on test data, capable of generalizing information to new examples. Visualization of recognition results confirms that the model correctly recognizes even poorly written digits.\nThe results can be explained by the peculiarities of the model architecture, optimal selection of hyperparameters, and successful use of the backpropagation algorithm, which was not explicitly specified during model training. TensorFlow provided a convenient toolkit for implementing the neural network and optimizing its parameters. As a result, the model has a fairly high accuracy in image recognition.\nA significant feature of the results is the high recognition accuracy achieved through the optimal model architecture, correct choice of hyperparameters, and effective use of the backpropagation algorithm. Unlike models built using Keras and convolutional layers, the research model quickly learns, which is important, and does not compromise on accuracy. This result was made possible by the above features of model construction.\nThe results could be practically applied in the field of handwritten character recognition, especially in automated document classification systems, in banking recognition systems, and in other areas where the accuracy of handwritten character recognition is essential",
+      "authors": [
+        "Tetiana Filimonova",
+        "H. Samoylenko",
+        "A. Selivanova",
+        "Yu.Yu. Yurchenko",
+        "Alexei Parashchak"
+      ],
+      "publication_year": 2023,
+      "venue": "Eastern-European Journal of Enterprise Technologies",
+      "cited_by_count": 2,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "9a0eb046e2623ecda485408c411462c0554bd7be",
+      "title": "Playing With Monte-Carlo Tree Search [AI-eXplained]",
+      "doi": "10.1109/MCI.2023.3328150",
+      "arxiv_id": null,
+      "abstract": "This paper provides an accessible explanation of the working mechanism of Monte-Carlo Tree Search, an influential search algorithm. The paper summarizes the procedure of Monte-Carlo Tree Search, including selection, expansion, simulation, and backpropagation. Additionally, immersive examples based on Tic-Tac-Toe, Go, and Sokoban, two two-player competitive games and a classic single-player puzzle game, are presented to illustrate how Monte-Carlo Tree Search works. The full article with interactive contents is published on IEEE Xplore.",
+      "authors": [
+        "Yun-Long Zhao",
+        "Chengpeng Hu",
+        "Jialin Liu"
+      ],
+      "publication_year": 2024,
+      "venue": "IEEE Computational Intelligence Magazine",
+      "cited_by_count": 5,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    },
+    {
+      "s2_id": "2db2bae5d798b04aebc0848ce5bc6d040476d229",
+      "title": "Backpropagation algorithm which varies the number of hidden units",
+      "doi": null,
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Y. Hirose",
+        "K. Yamashita",
+        "S. Hijiya"
+      ],
+      "publication_year": 1989,
+      "venue": "International 1989 Joint Conference on Neural Networks",
+      "cited_by_count": 439,
+      "publication_types": [
+        "Conference"
+      ]
+    },
+    {
+      "s2_id": "1ee9f3562f0bb98046d343fe6bcf5bc67fbd4a76",
+      "title": "Backpropagation algorithm which varies the number of hidden units",
+      "doi": "10.1109/IJCNN.1989.118518",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "Hirose",
+        "Yamashita",
+        "Hijiya"
+      ],
+      "publication_year": 1989,
+      "venue": "",
+      "cited_by_count": 9,
+      "publication_types": null
+    },
+    {
+      "s2_id": "bafccd953b1b556403aeb0d864ce9d52639b169b",
+      "title": "Technique to design MLP networks in CMOS technology with adjustment of the backpropagation algorithm",
+      "doi": "10.1109/SBRN.2002.1181468",
+      "arxiv_id": null,
+      "abstract": null,
+      "authors": [
+        "F. Pereira",
+        "J\u00e9s Jesus Fiais Cerqueira"
+      ],
+      "publication_year": 2002,
+      "venue": "VII Brazilian Symposium on Neural Networks, 2002. SBRN 2002. Proceedings.",
+      "cited_by_count": 0,
+      "publication_types": [
+        "JournalArticle"
+      ]
+    }
+  ]
+}

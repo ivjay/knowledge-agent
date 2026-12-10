@@ -1,0 +1,49 @@
+{
+  "tool_name": "search_arxiv",
+  "arguments": {
+    "query": "backpropagation algorithm definition",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "arxiv_id": "2011.08895v1",
+      "title": "ZORB: A Derivative-Free Backpropagation Algorithm for Neural Networks",
+      "doi": null,
+      "abstract": "Gradient descent and backpropagation have enabled neural networks to achieve remarkable results in many real-world applications. Despite ongoing success, training a neural network with gradient descent can be a slow and strenuous affair. We present a simple yet faster training algorithm called Zeroth-Order Relaxed Backpropagation (ZORB). Instead of calculating gradients, ZORB uses the pseudoinverse of targets to backpropagate information. ZORB is designed to reduce the time required to train deep neural networks without penalizing performance. To illustrate the speed up, we trained a feed-forward neural network with 11 layers on MNIST and observed that ZORB converged 300 times faster than Adam while achieving a comparable error rate, without any hyperparameter tuning. We also broaden the scope of ZORB to convolutional neural networks, and apply it to subsamples of the CIFAR-10 dataset. Experiments on standard classification and regression benchmarks demonstrate ZORB's advantage over traditional backpropagation with Gradient Descent.",
+      "authors": [
+        "Varun Ranganathan",
+        "Alex Lewandowski"
+      ],
+      "publication_year": 2020,
+      "url": "http://arxiv.org/abs/2011.08895v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2511.07494v1",
+      "title": "Roman Galactic Plane Survey Definition Committee Report",
+      "doi": null,
+      "abstract": "The Roman Galactic Plane Survey (RGPS) is a 700-hour program approved for early definition as a community-designed General Astrophysics Survey. It was selected following a proposal call for science programs that would benefit from an early community-based definition (Sanderson et al 2024). The community was invited to submit white papers and science pitches with a deadline of May 20, 2024; the Roman Galactic Plane Survey Definition Committee (RGPS-DC) first met on Sep 11, 2024. Based on the input provided, the RGPS-DC recommends a survey consisting of three elements: (1) a wide-field science element (691 sq deg, 541 hrs) covering the Galactic plane, Galactic latitude |b|<2 deg and Galactic longitude l=+50.1 deg to -79 deg (281 deg), in four filters (F129, F159, F184, and F213) with higher latitude extensions for the bulge, the Serpens South/W40 star formation region, and Carina, (2) a time-domain science element (19 sq deg , 130 hrs) of six fields, including the full Nuclear Stellar Disk (NSD) and Central Molecular Zone (CMZ), with coverage in seven filters and repeat observations in one or more filters with cadences from 11 minutes to weeks, and (3) a deep-field/spectroscopic science element (4 sq deg , 30 hrs) consisting of fifteen Roman pointings (with a wide range of extinction, diffuse emission, stellar density and population) using longer exposure times in seven filters in addition to grism and prism observations. This document summarizes the science that can be done with this survey, the process of survey definition, and details on all of the program elements.",
+      "authors": [
+        "Roman Galactic Plane Survey Definition Committee"
+      ],
+      "publication_year": 2025,
+      "url": "http://arxiv.org/abs/2511.07494v1",
+      "cited_by_count": 0
+    },
+    {
+      "arxiv_id": "2112.10519v3",
+      "title": "Backpropagating Hybrid Monte Carlo algorithm for fast Lefschetz thimble calculations",
+      "doi": "10.1007/JHEP04(2022)179",
+      "abstract": "The Picard-Lefschetz theory has been attracting much attention as a tool to evaluate a multi-variable integral with a complex weight, which appears in various important problems in theoretical physics. The idea is to deform the integration contour based on Cauchy's theorem using the so-called gradient flow equation. In this paper, we propose a fast Hybrid Monte Carlo algorithm for evaluating the integral, where we \"backpropagate\" the force of the fictitious Hamilton dynamics on the deformed contour to that on the original contour, thereby reducing the required computational cost by a factor of the system size. Our algorithm can be readily extended to the case in which one integrates over the flow time in order to solve not only the sign problem but also the ergodicity problem that occurs when there are more than one thimbles contributing to the integral. This enables, in particular, efficient identification of all the dominant saddle points and the associated thimbles. We test our algorithm by calculating the real-time evolution of the wave function using the path integral formalism.",
+      "authors": [
+        "Genki Fujisawa",
+        "Jun Nishimura",
+        "Katsuta Sakai",
+        "Atis Yosprakob"
+      ],
+      "publication_year": 2021,
+      "url": "http://arxiv.org/abs/2112.10519v3",
+      "cited_by_count": 0
+    }
+  ]
+}

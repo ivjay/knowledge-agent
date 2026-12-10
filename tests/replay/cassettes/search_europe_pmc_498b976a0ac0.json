@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "backpropagation algorithm definition",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Persistent memory through triple-loop consolidation under stochastic unit turnover.",
+      "doi": "10.3389/fncom.2026.1845213",
+      "abstract": "Dissipative cognitive architectures maintain computation through continuous energy expenditure, where units that exhaust their energy are stochastically replaced with fresh random state. This creates a fundamental challenge: how can persistent, context-specific memory survive when all learnable state is periodically destroyed? Existing memory mechanisms-including elastic weight consolidation, synaptic intelligence, and surprise-driven gating-rely on gradient computation and are inapplicable to dissipative systems that do not perform it. We introduce <i>Deep Memory</i> (DM), a backpropagation-free persistent memory mechanism operating through a triple-loop consolidation cycle: (1) <i>recording</i> of expert-specific content centroids during active computation, (2) <i>seeding</i> of replaced units with stored representations, and (3) <i>stabilization</i> through continuous re-entry that counteracts dissipative drift. We demonstrate that discrete expert routing via Mixture-of-Experts (MoE) gating is required, in the regimes tested, for DM functionality, preventing the centroid convergence that would render stored memories identical. Across 972 simulation runs spanning thirteen experimental blocks, we establish: (i) removing stable context-expert binding removes structural specialization (MI = 1.10 vs. 0.001 under binding destruction; <i>n</i> = 91); (ii) DM achieves persistent representation quality <i>R</i> = 0.984 compared to 0.385 without memory (<i>n</i> = 16); (iii) continuous seeding reconstructs representations after interference (<i>R</i> <sub>recon</sub> = 0.978; one-shot seeding fails; <i>n</i> = 30); (iv) the mechanism operates within a well-characterized (<i>K</i>, \u03c1) envelope with identifiable degradation boundaries (<i>n</i> = 350); (v) a factorial ablation isolates recording \u00d7 seeding as the minimal critical dyad (<i>n</i> = 40); and (vi) six confirmatory experiments-including single-factor causal ablation, mediation analysis, and comparison with associative and reservoir baselines (Hopfield, ESN) under matched turnover-validate what the mechanism requires and how it compares with those baselines (<i>n</i> = 370). Results (ii)-(v) rest on pilot-scale seed counts (4-5 seeds per condition); at these counts no paired non-parametric test can reach <i>p</i> < 0.05 whatever the effect size, so we report them as estimates of effect size and direction rather than as confirmatory tests. Within these limits, DM is a falsifiable, bounded mechanism for persistent memory in backpropagation-free cognitive systems. Its relation to hippocampal consolidation is a functional analogy only: DM shares the premise of a store held apart from the computing substrate, but assigns the fast and slow roles in the opposite direction to complementary learning systems theory.",
+      "authors": [
+        "Lou J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43047485",
+      "url": "https://europepmc.org/article/MED/43047485"
+    },
+    {
+      "title": "Fractional-order gradient descent learning for Elman neural networks.",
+      "doi": "10.1016/j.neunet.2026.108880",
+      "abstract": "To address the limitations of conventional integer-order gradient descent in training Elman neural networks, such as susceptibility to local minima and slow convergence-this paper proposes a fractional-order gradient descent learning algorithm for Elman networks based on the Gr\u00fcnwald-Letnikov definition (FO-Elman). First, the fractional-order gradient expressions for each layer of the Elman network are systematically derived, and a complete backpropagation framework is established; the convergence of the proposed algorithm is also proved theoretically. Then, by exploiting the memory property of fractional calculus, the proposed method incorporates a weighted aggregation of historical gradient information into the parameter update rule, thereby mitigating the shortcomings of standard optimization schemes. Finally, experimental results on system identification and time-series prediction tasks demonstrate that FO-Elman achieves improved optimization performance for Elman networks, providing a new theoretical and algorithmic tool for recurrent neural network training.",
+      "authors": [
+        "Li H",
+        "Wang S",
+        "Chen Y",
+        "Liu Y."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "41916236",
+      "url": "https://europepmc.org/article/MED/41916236"
+    },
+    {
+      "title": "Cellular and subcellular specialization enables biology-constrained deep learning.",
+      "doi": "10.1016/j.celrep.2026.117159",
+      "abstract": "Learning depends on changes in neuronal synaptic strengths. While cellular mechanisms of plasticity have been extensively studied experimentally, our understanding of how plasticity is organized across neural populations comes largely from training artificial neural networks (ANNs). However, most modern ANN architectures and algorithms are not compatible with fundamental principles of neuroscience. Here we leverage recent experimental evidence to test an emergent theory that biological learning depends on neuronal cell type specialization and compartmentalized signaling within neuronal dendrites. We demonstrate that multilayer ANNs comprised of separate excitatory and inhibitory cell types, and neuronal units with separate dendrite compartments, can be trained to accurately classify images using a fully biology-compatible deep learning algorithm called dendritic target propagation. By adhering to strict biological constraints, this model provides insight into biological mechanisms of learning and makes experimentally testable predictions regarding the roles of specific cell types in coordinating learning across multiple circuit layers.",
+      "authors": [
+        "Galloni AR",
+        "Peddada A",
+        "Chennawar Y",
+        "Milstein AD."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 6,
+      "pmid": "41894388",
+      "url": "https://europepmc.org/article/MED/41894388"
+    }
+  ]
+}

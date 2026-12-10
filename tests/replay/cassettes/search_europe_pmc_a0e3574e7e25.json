@@ -1,0 +1,57 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "transformer attention mechanism process",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "HM-Swin: Hierarchical Multiscale Swin Transformer Network with Attention Fusion for Heart Sound Classification.",
+      "doi": "10.3390/bioengineering13101188",
+      "abstract": "Heart sound classification is crucial in the early detection and diagnosis of cardiovascular diseases, aiming at effectively capturing the complex patterns of heart sound signals. Deep learning models have widespread applications in heart sound classification, but the existing methods solely rely on either early, late or intermediate fusion, which often fail to fully integrate the diverse and multiscale features required for robust classification. To overcome these limitations, this study proposes a novel hierarchical multiscale swin transformer network with attention fusion (HM-Swin), for heart sound classification. The new model incorporates a swin transformer backbone to extract multiscale features spanning from low-level to high-level representations. These features are further refined through a dynamic fusion block, wherein the features extracted by each swin block are enhanced using dedicated channel-wise and spatial attention mechanisms. This approach effectively captures interdependencies, resulting in a robust and comprehensive feature representation. Extensive experiments conducted on publicly available benchmark datasets, namely, PhysioNet2016 and PhysioNet2022, achieve classification accuracies of 98.32% and 90.56%, respectively, demonstrating that HM-Swin achieves higher performance than existing state-of-the-art methods. These results confirm the efficiency and scalability of our model, showing its potential as a solution for automated heart-sound screening and classification.",
+      "authors": [
+        "Ranipa K",
+        "Zhu WP",
+        "Swamy MNS."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42939043",
+      "url": "https://europepmc.org/article/MED/42939043"
+    },
+    {
+      "title": "A Multi-Scale Mamba-Transformer Model with Physical Parameter Interaction for Cross-Domain Fault Diagnosis of Rolling Bearings.",
+      "doi": "10.3390/s26227285",
+      "abstract": "Rolling bearings, as the core load-bearing and transmission components of rotating machinery, directly determine the reliability and safety of equipment operation; however, their cross-domain fault diagnosis is challenged by the scarcity of labeled fault samples, time-varying noise statistics accompanied by impulsive outliers, and the disconnection between physical prior knowledge and data-driven feature extraction. To address these challenges, this paper proposes a multi-scale Mamba-Transformer model with physical parameter interaction (MSMT-PPI). At the physical parameter perception level, a Huber-Sage adaptive robust iterated extended Kalman filter (HS-IEKF) is developed by integrating the Huber robust kernel and Sage-Husa exponentially weighted noise estimation into the iterated extended Kalman filter, with the fault size modeled as a Wiener-process-driven dynamic evolution state, thereby achieving robust physical parameter inversion and joint tracking of fault degradation trends under time-varying noise. At the feature extraction level, a dual-branch architecture comprising a Mamba global branch and a local window attention branch is constructed, and a triple physics-data coupling mechanism-physics-consistency regularization, uncertainty-guided feature attention modulation, and physics-conditional selective scan modulation-is designed to propagate the estimated physical parameters and their uncertainties into the feature-learning process. Experimental results on four cross-domain diagnosis tasks demonstrate that the proposed model achieves an average diagnosis accuracy of 96.44%, outperforming the standard Transformer by 12.29 percentage points, while reducing the parameter estimation RMSE by 47.2% relative to the standard IEKF and the inference latency by approximately 62% relative to the standard Transformer. These results verify that bidirectional physics-data interaction with quantified uncertainty propagation provides an accurate, robust, and real-time solution for industrial online condition monitoring of rolling bearings.",
+      "authors": [
+        "Tang Y",
+        "Tang Q",
+        "Zeng X",
+        "Lin L",
+        "Li J."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43092761",
+      "url": "https://europepmc.org/article/MED/43092761"
+    },
+    {
+      "title": "EncNovo: De Novo Peptide Sequencing With an Encoder-Only Architectures.",
+      "doi": "10.1002/rcm.70211",
+      "abstract": "<h4>Rationale</h4>De novo peptide sequencing enables interpretation of tandem mass spectrometry (MS/MS) data without relying on sequence databases and is valuable for analyzing proteins from unknown species. However, existing Transformer-based approaches may not fully exploit interactions among precursor information, spectral features, and sequence prediction tokens, potentially limiting sequencing performance.<h4>Methods</h4>We developed EncNovo, a nonautoregressive de novo peptide sequencing model based on a BERT-inspired encoder-only Transformer architecture. Precursor attributes, spectral peaks, and sequence prediction tokens are jointly encoded within a unified encoder, enabling continuous interaction among the three throughout the encoding process. A residual attention mechanism and a peak mass-difference inductive bias were further incorporated into the self-attention framework to encode amino acid residue mass relationships between spectral peaks.<h4>Results</h4>Experimental results on the nine-species benchmark dataset demonstrate that EncNovo improves peptide recall at 100% coverage by 5.10 and 4.18 percentage points on average compared with Casanovo and RefineNovo, respectively. The model also achieved higher amino acid recall and demonstrated faster convergence during training.<h4>Conclusions</h4>Experimental results demonstrate that the proposed encoder-only framework, combined with residual attention and a peak mass-difference inductive bias, effectively improves peptide recall and accelerates model convergence. Collectively, these advantages make EncNovo a reliable framework for de novo peptide sequencing in proteomics.",
+      "authors": [
+        "Zhu X",
+        "Chen Z",
+        "Huang Z",
+        "Wang H."
+      ],
+      "publication_year": 2027,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43040950",
+      "url": "https://europepmc.org/article/MED/43040950"
+    }
+  ]
+}

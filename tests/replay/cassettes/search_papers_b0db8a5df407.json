@@ -1,0 +1,87 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "steps in CNN for image classification",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W2887322517",
+      "title": "First steps toward CNN based source classification of document images shared over messaging app",
+      "doi": "10.1016/j.image.2019.05.020",
+      "abstract": null,
+      "authors": [
+        "Sharad Joshi",
+        "Suraj Saxena",
+        "Nitin Khanna"
+      ],
+      "publication_year": 2019,
+      "source": "Signal Processing Image Communication",
+      "cited_by_count": 10,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2887063112",
+      "title": "Automatically Designing CNN Architectures Using the Genetic Algorithm for Image Classification",
+      "doi": "10.1109/tcyb.2020.2983860",
+      "abstract": "Convolutional neural networks (CNNs) have gained remarkable success on many image classification tasks in recent years. However, the performance of CNNs highly relies upon their architectures. For the most state-of-the-art CNNs, their architectures are often manually designed with expertise in both CNNs and the investigated problems. Therefore, it is difficult for users, who have no extended expertise in CNNs, to design optimal CNN architectures for their own image classification problems of interest. In this article, we propose an automatic CNN architecture design method by using genetic algorithms, to effectively address the image classification tasks. The most merit of the proposed algorithm remains in its \"automatic\" characteristic that users do not need domain knowledge of CNNs when using the proposed algorithm, while they can still obtain a promising CNN architecture for the given images. The proposed algorithm is validated on widely used benchmark image classification datasets, compared to the state-of-the-art peer competitors covering eight manually designed CNNs, seven automatic + manually tuning, and five automatic CNN architecture design algorithms. The experimental results indicate the proposed algorithm outperforms the existing automatic CNN architecture design algorithms in terms of classification accuracy, parameter numbers, and consumed computational resources. The proposed algorithm also shows the very comparable classification accuracy to the best one from manually designed and automatic + manually tuning CNNs, while consuming fewer computational resources.",
+      "authors": [
+        "Yanan Sun",
+        "Bing Xue",
+        "Mengjie Zhang",
+        "Gary G. Yen",
+        "Jiancheng Lv"
+      ],
+      "publication_year": 2020,
+      "source": "IEEE Transactions on Cybernetics",
+      "cited_by_count": 974,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2891367133",
+      "title": "Very high resolution remote sensing image classification with SEEDS-CNN and scale effect analysis for superpixel CNN classification",
+      "doi": "10.1080/01431161.2018.1513666",
+      "abstract": "Pixel-based convolutional neural network (CNN) has demonstrated good performance in the classification of very high resolution images (VHRI) from which abstract deep features are extracted. However, conventional pixel-based CNN demands large resources in terms of processing time and disk space. Therefore, superpixel CNN classification has recently become a focus of attention. We therefore propose a CNN based deep learning method combining superpixels extracted via energy-driven sampling (SEEDS) for VHRI classification. The approach consists of three main steps. First, based on the concept of geographic object-based image analysis (GEOBIA), the image is segmented into homogeneous superpixels using the SEEDS based superpixel segmentation method thereby decreasing the number of processing units. Second, the training data and testing data are extracted from the image and concatenated on a superpixel level at a variety of scales for CNN. Third, the training data are input to train the parameters of CNN and abstract deep features are extracted from the VHRI. Using these extracted deep features, we classify two VHRI data sets at single scales and multiple scales. To verify the effectiveness of SEEDS based CNN classification, the performance of SEEDS and three others superpixel segmentation algorithms are compared, and the superpixel extraction via SEEDS method was found to be the optimal superpixel segmentation approach for CNN classification. The scale effect on CNN classification accuracy was investigated by comparing the four superpixel segmentation methods. We found that (1) There is no strong evidence that using scales combinations is better than a single scale in some specific situations; (2) Natural objects with low complexity are not as sensitive to scale as artificial objects; (3) For a simple VHRI that contains clear artificial objects and simple texture, the classification result with multiple scales performs better a the single scale; (4) In contrast, for the complex VHRI containing a large number of complex objects, the classification result with a single small-scale best.",
+      "authors": [
+        "Xianwei Lv",
+        "Dongping Ming",
+        "Yangyang Chen",
+        "Min Wang"
+      ],
+      "publication_year": 2018,
+      "source": "International Journal of Remote Sensing",
+      "cited_by_count": 124,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4207045938",
+      "title": "Wavelet-Attention CNN for image classification",
+      "doi": "10.1007/s00530-022-00889-8",
+      "abstract": null,
+      "authors": [
+        "Xiangyu Zhao",
+        "Peng Fei Huang",
+        "Xiangbo Shu"
+      ],
+      "publication_year": 2022,
+      "source": "Multimedia Systems",
+      "cited_by_count": 139,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W3044983307",
+      "title": "CNN Model for Image Classification on MNIST and Fashion-MNIST Dataset",
+      "doi": "10.37398/jsr.2020.640251",
+      "abstract": "Paper presents application of convolutional neural network for image classification problem. MNIST and Fashion-MNIST datasets used to test the performance of CNN model. Paper presents five different architectures with varying convolutional layers, filter size and fully connected layers. Experiments conducted with varying hyper-parameters namely activation function, optimizer, learning rate, dropout rate and batch size. Results show that selection of activation function, optimizer and dropout rate has impact on accuracy of results. All architectures give accuracy more than 99% for MNIST dataset. Fashion-MNIST dataset is complex than MNIST. For Fashion-MNIST dataset architecture 3 gives better results. Review of obtained results and from literature shows that CNN is suitable for image classification for MNIST and Fashion-MNIST dataset.",
+      "authors": [
+        "Shivam S. Kadam",
+        "Amol C. Adamuthe",
+        "Ashwini B. Patil"
+      ],
+      "publication_year": 2020,
+      "source": "Journal of scientific research",
+      "cited_by_count": 146,
+      "type": "article"
+    }
+  ]
+}

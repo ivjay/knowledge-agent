@@ -1,0 +1,54 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "convolutional neural networks image classification process",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Comment on \"Explainable deep learning in bloodstain pattern analysis: A pilot study using convolutional neural networks with saliency maps\".",
+      "doi": "10.1016/j.fsisyn.2026.100759",
+      "abstract": null,
+      "authors": [
+        "Pawaiya AS",
+        "Dhyani A",
+        "Naik RP",
+        "Sanku NK",
+        "Bharadwaj NK."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43141337",
+      "url": "https://europepmc.org/article/MED/43141337"
+    },
+    {
+      "title": "An exploratory study of ResNet and capsule neural networks for brain tumor detection in MRI.",
+      "doi": "10.1371/journal.pone.0343082",
+      "abstract": "Brain tumors are one of the most life-threatening diseases, requiring precise and timely detection for effective treatment. Despite advances in neuroimaging, automated detection remains challenging due to the heterogeneity of tumor morphology, class imbalance in clinical datasets, and the inherent limitations of standard deep learning architectures in preserving spatial information. Traditional methods rely heavily on manual analysis of MRI scans, which is time-consuming, subjective, and prone to human error. Convolutional Neural Networks (CNNs) have advanced medical image analysis but are limited in capturing spatial hierarchies and pose variations-both critical for precise tumor segmentation. This research introduces a hybrid Capsule Neural Network (CapsNet) and ResNet50 model that overcomes these limitations by capturing spatial and pose information in multimodal MRI scans. The proposed model employs ResNet50 as a feature extractor and CapsNet with a custom 5-cycle dynamic routing algorithm for spatial relationship encoding. The study evaluates the model on the BraTS2020 dataset using a 70-15-15 patient-level training-validation-test split with 5-fold cross-validation on the combined 85% training+validation pool. The dataset, consisting of 369 subjects with multimodal MRI slices, exhibits class imbalance with healthy tissue representing approximately 82% of voxels; a pixel-level class weighting scheme was applied at the loss-function level to mitigate this. The hybrid model achieved an overall accuracy of 0.99, a macro F1-score of 0.83, a macro AUC of 0.85, and a Dice coefficient of 0.99 on the held-out test set, outperforming U-Net, standalone ResNet50, and traditional CNNs; across the 5 cross-validation folds, mean performance was consistent with these held-out results (accuracy\u2009=\u20090.982\u2009\u00b1\u20090.008, macro F1\u2009=\u20090.787\u2009\u00b1\u20090.012, macro Dice\u2009=\u20090.686\u2009\u00b1\u20090.013, macro AUC\u2009=\u20090.885\u2009\u00b1\u20090.022), indicating that the reported test-set performance is not an artefact of a single favourably-selected fold. Surface distance evaluation yielded an HD95 of 15.70 pixels and an ASSD of 2.09 pixels for healthy tissue, with boundary error increasing for the minority tumor subregions, most notably enhancing tumor (HD95\u2009=\u200925.44 px, ASSD\u2009=\u20096.31 px) and necrotic core (HD95\u2009=\u200919.84 px, ASSD\u2009=\u20094.13 px). This study offers a robust, reproducible framework for automating brain tumor detection and segmentation, with future work targeting 3D volumetric models and clinical decision support integration.",
+      "authors": [
+        "Atsu EKA",
+        "Ammah PNT",
+        "Mensah S."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "43138178",
+      "url": "https://europepmc.org/article/MED/43138178"
+    },
+    {
+      "title": "RSNet: Region Society Networks for Collaborative Regional Representation Learning Without Pretraining",
+      "doi": "10.21203/rs.3.rs-10894429/v1",
+      "abstract": "<title>Abstract</title>  <p>Deep neural networks conventionally aggregate spatially distributed visual evidence into a single global feature vector prior to classification\u2014a design that, while computationally convenient, inherently discards the rich spatial structure encoded in intermediate convolutional feature maps. We introduce Region Society Networks (RSNet), a novel architecture that fundamentally reconceptualises multi-class image classification as a structured cooperative multi-agent reasoning process. Given an intermediate feature map produced by a convolutional backbone trained entirely from randomly initialised weights, RSNet partitions the spatial domain into a 3\u00d73 lattice of nine regional specialists. Each specialist independently encodes a localised visual embedding, participates in full pairwise inter-region communication mediated by scaled dot-product attention [14], generates an independent posterior belief distribution over the target class set, and contributes\u2014weighted by a learned importance coefficient\u2014to a collective consensus representation. This regional consensus is fused with a holistic global context vector extracted via global average pooling to yield the final classification logits. Critically, RSNet is evaluated under a strict from-scratch training protocol without pretrained backbones, auxiliary data, or foundation model initialisation, ensuring that all reported gains are unambiguously attributable to the proposed architectural mechanism. Controlled experiments on CIFAR-100 and Tiny-ImageNet, each conducted under three independent random seeds, demonstrate statistically consistent improvements: 74.83\u2009\u00b1\u20090.31% vs. 72.95\u2009\u00b1\u20090.21% top-1 accuracy on CIFAR-100 (\u0394=+1.88 pp), and 58.16\u2009\u00b1\u20090.09% vs. 54.22\u2009\u00b1\u20090.24% on Tiny-ImageNet (\u0394=+3.94 pp). Per-image inference latency overhead is negligible (<\u20090.001 ms). Confusion matrices, training convergence curves, and performance bar charts on both datasets are provided.</p>",
+      "authors": [
+        "Ismael AM."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    }
+  ]
+}

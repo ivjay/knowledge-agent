@@ -1,0 +1,64 @@
+{
+  "tool_name": "search_europe_pmc",
+  "arguments": {
+    "query": "backpropagation algorithm explained",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Comparative Evaluation of Machine Learning-Assisted Statistical Modeling of Biopolymer Hydrogel Swelling for Material Optimization.",
+      "doi": "10.1021/acsomega.5c10279",
+      "abstract": "This study presents an in-depth examination of the swelling characteristics of biopolymeric hydrogels developed with sodium alginate, employing both conventional and modern modeling techniques to predict and optimize the process. Hydrogel swelling properties have found critical applications in controlled drug delivery, wound dressing, and food technology applications, and thus have developed a high demand for predictive and tuning strategies. In this case, different concentrations of polymers, cross-linkers, microalgal cells, and media volume are set with different compositional parameters. The measurements of experimental swelling degrees were conducted under controlled conditions to obtain both equilibrium and dynamic measurements. Initial data analysis was performed by response surface methodology (RSM) with a central composite design (CCD), which explained the effects of independent and interactive formulation factors. Then, an artificial neural network (ANN) model was implemented and trained on the same data set to elicit possible complex and nonlinear associations that are not considered in traditional approaches. The results of the two models were evaluated intensively based on the statistical parameters such as R<sup>2</sup>, RMSE, and the analysis of the residuals. The ANN model appeared more predictive and produced finer nonlinear trends in the swelling response when compared to RSM, which generated understandable equations and response surfaces required to develop mechanistic insight. It is found that the use of hybrid modeling is one of the possible future directions because the complementary strengths were evaluated in terms of comparative analysis. The results show that machine learning and statistical design are synergistic in the study and optimization of hydrogel systems. The article develops the methodological toolkit that can be used to study hydrogels as well as establishes a basis for intelligent material design with data-centric design, which is more likely to be practical with better functionality and performance.",
+      "authors": [
+        "Sharma Y",
+        "Roy SD",
+        "Das R",
+        "Manian R",
+        "Gurusamy A",
+        "Shankar V."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "42569012",
+      "url": "https://europepmc.org/article/MED/42569012"
+    },
+    {
+      "title": "Machine learning-based analysis of heat and mass transfer in casson hybrid nanofluid flow over a variable porous riga plate",
+      "doi": null,
+      "abstract": null,
+      "authors": [
+        "Abbas S",
+        "Gilani S",
+        "Siddique I",
+        "Jan R",
+        "Hakimi M",
+        "Alharthi A",
+        "Toshpulatova M",
+        "Mahariq I."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 0,
+      "pmid": "",
+      "url": null
+    },
+    {
+      "title": "'Backpropagation and the brain' realized in cortical error neuron microcircuits.",
+      "doi": "10.1371/journal.pcbi.1014164",
+      "abstract": "Neural responses to mismatches between expected and actual stimuli have been widely reported across different species. How does the brain use such error signals for learning? While global error signals can be useful, their ability to learn complex computation at the scale observed in the brain is lacking. In comparison, more local, neuron-specific error signals enable superior performance, but their computation and propagation remain unclear. Motivated by the breakthrough of deep learning, this has inspired the 'backpropagation and the brain' hypothesis, i.e., that the brain implements a form of the error backpropagation algorithm. In this work, we introduce a biologically motivated, multi-area cortical microcircuit model, implementing error backpropagation under consideration of recent physiological evidence. We model populations of cortical pyramidal cells acting as representation and error neurons, with bio-plausible local and inter-area connectivity, guided by experimental observations of connectivity of the primate visual cortex. In our model, all information transfer is biologically motivated, inference and learning occur without phases, and network dynamics demonstrably approximate those of error backpropagation. We show the capabilities of our model on a wide range of benchmarks, and compare to other models, such as dendritic hierarchical predictive coding. In particular, our model addresses shortcomings of other theories in terms of scalability to many cortical areas. Finally, we make concrete predictions, which differentiate it from other theories, and which can be tested experimentally.",
+      "authors": [
+        "Max K",
+        "Jaras I",
+        "Granier A",
+        "Wilmes KA",
+        "Petrovici MA."
+      ],
+      "publication_year": 2026,
+      "source": "",
+      "cited_by_count": 1,
+      "pmid": "41996333",
+      "url": "https://europepmc.org/article/MED/41996333"
+    }
+  ]
+}

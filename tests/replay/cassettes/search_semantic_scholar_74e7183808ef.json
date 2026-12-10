@@ -1,0 +1,8 @@
+{
+  "tool_name": "search_semantic_scholar",
+  "arguments": {
+    "query": "CNN image classification mechanism",
+    "max_results": 5
+  },
+  "response": []
+}

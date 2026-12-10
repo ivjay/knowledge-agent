@@ -1,0 +1,86 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "working of transformer attention mechanism",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W7214931199",
+      "title": "ATTENTION MECHANISM AND TRANSFORMER FUNDAMENTALS",
+      "doi": "10.58532/nbennur3433c1",
+      "abstract": "Attention is a key mechanism that enables neural networks to identify and focus on the most relevant information within an input sequence. This chapter presents the working principles of attention-based learning and the Transformer architecture in a clear and structured manner. It introduces Query, Key, and Value representations and explains scaled dot-product attention, self-attention, causal attention, cross-attention, and multi-head attention. The chapter further describes the supporting components of Transformers, including token embedding, positional information, feed-forward networks, residual connections, normalization, and encoder-decoder architectures. The relationship between these components and next-token prediction is discussed to explain how Transformer models support Generative AI and Large Language Models. The chapter also highlights recent advancements and emerging applications of attention-based models, including generative modeling, language processing, and time-series synthesis. By combining conceptual explanations with practical examples and applications, the chapter provides a foundation for understanding how attention and Transformer architectures contribute to the development of modern intelligent systems.",
+      "authors": [
+        "Monica Sagar Dhotre",
+        "Soniya Ravindra Dhotre",
+        "Sachin Ramesh Ponde"
+      ],
+      "publication_year": 2026,
+      "source": "Iterative International Publishers eBooks",
+      "cited_by_count": 0,
+      "type": "book-chapter"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4403705247",
+      "title": "Self-Attention Limits Working Memory Capacity of Transformer-Based Models",
+      "doi": "10.48550/arxiv.2409.10715",
+      "abstract": "Recent work on Transformer-based large language models (LLMs) has revealed striking limits in their working memory capacity, similar to what has been found in human behavioral studies. Specifically, these models' performance drops significantly on N-back tasks as N increases. However, there is still a lack of mechanistic interpretability as to why this phenomenon would arise. Inspired by the executive attention theory from behavioral sciences, we hypothesize that the self-attention mechanism within Transformer-based models might be responsible for their working memory capacity limits. To test this hypothesis, we train vanilla decoder-only transformers to perform N-back tasks and find that attention scores gradually aggregate to the N-back positions over training, suggesting that the model masters the task by learning a strategy to pay attention to the relationship between the current position and the N-back position. Critically, we find that the total entropy of the attention score matrix increases as N increases, suggesting that the dispersion of attention scores might be the cause of the capacity limit observed in N-back tasks. Our findings thus offer insights into the shared role of attention in both human and artificial intelligence. Moreover, the limitations of the self-attention mechanism revealed in the current study could inform future efforts to design more powerful model architectures with enhanced working memory capacity and cognitive capabilities.",
+      "authors": [
+        "Dongyu Gong",
+        "Hantao Zhang"
+      ],
+      "publication_year": 2024,
+      "source": "arXiv",
+      "cited_by_count": 12,
+      "type": "preprint"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2946567085",
+      "title": "Adaptive Attention Span in Transformers",
+      "doi": "10.18653/v1/p19-1032",
+      "abstract": "We propose a novel self-attention mechanism that can learn its optimal attention span. This allows us to extend significantly the maximum context size used in Transformer, while maintaining control over their memory footprint and computational time. We show the effectiveness of our approach on the task of character level language modeling, where we achieve state-of-the-art performances on text8 and enwiki8 by using a maximum context of 8k characters.",
+      "authors": [
+        "Sainbayar Sukhbaatar",
+        "\u00c9douard Grave",
+        "Piotr Bojanowski",
+        "Armand Joulin"
+      ],
+      "publication_year": 2019,
+      "source": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "cited_by_count": 289,
+      "type": "conference-paper"
+    },
+    {
+      "openalex_id": "https://openalex.org/W7171648951",
+      "title": "Transformer Mechanisms Mimic Frontostriatal Gating Operations When Trained on Human Working Memory Tasks",
+      "doi": "10.1162/jocn.a.2679",
+      "abstract": "Working memory (WM) is thought to rely on sophisticated frontostriatal mechanisms for selective gating, supporting updating and readout of information to and from distinct memory \"addresses\" (neural populations). According to computational models, capacity limitations in WM arise due to challenges in \"role addressability\": learning to correctly bind items in memory to their respective roles and assigning credit to the corresponding gating operations. However, these conclusions are based on particular assumptions about biological neural networks, and it is unclear whether the principles generalize to other architectures. To address this question, we examine whether similar gating mechanisms emerge in Transformer neural network architectures, which have demonstrated success on tasks requiring executive function-the ability to represent, coordinate, and manage multiple subtasks-yet lack intentionally built-in gating mechanisms. We analyze the mechanisms that emerge within Transformers trained on human WM tasks explicitly designed to place demands on gating. We find that the Transformer's attention mechanism develops role-addressable input and output gating, but only when trained on task distributions that benefit from frontostriatal-like gating mechanisms. Moreover, these gating strategies support enhanced generalization and variable binding and increase the models' effective capacity to store and access multiple items in memory, resembling the constraints found in frontostriatal models. These results suggest that gating mechanisms serve a fundamental computational role in managing role addressability and binding and highlight opportunities for future research on computational similarities between modern artificial intelligence architectures and models of the human brain.",
+      "authors": [
+        "Aneri V Soni",
+        "Aaron Traylor",
+        "Jack Merullo",
+        "Michael J. Frank",
+        "Ellie Pavlick"
+      ],
+      "publication_year": 2026,
+      "source": "Journal of Cognitive Neuroscience",
+      "cited_by_count": 11,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W3112516115",
+      "title": "Transformer Interpretability Beyond Attention Visualization",
+      "doi": "10.1109/cvpr46437.2021.00084",
+      "abstract": "Self-attention techniques, and specifically Transformers, are dominating the field of text processing and are becoming increasingly popular in computer vision classification tasks. In order to visualize the parts of the image that led to a certain classification, existing methods either rely on the obtained attention maps or employ heuristic propagation along the attention graph. In this work, we propose a novel way to compute relevancy for Transformer networks. The method assigns local relevance based on the Deep Taylor Decomposition principle and then propagates these relevancy scores through the layers. This propagation involves attention layers and skip connections, which challenge existing methods. Our solution is based on a specific formulation that is shown to maintain the total relevancy across layers. We benchmark our method on very recent visual Transformer networks, as well as on a text classification problem, and demonstrate a clear advantage over the existing explainability methods. Our code is available at: https://github.com/hila-chefer/Transformer-Explainability.",
+      "authors": [
+        "Hila Chefer",
+        "Shir Gur",
+        "Lior Wolf"
+      ],
+      "publication_year": 2021,
+      "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "cited_by_count": 1769,
+      "type": "conference-paper"
+    }
+  ]
+}

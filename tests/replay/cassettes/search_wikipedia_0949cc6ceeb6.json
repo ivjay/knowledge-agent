@@ -1,0 +1,33 @@
+{
+  "tool_name": "search_wikipedia",
+  "arguments": {
+    "query": "How does the transformer attention mechanism work?",
+    "max_results": 3
+  },
+  "response": [
+    {
+      "title": "Transformer (deep learning)",
+      "abstract": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-attention is permutation-equivariant, transformers typically add static or learned positional encodings to capture token order. Causal masking also provides an implicit positional signal.",
+      "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+      "source": "wikipedia",
+      "word_count": 10640,
+      "timestamp": "2026-12-05T18:25:00Z"
+    },
+    {
+      "title": "Generative pre-trained transformer",
+      "abstract": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.",
+      "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+      "source": "wikipedia",
+      "word_count": 3748,
+      "timestamp": "2026-11-30T19:36:44Z"
+    },
+    {
+      "title": "Attention (machine learning)",
+      "abstract": "In machine learning, attention is a method that determines the importance of, or \"attends to\", each component in a sequence relative to the other components in that sequence. In natural language processing, importance is represented by weights assigned to each word in a sentence. More generally, attention encodes vectors called token embeddings across a fixed-width sequence that can range from tens to millions of tokens in size.",
+      "url": "https://en.wikipedia.org/wiki/Attention_(machine_learning)",
+      "source": "wikipedia",
+      "word_count": 4209,
+      "timestamp": "2026-12-04T14:41:02Z"
+    }
+  ]
+}

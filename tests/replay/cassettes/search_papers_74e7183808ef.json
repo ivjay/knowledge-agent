@@ -1,0 +1,86 @@
+{
+  "tool_name": "search_papers",
+  "arguments": {
+    "query": "CNN image classification mechanism",
+    "max_results": 5
+  },
+  "response": [
+    {
+      "openalex_id": "https://openalex.org/W4323797046",
+      "title": "Hyperspectral Image Classification: An Analysis Employing CNN, LSTM, Transformer, and Attention Mechanism",
+      "doi": "10.1109/access.2023.3255164",
+      "abstract": "Hyperspectral images contain tens to hundreds of bands, implying a high spectral resolution. This high spectral resolution allows for obtaining a precise signature of structures and compounds that make up the captured scene. Among the types of processing that may be applied to Hyperspectral Images, classification using machine learning models stands out. The classification process is one of the most relevant steps for this type of image. It can extract information using spatial and spectral information and spatial-spectral fusion. Artificial Neural Network models have been gaining prominence among existing classification techniques. They can be applied to data with one, two, or three dimensions. Given the above, this work evaluates Convolutional Neural Network models with one, two, and three dimensions to identify the impact of classifying Hyperspectral Images with different types of convolution. We also expand the comparison to Recurrent Neural Network models, Attention Mechanism, and the Transformer architecture.. Furthermore, a novelty pre-processing method is proposed for the classification process to avoid generating data leaks between training, validation, and testing data. The results demonstrated that using 1 Dimension Convolutional Neural Network (1D-CNN), Long Short-Term Memory (LSTM), and Transformer architectures reduces memory consumption and sample processing time and maintain a satisfactory classification performance up to 99% accuracy on larger datasets. In addition, the Transfomer architecture can approach the 2D-CNN and 3D-CNN architectures in accuracy using only spectral information. The results also show that using two or three dimensions convolution layers improves accuracy at the cost of greater memory consumption and processing time per sample. Furthermore, the pre-processing methodology guarantees the disassociation of training and testing data.",
+      "authors": [
+        "Felipe Viel",
+        "Renato Cotrim Maciel",
+        "Laio Oriel Seman",
+        "Cesar Albenes Zeferino",
+        "Eduardo Augusto Bezerra",
+        "Valderi Reis Quietinho Leithardt"
+      ],
+      "publication_year": 2023,
+      "source": "IEEE Access",
+      "cited_by_count": 79,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4400937958",
+      "title": "Evolutionary CNN-based architectures with attention mechanisms for enhanced image classification",
+      "doi": "10.1515/9783111344126-006",
+      "abstract": "This extended study builds upon prior research, serving as an extension of our previous study presented in \u201cEvolving Efficient CNN-Based Model for Image Classification\u201d [19]. Here, we delve deeper into Convolutional Neural Network (CNN) architectures and their performance on the CIFAR-10 dataset, expanding upon the insights gained from our earlier work. Beginning with an ECNNB [19] model that excelled on simpler datasets, we progress to examine advanced iterations featuring attention mechanisms like CBAM and MobileViTv2. Our empirical analysis demonstrates consistent performance improvement with each enhancement, culminating in the AECNNB with MobileViTv2 as the most efficient model. Notably, CBAM integration alone led to a substantial 7.27% improvement in average accuracy, and the final AECNNB model achieved an 86.89% average accuracy, marking a significant 9.77% improvement over the ECNNB [19]. This underscores the significance of architectural sophistication and the potential of advanced attention mechanisms, particularly MobileViTv2, for optimizing CNNs in complex image classification tasks. Our findings provide valuable insights for future neural network development and applications, building upon the foundation established in our earlier study.",
+      "authors": [
+        "Afsaneh Shams",
+        "Kyle Becker",
+        "Drew Becker",
+        "Soheyla Amirian",
+        "Khaled Rasheed"
+      ],
+      "publication_year": 2024,
+      "source": "De Gruyter eBooks",
+      "cited_by_count": 10,
+      "type": "book-chapter"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4290994944",
+      "title": "An Attention Mechanism for Combination of CNN and VAE for Image-Based Malware Classification",
+      "doi": "10.1109/access.2022.3198072",
+      "abstract": "Currently, malware is increasing in both number and complexity dramatically. Several techniques and methodologies have been proposed to detect and neutralize malicious software. However, traditional methods based on the signatures or behaviors of malware often require considerable computational time and resources for feature engineering. Recent studies have applied machine learning to the problems of identifying and classifying malware families. Combining many state-of-the-art techniques has become popular but choosing the appropriate combination with high efficiency is still a problem. The classification performance has been significantly improved using complex neural network architectures. However, the more complex the network, the more resources it requires. This paper proposes a novel lightweight architecture by combining small Convolutional Neural Networks and advanced Variational Autoencoder, enhanced by channel and spatial attention mechanisms. We achieve overperformance and sufficient time through various experiments compared to other cutting-edge techniques using unbalanced and balanced Malimg datasets.",
+      "authors": [
+        "Tuan Van Dao",
+        "Hiroshi Sat\u014d",
+        "Masao Kubo"
+      ],
+      "publication_year": 2022,
+      "source": "IEEE Access",
+      "cited_by_count": 29,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4393255125",
+      "title": "A Novel Transformer Network with a CNN-Enhanced Cross-Attention Mechanism for Hyperspectral Image Classification",
+      "doi": "10.3390/rs16071180",
+      "abstract": "Recently, with the remarkable advancements of deep learning in the field of image processing, convolutional neural networks (CNNs) have garnered widespread attention from researchers in the domain of hyperspectral image (HSI) classification. Moreover, due to the high performance demonstrated by the transformer architecture in classification tasks, there has been a proliferation of neural networks combining CNNs and transformers for HSI classification. However, the majority of the current methods focus on extracting spatial\u2013spectral features from the HSI data of a single size for a pixel, overlooking the rich multi-scale feature information inherent to the data. To address this problem, we designed a novel transformer network with a CNN-enhanced cross-attention (TNCCA) mechanism for HSI classification. It is a dual-branch network that utilizes different scales of HSI input data to extract shallow spatial\u2013spectral features using a multi-scale 3D and 2D hybrid convolutional neural network. After converting the feature maps into tokens, a series of 2D convolutions and dilated convolutions are employed to generate two sets of Q (queries), K (keys), and V (values) at different scales in a cross-attention module. This transformer with CNN-enhanced cross-attention explores multi-scale CNN-enhanced features and fuses them from both branches. Experimental evaluations conducted on three widely used hyperspectral image (HSI) datasets, under the constraint of limited sample size, demonstrate excellent classification performance of the proposed network.",
+      "authors": [
+        "Xinyu Wang",
+        "Le Sun",
+        "Chuhan Lu",
+        "Baozhu Li"
+      ],
+      "publication_year": 2024,
+      "source": "Remote Sensing",
+      "cited_by_count": 45,
+      "type": "article"
+    },
+    {
+      "openalex_id": "https://openalex.org/W7154954206",
+      "title": "Comparative Evaluation of Attention Mechanisms Across CNN Architectures and Image Classification Datasets",
+      "doi": "10.62476/jmte.11139",
+      "abstract": "Convolutional Neural Networks (CNNs) have established themselves as fundamental tools in computer vision, demonstrating strong performance across tasks including image classification, object detection, and medical image analysis. Their key strength lies in the ability to automatically extract hierarchical feature representations from visual inputs while preserving spatial structure. Incorporating attention mechanisms into CNN architectures has led to notable performance gains by enabling networks to focus on the most informative features, inspired by biological visual attention. Among recent attention approaches, Squeeze-and-Excitation (SE), Convolutional Block Attention Module (CBAM), Coordinate Attention (CA), and Efficient Multi-scale Attention (EMA) have shown considerable promise across a range of network designs. This study conducts a systematic comparative evaluation of these four attention mechanisms integrated into four architecturally distinct CNNs (ResNet-18, ResNet-50, EfficientNet-B0, and GoogLeNet), tested on datasets of increasing complexity: MNIST (handwritten digits), CIFAR-10 (natural objects), CIFAR-100 (fine-grained categories), and AppleLeaf9 (plant disease classification). All models were trained under uniform CUDA-accelerated settings and assessed using accuracy or F1-score, chosen according to dataset characteristics. Findings indicate that the benefit of attention mechanisms is closely tied to dataset complexity, yielding substantial improvements on challenging multi-class datasets such as CIFAR-100 while offering limited gains on simpler benchmarks ike MNIST. Performance also varied across architectures, with deeper networks and different design paradigms responding distinctly to each attention module. These results offer practical guidance for selecting suitable attention-architecture combinations in both research and applied settings.",
+      "authors": [],
+      "publication_year": 2026,
+      "source": "Journal of modern technology and engineering.",
+      "cited_by_count": 0,
+      "type": "article"
+    }
+  ]
+}
