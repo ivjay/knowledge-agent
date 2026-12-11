@@ -271,3 +271,32 @@ curl http://localhost:7860/_stcore/health   # -> ok
 
 Without secrets it starts in public mode with no model keys and no data
 sync.
+
+## Local container (Docker Compose)
+
+`compose.yaml` runs the same image on your machine, with the keys from `.env`
+read at run time (never baked into the image):
+
+```
+docker compose up --build -d      # http://localhost:7860 (localhost only)
+docker compose run --rm seed      # once, with the app stopped: copy ./data into the volume
+docker compose restart app
+docker compose logs -f app
+docker compose down               # keeps the data; `down -v` deletes the volume
+```
+
+- Data lives in the named volume `qa-data`, not in `./data`, so the container
+  and a local `streamlit run` never write to the same Chroma index.
+  `scripts/docker_seed_data.py` copies the databases (SQLite backup API),
+  `chroma/` and the JSON state files; it skips `backups/`, lock files and
+  `chroma.owner`, and refuses a volume that already has data unless you pass
+  `--force` (`docker compose run --rm seed --force`). Stop the local app
+  before seeding: the index files are copied without its lock.
+- HF dataset sync is off in this container (`HF_DATA_REPO` is blanked), so
+  it never pulls from or pushes to the dataset the hosted app uses.
+- The port is bound to 127.0.0.1. With `QA_CONSOLE_OWNER=1` in `.env` it is
+  the full owner workbench; do not publish it on other interfaces.
+- The container keeps its own Claude spend ledger in the volume, so its $3
+  daily cap is separate from the local app's. Don't ask Claude questions in
+  both on the same day if the combined $3 matters.
+- `QA_PORT=8600 docker compose up -d` serves on another port.

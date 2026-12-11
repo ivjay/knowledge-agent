@@ -1,0 +1,49 @@
+# Run the QA agent console locally in the same image the Hugging Face Space
+# uses (Dockerfile). docs/deploy.md, "Local container (Docker Compose)".
+#
+#   docker compose up --build -d          # http://localhost:7860
+#   docker compose run --rm seed          # once: copy ./data into the volume (app stopped)
+#   docker compose logs -f app
+#   docker compose down                   # keeps the volume; add -v to delete it
+#
+# Keys come from .env at run time (never baked into the image). The data
+# lives in the named volume qa-data, not in ./data, so the container never
+# writes to the same Chroma index as a local `streamlit run`.
+
+name: qa-agent
+
+x-image: &image
+  build: .
+  image: qa-agent:local
+
+services:
+  app:
+    <<: *image
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # This container keeps its own data: never pull from or push to the
+      # HF dataset that the hosted app (Streamlit Community Cloud) uses.
+      HF_DATA_REPO: ""
+      HF_DATA_PUSH: "0"
+    ports:
+      # Localhost only. With QA_CONSOLE_OWNER=1 in .env this is the full
+      # owner workbench, so do not publish it on other interfaces.
+      - "127.0.0.1:${QA_PORT:-7860}:7860"
+    volumes:
+      - qa-data:/home/user/app/data
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+  # One-off: docker compose run --rm seed [--force]
+  seed:
+    <<: *image
+    profiles: ["seed"]
+    entrypoint: ["python", "scripts/docker_seed_data.py"]
+    volumes:
+      - qa-data:/home/user/app/data
+      - ./data:/seed:ro
+
+volumes:
+  qa-data:

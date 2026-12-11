@@ -1,6 +1,7 @@
 # Hugging Face Space (Docker SDK, CPU Basic) for the QA Agent console.
 # Build locally: docker build . -t qa-agent-space
 # Run locally:   docker run -p 7860:7860 qa-agent-space   (no secrets: free models off, public mode)
+# With .env:     docker compose up --build -d   (compose.yaml; docs/deploy.md)
 # Deploy:        docs/deploy.md
 FROM python:3.13-slim
 

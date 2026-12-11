@@ -80,5 +80,7 @@ guardrails -> answer cache -> plan -> retrieve -> draft -> verify -> final_check
   to paste into the SCC app's Secrets, then delete; never commit it)
 - uv run python scripts/hf_data_sync.py create|push|pull (the private HF
   dataset that keeps data/ between restarts; create makes it, push seeds it)
+- docker compose up --build -d (local container on 127.0.0.1:7860; data in
+  the qa-data volume, seeded once with docker compose run --rm seed)
 - Alternative host: uv run python scripts/deploy_hf.py (Hugging Face Docker
   Space; never let it and SCC push to the same HF_DATA_REPO)
