@@ -75,7 +75,6 @@ import unicodedata
 import uuid
 import weakref
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
 from datetime import date
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -476,20 +475,6 @@ def _consume_openalex_budget() -> int:
 # ---------------------------------------------------------------------------
 # OpenAlex
 # ---------------------------------------------------------------------------
-
-@dataclass
-class PaperResult:
-    openalex_id: str
-    title: str
-    doi: str | None
-    abstract: str | None
-    authors: list[str]
-    publication_year: int | None
-    source: str | None
-    cited_by_count: int
-    type: str | None
-    is_retracted: bool = False
-
 
 def _parse_openalex_work(work: dict) -> dict:
     """Parse an OpenAlex work record into a clean dict."""

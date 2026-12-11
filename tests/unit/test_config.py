@@ -99,7 +99,6 @@ def test_sources_disabled_parsing(monkeypatch):
     assert enabled["semantic_scholar"] is True
     assert enabled["europe_pmc"] is True
     assert enabled["crossref"] is True
-    assert enabled["google_factcheck"] is True
 
 
 def test_sources_disabled_unknown_names_are_ignored(monkeypatch):

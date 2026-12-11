@@ -48,6 +48,7 @@ from qa_agent.evals import runner
 from qa_agent.evidence.runview import RunView, load_run
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes.final_check import FINAL_COMPLETENESS_GATE
+from qa_agent.nodes.verify import FAITHFULNESS_GATE
 
 logger = logging.getLogger(__name__)
 
@@ -57,27 +58,11 @@ DRILL_KEY = "eval_drill"
 PROMPTS_KEY = "eval_prompt_versions"
 HISTORY_LIMIT = 50
 DEFAULT_QUESTIONS = 5
-FAITHFULNESS_GATE = 0.95
-RELEVANCE_GATE = 0.85
+RELEVANCE_GATE = runs.RELEVANCE_GATE
 _ROW_PX, _HEAD_PX, _MAX_ROWS = 35, 38, 10
 
 # One wording per status and question type (DESIGN.md, Labels and vocabulary).
-STATUS_LABELS: dict[str, str] = {
-    "answered": "Answered",
-    # The retired post pipeline's statuses read as what they mean now.
-    "awaiting_approval": "Answered",
-    "not_publishable": "Answered",
-    "approved": "Answered",
-    "failed_verification": "Failed verification",
-    "abstained": "Abstained",
-    "failed": "Error",
-    "failed_model_unavailable": "Error: model unavailable",
-    "halted": "Halted",
-    "pending": "In progress",
-    "interrupted": "Interrupted",
-    "verified": "Explained",
-    "legacy": "Legacy",
-}
+STATUS_LABELS = runs.STATUS_TEXT
 TYPE_LABELS: dict[str, str] = {
     "single_paper": "Single paper",
     "multi_source": "Multi source",

@@ -93,7 +93,6 @@ logger = logging.getLogger(__name__)
 # all-MiniLM-L6-v2 on onnxruntime (qa_agent.evidence.embed; the vectors match
 # the sentence-transformers ones the index was built with). Tests may set
 # _embed_model to a fake.
-_EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 _embed_model = None
 
 _META_TYPES = (str, int, float, bool)
@@ -390,10 +389,6 @@ class EvidenceIndex:
     def _collection(self):
         """The current Chroma collection (use it inside ``_session``)."""
         return self._handle.collection
-
-    @property
-    def _chroma_client(self):
-        return self._handle.client
 
     # --- Locking ---
 

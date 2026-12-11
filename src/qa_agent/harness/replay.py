@@ -161,12 +161,6 @@ class ReplayableServer:
         self.call_log.append(CallRecord(name, arguments, response, from_cassette=False))
         return response
 
-    def reset_log(self) -> None:
-        self.call_log.clear()
-
-    def reset_stats(self) -> None:
-        self.stats = CassetteStats()
-
 
 def _extract_response(result: Any) -> Any:
     """Extract plain data from an MCP CallToolResult.

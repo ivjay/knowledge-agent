@@ -28,7 +28,8 @@ from qa_agent.models import BaseModel, ModelUnavailableError
 from qa_agent.nodes.retrieve import retrieve_node
 from qa_agent.nodes.verify import verify_node
 from qa_agent.prompts import PromptStore
-from qa_agent.verify.text import passage_text
+from qa_agent.replyjson import clamp_int, parse_json_object
+from qa_agent.verify.text import match_key, passage_text
 
 logger = logging.getLogger(__name__)
 
@@ -92,14 +93,6 @@ sexual or demeaning. Return ONLY the aside text."""
 
 _P_CITATION_RE = re.compile(r"\[P(\d+)\]")
 _ID_CITATION_RE = re.compile(r"\[([a-f0-9]{6,})\]")
-_FENCE_RE = re.compile(r"^```[a-zA-Z0-9_-]*\s*\n?(.*?)\n?\s*```\s*$", re.DOTALL)
-
-
-def _clamp(value: Any, low: int, high: int, default: int) -> int:
-    try:
-        return max(low, min(high, int(value)))
-    except (TypeError, ValueError):
-        return default
 
 
 def _store_call(fn, *args, **kwargs):
@@ -144,10 +137,10 @@ def _format_outline(plan: Any, question: str | None = None) -> str:
     if not isinstance(plan, dict):
         return ""
     concepts = list(plan.get("concepts") or [])
-    key = _match_key(question)
+    key = match_key(question)
     if key:
         for i, concept in enumerate(concepts):
-            if isinstance(concept, dict) and _match_key(concept.get("sub_question")) == key:
+            if isinstance(concept, dict) and match_key(concept.get("sub_question")) == key:
                 concepts = concepts[:i] + concepts[i + 1:] + [concept]
                 break
     lines = []
@@ -158,28 +151,9 @@ def _format_outline(plan: Any, question: str | None = None) -> str:
     return "Outline:\n" + "\n".join(lines) if lines else ""
 
 
-def _match_key(value: Any) -> str:
-    """Lower-case words of ``value`` (punctuation and spacing ignored)."""
-    if not isinstance(value, str):
-        return ""
-    return " ".join(re.findall(r"[a-z0-9']+", value.lower()))
-
-
-def _parse_json(raw: str) -> dict | None:
-    text = (raw or "").strip()
-    fence = _FENCE_RE.match(text)
-    if fence:
-        text = fence.group(1).strip()
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError:
-        return None
-    return data if isinstance(data, dict) else None
-
-
 def parse_explanation(raw: str) -> str:
     """The explanation text from the model reply (JSON or plain text)."""
-    data = _parse_json(raw)
+    data = parse_json_object(raw)
     if data is not None:
         return str(data.get("explanation") or "")
     return (raw or "").strip()
@@ -350,7 +324,7 @@ def draft_explanation(
     id citations, cited ids that exist among the passages)."""
     prompt = prompt_store.get_active("explain")
     template = prompt.text if prompt and prompt.text else _DEFAULT_EXPLAIN_PROMPT
-    system_text = _fill_template(template, level_descriptor=_LEVEL_DESCRIPTORS[_clamp(level, 1, 5, 3)])
+    system_text = _fill_template(template, level_descriptor=_LEVEL_DESCRIPTORS[clamp_int(level, 1, 5, 3)])
     user_message = f"Topic: {topic}\nQuestion: {question}\n"
     outline = _format_outline(plan, question)
     if outline:
@@ -374,8 +348,8 @@ def make_aside(topic: str, humour: int, draft_model: BaseModel, prompt_store: Pr
 def learner_level(state: dict, store: EvidenceStore) -> tuple[int, int]:
     """(level 1-5, humour 0-3) from the state, the profile's current_level, else 3 / 0."""
     profile = store.get_profile(state.get("profile_id") or "default") or {}
-    level = _clamp(state.get("level", profile.get("current_level", 3)), 1, 5, 3)
-    return level, _clamp(state.get("humour_level", 0), 0, 3, 0)
+    level = clamp_int(state.get("level", profile.get("current_level", 3)), 1, 5, 3)
+    return level, clamp_int(state.get("humour_level", 0), 0, 3, 0)
 
 
 @observe(name="explain", capture_input=False, capture_output=False)

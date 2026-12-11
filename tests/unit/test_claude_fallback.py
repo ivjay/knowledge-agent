@@ -223,7 +223,6 @@ def test_anthropic_config_defaults(monkeypatch):
     cfg = AnthropicConfig.from_env()
     assert cfg.key_present is True
     assert cfg.primary_enabled is True  # on by default when the key is present
-    assert cfg.fallback_enabled is True  # older name
     assert cfg.active is True
     assert cfg.model == OPUS
     assert cfg.effort is None and cfg.max_tokens is None  # per-prompt profiles
@@ -818,7 +817,6 @@ def test_wiring_never_wraps_mock_models(live_env, monkeypatch):
                         lambda self, *a, **k: built.append(1) or None)
     assert isinstance(get_draft_model(), MockModel)
     assert isinstance(get_verify_model(), MockModel)
-    assert isinstance(models_mod.with_claude_fallback(MockModel()), MockModel)
     assert built == []
 
 
@@ -826,17 +824,6 @@ def test_default_test_env_is_never_wrapped(monkeypatch):
     monkeypatch.delenv("QA_AGENT_MOCK_MODELS", raising=False)
     assert isinstance(get_draft_model(), GeminiModel)
     assert isinstance(get_verify_model(), GroqModel)
-
-
-def test_older_wrapper_names_are_aliases(live_env):
-    assert models_mod.claude_fallback_active is models_mod.claude_primary_active
-    assert models_mod.with_claude_fallback is models_mod.with_claude_primary
-    chain = models_mod.with_claude_primary(GroqModel())
-    assert isinstance(chain, FallbackChain) and isinstance(chain.primary, ClaudeModel)
-    assert models_mod.with_claude_primary(chain) is chain  # never wrapped twice
-    live_env.setenv("ANTHROPIC_PRIMARY", "0")
-    plain = GroqModel()
-    assert models_mod.with_claude_primary(plain) is plain
 
 
 def test_chain_prefers_a_single_call_only_with_claude_first():

@@ -86,7 +86,6 @@ SOURCE_NAMES = (
     "europe_pmc",
     "core",
     "crossref",
-    "google_factcheck",
     "arxiv",
     "wikipedia",
 )
@@ -347,11 +346,6 @@ class AnthropicConfig:
     @property
     def active(self) -> bool:
         return self.key_present and self.primary_enabled
-
-    @property
-    def fallback_enabled(self) -> bool:
-        """Older name of ``primary_enabled``."""
-        return self.primary_enabled
 
     @classmethod
     def from_env(cls) -> "AnthropicConfig":

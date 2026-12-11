@@ -19,7 +19,6 @@ TRACKED = REQUIRED + [
     "OPENALEX_DAILY_BUDGET",
     "SEMANTIC_SCHOLAR_API_KEY",
     "CORE_API_KEY",
-    "GOOGLE_CLOUD_API_KEY",
     "CROSSREF_MAILTO",
     "QA_AGENT_MOCK_MODELS",
     "GEMINI_FALLBACK_MODELS",
@@ -106,20 +105,19 @@ def test_optional_sources_listed_as_warn_when_absent(clean_env, capsys):
     ce.check_env()
     lines = _lines(capsys)
 
-    for key in ("GOOGLE_CLOUD_API_KEY", "CORE_API_KEY", "OPENALEX_DAILY_BUDGET"):
+    for key in ("CORE_API_KEY", "OPENALEX_DAILY_BUDGET"):
         assert "[WARN]" in _line_for(lines, key), key
 
 
 def test_optional_sources_listed_as_ok_when_set(clean_env, capsys):
     _set_required(clean_env)
-    clean_env.setenv("GOOGLE_CLOUD_API_KEY", "k")
     clean_env.setenv("CORE_API_KEY", "k")
     clean_env.setenv("OPENALEX_DAILY_BUDGET", "900")
 
     ce.check_env()
     lines = _lines(capsys)
 
-    for key in ("GOOGLE_CLOUD_API_KEY", "CORE_API_KEY", "OPENALEX_DAILY_BUDGET"):
+    for key in ("CORE_API_KEY", "OPENALEX_DAILY_BUDGET"):
         assert "[OK]" in _line_for(lines, key), key
 
 

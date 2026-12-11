@@ -1700,10 +1700,10 @@ def test_store_passage_strips_markup_from_title_and_abstract():
     paper = {
         "title": "Shell-shaped <i>condensates</i> &amp; traps",
         "abstract": '<title>Abstract</title>  <p>Shell-shaped gases form when p < 0.05 and n > 3.</p>'
-                    '<h4 class="sec">Results</h4>H<sub>2</sub>O &lt;10 K.',
+                    '<h4 class="sec">Results</h4>H<sub>2</sub>O &lt;10 K. <script>x</script>',
     }
     passage = _store_passage(None, "run", "europe_pmc", paper, set())
 
     assert passage["title"] == "Shell-shaped condensates & traps"
-    assert passage["text"] == "Abstract Shell-shaped gases form when p < 0.05 and n > 3. Results H2O <10 K."
+    assert passage["text"] == "Abstract Shell-shaped gases form when p < 0.05 and n > 3. Results H2O <10 K. <script>x</script>"
     assert passage["_row"]["text"] == passage["text"]

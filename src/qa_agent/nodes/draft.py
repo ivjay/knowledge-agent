@@ -18,8 +18,6 @@ textbook and peer-reviewed passages.
 
 from __future__ import annotations
 
-import json
-import re
 from typing import Any
 
 from langfuse import get_client, observe
@@ -30,7 +28,7 @@ from qa_agent.models import BaseModel
 from qa_agent.prompts import PromptStore
 from qa_agent.verify.claims import extract_passage_ids
 from qa_agent.verify.rules import is_library
-from qa_agent.verify.text import passage_text
+from qa_agent.verify.text import match_key, passage_text
 
 DRAFT_STEERING_LINE = (
     "Prefer textbook and peer-reviewed passages; cite background passages only for definitions."
@@ -143,20 +141,13 @@ def _format_outline(plan: Any, question: str | None = None) -> str:
 
 def _question_first(concepts: list, question: str | None) -> list:
     """``concepts`` with the one whose sub-question is ``question`` first."""
-    key = _match_key(question)
+    key = match_key(question)
     if not key:
         return concepts
     for i, concept in enumerate(concepts):
-        if isinstance(concept, dict) and _match_key(concept.get("sub_question")) == key:
+        if isinstance(concept, dict) and match_key(concept.get("sub_question")) == key:
             return [concept] + concepts[:i] + concepts[i + 1:] if i else concepts
     return concepts
-
-
-def _match_key(value: Any) -> str:
-    """Lower-case words of ``value`` (punctuation and spacing ignored)."""
-    if not isinstance(value, str):
-        return ""
-    return " ".join(re.findall(r"[a-z0-9']+", value.lower()))
 
 
 def _outline_text(value: Any) -> str:

@@ -110,11 +110,6 @@ SECTION_PAGES: dict[str, tuple[str, ...]] = {
     "Sources and tests": ("library", "test"),
 }
 
-# url_path -> section name.
-SECTION_OF: dict[str, str] = {
-    path: section for section, paths in SECTION_PAGES.items() for path in paths
-}
-
 # The pages a visitor sees, in order.
 PUBLIC_PAGES: tuple[str, ...] = ("demo", "faq")
 

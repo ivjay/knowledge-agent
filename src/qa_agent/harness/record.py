@@ -36,9 +36,6 @@ def cassette_key(tool_name: str, arguments: dict) -> str:
     return f"{tool_name}_{arg_hash}"
 
 
-_cassette_key = cassette_key  # older name, kept for callers and tests
-
-
 def _dir(directory: Path | str | None) -> Path:
     return Path(directory) if directory is not None else CASSETTE_DIR
 

@@ -52,13 +52,13 @@ from langfuse import get_client, observe
 from qa_agent.evidence import learning_store as ls
 from qa_agent.models import BaseModel, ModelUnavailableError
 from qa_agent.prompts import QUIZ_JUDGE_PROMPT, QUIZ_PROMPT, PromptStore
+from qa_agent.replyjson import clamp_int, parse_json_object
 from qa_agent.verify.rules import check_span
 
 logger = logging.getLogger(__name__)
 
 # (mcq, short) per learner level.
 QUIZ_MIX = {1: (4, 1), 2: (4, 1), 3: (3, 2), 4: (2, 3), 5: (2, 3)}
-MAX_ITEMS = 5
 # Extra items the quiz call asks for (two of the larger kind, one of the
 # other), so an item that fails grounding does not leave the quiz short.
 SPARES = 3
@@ -83,7 +83,6 @@ WEAK_MASTERY = 0.6
 WEAK_ACCURACY = 0.6
 FINISHED_MASTERY = 0.8
 
-_FENCE_RE = re.compile(r"^```[a-zA-Z0-9_-]*\s*\n?(.*?)\n?\s*```\s*$", re.DOTALL)
 _ARTICLES = ("a ", "an ", "the ")
 _STOP_WORDS = frozenset({
     "a", "an", "the", "of", "in", "on", "for", "to", "and", "or", "is", "are", "be", "by", "it",
@@ -183,34 +182,9 @@ def _in_quote(phrase: str, quote: str) -> bool:
     return all(t in have for t in want)
 
 
-def _parse_json(raw: str) -> dict | None:
-    text = (raw or "").strip()
-    fence = _FENCE_RE.match(text)
-    if fence:
-        text = fence.group(1).strip()
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError:
-        start, end = text.find("{"), text.rfind("}")
-        if start < 0 or end <= start:
-            return None
-        try:
-            data = json.loads(text[start:end + 1])
-        except json.JSONDecodeError:
-            return None
-    return data if isinstance(data, dict) else None
-
-
-def _clamp(value: Any, low: int, high: int, default: int) -> int:
-    try:
-        return max(low, min(high, int(value)))
-    except (TypeError, ValueError):
-        return default
-
-
 def quiz_mix(level: Any) -> tuple[int, int]:
     """(mcq, short) for the learner level (1-5; 3 when unreadable)."""
-    return QUIZ_MIX[_clamp(level, 1, 5, 3)]
+    return QUIZ_MIX[clamp_int(level, 1, 5, 3)]
 
 
 def _header_text(value: Any) -> str:
@@ -240,7 +214,7 @@ def build_quiz_message(
     also lists the concepts already used and the checks that failed."""
     n_mcq, n_short = ask or request_mix(level)
     k_mcq, k_short = need or quiz_mix(level)
-    lines = [f"Topic: {_header_text(topic)}", f"Level: {_clamp(level, 1, 5, 3)}",
+    lines = [f"Topic: {_header_text(topic)}", f"Level: {clamp_int(level, 1, 5, 3)}",
              f"Items: {n_mcq} mcq, {n_short} short",
              f"Needed: {k_mcq} mcq, {k_short} short (the rest are spares; every item tests a different fact)"]
     concepts = []
@@ -461,7 +435,7 @@ def ground_item(item: Any, passages: list[dict], level: int = 3) -> tuple[dict |
         "quote": quote,
         "passage_id": str(passage.get("id")),
         "explanation": " ".join(str(item.get("explanation") or "").split()),
-        "difficulty": _clamp(item.get("difficulty"), low, high, level),
+        "difficulty": clamp_int(item.get("difficulty"), low, high, level),
         "concept": " ".join(str(item.get("concept") or "").split())[:80],
     }, ""
 
@@ -541,7 +515,7 @@ def _parse_items(raw: str) -> tuple[list | None, bool]:
     """(the reply's "items" list or None, whether the reply was cut off).
 
     A reply cut off mid-way (max_tokens) keeps the items that are complete."""
-    data = _parse_json(raw)
+    data = parse_json_object(raw, salvage=True)
     if data is not None:
         items = data.get("items")
         return (items if isinstance(items, list) else None), False
@@ -634,7 +608,7 @@ def quiz_node(
     (it propagates only when nothing was grounded).
     """
     topic = str(state.get("topic") or "")
-    level = _clamp(state.get("level"), 1, 5, 3)
+    level = clamp_int(state.get("level"), 1, 5, 3)
     passages = [p for p in state.get("passages") or [] if p.get("id") and (p.get("text") or "").strip()]
     n_mcq, n_short = quiz_mix(level)
     out: dict = {"items": [], "topic": topic, "level": level, "dropped": [], "drop_reasons": {},
@@ -854,7 +828,7 @@ def grade_answer(
         return {"correct": False, "method": "exact", "expected": expected, "reason": "does not match the answer"}
     prompt = prompt_store.get_active("quiz_judge") if prompt_store is not None else None
     system_text = prompt.text if prompt and prompt.text else QUIZ_JUDGE_PROMPT
-    data = _parse_json(judge.generate(system_text, judge_message(item, text)))
+    data = parse_json_object(judge.generate(system_text, judge_message(item, text)), salvage=True)
     correct = bool(data and data.get("correct") is True)
     reason = str((data or {}).get("reason") or "the grader's reply was unreadable")[:200]
     return {"correct": correct, "method": "model", "expected": expected, "reason": reason}

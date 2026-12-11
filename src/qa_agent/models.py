@@ -94,28 +94,24 @@ _OVERLOADED_RE = re.compile(r"overloaded|high demand", re.IGNORECASE)
 _DEADLINE_RE = re.compile(r"DEADLINE_EXCEEDED|deadline expired", re.IGNORECASE)
 
 
+def _env_seconds(name: str, default: float, *, zero_ok: bool = False) -> float:
+    """A finite number above 0 (or 0 with zero_ok) from the environment;
+    anything else gives the default."""
+    try:
+        value = float(os.getenv(name, "").strip())
+    except ValueError:
+        return default
+    return value if math.isfinite(value) and (value > 0 or (zero_ok and value == 0)) else default
+
+
 def _gemini_request_timeout() -> float:
     """Seconds from GEMINI_REQUEST_TIMEOUT; invalid, non-finite or <= 0 -> 20."""
-    raw = os.getenv("GEMINI_REQUEST_TIMEOUT", "")
-    try:
-        value = float(raw.strip())
-    except (TypeError, ValueError):
-        return _DEFAULT_GEMINI_REQUEST_TIMEOUT
-    if not math.isfinite(value) or value <= 0:
-        return _DEFAULT_GEMINI_REQUEST_TIMEOUT
-    return value
+    return _env_seconds("GEMINI_REQUEST_TIMEOUT", _DEFAULT_GEMINI_REQUEST_TIMEOUT)
 
 
 def _gemini_call_budget() -> float:
     """Seconds from GEMINI_CALL_BUDGET_S; invalid, non-finite or <= 0 -> 35."""
-    raw = os.getenv("GEMINI_CALL_BUDGET_S", "")
-    try:
-        value = float(raw.strip())
-    except (TypeError, ValueError):
-        return _DEFAULT_GEMINI_CALL_BUDGET
-    if not math.isfinite(value) or value <= 0:
-        return _DEFAULT_GEMINI_CALL_BUDGET
-    return value
+    return _env_seconds("GEMINI_CALL_BUDGET_S", _DEFAULT_GEMINI_CALL_BUDGET)
 
 # Circuit breaker. Maps a Gemini model name to the monotonic time until which
 # it is considered unavailable, so a model that just exhausted its retries is
@@ -153,14 +149,7 @@ def _cooldown_seconds() -> float:
     Non-numeric, non-finite (inf/nan), zero and negative values all fall back
     to the default; ``inf`` would otherwise park a model in cooldown forever.
     """
-    raw = os.getenv("GEMINI_COOLDOWN_SECONDS", "")
-    try:
-        value = float(raw.strip())
-    except (TypeError, ValueError):
-        return _DEFAULT_COOLDOWN_SECONDS
-    if not math.isfinite(value) or value <= 0:
-        return _DEFAULT_COOLDOWN_SECONDS
-    return value
+    return _env_seconds("GEMINI_COOLDOWN_SECONDS", _DEFAULT_COOLDOWN_SECONDS)
 
 
 def _cooldown_path() -> Path:
@@ -364,26 +353,12 @@ def _header(headers, name: str) -> str | None:
 
 def _groq_max_wait() -> float:
     """Seconds from GROQ_MAX_WAIT_S; invalid, non-finite or < 0 -> 20."""
-    raw = os.getenv("GROQ_MAX_WAIT_S", "")
-    try:
-        value = float(raw.strip())
-    except (TypeError, ValueError):
-        return _DEFAULT_GROQ_MAX_WAIT
-    if not math.isfinite(value) or value < 0:
-        return _DEFAULT_GROQ_MAX_WAIT
-    return value
+    return _env_seconds("GROQ_MAX_WAIT_S", _DEFAULT_GROQ_MAX_WAIT, zero_ok=True)
 
 
 def _groq_max_bucket_wait() -> float:
     """Seconds from GROQ_MAX_BUCKET_WAIT_S; invalid, non-finite or < 0 -> 8."""
-    raw = os.getenv("GROQ_MAX_BUCKET_WAIT_S", "")
-    try:
-        value = float(raw.strip())
-    except (TypeError, ValueError):
-        return _DEFAULT_GROQ_MAX_BUCKET_WAIT
-    if not math.isfinite(value) or value < 0:
-        return _DEFAULT_GROQ_MAX_BUCKET_WAIT
-    return value
+    return _env_seconds("GROQ_MAX_BUCKET_WAIT_S", _DEFAULT_GROQ_MAX_BUCKET_WAIT, zero_ok=True)
 
 
 def _groq_wait_refusal(body: str, hint: float) -> str | None:
@@ -532,14 +507,7 @@ class SyncTokenBucket:
 
 def _groq_tpm() -> float:
     """Tokens per minute from GROQ_TPM; invalid, non-finite or <= 0 -> 7000."""
-    raw = os.getenv("GROQ_TPM", "")
-    try:
-        value = float(raw.strip())
-    except (TypeError, ValueError):
-        return _DEFAULT_GROQ_TPM
-    if not math.isfinite(value) or value <= 0:
-        return _DEFAULT_GROQ_TPM
-    return value
+    return _env_seconds("GROQ_TPM", _DEFAULT_GROQ_TPM)
 
 
 def _estimate_groq_tokens(system: str, user: str, max_tokens: int | None = None) -> int:
@@ -693,6 +661,17 @@ def _parse_fallback_env(value: str | None) -> list[str] | None:
         return None
     names = [n.strip() for n in value.split(",") if n.strip()]
     return names or None
+
+
+def _report_generation(model: str, system: str, user: str, output: str, **details) -> None:
+    """The current Langfuse generation: the model, both messages, the reply
+    and ``details`` (usage_details, cost_details, metadata)."""
+    get_client().update_current_generation(
+        model=model,
+        input=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        output=output,
+        **details,
+    )
 
 
 def _link_current_prompt(system: str) -> None:
@@ -961,14 +940,8 @@ class GeminiModel(BaseModel):
             if skipped_cooldown:
                 metadata["skipped_cooldown"] = list(skipped_cooldown)
 
-        langfuse = get_client()
-        langfuse.update_current_generation(
-            model=used_model,
-            input=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            output=text,
+        _report_generation(
+            used_model, system, user, text,
             usage_details=usage or None,
             metadata=metadata,
         )
@@ -1129,14 +1102,8 @@ class GroqModel(BaseModel):
             usage["input_tokens"] = u.get("prompt_tokens", 0)
             usage["output_tokens"] = u.get("completion_tokens", 0)
 
-        langfuse = get_client()
-        langfuse.update_current_generation(
-            model=self._model_name,
-            input=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            output=text,
+        _report_generation(
+            self._model_name, system, user, text,
             usage_details=usage or None,
         )
         _link_current_prompt(system)
@@ -1215,30 +1182,40 @@ class OpenRouterDailyCapError(RuntimeError):
     """A request was not sent: today's OpenRouter request count is at the limit."""
 
 
-class _OpenRouterUsageLock:
-    """Thread lock plus an O_EXCL lock file next to the usage counter."""
+class _FileLock:
+    """A thread lock plus an O_EXCL lock file next to ``path``. A lock file
+    older than the stale age is treated as abandoned. Subclasses name the
+    thread lock, the limits (read on entry) and the error for a held lock."""
+
+    thread_lock: threading.Lock
 
     def __init__(self, path: Path):
         self.path = path.with_name(path.name + ".lock")
 
+    def _limits(self) -> tuple[float, float]:
+        """(seconds to wait, stale age in seconds)."""
+        raise NotImplementedError
+
+    def _held(self) -> Exception:
+        raise NotImplementedError
+
     def __enter__(self):
-        _OPENROUTER_THREAD_LOCK.acquire()
+        self.thread_lock.acquire()
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            deadline = time.monotonic() + _OPENROUTER_LOCK_TIMEOUT
+            timeout, stale = self._limits()
+            deadline = time.monotonic() + timeout
             while True:
                 try:
                     fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
                 except (FileExistsError, PermissionError):
                     if time.monotonic() > deadline:
-                        raise OpenRouterDailyCapError(
-                            f"usage counter lock {self.path} is held; not sending"
-                        )
+                        raise self._held()
                     try:
                         age = time.time() - os.path.getmtime(self.path)
                     except OSError:
                         age = 0.0  # released between the two calls
-                    if age > _OPENROUTER_LOCK_STALE:
+                    if age > stale:
                         try:
                             os.unlink(self.path)
                         except OSError:
@@ -1250,7 +1227,7 @@ class _OpenRouterUsageLock:
                     os.close(fd)
                     return self
         except BaseException:
-            _OPENROUTER_THREAD_LOCK.release()
+            self.thread_lock.release()
             raise
 
     def __exit__(self, *exc_info):
@@ -1259,7 +1236,19 @@ class _OpenRouterUsageLock:
         except OSError:
             pass
         finally:
-            _OPENROUTER_THREAD_LOCK.release()
+            self.thread_lock.release()
+
+
+class _OpenRouterUsageLock(_FileLock):
+    """The lock of the OpenRouter usage counter."""
+
+    thread_lock = _OPENROUTER_THREAD_LOCK
+
+    def _limits(self) -> tuple[float, float]:
+        return _OPENROUTER_LOCK_TIMEOUT, _OPENROUTER_LOCK_STALE
+
+    def _held(self) -> Exception:
+        return OpenRouterDailyCapError(f"usage counter lock {self.path} is held; not sending")
 
 
 class OpenRouterUsage:
@@ -1654,13 +1643,8 @@ class OpenRouterModel(BaseModel):
         if attempts:
             metadata = {"configured_model": self._model_name,
                         "fallback_from": [name for name, _ in attempts]}
-        get_client().update_current_generation(
-            model=used_model,
-            input=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            output=text,
+        _report_generation(
+            used_model, system, user, text,
             usage_details=usage_details or None,
             metadata=metadata,
         )
@@ -1766,49 +1750,16 @@ class ClaudeBudgetError(RuntimeError):
     """A Claude call was refused because it could pass the daily cap."""
 
 
-class _LedgerLock:
-    """Thread lock plus an O_EXCL lock file next to the ledger."""
+class _LedgerLock(_FileLock):
+    """The lock of the spend ledger."""
 
-    def __init__(self, ledger_path: Path):
-        self.path = ledger_path.with_name(ledger_path.name + ".lock")
+    thread_lock = _LEDGER_THREAD_LOCK
 
-    def __enter__(self):
-        _LEDGER_THREAD_LOCK.acquire()
-        try:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            deadline = time.monotonic() + _LEDGER_LOCK_TIMEOUT
-            while True:
-                try:
-                    fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-                except (FileExistsError, PermissionError):
-                    if time.monotonic() > deadline:
-                        raise LedgerError(f"spend ledger lock {self.path} is held; giving up")
-                    try:
-                        age = time.time() - os.path.getmtime(self.path)
-                    except OSError:
-                        age = 0.0  # released between the two calls
-                    if age > _LEDGER_LOCK_STALE:
-                        try:
-                            os.unlink(self.path)
-                        except OSError:
-                            pass
-                        continue
-                    time.sleep(0.02)
-                else:
-                    os.write(fd, str(os.getpid()).encode("ascii"))
-                    os.close(fd)
-                    return self
-        except BaseException:
-            _LEDGER_THREAD_LOCK.release()
-            raise
+    def _limits(self) -> tuple[float, float]:
+        return _LEDGER_LOCK_TIMEOUT, _LEDGER_LOCK_STALE
 
-    def __exit__(self, *exc_info):
-        try:
-            os.unlink(self.path)
-        except OSError:
-            pass
-        finally:
-            _LEDGER_THREAD_LOCK.release()
+    def _held(self) -> Exception:
+        return LedgerError(f"spend ledger lock {self.path} is held; giving up")
 
 
 class SpendLedger:
@@ -2560,14 +2511,8 @@ class ClaudeModel(BaseModel):
 
         self.last_model_used = served
         usage = getattr(response, "usage", None)
-        langfuse = get_client()
-        langfuse.update_current_generation(
-            model=served,
-            input=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            output=text,
+        _report_generation(
+            served, system, user, text,
             usage_details={
                 "input_tokens": _usage_int(usage, "input_tokens"),
                 "output_tokens": _usage_int(usage, "output_tokens"),
@@ -2787,15 +2732,7 @@ class MockModel(BaseModel):
         else:
             result = f"Mock response to: {user[:100]}"
 
-        langfuse = get_client()
-        langfuse.update_current_generation(
-            model=self._name,
-            input=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            output=result,
-        )
+        _report_generation(self._name, system, user, result)
         return result
 
     # Interrogative openers stripped before concepts are derived from a question.
@@ -3250,21 +3187,6 @@ def claude_primary_ready() -> bool:
     from qa_agent.config import CLAUDE_RUN_RESERVE_USD
 
     return claude_headroom_usd() >= CLAUDE_RUN_RESERVE_USD - 1e-9
-
-
-def with_claude_primary(model: BaseModel) -> BaseModel:
-    """``FallbackChain(ClaudeModel(server_fallback=False), model)`` when
-    claude_primary_ready(); otherwise ``model`` unchanged, so a run that
-    starts on the free model stays on it. Mock models and models already in
-    a chain are never wrapped. Builds no client (that happens on first use)."""
-    if isinstance(model, (MockModel, FallbackChain)) or not claude_primary_ready():
-        return model
-    return FallbackChain(ClaudeModel(server_fallback=False), model)
-
-
-# Older names, kept for callers written when Claude was the fallback.
-claude_fallback_active = claude_primary_active
-with_claude_fallback = with_claude_primary
 
 
 # Model tiers. "claude": Claude Opus writes and Claude Haiku checks while

@@ -217,7 +217,6 @@ TERM_SOURCES: tuple[tuple[str, str, int], ...] = (
 # Terms per run for the rate-limited sources (the first N search terms);
 # a source not listed gets every term.
 MAX_TERMS: dict[str, int] = {"arxiv": 1, "core": 1, "semantic_scholar": 2, "europe_pmc": 2}
-FIRST_TERM_ONLY: frozenset[str] = frozenset(s for s, n in MAX_TERMS.items() if n == 1)
 # Called once with the original question when the plan names no background terms.
 QUESTION_SOURCES: tuple[tuple[str, str, int], ...] = (
     ("wikipedia", "search_wikipedia", 3),
@@ -903,17 +902,22 @@ def _top_k() -> int:
     return value if value > 0 else DEFAULT_TOP_K
 
 
-_INLINE_TAG_RE = re.compile(r"</?(?:i|b|u|em|strong|sub|sup|italic|bold|span|a)(?:\s[^<>]*)?>", re.I)
-_MARKUP_RE = re.compile(r"</?[A-Za-z][\w:-]*(?:\s+[\w:-]+=(?:\"[^\"]*\"|'[^']*'))*\s*/?>")
+# Formatting tags publishers put in titles and abstracts: inline ones vanish,
+# block ones become a space. Any other tag stays as text (it is data).
+_INLINE_TAG_RE = re.compile(
+    r"</?(?:i|b|u|em|strong|sub|sup|italic|bold|underline|sc|tt|span|a)(?:\s[^<>]*)?>", re.I)
+_BLOCK_TAG_RE = re.compile(
+    r"</?(?:p|br|div|title|sec|h[1-6]|ul|ol|li|label|abstract|jats:[a-z-]+)(?:\s[^<>]*)?/?>", re.I)
 
 
 def _plain(text: Any) -> str:
-    """Source text without HTML tags or entities (Europe PMC abstracts carry
-    both), so a quoted span is found in it. Text with neither is unchanged."""
+    """Source text without formatting tags or HTML entities (Europe PMC
+    abstracts carry both), so a quoted span is found in it. Text with
+    neither is unchanged."""
     text = str(text or "").strip()
     if "<" not in text and "&" not in text:
         return text
-    text = _MARKUP_RE.sub(" ", _INLINE_TAG_RE.sub("", text))
+    text = _BLOCK_TAG_RE.sub(" ", _INLINE_TAG_RE.sub("", text))
     return " ".join(html.unescape(text).split())
 
 

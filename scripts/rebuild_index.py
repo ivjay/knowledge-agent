@@ -6,15 +6,12 @@ never deleted.
 """
 
 import shutil
-import sys
 from datetime import datetime, timezone
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from qa_agent.config import get_settings  # noqa: E402
-from qa_agent.evidence.rebuild import rebuild_index  # noqa: E402
-from qa_agent.evidence.store import EvidenceStore  # noqa: E402
+from qa_agent.config import get_settings
+from qa_agent.evidence.rebuild import rebuild_index
+from qa_agent.evidence.store import EvidenceStore
 
 
 def main() -> int:

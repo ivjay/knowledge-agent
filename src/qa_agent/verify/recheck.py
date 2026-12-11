@@ -30,8 +30,6 @@ from qa_agent.verify.support import check_claims_support_all, check_claims_suppo
 
 logger = logging.getLogger(__name__)
 
-SUPPORT_PATHS = ("single", "single_unavailable", "batched")
-
 # Candidate order: strongest evidence first.
 _TIER_ORDER = {TIER_1: 0, TIER_2: 1, TIER_3: 2, TIER_BG: 3}
 

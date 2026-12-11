@@ -67,17 +67,6 @@ def test_the_owner_opens_an_unpinned_cached_run(recorded_run, monkeypatch):
     assert access.can_view_run(store, rid, {}) is True
 
 
-def test_allow_run_also_needs_a_pinned_row(recorded_run, monkeypatch):
-    _visitor(monkeypatch)
-    store, rid = recorded_run.store, recorded_run.run_id
-    seed_entry(store, rid, pinned=0)
-    monkeypatch.setattr(runs, "resources", lambda: SimpleNamespace(store=store))
-    assert access.allow_run(rid, {}) is False
-    ac.pin(store, ac.normalize_question(store.get_run(rid)["question"]), True) if hasattr(ac, "pin") else \
-        seed_entry(store, rid, pinned=1)
-    assert access.allow_run(rid, {}) is True
-
-
 def test_a_served_run_of_another_session_stays_private(recorded_run, monkeypatch):
     """Another visitor's served run is not a cache source, so it is not public."""
     _visitor(monkeypatch)

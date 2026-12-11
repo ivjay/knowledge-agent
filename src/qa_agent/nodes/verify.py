@@ -4,17 +4,16 @@ Steps (cheapest first):
 0. No passages at all (code): abstain without any model call
 1. Citation check (code): every cited passage ID exists
 2. Claim split (model): split into atomic claims
-3. Factcheck cross-reference: check claims against Google Fact Check API
-4. Support check (model): each claim vs its passages. With Claude first
+3. Support check (model): each claim vs its passages. With Claude first
    (model.prefers_single_call) one call checks every claim
    (check_claims_support_all on the primary; verify.recheck.check_support);
    otherwise claims run in a bounded thread pool (SUPPORT_CHECK_WORKERS,
    default 4) in claim order. Candidates strongest tier first, stopping
    once settled; a tier-1 passage that contradicts background or preprint
    support wins
-5. Span check (code): a supported verdict needs a span found in the passage
-6. Tier rules (code): enforce tier requirements (claim kinds matter)
-7. Relevance check (model): answer addresses the question; fails closed
+4. Span check (code): a supported verdict needs a span found in the passage
+5. Tier rules (code): enforce tier requirements (claim kinds matter)
+6. Relevance check (model): answer addresses the question; fails closed
 
 Verification passes only when faithfulness >= 0.95, every citation is
 valid, the answer is relevant and every claim satisfies the tier rules.
@@ -73,6 +72,7 @@ from qa_agent.evidence.store import EvidenceStore
 from qa_agent.evidence.tiers import TIER_1, TIER_2
 from qa_agent.models import BaseModel
 from qa_agent.prompts import PromptStore
+from qa_agent.replyjson import parse_json_object
 from qa_agent.verify.claims import extract_passage_ids, split_claims
 from qa_agent.verify.rules import (
     TIER_BACKGROUND_ONLY,
@@ -199,10 +199,7 @@ def verify_node(
     # 2. Claim split
     claims = split_claims(draft, verify_model, prompt_store)
 
-    # 3. Factcheck cross-reference (optional, non-blocking)
-    factcheck_verdicts = _factcheck_claims(claims, state.get("factcheck_server"))
-
-    # 4 & 5. Support check + span check for each claim: one call with
+    # 3 & 4. Support check + span check for each claim: one call with
     # Claude first, otherwise bounded parallel batches (results in claim
     # order; claims waiting on the same passage share one batched call)
     supports, support_path = check_support(
@@ -211,36 +208,24 @@ def verify_node(
     )
     verified_claims = []
     for claim, support in zip(claims, supports):
-        claim_text = claim.get("claim", "")
-        pids = claim.get("passage_ids", [])
-        best_verdict = support["verdict"]
-        best_span = support["span"]
-
-        # A published fact-check rating of false blocks the claim.
-        fc = factcheck_verdicts.get(claim_text)
-        if fc and fc.get("rating_false"):
-            best_verdict = "contradicted"
-            best_span = best_span or fc.get("url", "")
-
         verified_claims.append({
-            "claim": claim_text,
-            "passage_ids": pids,
+            "claim": claim.get("claim", ""),
+            "passage_ids": claim.get("passage_ids", []),
             "kind": claim.get("kind", "fact"),
-            "verdict": best_verdict,
-            "span": best_span,
+            "verdict": support["verdict"],
+            "span": support["span"],
             "supporting_ids": support.get("supporting_ids", []),
             "overridden_by": support.get("overridden_by", ""),
-            "factcheck": fc,
         })
 
-    # 6. Tier rules
+    # 5. Tier rules
     verified_claims = check_tier_rules(verified_claims, passages_by_id)
 
     # Persist this attempt's claims only (verdict stays supported /
     # contradicted / not_found so the Review and Analyze pages keep working).
     _replace_claims(store, run_id, verified_claims)
 
-    # 7. Relevance check (fails closed on malformed output)
+    # 6. Relevance check (fails closed on malformed output)
     relevance = _check_relevance(question, draft, verify_model, prompt_store)
 
     faithfulness = compute_faithfulness(verified_claims)
@@ -660,9 +645,7 @@ def _build_feedback(
         kind = c.get("kind", "fact")
         uncited = c.get("tier_status") == "none" or not c.get("passage_ids")
         if verdict == "contradicted":
-            if c.get("factcheck") and c["factcheck"].get("rating_false"):
-                reasons.append("contradicted by a published fact-check")
-            elif c.get("overridden_by"):
+            if c.get("overridden_by"):
                 reasons.append(
                     f"the peer-reviewed passage [{c['overridden_by']}] contradicts it and outranks "
                     "the background or preprint source that supports it: follow the paper and say "
@@ -736,52 +719,6 @@ def _summarise(
 
 # --- model-backed checks ----------------------------------------------------
 
-def _factcheck_claims(
-    claims: list[dict],
-    factcheck_server=None,
-) -> dict[str, dict]:
-    """Cross-reference claims against the factcheck server.
-
-    Returns a dict mapping claim text -> factcheck result.
-    If no factcheck server is provided, returns an empty dict (non-blocking).
-    """
-    if factcheck_server is None:
-        return {}
-
-    from qa_agent.nodes.retrieve import _run_async
-
-    results: dict[str, dict] = {}
-    for claim in claims:
-        claim_text = claim.get("claim", "")
-        if not claim_text:
-            continue
-        try:
-            coro = factcheck_server.call_tool("check_claim", {"query": claim_text})
-            fc_result = _run_async(coro)
-            if isinstance(fc_result, dict) and fc_result.get("results"):
-                # Check if any review rated the claim as false
-                rating_false = False
-                url = ""
-                for fc_claim in fc_result["results"]:
-                    for review in fc_claim.get("reviews", []):
-                        rating = (review.get("rating") or "").lower()
-                        if rating in ("false", "pants on fire", "mostly false", "incorrect"):
-                            rating_false = True
-                            url = review.get("url", "")
-                            break
-                    if rating_false:
-                        break
-                results[claim_text] = {
-                    "checked": True,
-                    "rating_false": rating_false,
-                    "total_results": fc_result.get("total", 0),
-                    "url": url,
-                }
-        except Exception:
-            logger.debug("Factcheck lookup failed for claim: %s", claim_text[:60])
-    return results
-
-
 def _check_relevance(
     question: str,
     answer: str,
@@ -814,19 +751,8 @@ def _check_relevance(
 
 def _parse_relevance(response) -> dict | None:
     """Parse the relevance model's reply; None when it is not usable."""
-    if not isinstance(response, str):
-        return None
-    text = response.strip()
-    if text.startswith("```"):
-        text = text.split("\n", 1)[1] if "\n" in text else text[3:]
-        if text.endswith("```"):
-            text = text[:-3]
-        text = text.strip()
-    try:
-        data = json.loads(text)
-    except (json.JSONDecodeError, TypeError, ValueError):
-        return None
-    if not isinstance(data, dict) or "relevant" not in data:
+    data = parse_json_object(response)
+    if data is None or "relevant" not in data:
         return None
 
     relevant = data["relevant"]

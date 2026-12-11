@@ -80,9 +80,6 @@ in replay (no network) / record_missing:
 - verify_doi / get_paper (Crossref, DataCite, OpenAlex/S2 lookups): no node
   calls them on the eval path; the runner only reads state["doi_checks"],
   which no node sets, so DOI validity is n/a. Nothing to record.
-- factcheck server (Google Fact Check): verify_node consults it only when
-  state["factcheck_server"] is set; the graph never sets it (PipelineState
-  does not declare it). Off.
 - Langfuse: span export (@observe, scores, flush) is switched off with
   LANGFUSE_TRACING_ENABLED=false; prompt fetch with
   QA_AGENT_PROMPT_SOURCE=local. Both set unless already set.
@@ -98,7 +95,6 @@ from pathlib import Path
 
 EVALS_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = EVALS_DIR.parent
-sys.path.insert(0, str(PROJECT_ROOT / "src"))
 sys.path.insert(0, str(EVALS_DIR))
 
 import run_eval as eval_cli  # noqa: E402

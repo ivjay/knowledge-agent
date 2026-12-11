@@ -94,8 +94,6 @@ class SyncRefused(RuntimeError):
     """A push would overwrite the dataset with data that never saw its
     current copy (a failed or unverified pull, or a conflicting push)."""
 
-# Pull statuses that leave pushes blocked.
-BLOCKING_PULLS = ("failed", "unverified")
 _LIFT = "Run `hf_data_sync.py pull --force` to take the dataset's copy, or `push --force` if data/ is the copy to keep."
 
 

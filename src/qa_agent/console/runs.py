@@ -135,6 +135,9 @@ _BADGE_KEYS = {
     "in_progress": "pending",
     "legacy": "pending",
 }
+# The relevance score the pages show as the target (a display gate: the
+# pipeline's own relevance check is a yes or no).
+RELEVANCE_GATE = 0.85
 # One wording per run status on every page (DESIGN.md, Labels and vocabulary).
 STATUS_TEXT = {
     "answered": "Answered",
@@ -1136,7 +1139,7 @@ def start_run(
 
     Returns the run id, or None when no run could be created.
     """
-    from qa_agent.graph import compact_update, iter_pipeline, model_name
+    from qa_agent.graph import compact_update, iter_pipeline
     from qa_agent.models import ModelUnavailableError
 
     res = resources()
@@ -1216,7 +1219,6 @@ def node_model_name(node: str, draft_model: Any, verify_model: Any) -> str | Non
 
 def _show_failure(box: Any, store: _WatchedStore, running: str | None, draft_model: Any,
                   verify_model: Any, title: str, lines: list[str]) -> None:
-    from qa_agent.graph import model_name
 
     step = store.last_step if store.last_step and store.last_step.get("status") == "error" else None
     node = (step or {}).get("node") or running or "run"

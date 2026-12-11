@@ -380,15 +380,6 @@ def extract_text(result: FetchResult, url: str = "") -> str:
     return text.strip()
 
 
-def fetch_resource_text(resource: dict, fetcher: Fetcher | None = None) -> str:
-    """Fetch the landing page of a resource and return plain text ("" on error)."""
-    url: str = resource.get("url", "")
-    if not url:
-        return ""
-    fetcher = fetcher or HttpFetcher()
-    return extract_text(fetcher(url), url)
-
-
 def licence_mentioned(licence: str, page_text: str, raw_html: str = "") -> bool:
     """True when the licence name (or, for Creative Commons, its code and
     version) appears on the licence page."""

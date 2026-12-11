@@ -64,9 +64,7 @@ NUMBER_ABBREVIATIONS = frozenset({"no", "nos"})
 _TOKEN_BEFORE_RE = re.compile(r"[^\s(\[{\"'“‘]+$")
 _INITIAL_RE = re.compile(r"[A-Z]")
 _DOTTED_RE = re.compile(r"(?:[A-Za-z]{1,3}\.)+[A-Za-z]{1,3}")  # e.g, i.e, U.S, Ph.D
-# The word before an initial ("matrix" in "matrix K.") and the token after
-# the period ("The", "R." or "Robertson,").
-_WORD_BEFORE_RE = re.compile(r"(\S+)\s+\S+$")
+# The token after an initial's period ("The", "R." or "Robertson,").
 _NEXT_TOKEN_RE = re.compile(r"\s*[\"'“‘(]*([^\s\"'”’),;:]+)")
 # A single capital after one of these (or a capitalised word, an initial or
 # a comma) is an initial: "by J. Smith", "Robertson and K. Jones".
@@ -478,3 +476,10 @@ def is_content_sentence(sentence: str) -> bool:
         return False
     bare = _MARKUP_RE.sub("", bare)
     return len(WORD_RE.findall(bare.lower())) >= MIN_CONTENT_WORDS
+
+
+def match_key(value) -> str:
+    """Lower-case words of ``value`` (punctuation and spacing ignored)."""
+    if not isinstance(value, str):
+        return ""
+    return " ".join(re.findall(r"[a-z0-9']+", value.lower()))

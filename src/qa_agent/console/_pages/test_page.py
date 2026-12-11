@@ -58,7 +58,6 @@ _STAGE_OF: dict[str, str] = {
     "test_retrieve": "retrieve",
     "test_index": "retrieve",
     "test_store": "retrieve",
-    "test_factcheck": "retrieve",
     "test_harness": "retrieve",
     "test_library": "retrieve",
     "test_draft": "draft",

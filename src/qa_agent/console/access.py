@@ -56,7 +56,6 @@ OWNER_UNLOCKED_KEY = "qa_owner_unlocked"
 UNLOCK_FAILS_KEY = "qa_unlock_fails"
 UNLOCK_UNTIL_KEY = "qa_unlock_locked_until"
 UNLOCK_NOTE_KEY = "qa_unlock_note"
-VISITOR_ID_KEY = "qa_visitor_id"
 # Widget keys of the sidebar box.
 UNLOCK_INPUT_KEY = "qa_unlock_password"
 UNLOCK_BUTTON_KEY = "qa_unlock_submit"
@@ -325,21 +324,6 @@ def can_view_run(store: Any, run_id: Any, state: MutableMapping | None = None) -
     if str(run_id) in (_get(state, SESSION_RUNS_KEY) or []):
         return True
     return _is_public_run(store, str(run_id))
-
-
-def allow_run(run_id: Any, state: MutableMapping | None = None) -> bool:
-    """can_view_run against the configured store (older name, no store argument)."""
-    if not run_id:
-        return False
-    if _owner(state) or str(run_id) in (_get(state, SESSION_RUNS_KEY) or []):
-        return True
-    try:
-        from qa_agent.console import runs
-
-        store = runs.resources().store
-    except Exception:  # noqa: BLE001 - no store: only session runs
-        return False
-    return can_view_run(store, run_id, state)
 
 
 # --- the visitor quota --------------------------------------------------------------

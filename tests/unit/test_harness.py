@@ -12,7 +12,7 @@ import pytest
 from mcp.server import MCPServer
 
 from qa_agent.harness import record
-from qa_agent.harness.record import _cassette_key, cassette_path, load_cassette, save_cassette
+from qa_agent.harness.record import cassette_key, cassette_path, load_cassette, save_cassette
 from qa_agent.harness.replay import ReplayableServer
 
 
@@ -43,21 +43,21 @@ def toy_server():
 # ---------------------------------------------------------------------------
 
 def test_cassette_key_ignores_argument_order():
-    a = _cassette_key("search_papers", {"query": "attention", "max_results": 5, "opts": {"x": 1, "y": 2}})
-    b = _cassette_key("search_papers", {"opts": {"y": 2, "x": 1}, "max_results": 5, "query": "attention"})
+    a = cassette_key("search_papers", {"query": "attention", "max_results": 5, "opts": {"x": 1, "y": 2}})
+    b = cassette_key("search_papers", {"opts": {"y": 2, "x": 1}, "max_results": 5, "query": "attention"})
     assert a == b
     assert a.startswith("search_papers_")
 
 
 def test_cassette_key_changes_with_arguments_or_tool():
-    base = _cassette_key("search_papers", {"query": "attention", "max_results": 5})
-    assert base != _cassette_key("search_papers", {"query": "attention", "max_results": 6})
-    assert base != _cassette_key("verify_doi", {"query": "attention", "max_results": 5})
+    base = cassette_key("search_papers", {"query": "attention", "max_results": 5})
+    assert base != cassette_key("search_papers", {"query": "attention", "max_results": 6})
+    assert base != cassette_key("verify_doi", {"query": "attention", "max_results": 5})
 
 
 def test_cassette_key_matches_existing_cassette_naming():
     # The committed cassette for this call is search_papers_f281734f3858.json
-    key = _cassette_key("search_papers", {"query": "transformer attention mechanism neural networks", "max_results": 5})
+    key = cassette_key("search_papers", {"query": "transformer attention mechanism neural networks", "max_results": 5})
     assert key == "search_papers_f281734f3858"
 
 

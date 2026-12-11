@@ -34,11 +34,9 @@ from __future__ import annotations
 import argparse
 import logging
 import os
-import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from qa_agent.config import get_settings  # noqa: E402
 from qa_agent.evals import judge_report as R  # noqa: E402

@@ -64,7 +64,6 @@ OPTIONAL_GROUPS: list[tuple[list[str], str]] = [
     (["OPENALEX_DAILY_BUDGET"], "optional, caps OpenAlex searches per day (default 900)"),
     (["SEMANTIC_SCHOLAR_API_KEY"], "optional, improves rate limits"),
     (["CORE_API_KEY"], "optional, CORE open-access full text"),
-    (["GOOGLE_CLOUD_API_KEY"], "optional, Google Fact Check Tools (tier 2 verdicts)"),
 ]
 
 # Informational settings: (name, default shown when unset, description)

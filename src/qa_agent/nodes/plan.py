@@ -36,7 +36,6 @@ draft, not cached).
 
 from __future__ import annotations
 
-import json
 import logging
 import re
 from typing import Any
@@ -46,6 +45,7 @@ from langfuse import get_client, observe
 from qa_agent import guardrails
 from qa_agent.models import BaseModel
 from qa_agent.prompts import PromptStore
+from qa_agent.replyjson import parse_json_object
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,6 @@ MAX_SEARCH_TERMS = 4
 MAX_BACKGROUND_TERMS = 3
 MAX_CONCEPTS = 6
 
-_FENCE_RE = re.compile(r"^```[a-zA-Z0-9_-]*\s*\n?(.*?)\n?\s*```\s*$", re.DOTALL)
 
 
 @observe(name="plan", capture_input=False, capture_output=False)
@@ -112,7 +111,7 @@ def parse_plan_response(response: str, question: str) -> dict:
     "safety" (v4) is normalised by guardrails.parse_safety: missing or
     malformed means allowed (logged).
     """
-    data = _load_json_object(response)
+    data = parse_json_object(response, salvage=True) or {}
 
     search_terms = _clean_strings(data.get("search_terms"), MAX_SEARCH_TERMS) or [question]
     background_terms = _clean_strings(data.get("background_terms"), MAX_BACKGROUND_TERMS)
@@ -132,32 +131,6 @@ def parse_plan_response(response: str, question: str) -> dict:
         "search_terms": search_terms,
         "safety": guardrails.parse_safety(data.get("safety")),
     }
-
-
-def _load_json_object(response: Any) -> dict:
-    """Parse JSON tolerantly; anything that is not a JSON object becomes {}."""
-    if not isinstance(response, str):
-        return {}
-    text = response.strip()
-    fenced = _FENCE_RE.match(text)
-    if fenced:
-        text = fenced.group(1).strip()
-    for candidate in _json_candidates(text):
-        try:
-            data = json.loads(candidate)
-        except (json.JSONDecodeError, TypeError, ValueError):
-            continue
-        return data if isinstance(data, dict) else {}
-    return {}
-
-
-def _json_candidates(text: str):
-    """The text itself, then the outermost {...} span inside it."""
-    if text:
-        yield text
-    start, end = text.find("{"), text.rfind("}")
-    if start != -1 and end > start:
-        yield text[start:end + 1]
 
 
 def _clean_strings(value: Any, cap: int) -> list[str]:

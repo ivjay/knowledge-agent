@@ -104,22 +104,7 @@ GROUP_LABELS = {
     "legacy": "Legacy",
 }
 # The status label map (DESIGN.md, Labels and vocabulary).
-STATUS_LABELS = {
-    "answered": "Answered",
-    # The retired post pipeline's statuses read as what they mean now.
-    "awaiting_approval": "Answered",
-    "not_publishable": "Answered",
-    "approved": "Answered",
-    "failed_verification": "Failed verification",
-    "abstained": "Abstained",
-    "failed": "Error",
-    "failed_model_unavailable": "Error: model unavailable",
-    "halted": "Halted",
-    "pending": "In progress",
-    "interrupted": "Interrupted",
-    "verified": "Explained",
-    "legacy": "Legacy",
-}
+STATUS_LABELS = runs.STATUS_TEXT
 ORIGIN_LABELS = {"manual": "Manual", "eval": "Eval", "x_mention": "X mention", "learn": "Learn"}
 MODE_LABELS = {"live": "Live", "replay": "Replay", "record": "Record", "record_missing": "Record missing",
                "": "Not recorded"}

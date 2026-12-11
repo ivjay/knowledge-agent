@@ -29,6 +29,7 @@ import streamlit as st
 from qa_agent.console import runs, ui
 from qa_agent.evidence.runview import PassageView, RunView, load_run
 from qa_agent.evidence.tiers import LIBRARY_SOURCES, SOURCE_TIERS
+from qa_agent.replyjson import clamp_int
 
 SCOPES = ("This run", "Library", "All runs")
 SCOPE_KEY = "rag_scope"
@@ -48,7 +49,6 @@ _RUN_SOURCES = sorted(s for s in SOURCE_TIERS if s not in LIBRARY_SOURCES)
 _RANKED_ORDER = ["title", "kept", "cited", "supports", "rrf_score", "rank", "source", "tier", "year",
                  "vector_rank", "vector_score", "bm25_rank", "bm25_score", "id"]
 _INT_COLUMNS = ("rank", "year", "vector_rank", "bm25_rank", "run_rank", "supports")
-_FLAG_COLUMNS = ("kept", "cited", "textless")
 _DETAIL_CHARS = 1200
 # A meta line under a passage: the .pi-ref-m look outside a .pi-ref row.
 _META = ('<div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3xs) var(--s-xs);'
@@ -382,13 +382,6 @@ def _render_tool_errors(r: dict) -> None:
     )
 
 
-def _clamp(value, low: int, high: int, default: int) -> int:
-    try:
-        return max(low, min(high, int(value)))
-    except (TypeError, ValueError):
-        return default
-
-
 @st.cache_data(ttl=600, max_entries=64, show_spinner=False)
 def _search_run(run_id: str, query: str, top_k: int, rrf_k: int, _index) -> list[dict]:
     """index.search over one run's passages, cached on (run_id, query, top_k, rrf_k)."""
@@ -403,8 +396,8 @@ def _render_rerank(view: RunView, r: dict, index) -> None:
 
 @st.fragment
 def _rerank_fragment(view: RunView, r: dict, index) -> None:
-    base_k = _clamp(r.get("top_k"), 1, TOP_K_MAX, DEFAULT_SEARCH_TOP_K)
-    base_rrf = _clamp(r.get("rrf_k"), 1, RRF_K_MAX, DEFAULT_RRF_K)
+    base_k = clamp_int(r.get("top_k"), 1, TOP_K_MAX, DEFAULT_SEARCH_TOP_K)
+    base_rrf = clamp_int(r.get("rrf_k"), 1, RRF_K_MAX, DEFAULT_RRF_K)
     rid = view.run_id
     with st.form(f"rag_rerank_{rid}", border=False):
         with st.container(horizontal=True):

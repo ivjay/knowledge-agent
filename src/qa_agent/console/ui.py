@@ -79,7 +79,6 @@ __all__ = [
     "gate_rule",
     "ident",
     "inject_css",
-    "inject_theme",
     "is_night",
     "kicker",
     "logo_paths",
@@ -90,7 +89,6 @@ __all__ = [
     "page_header",
     "passage_card",
     "pipeline_rail",
-    "plotly_layout",
     "prose",
     "read_column",
     "reference",
@@ -349,7 +347,6 @@ def _tier_key(tier: Any) -> str:
 
 
 _TIER_WORDS = {"t1": "T1 · Scholarly", "t2": "T2 · Fact-check", "t3": "T3 · Preprint", "bg": "Background"}
-_TIER_SHORT = {"t1": "T1", "t2": "T2", "t3": "T3", "bg": "BG"}
 
 
 def _verdict_key(verdict: Any) -> str:
@@ -589,9 +586,6 @@ def inject_css() -> None:
     st.html("<style>" + css + "</style>")
 
 
-inject_theme = inject_css
-"""Alias of :func:`inject_css`."""
-
 
 def _already_injected_this_run() -> bool:
     """Per-run guard: marks the run on the script-run context and reports a repeat."""
@@ -721,29 +715,6 @@ def outcome_ink(status: Any) -> str:
     """The verdict ink (hex, active theme) for a run status, via :data:`OUTCOME_GROUP`."""
     key = OUTCOME_GROUP.get(str(status or "").strip().lower(), "pending")
     return tokens()["verdict"][key]
-
-
-def plotly_layout(**overrides: Any) -> dict[str, Any]:
-    """Deprecated: Altair is the one chart engine (use :func:`style_chart`).
-
-    Kept so existing Plotly figures still sit on the paper until they move.
-    """
-    t = tokens()
-    layout: dict[str, Any] = {
-        "paper_bgcolor": "rgba(0,0,0,0)",
-        "plot_bgcolor": "rgba(0,0,0,0)",
-        "font": {"family": "Fira Sans, Segoe UI, system-ui, sans-serif", "color": t["ink"], "size": 12},
-        "title_font": {"family": "Fira Sans, Segoe UI, system-ui, sans-serif", "color": t["ink"], "size": 13},
-        "colorway": t["categorical"],
-        "margin": {"l": 8, "r": 8, "t": 36, "b": 8},
-        "xaxis": {"gridcolor": t["rule"], "linecolor": t["rule"], "zerolinecolor": t["rule"],
-                  "tickfont": {"color": t["ink_soft"], "size": 12}},
-        "yaxis": {"gridcolor": t["rule"], "linecolor": t["rule"], "zerolinecolor": t["rule"],
-                  "tickfont": {"color": t["ink_soft"], "size": 12}, "nticks": 6},
-        "legend": {"bgcolor": "rgba(0,0,0,0)", "font": {"color": t["ink_soft"], "size": 12}},
-    }
-    layout.update(overrides)
-    return layout
 
 
 # ---------------------------------------------------------------------------

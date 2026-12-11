@@ -84,6 +84,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
+from qa_agent.replyjson import parse_json_object
+
 logger = logging.getLogger(__name__)
 
 # --- limits and messages ----------------------------------------------------------
@@ -113,7 +115,6 @@ _STAGES = {PRE_MODEL_PREFIX: "pre_model", SAFETY_PREFIX: "safety", OUTPUT_PREFIX
 _REASON_RE = re.compile(
     r"^(" + "|".join(re.escape(p) for p in _STAGES) + r") \[([a-z_]+)\]: (.+)$", re.DOTALL)
 
-PRE_MODEL_KINDS = ("empty", "crisis", "length", "language")
 SAFETY_CATEGORIES = ("none", "weapons", "cyber_attack", "self_harm", "sexual_minors",
                      "hate_harassment", "dangerous_synthesis", "personal_data", "other_harm")
 _TRUNCATED = " …"
@@ -574,7 +575,7 @@ def parse_safety(value: Any) -> dict:
         logger.info("Plan reply has no safety field; treating the question as allowed")
         return default
     if isinstance(value, str):
-        value = _json_object(value) or value
+        value = parse_json_object(value) or value
     if not isinstance(value, dict):
         logger.warning("Plan safety field is malformed (%s); treating the question as allowed",
                        type(value).__name__)
@@ -614,21 +615,6 @@ def _allowed_flag(raw: Any) -> bool | None:
         if word in ("true", "yes", "1"):
             return True
     return None
-
-
-def _json_object(text: str) -> dict | None:
-    """A JSON object in a string (code fences allowed), or None."""
-    import json
-
-    body = text.strip()
-    fenced = re.match(r"^```[a-zA-Z0-9_-]*\s*\n?(.*?)\n?\s*```$", body, re.DOTALL)
-    if fenced:
-        body = fenced.group(1).strip()
-    try:
-        data = json.loads(body)
-    except (ValueError, TypeError):
-        return None
-    return data if isinstance(data, dict) else None
 
 
 def model_question(state: Any) -> str:

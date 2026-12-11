@@ -50,7 +50,6 @@ The answer is "" when the run did not pass.
 
 from __future__ import annotations
 
-import json
 import logging
 import re
 
@@ -60,9 +59,11 @@ from qa_agent import guardrails
 from qa_agent.models import BaseModel
 from qa_agent.nodes.verify import PRUNE_MIN_CLAIMS, PRUNE_MIN_SHARE
 from qa_agent.prompts import FINAL_CHECK_PROMPT, PromptStore
+from qa_agent.replyjson import parse_json_object
 from qa_agent.verify.claims import extract_passage_ids
 from qa_agent.verify.recheck import ranked_candidate_ids, recheck_text
 from qa_agent.verify.text import (
+    match_key,
     PASSAGE_TEXT_CHARS,
     cohere_removed,
     is_content_sentence,
@@ -623,10 +624,10 @@ def _assess(judged: dict, concepts: list[dict], numbered: list[tuple[int, str]],
     answers = judged.get("answers_question")
     answers_ok = answers is None or (answers["verdict"] != "no" and not answers["premise_problem"])
     complete_ok = completeness is None or completeness >= FINAL_COMPLETENESS_GATE
-    key = _match_key(question)
+    key = match_key(question)
     waived = (not complete_ok and bool(key) and answers is not None
               and answers["verdict"] == "direct" and not answers["premise_problem"]
-              and any(c["covered"] and _match_key(c["sub_question"]) == key for c in coverage))
+              and any(c["covered"] and match_key(c["sub_question"]) == key for c in coverage))
     return {
         "coverage": coverage,
         "covered": covered,
@@ -640,13 +641,6 @@ def _assess(judged: dict, concepts: list[dict], numbered: list[tuple[int, str]],
         "answers_question": answers,
         "answers_ok": answers_ok,
     }
-
-
-def _match_key(value) -> str:
-    """Lower-case words of ``value`` (punctuation and spacing ignored)."""
-    if not isinstance(value, str):
-        return ""
-    return " ".join(re.findall(r"[a-z0-9']+", value.lower()))
 
 
 def _system_text(prompt_store: PromptStore) -> str:
@@ -698,25 +692,8 @@ def _parse_reply(response, n_sentences: int, n_concepts: int) -> dict | None:
     relevance_score, answers_question}, or None when the reply is not
     usable. answers_question is None when the reply leaves it out (or null);
     a present but malformed one makes the whole reply unusable."""
-    if not isinstance(response, str):
-        return None
-    text = response.strip()
-    if text.startswith("```"):
-        text = text.split("\n", 1)[1] if "\n" in text else text[3:]
-        if text.endswith("```"):
-            text = text[:-3]
-        text = text.strip()
-    try:
-        data = json.loads(text)
-    except (TypeError, ValueError):
-        start, end = text.find("{"), text.rfind("}")
-        if start < 0 or end <= start:
-            return None
-        try:
-            data = json.loads(text[start:end + 1])
-        except (TypeError, ValueError):
-            return None
-    if not isinstance(data, dict) or "relevant" not in data:
+    data = parse_json_object(response, salvage=True)
+    if data is None or "relevant" not in data:
         return None
 
     relevant = _as_bool(data.get("relevant"))

@@ -32,7 +32,6 @@ that text too, so a span from text no checker read is no evidence.
 from __future__ import annotations
 
 import contextvars
-import json
 import logging
 import os
 import threading
@@ -41,6 +40,7 @@ from concurrent.futures import FIRST_EXCEPTION, ThreadPoolExecutor, wait
 from qa_agent.evidence.tiers import TIER_1, TIER_2, TIER_3, TIER_BG
 from qa_agent.models import BaseModel, ModelUnavailableError, ReplyTruncatedError
 from qa_agent.prompts import SUPPORT_ALL_PROMPT, VERIFY_SUPPORT_BATCH_PROMPT, PromptStore
+from qa_agent.replyjson import parse_json_object
 from qa_agent.verify.text import PASSAGE_TEXT_CHARS, passage_text
 
 logger = logging.getLogger(__name__)
@@ -115,27 +115,10 @@ def _support_call(claim: str, passage_text: str, model: BaseModel, system_text: 
 
 
 def _parse_support(response) -> dict:
-    data = _json_object(response)
+    data = parse_json_object(response)
     if data is None:
         return {"verdict": "not_found", "span": ""}
     return _verdict_of(data) or {"verdict": "not_found", "span": _span_of(data)}
-
-
-def _json_object(response) -> dict | None:
-    """The JSON object in a model reply (code fences allowed), else None."""
-    if not isinstance(response, str):
-        return None
-    text = response.strip()
-    if text.startswith("```"):
-        text = text.split("\n", 1)[1] if "\n" in text else text[3:]
-        if text.endswith("```"):
-            text = text[:-3]
-        text = text.strip()
-    try:
-        data = json.loads(text)
-    except (json.JSONDecodeError, TypeError, ValueError):
-        return None
-    return data if isinstance(data, dict) else None
 
 
 def _verdict_of(data: dict) -> dict | None:
@@ -216,7 +199,7 @@ def _parse_batch(response, n: int) -> dict[int, dict]:
     Items with an index outside 1..n are ignored; an index given twice and an
     item with an unknown verdict yield no answer for that claim.
     """
-    data = _json_object(response)
+    data = parse_json_object(response)
     results = data.get("results") if data is not None else None
     if not isinstance(results, list):
         return {}
@@ -539,7 +522,7 @@ def _parse_support_all(
     response, asked: list[int], candidates: list[list[tuple[str, dict]]], labels: dict[str, str],
 ) -> dict[int, dict[str, dict]]:
     """Span-checked answers of a single-call reply: {item index: {passage id: result}}."""
-    data = _json_object(response)
+    data = parse_json_object(response)
     rows = data.get("results") if data is not None else None
     if not isinstance(rows, list):
         return {}

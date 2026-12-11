@@ -11,12 +11,7 @@ Reads HF_DATA_REPO and HF_TOKEN from the environment or .env; the token is
 never printed. The work is done by qa_agent.hf_sync (see its docstring).
 """
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from qa_agent.hf_sync import main  # noqa: E402
+from qa_agent.hf_sync import main
 
 if __name__ == "__main__":
     raise SystemExit(main())

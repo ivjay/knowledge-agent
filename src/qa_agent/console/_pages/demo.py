@@ -86,7 +86,7 @@ logger = logging.getLogger(__name__)
 
 # The plan's relevance target; relevance is a model judgement, not a gate
 # the verify node applies, so the readout says so.
-RELEVANCE_TARGET = 0.85
+RELEVANCE_TARGET = runs.RELEVANCE_GATE
 
 QUESTION_KEY = "demo_question"
 SUBMIT_KEY = "demo_submit"

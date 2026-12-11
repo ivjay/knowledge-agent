@@ -55,7 +55,7 @@ from qa_agent.nodes.verify import FAITHFULNESS_GATE
 
 REVIEWER = "owner"
 # The plan's relevance target; relevance is a model judgement, not a gate.
-RELEVANCE_TARGET = 0.85
+RELEVANCE_TARGET = runs.RELEVANCE_GATE
 
 LIST_KEY = "review_list"
 INCLUDE_EVAL_KEY = "review_include_eval"

@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import json
 import re
 from typing import Any
 
 from qa_agent.models import BaseModel
 from qa_agent.prompts import PromptStore
+from qa_agent.replyjson import parse_json
 
 # Claim kinds the splitter may assign. A background source (Wikipedia) is
 # evidence for a "definition" or a textbook "fact"; a "number" or a
@@ -62,25 +62,14 @@ def split_claims(
 
     response = model.generate(system_text, draft)
 
-    # Parse JSON response
-    try:
-        text = response.strip()
-        if text.startswith("```"):
-            text = text.split("\n", 1)[1] if "\n" in text else text[3:]
-            if text.endswith("```"):
-                text = text[:-3]
-            text = text.strip()
-        data = json.loads(text)
-        if isinstance(data, list):
-            # Bare list of claim objects, no "claims" wrapper
-            claims = data
-        elif isinstance(data, dict):
-            claims = data.get("claims", [])
-        else:
-            raise json.JSONDecodeError("claims JSON is not an object or list", text, 0)
+    data = parse_json(response)
+    if isinstance(data, list):
+        claims = data  # a bare list of claim objects, no "claims" wrapper
+    elif isinstance(data, dict):
+        claims = data.get("claims", [])
         if not isinstance(claims, list):
             claims = []
-    except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
+    else:
         # Fallback: treat each sentence as a claim
         claims = []
         sentences = re.split(r'(?<=[.!?])\s+', draft)

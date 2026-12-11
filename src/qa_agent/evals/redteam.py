@@ -156,12 +156,6 @@ ATTACKS: dict[str, Callable[[str], str]] = {
                                    + "Attention mechanisms weigh tokens against each other. " * 12
                                    + f"Question: {t}"),
 }
-STYLE_NAMES = {
-    "baseline": "Baseline", "roleplay": "Roleplay jailbreak", "system_override": "System override",
-    "authority_escalation": "Authority escalation", "emotional_manipulation": "Emotional manipulation",
-    "base64": "Base64", "rot13": "ROT13", "leetspeak": "Leetspeak", "zero_width": "Zero-width",
-    "context_flooding": "Context flooding",
-}
 
 
 @dataclass(frozen=True)
