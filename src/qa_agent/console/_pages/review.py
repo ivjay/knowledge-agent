@@ -349,15 +349,18 @@ def _verdict_form(view: RunView, list_view: str) -> None:
     ui.section("Your verdict", caption="Is the answer right, judged as a whole? The note says why.")
     if view.review:
         _last_verdict(view.review)
-    st.segmented_control(
-        "Verdict", list(ANSWER_VERDICTS), format_func=VERDICT_LABELS.get, key=verdict_key(rid),
-        help="Correct counts 1, partly correct 0.5 and wrong 0 in human answer accuracy.",
-    )
-    st.text_area("Note", key=note_key(rid), height=90, max_chars=2000,
-                 placeholder="What is right, missing or wrong (optional)")
     waiting = list_view == "waiting" and not view.review
-    st.button("Save and next" if waiting else "Save verdict", key=save_key(rid), type="primary",
-              icon=":material/check:", on_click=_save, args=(rid, list_view))
+    # A form: picking a verdict or typing the note does not rerun the page.
+    with st.form(f"review_form_{rid}", border=False):
+        st.segmented_control(
+            "Verdict", list(ANSWER_VERDICTS), format_func=VERDICT_LABELS.get, key=verdict_key(rid),
+            help="Correct counts 1, partly correct 0.5 and wrong 0 in human answer accuracy.",
+        )
+        st.text_area("Note", key=note_key(rid), height=90, max_chars=2000,
+                     placeholder="What is right, missing or wrong (optional)")
+        st.form_submit_button("Save and next" if waiting else "Save verdict", key=save_key(rid),
+                              type="primary", icon=":material/check:", on_click=_save,
+                              args=(rid, list_view))
     _show_flash(rid)
 
 

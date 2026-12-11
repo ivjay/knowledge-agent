@@ -60,10 +60,10 @@ import hashlib
 import json
 import logging
 import os
+import re
 import shutil
 import sqlite3
 import tarfile
-import re
 import tempfile
 import threading
 import time
@@ -475,9 +475,14 @@ def snapshot(paths: SyncPaths, out_dir: Path, lock: IndexLock = index_lock) -> l
             shutil.copy2(source, out_dir / name)
             written.append(name)
     if _has_files(paths.chroma):
-        with lock(paths.chroma):
+        # Copy under the index lock, compress after it: a question that
+        # needs the index waits for the copy only.
+        with tempfile.TemporaryDirectory(prefix="qa-chroma-") as tmp:
+            copy = Path(tmp) / "chroma"
+            with lock(paths.chroma):
+                shutil.copytree(paths.chroma, copy)
             with tarfile.open(out_dir / CHROMA_ARCHIVE, "w:gz") as tar:
-                tar.add(paths.chroma, arcname="chroma")
+                tar.add(copy, arcname="chroma")
         written.append(CHROMA_ARCHIVE)
     return written
 

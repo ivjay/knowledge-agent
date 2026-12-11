@@ -82,6 +82,18 @@ if os.environ.get("QA_AGENT_LIVE_TESTS") != "1":
 
 
 @pytest.fixture(autouse=True)
+def _fresh_claude_state():
+    """No test inherits another's Claude cooldown or cached client."""
+    from qa_agent import models
+
+    models._CLAUDE_COOLDOWNS.clear()
+    models._CLAUDE_CLIENTS.clear()
+    yield
+    models._CLAUDE_COOLDOWNS.clear()
+    models._CLAUDE_CLIENTS.clear()
+
+
+@pytest.fixture(autouse=True)
 def _isolated_search_files(monkeypatch):
     """A per-test search cache and S2 cooldown file (neither is created until
     written). Live tests keep the .env paths."""

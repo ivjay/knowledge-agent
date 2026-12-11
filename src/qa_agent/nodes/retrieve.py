@@ -20,9 +20,9 @@ Plus, locally:
   EvidenceIndex.search accepts a ``where`` filter; otherwise, or when that
   finds nothing, the store's LIKE search is used.
 
-Sources run concurrently in one event loop (one task per source). OpenAlex
-and Europe PMC (PARALLEL_TERM_SOURCES: no limiter of ours) send their terms
-side by side; every other source runs its terms one after another behind its
+Sources run concurrently in one event loop (one task per source). OpenAlex,
+Europe PMC and Wikipedia (PARALLEL_TERM_SOURCES: no limiter of ours) send
+their terms side by side; every other source runs its terms one after another behind its
 limiter. The library index search runs alongside them in a worker thread;
 it encodes the question once and that vector serves the run's other index
 searches too. After a serial source's first timeout or HTTP 429 its
@@ -144,6 +144,9 @@ passage text):
    planned call in call order; seconds from the request (after the slot) to
    its end, None when no request was made; outcome "ok", "error",
    "timeout", "rate_limited", "skipped", "cut_short" or "cache_hit",
+ "store_seconds", "rank_seconds": float -- after the fetch: storing and
+   indexing the passages (embedding them included), then searching and
+   ranking them,
  "fetch_seconds": float -- the network phase, wall clock,
  "scholar_mode": the scholar's mode ("live", "replay", ...) or None,
  "tool_errors": [{"tool", "args", "error", "status"}],
@@ -181,7 +184,6 @@ from dataclasses import dataclass
 from typing import Any
 
 from langfuse import get_client, observe
-
 from mcp.server.mcpserver.exceptions import ToolError
 
 from qa_agent import guardrails
@@ -192,8 +194,7 @@ from qa_agent.evidence.store import EvidenceStore
 from qa_agent.evidence.tiers import get_tier
 from qa_agent.harness.record import cassette_path
 from qa_agent.harness.replay import MissingCassetteError, ReplayableServer
-from qa_agent.servers import ratelimit
-from qa_agent.servers import scholar as scholar_tools
+from qa_agent.servers import ratelimit, scholar as scholar_tools
 
 logger = logging.getLogger(__name__)
 
@@ -239,7 +240,7 @@ DEFAULT_SOURCE_TIMEOUT = 10.0
 SOURCE_TIMEOUTS: dict[str, float] = {"openalex": 25.0, "europe_pmc": 8.0, "semantic_scholar": 15.0}
 # Sources without a rate limiter of ours: their terms are sent side by side.
 # Semantic Scholar, arXiv and CORE keep one term at a time behind their limiters.
-PARALLEL_TERM_SOURCES: frozenset[str] = frozenset({"openalex", "europe_pmc"})
+PARALLEL_TERM_SOURCES: frozenset[str] = frozenset({"openalex", "europe_pmc", "wikipedia"})
 # The step's overall deadline (live mode only, see _cut_policy): once the
 # library leg and OpenAlex, or any CUT_MIN_SOURCES sources, have returned,
 # the others get CUT_GRACE_SECONDS more (RETRIEVE_CUT_GRACE); no source runs
@@ -1669,6 +1670,7 @@ def retrieve_node(
             add(_store_passage(store, run_id, call.source, paper, seen_titles), call.query, paper)
 
     # --- Store the run's passages in one batch, then index them under this run ---
+    stored_at = time.perf_counter()
     _persist_passages(store, run_id, all_passages)
     raw_samples = {source: {"passage_id": sample["passage"]["id"], "raw": sample["raw"]}
                    for source, sample in raw_samples.items()}
@@ -1678,6 +1680,8 @@ def retrieve_node(
             index.add_passages(index_entries)
         except Exception as exc:  # noqa: BLE001 - store is the source of truth
             logger.warning("Indexing failed for run %s: %s: %s", run_id, type(exc).__name__, exc)
+    ranked_at = time.perf_counter()
+    store_seconds = round(ranked_at - stored_at, 3)
 
     # A passage without text cannot support any claim (the verifier's span
     # check needs words to match), so the draft never sees one. It stays in
@@ -1767,6 +1771,8 @@ def retrieve_node(
         "cut_short_calls": cut_short_calls,
         "call_timings": call_timings,
         "fetch_seconds": fetch_seconds,
+        "store_seconds": store_seconds,
+        "rank_seconds": round(time.perf_counter() - ranked_at, 3),
         "scholar_mode": getattr(scholar, "mode", None),
         "tool_errors": [dict(e) for e in tool_errors],
         "raw_samples": raw_samples,

@@ -20,7 +20,7 @@ def _owner(monkeypatch):
 def _save(page_script, run_id: str, verdict: str):
     at = page_script("review", run_id=run_id).run()
     assert not at.exception, [e.value for e in at.exception]
-    at.segmented_control(key=review.verdict_key(run_id)).set_value(verdict).run()
+    at.segmented_control(key=review.verdict_key(run_id)).set_value(verdict)
     at.button(key=review.save_key(run_id)).click().run()
     assert not at.exception, [e.value for e in at.exception]
     return at

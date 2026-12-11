@@ -76,6 +76,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 import time
 from datetime import datetime, timezone
 from typing import Any, Callable, Iterator, Literal, TypedDict
@@ -766,6 +767,19 @@ class _RunRecorder:
         return status
 
 
+def _flush_soon(langfuse: Any) -> None:
+    """Send the buffered trace from a background thread, so the caller gets
+    its answer without waiting for the upload. The SDK also flushes at exit."""
+
+    def send() -> None:
+        try:
+            langfuse.flush()
+        except Exception as exc:  # noqa: BLE001 - tracing never fails a run
+            logger.warning("Langfuse flush failed: %s", exc)
+
+    threading.Thread(target=send, name="langfuse-flush", daemon=True).start()
+
+
 def _span_output(langfuse: Any, state: dict, status: str, reason: str | None,
                  cost_usd: float | None = None) -> None:
     check = state.get("final_check") or {}
@@ -790,7 +804,7 @@ def _span_output(langfuse: Any, state: dict, status: str, reason: str | None,
             value=state["faithfulness"],
             data_type="NUMERIC",
         )
-    langfuse.flush()
+    _flush_soon(langfuse)
 
 
 def _cache_applies(flow: str, origin: str, mode: str) -> bool:
@@ -951,7 +965,7 @@ def iter_pipeline(
             recorder.finish("abstained", refusal.reason, refused, _trace_id(langfuse))
             langfuse.update_current_span(output={"status": "abstained", "reason": refusal.reason,
                                                  "guardrail": refusal.kind, "cost_usd": 0.0})
-            langfuse.flush()
+            _flush_soon(langfuse)
             yield ("final", refused, "abstained")
             return
 
@@ -964,7 +978,7 @@ def iter_pipeline(
                 level="WARNING",
                 status_message=KILL_SWITCH_REASON,
             )
-            langfuse.flush()
+            _flush_soon(langfuse)
             yield ("final", halted, "halted")
             return
 
@@ -974,7 +988,7 @@ def iter_pipeline(
             recorder.finish(status, reason, served, _trace_id(langfuse))
             langfuse.update_current_span(output={"status": status, "reason": reason, "cost_usd": 0.0,
                                                  "cached_from": served["cached_from"]})
-            langfuse.flush()
+            _flush_soon(langfuse)
             yield ("final", served, status)
             return
 
@@ -1024,7 +1038,7 @@ def iter_pipeline(
                 level="ERROR",
                 status_message=recorder.reason,
             )
-            langfuse.flush()
+            _flush_soon(langfuse)
             raise
 
         status, reason = recorder.finish_final(state, _trace_id(langfuse))

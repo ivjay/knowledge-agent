@@ -261,7 +261,8 @@ def test_push_uploads_a_consistent_snapshot(tmp_path, monkeypatch):
     monkeypatch.setattr(hf_sync.tarfile, "open", spy_open)
 
     assert hf_sync.push(paths, REPO, TOKEN, api=api, index_lock=lock) is True
-    assert events == ["lock", "tar", "unlock"]
+    # The index is copied under the lock and compressed after it.
+    assert events == ["lock", "unlock", "tar"]
 
     call = api.calls[0]
     assert call["repo_id"] == REPO and call["repo_type"] == "dataset"

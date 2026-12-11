@@ -103,8 +103,8 @@ def test_save_marks_the_answer_and_moves_to_the_next(recorded_run, page_script):
     idx = before.index(run_id)
     at = _open(page_script, run_id)
 
-    at.segmented_control(key=review.verdict_key(run_id)).set_value("partly_correct").run()
-    at.text_area(key=review.note_key(run_id)).input("Misses <why> the chain rule matters").run()
+    at.segmented_control(key=review.verdict_key(run_id)).set_value("partly_correct")
+    at.text_area(key=review.note_key(run_id)).input("Misses <why> the chain rule matters")
     at.button(key=review.save_key(run_id)).click().run()
     assert not at.exception, [e.value for e in at.exception]
 
@@ -138,7 +138,7 @@ def test_saving_needs_owner_mode(recorded_run, page_script, monkeypatch):
     store, _, _, run_id = recorded_run
     monkeypatch.setenv("QA_CONSOLE_OWNER", "0")
     at = _open(page_script, run_id)
-    at.segmented_control(key=review.verdict_key(run_id)).set_value("correct").run()
+    at.segmented_control(key=review.verdict_key(run_id)).set_value("correct")
     at.button(key=review.save_key(run_id)).click().run()
     assert not at.exception
     assert store.get_answer_review(run_id) is None
@@ -171,7 +171,7 @@ def test_reviewed_list_shows_the_verdict_and_allows_a_new_one(recorded_run, page
     page = _html(at)
     assert "Marked wrong" in page and "Talks about attention, not about backpropagation" in page
     # a second verdict is history plus the one that counts
-    at.segmented_control(key=review.verdict_key(judged)).set_value("correct").run()
+    at.segmented_control(key=review.verdict_key(judged)).set_value("correct")
     at.button(key=review.save_key(judged)).click().run()
     assert not at.exception
     assert store.get_answer_review(judged)["verdict"] == "correct"
@@ -225,7 +225,7 @@ def test_legacy_post_pipeline_run_is_reviewed_on_its_drafted_answer(recorded_run
     at = _open(page_script, legacy)
     page = _html(at)
     assert "pi-prose" in page and "Dropout drops units at random (A. Author" not in page
-    at.segmented_control(key=review.verdict_key(legacy)).set_value("correct").run()
+    at.segmented_control(key=review.verdict_key(legacy)).set_value("correct")
     at.button(key=review.save_key(legacy)).click().run()
     assert not at.exception
     saved = store.get_answer_review(legacy)

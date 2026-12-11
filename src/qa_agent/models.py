@@ -254,6 +254,7 @@ def reset_model_cooldowns() -> None:
     global _COOLDOWNS_LOADED
     _COOLDOWNS_LOADED = True
     _MODEL_COOLDOWNS.clear()
+    _CLAUDE_COOLDOWNS.clear()
     _save_cooldowns()
 
 
@@ -1210,7 +1211,7 @@ class _FileLock:
                     fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
                 except (FileExistsError, PermissionError):
                     if time.monotonic() > deadline:
-                        raise self._held()
+                        raise self._held() from None
                     try:
                         age = time.time() - os.path.getmtime(self.path)
                     except OSError:
@@ -1729,11 +1730,20 @@ _CLAUDE_RETRY_BASE_S = 1.0
 _CLAUDE_RETRY_WAIT_CAP_S = 8.0
 # Per-request timeout: at least ANTHROPIC_TIMEOUT_S, and long enough for the
 # call's whole reply cap at a slow _CLAUDE_MIN_TOKENS_PER_S plus
-# _CLAUDE_TIMEOUT_BASE_S, never over the SDK's 10-minute non-streaming limit.
+# _CLAUDE_TIMEOUT_BASE_S, never over _CLAUDE_TIMEOUT_CEILING_S: a call stalled
+# that long is given up and the free fallback answers (a whole Claude
+# question takes 30 to 50 s).
 _CLAUDE_TIMEOUT_BASE_S = 30.0
 _CLAUDE_MIN_TOKENS_PER_S = 20.0
-_CLAUDE_TIMEOUT_CEILING_S = 600.0
+_CLAUDE_TIMEOUT_CEILING_S = 180.0
 _CLAUDE_CONNECT_TIMEOUT_S = 10.0
+# After a call ends in a timeout, a dropped connection or an HTTP 429/5xx
+# that outlived its retries, the model is skipped for this long, so the
+# run's remaining calls go straight to the fallback. In memory, per model.
+_CLAUDE_COOLDOWN_S = 90.0
+_CLAUDE_COOLDOWNS: dict[str, float] = {}
+# One client (one connection pool) per (API key, timeout), for every model.
+_CLAUDE_CLIENTS: dict[tuple[str, float], object] = {}
 _CLAUDE_CREDIT_RE = re.compile(r"credit balance|billing|purchase credits", re.IGNORECASE)
 
 
@@ -2272,11 +2282,14 @@ class ClaudeModel(BaseModel):
             api_key = (os.getenv("ANTHROPIC_API_KEY") or "").strip()
             if not api_key:
                 raise ValueError("ANTHROPIC_API_KEY not set in environment")
-            import anthropic
+            key = (api_key, self._cfg.timeout_s)
+            if key not in _CLAUDE_CLIENTS:
+                import anthropic
 
-            self._client = anthropic.Anthropic(
-                api_key=api_key, timeout=self._cfg.timeout_s, max_retries=0
-            )
+                _CLAUDE_CLIENTS[key] = anthropic.Anthropic(
+                    api_key=api_key, timeout=self._cfg.timeout_s, max_retries=0
+                )
+            self._client = _CLAUDE_CLIENTS[key]
         return self._client
 
     def _unavailable(self, reason: str) -> ModelUnavailableError:
@@ -2457,6 +2470,8 @@ class ClaudeModel(BaseModel):
 
         client = self._get_client()
         self.last_model_used = None
+        if _CLAUDE_COOLDOWNS.get(self._model_name, 0.0) > _now():
+            raise self._unavailable(f"cooling down after a failed call ({_CLAUDE_COOLDOWN_S:g} s)")
         max_tokens, effort, prompt_name = self.call_settings(system)
         estimate = self._estimate_usd(system, user, max_tokens)  # unknown model -> unavailable
         token = self.ledger.reserve(estimate, self.daily_budget_usd, self._model_name)
@@ -2477,10 +2492,13 @@ class ClaudeModel(BaseModel):
                     "Claude %s unavailable: %s after sending; counted $%.4f (worst case) "
                     "as spent", self._model_name, _claude_cause_name(exc), estimate,
                 )
+            _CLAUDE_COOLDOWNS[self._model_name] = _now() + _CLAUDE_COOLDOWN_S
             raise ModelUnavailableError([(self._model_name, exc)]) from exc
         except anthropic.APIStatusError as exc:  # error responses are not billed
             self._release(token)
             self._log_status_error(exc)
+            if exc.status_code == 429 or exc.status_code >= 500:
+                _CLAUDE_COOLDOWNS[self._model_name] = _now() + _CLAUDE_COOLDOWN_S
             raise ModelUnavailableError([(self._model_name, exc)]) from exc
         except BaseException:
             self._release(token)
