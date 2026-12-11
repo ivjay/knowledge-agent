@@ -363,8 +363,9 @@ def _run_with_rail(question: str, draft_model: Any, verify_model: Any, scholar: 
     The run is recorded exactly as runs.start_run records it (same
     generator, same store); only the progress display differs. A failure
     is already written to the run row, so it is logged, not shown here:
-    the result block states it in plain words. An exact cache hit ends
-    with one final event and no rail step.
+    the result block states it in plain words. Only a failure before the
+    run row exists is shown here. An exact cache hit ends with one final
+    event and no rail step.
     """
     from qa_agent.graph import iter_pipeline
 
@@ -394,6 +395,8 @@ def _run_with_rail(question: str, draft_model: Any, verify_model: Any, scholar: 
             slot.html(ui.pipeline_rail(states, mode="read", render=False))
     except Exception as exc:  # noqa: BLE001 - the run row records the failure
         logger.warning("Demo run for %r failed: %s", question, exc)
+        if store.run_id is None:
+            st.error("The question could not be started. Please try again.", icon=":material/error:")
     finally:
         close = getattr(events, "close", None)
         if callable(close):

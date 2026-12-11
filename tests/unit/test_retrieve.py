@@ -1690,3 +1690,20 @@ def test_a_real_s2_429_reaches_retrieve_as_rate_limited(store, index, span, live
     second = retrieve_node(_state(store, "binary search", ["binary search"]), scholar, store, index)
     assert seen.count("api.semanticscholar.org") == 1  # cooling down: no request
     assert "semantic_scholar" in second["retrieval_stats"]["skipped_sources"]
+
+
+def test_store_passage_strips_markup_from_title_and_abstract():
+    """Europe PMC (and recorded or cached results) carry HTML in abstracts;
+    the stored text must be plain so a quoted span can be found in it."""
+    from qa_agent.nodes.retrieve import _store_passage
+
+    paper = {
+        "title": "Shell-shaped <i>condensates</i> &amp; traps",
+        "abstract": '<title>Abstract</title>  <p>Shell-shaped gases form when p < 0.05 and n > 3.</p>'
+                    '<h4 class="sec">Results</h4>H<sub>2</sub>O &lt;10 K.',
+    }
+    passage = _store_passage(None, "run", "europe_pmc", paper, set())
+
+    assert passage["title"] == "Shell-shaped condensates & traps"
+    assert passage["text"] == "Abstract Shell-shaped gases form when p < 0.05 and n > 3. Results H2O <10 K."
+    assert passage["_row"]["text"] == passage["text"]

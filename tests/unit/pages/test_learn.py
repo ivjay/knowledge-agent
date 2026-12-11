@@ -427,3 +427,13 @@ def test_learn_legacy_run_has_no_process_record(recorded_run, page_script):
     html = _html(at)
     assert "No process record" in html
     assert html.count('class="pi-ref"') == len(recorded_run.store.get_passages(legacy))
+
+
+def test_status_labels_match_the_other_pages():
+    """Learn words a run status as every other page does; only "verified"
+    reads "Explained". The retired post statuses read "Answered"."""
+    from qa_agent.console import runs
+
+    for status, text in runs.STATUS_TEXT.items():
+        assert learn.status_label(status) == text
+    assert learn.status_label("some_new_state") == "Some new state"

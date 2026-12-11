@@ -276,10 +276,11 @@ def render_claude_unlock() -> None:
             return  # local owner: Claude already, nothing to unlock
         wait = lockout_remaining()
         st.caption("Answers come from free models. Enter the password to use Claude.")
-        st.text_input("Password", type="password", key=UNLOCK_INPUT_KEY, disabled=wait > 0,
-                      autocomplete="current-password")
-        st.button("Unlock", key=UNLOCK_BUTTON_KEY, icon=":material/key:", disabled=wait > 0,
-                  on_click=_on_unlock)
+        with st.form("qa_unlock_form", border=False):  # a form: Enter unlocks too
+            st.text_input("Password", type="password", key=UNLOCK_INPUT_KEY, disabled=wait > 0,
+                          autocomplete="current-password")
+            st.form_submit_button("Unlock", key=UNLOCK_BUTTON_KEY, icon=":material/key:",
+                                  disabled=wait > 0, on_click=_on_unlock)
         if wait > 0:
             st.warning(f"Too many wrong passwords. Try again in {_minutes(wait)} min.")
         elif note == "wrong":

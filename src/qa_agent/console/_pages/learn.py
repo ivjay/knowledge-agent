@@ -77,22 +77,6 @@ _LEVEL_HELP = (
     "5 Expert: research depth, limitations and open questions."
 )
 _HUMOUR_LABELS = {0: "Off", 1: "1", 2: "2", 3: "3"}
-# The status label map (DESIGN.md, Labels and vocabulary); a Learn run's
-# "verified" reads "Explained".
-_STATUS_LABELS = {
-    "awaiting_approval": "Awaiting approval",
-    "not_publishable": "Answered, no post",
-    "failed_verification": "Failed verification",
-    "abstained": "Abstained",
-    "failed": "Error",
-    "failed_model_unavailable": "Error: model unavailable",
-    "halted": "Halted",
-    "pending": "In progress",
-    "interrupted": "Interrupted",
-    "verified": "Explained",
-    "legacy": "Legacy",
-}
-_ERROR_STATUSES = frozenset({"failed", "failed_model_unavailable"})
 _OPTION_CHARS = 60
 # A citation is anything in square brackets: [abc123], [P2], [abc123, def456].
 _CITE_RE = re.compile(r"\[([^\[\]\n]{1,200})\]")
@@ -231,7 +215,7 @@ def _render() -> None:
 def status_label(status: str | None) -> str:
     """The display label of a run status ("verified" -> "Explained")."""
     key = str(status or "pending")
-    return _STATUS_LABELS.get(key, key.replace("_", " ").capitalize())
+    return runs.STATUS_TEXT.get(key, key.replace("_", " ").capitalize())
 
 
 def option_label(run: Mapping) -> str:
@@ -488,7 +472,7 @@ def _render_run(view: RunView, cfg: runs.RunConfig) -> None:
         st.caption("This explanation is still being written. Its steps appear on the Observe page as they finish.")
     elif view.status == "halted":
         st.warning(view.status_reason or "The run was halted.", title="Halted", icon=":material/pause_circle:")
-    elif view.status in _ERROR_STATUSES or view.effective_status == "interrupted":
+    elif view.status in runs.ERROR_STATUSES or view.effective_status == "interrupted":
         st.error(view.status_reason or "The run stopped before it finished.",
                  title="The explanation could not be written", icon=":material/error:")
     elif out:

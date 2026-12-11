@@ -165,7 +165,7 @@ def status_text(status: Any, origin: str | None = None) -> str:
     return text[:1].upper() + text[1:]
 
 
-_ERROR_STATUSES = frozenset({"failed", "failed_model_unavailable", "halted"})
+ERROR_STATUSES = frozenset({"failed", "failed_model_unavailable", "halted"})
 
 # Nodes whose step row names the model that answered it (graph.StepRecorder).
 _MODEL_NODES = ("plan", "draft", "explain", "verify", "final_check")
@@ -1177,7 +1177,7 @@ def start_run(
                 with target:
                     _render_final(status, reason)
                 target.update(label=_final_label(status),
-                              state="error" if status in _ERROR_STATUSES else "complete")
+                              state="error" if status in ERROR_STATUSES else "complete")
                 box = None
     except ModelUnavailableError as exc:
         _show_failure(box, store, running, draft_model, verify_model,

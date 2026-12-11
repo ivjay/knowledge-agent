@@ -641,6 +641,25 @@ async def test_search_europe_pmc_handles_missing_fields(monkeypatch):
     assert paper["url"] == "https://europepmc.org/article/MED/99999999"
 
 
+async def test_search_europe_pmc_links_records_without_a_pmid(monkeypatch):
+    """PMC and preprint records have no pmid; the link comes from source/id."""
+    data = {"resultList": {"result": [
+        {"id": "PPR123456", "source": "PPR", "title": "A preprint", "pubYear": "2024"},
+        {"id": "PMC7654321", "source": "PMC", "pmcid": "PMC7654321", "title": "A PMC paper"},
+        {"title": "No identifiers at all"},
+    ]}}
+    mock_cls = _patch_httpx_client(_mock_httpx_response(json_data=data))
+    monkeypatch.setattr("qa_agent.servers.scholar.httpx.AsyncClient", mock_cls)
+
+    results = await search_europe_pmc("preprints", max_results=5)
+
+    assert [r["url"] for r in results] == [
+        "https://europepmc.org/article/PPR/PPR123456",
+        "https://europepmc.org/article/PMC/PMC7654321",
+        None,
+    ]
+
+
 async def test_search_europe_pmc_empty_results(monkeypatch):
     """search_europe_pmc should return empty list when no papers found."""
     empty_data = {"resultList": {"result": []}}

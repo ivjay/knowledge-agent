@@ -38,7 +38,6 @@ QUESTION_KEY = "observe_question"
 START_KEY = "observe_start"
 
 _LIVE_EVERY_S = 2
-_ERROR_STATUSES = frozenset({"failed", "failed_model_unavailable", "halted"})
 _LEGACY_HINT = "This run predates step recording; its passages and claims come from the stored tables."
 _PIPELINE_ORDER = ("plan", "retrieve", "draft", "explain", "verify", "final_check")
 _TOTAL_SPAN = "qa-pipeline"
@@ -180,7 +179,7 @@ def _closing_step(view: RunView) -> None:
         return
     status = view.effective_status if view.effective_status == "interrupted" else view.status
     finished = view.run.get("finished_at")
-    state = "error" if status in _ERROR_STATUSES or status == "interrupted" else "complete"
+    state = "error" if status in runs.ERROR_STATUSES or status == "interrupted" else "complete"
     with st.status(f"Finished · {runs.status_text(status, view.origin).lower()}", type="step", state=state,
                    expanded=False):
         bits = [view.status_reason or "No reason recorded."]

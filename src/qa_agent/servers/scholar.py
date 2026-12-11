@@ -1075,7 +1075,9 @@ async def search_europe_pmc(query: str, max_results: int = 5) -> list[dict]:
             except (ValueError, TypeError):
                 pub_year = None
 
-        url = f"https://europepmc.org/article/MED/{pmid}" if pmid else None
+        # PMC and preprint (PPR) records have no pmid: link by source and id.
+        kind, ident = ("MED", pmid) if pmid else (paper.get("source"), paper.get("id"))
+        url = f"https://europepmc.org/article/{kind}/{ident}" if kind and ident else None
 
         results.append({
             "title": paper.get("title", ""),

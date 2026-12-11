@@ -167,6 +167,7 @@ passage text):
 from __future__ import annotations
 
 import asyncio
+import html
 import inspect
 import json
 import logging
@@ -902,6 +903,20 @@ def _top_k() -> int:
     return value if value > 0 else DEFAULT_TOP_K
 
 
+_INLINE_TAG_RE = re.compile(r"</?(?:i|b|u|em|strong|sub|sup|italic|bold|span|a)(?:\s[^<>]*)?>", re.I)
+_MARKUP_RE = re.compile(r"</?[A-Za-z][\w:-]*(?:\s+[\w:-]+=(?:\"[^\"]*\"|'[^']*'))*\s*/?>")
+
+
+def _plain(text: Any) -> str:
+    """Source text without HTML tags or entities (Europe PMC abstracts carry
+    both), so a quoted span is found in it. Text with neither is unchanged."""
+    text = str(text or "").strip()
+    if "<" not in text and "&" not in text:
+        return text
+    text = _MARKUP_RE.sub(" ", _INLINE_TAG_RE.sub("", text))
+    return " ".join(html.unescape(text).split())
+
+
 def _store_passage(
     store: EvidenceStore,
     run_id: str,
@@ -912,12 +927,12 @@ def _store_passage(
     """A paper as a passage dict, or None for a duplicate title. Nothing is
     written yet: the store row waits under "_row" for _persist_passages
     (one batch per run); "id" is None until then."""
-    title = (paper.get("title") or "").strip()
+    title = _plain(paper.get("title"))
     if not title or title.lower() in seen_titles:
         return None
     seen_titles.add(title.lower())
 
-    text = (paper.get("abstract") or "").strip()
+    text = _plain(paper.get("abstract"))
     tier = get_tier(source)
     authors = _author_list(paper.get("authors"))
     url = (
