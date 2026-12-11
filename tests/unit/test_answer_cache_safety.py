@@ -15,7 +15,6 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from qa_agent.evidence import answer_cache as ac
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes.final_check import FINAL_CHECK_FAILED, NOT_ANSWERED_NOTE
 from qa_agent.nodes.verify import NO_EVIDENCE_REASON, NO_TIER_REASON, RELEVANCE_MALFORMED_NOTE
 from tests.unit.cache_fixtures import fake_embed
@@ -28,13 +27,6 @@ CLEAN_RETRIEVAL = {"per_source": {"openalex": 3, "semantic_scholar": 0, "core": 
                    "rate_limited_calls": []}
 CLEAN_TIER_CHECKS = {"citations_ok": True, "missing_ids": [], "relevant": True, "relevance_note": None,
                      "all_tier_ok": False, "support_path": "single", "pruned": False}
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "cache.db")
-    yield s
-    s.close()
 
 
 @pytest.fixture(autouse=True)

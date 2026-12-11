@@ -26,32 +26,10 @@ from qa_agent.evals.runner import (
     run_eval_suite,
     score_question,
 )
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.harness.record import eval_cassette_dir
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.models import MockModel
-from qa_agent.prompts import PromptStore
 from qa_agent.servers.scholar import server as scholar_server
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "eval.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "eval.db")
-    yield ps
-    ps.close()
 
 
 @pytest.fixture(autouse=True)

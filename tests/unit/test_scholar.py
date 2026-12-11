@@ -13,23 +13,25 @@ Default is replay mode (offline).
 
 import asyncio
 import os
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 import httpx
 import pytest
 
-from qa_agent.servers.scholar import (
-    server,
-    search_semantic_scholar,
-    search_arxiv,
-    search_wikipedia,
-    search_europe_pmc,
-    search_core,
-)
 from qa_agent.harness.replay import ReplayableServer
-from qa_agent.servers import ratelimit
-from qa_agent.servers import scholar as scholar_mod
-from qa_agent.servers.scholar import SourceError, get_paper, search_papers, verify_doi
+from qa_agent.servers import ratelimit, scholar as scholar_mod
+from qa_agent.servers.scholar import (
+    SourceError,
+    get_paper,
+    search_arxiv,
+    search_core,
+    search_europe_pmc,
+    search_papers,
+    search_semantic_scholar,
+    search_wikipedia,
+    server,
+    verify_doi,
+)
 
 # Five sample CS questions for milestone 1
 SAMPLE_QUESTIONS = [

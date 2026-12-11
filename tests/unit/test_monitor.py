@@ -10,7 +10,6 @@ import pytest
 
 from qa_agent.evidence.store import EvidenceStore
 
-
 GATES = {
     "faithfulness": 0.95,
     "relevance": 0.85,
@@ -61,6 +60,7 @@ def test_all_gates_checked():
 def test_demo_pipeline_with_mock(store, tmp_path):
     """The demo should run successfully with mock models."""
     import os
+
     from qa_agent.evidence.index import EvidenceIndex
     from qa_agent.harness.replay import ReplayableServer
     from qa_agent.models import MockModel

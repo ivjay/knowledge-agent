@@ -12,7 +12,6 @@ import json
 import pytest
 import yaml
 
-from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.library.books import DEFAULT_BOOKS, load_books, seed_books
 from qa_agent.library.seed_advice import promote_advice, seed_advice
@@ -20,31 +19,10 @@ from qa_agent.models import MockModel
 from qa_agent.nodes import explain as explain_mod
 from qa_agent.nodes.explain import build_study_path, clean_aside, explain_node, resolve_citations
 from qa_agent.nodes.guidance import CRISIS_PATTERNS, CRISIS_STATEMENT, guidance_node, is_crisis
-from qa_agent.prompts import PromptStore
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
-
 
 @pytest.fixture
 def mock_model():

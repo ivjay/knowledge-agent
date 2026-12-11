@@ -15,10 +15,7 @@ import json
 import pytest
 
 from qa_agent import graph as graph_module
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import _final_status, _final_status_learn, run_pipeline
-from qa_agent.prompts import PromptStore
 from tests.unit.pipeline_stubs import (
     E2E_QUESTION,
     EvidenceScholar,
@@ -27,31 +24,6 @@ from tests.unit.pipeline_stubs import (
 )
 
 NOT_ANSWERED = ("abstained", "failed_verification", "failed", "failed_model_unavailable", "halted")
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
-
-
-@pytest.fixture(autouse=True)
-def _controls_off(monkeypatch):
-    for name in ("KILL_SWITCH", "SOURCES_DISABLED"):
-        monkeypatch.delenv(name, raising=False)
 
 
 class EmptyScholar:

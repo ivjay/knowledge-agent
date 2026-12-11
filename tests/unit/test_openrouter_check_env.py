@@ -11,8 +11,7 @@ import json
 import httpx
 import pytest
 
-from qa_agent import check_env as ce
-from qa_agent import models as models_mod
+from qa_agent import check_env as ce, models as models_mod
 
 SECRET = "sk-or-test-placeholder-1234567890"
 DAY = "2026-12-08"

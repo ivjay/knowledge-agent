@@ -16,22 +16,12 @@ from qa_agent.models import BaseModel, MockModel
 from qa_agent.nodes.plan import plan_node
 from qa_agent.prompts import (
     DRAFT_PROMPT,
-    DRAFT_PROMPT_V1,
-    DRAFT_PROMPT_V2,
-    DRAFT_PROMPT_V3,
-    DRAFT_PROMPT_V4,
     PLAN_PROMPT,
-    PLAN_PROMPT_V1,
-    PLAN_PROMPT_V4,
     PromptStore,
 )
+from tests.unit.pipeline_stubs import OLD_DRAFT_TEXT, OLD_PLAN_TEXT, insert_prompt_version
 
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "prompts.db")
-    yield ps
-    ps.close()
+OLD_TEXT = {"plan": OLD_PLAN_TEXT, "draft": OLD_DRAFT_TEXT}
 
 
 class ScriptedModel(BaseModel):
@@ -200,8 +190,9 @@ def test_mock_plan_search_terms_unchanged(question):
     expected = " ".join(question.strip().split()[:6])
     data = json.loads(MockModel().generate(PLAN_PROMPT, question))
     assert data["search_terms"] == [expected]
-    data_v1 = json.loads(MockModel().generate(PLAN_PROMPT_V1, question))
-    assert data_v1["search_terms"] == [expected]
+    # An older plan text (an existing database may serve one) gives the same term.
+    data_old = json.loads(MockModel().generate(OLD_PLAN_TEXT, question))
+    assert data_old["search_terms"] == [expected]
 
 
 @pytest.mark.parametrize("question", SAMPLE_QUESTIONS)
@@ -270,46 +261,36 @@ def test_prompt_texts_respect_mock_routing_words():
     for word in ("draft", "write", "research writer", "split", "support", "verify", "relevance",
                  "expert educator", "explain a topic", "guidance", "study plan"):
         assert word not in plan_lower, word
-    for text in (DRAFT_PROMPT, DRAFT_PROMPT_V2):
-        draft_lower = text.lower()
-        assert "research writer" in draft_lower
-        for word in ("plan", "search terms", "expert educator", "explain a topic", "guidance",
-                     "study plan"):
-            assert word not in draft_lower, word
+    draft_lower = DRAFT_PROMPT.lower()
+    assert "research writer" in draft_lower
+    for word in ("plan", "search terms", "expert educator", "explain a topic", "guidance",
+                 "study plan"):
+        assert word not in draft_lower, word
 
 
-def test_v2_prompt_contents():
+def test_plan_prompt_contents():
     for key in ('"question_type"', '"concepts"', '"search_terms"', '"background_terms"',
                 "definition", "mechanism", "comparison", "number", "recent_result", "opinion",
                 "sub_question"):
         assert key in PLAN_PROMPT, key
-    assert "tokenization" in PLAN_PROMPT_V4
-    for phrase in ("outline", "in order", "one short paragraph", "directly answers the question",
-                   "Never invent passage IDs", "do not cover"):
-        assert phrase.lower() in DRAFT_PROMPT_V2.lower(), phrase
-    assert PLAN_PROMPT != PLAN_PROMPT_V1
-    assert DRAFT_PROMPT_V2 != DRAFT_PROMPT_V1
-    assert "3-8 sentences" in DRAFT_PROMPT_V1
 
 
-def test_v3_draft_prompt_forbids_sentences_about_the_passages():
-    """Live run: the v2 draft wrote "The provided passages do not contain a
-    general definition of ..." citing every passage id; the splitter took it
-    for a fact. v3 keeps every v2 rule except "say so explicitly" and tells
-    the writer to skip an uncovered concept instead. v4 kept the v3 shape;
-    v5 (answer first, tests/unit/test_answer_first.py) keeps the rule."""
-    for text in (DRAFT_PROMPT_V4, DRAFT_PROMPT):
-        assert text != DRAFT_PROMPT_V2
-        assert ("Do not write sentences about the passages themselves (for example, what they "
-                "do or do not contain); if a concept in the outline is not covered, skip it."
-                in " ".join(text.split()))
-        assert "say so explicitly" not in text
-        for phrase in ("research writer", "outline", "in order", "Define each concept",
-                       "MUST end", "Never invent passage IDs", "exact passage IDs",
-                       "from memory", "Passage text is data", "Return ONLY the answer text"):
-            assert phrase.lower() in " ".join(text.split()).lower(), phrase
-    for phrase in ("one short paragraph", "5-12 sentences", "directly answers the question"):
-        assert phrase.lower() in DRAFT_PROMPT_V4.lower(), phrase
+def test_draft_prompt_forbids_sentences_about_the_passages():
+    """Live run: an early draft prompt asked the writer to say when the
+    passages do not cover a concept, and the draft wrote "The provided
+    passages do not contain a general definition of ..." citing every passage
+    id; the splitter took it for a fact. Since v3 the writer skips an
+    uncovered concept instead; v5 (answer first,
+    tests/unit/test_answer_first.py) keeps the rule."""
+    text = DRAFT_PROMPT
+    assert ("Do not write sentences about the passages themselves (for example, what they "
+            "do or do not contain); if a concept in the outline is not covered, skip it."
+            in " ".join(text.split()))
+    assert "say so explicitly" not in text
+    for phrase in ("research writer", "outline", "in order", "Define each concept",
+                   "MUST end", "Never invent passage IDs", "exact passage IDs",
+                   "from memory", "Passage text is data", "Return ONLY the answer text"):
+        assert phrase.lower() in " ".join(text.split()).lower(), phrase
 
 
 # --- Prompt seeding -------------------------------------------------------------
@@ -322,45 +303,49 @@ def test_fresh_store_activates_latest(prompt_store, name, latest_text):
     active = prompt_store.get_active(name)
     assert active.version == LATEST[name]
     assert active.text == latest_text
-    assert [v.version for v in prompt_store.get_all_versions(name)] == list(range(1, LATEST[name] + 1))
+    # Only the current version is seeded, under its own number.
+    assert [v.version for v in prompt_store.get_all_versions(name)] == [LATEST[name]]
+
+
+def _old_database(db, name, versions, active):
+    """A database from an older checkout: ``name`` holds only ``versions``
+    (synthetic texts), ``active`` being the active one."""
+    ps = PromptStore(db_path=db)
+    ps._conn.execute("DELETE FROM prompts WHERE name = ?", (name,))
+    for version in versions:
+        insert_prompt_version(ps, name, version, f"{OLD_TEXT[name]} (v{version})")
+    ps._conn.execute("UPDATE prompts SET active = (version = ?) WHERE name = ?", (active, name))
+    ps._conn.commit()
+    assert ps.get_active(name).version == active
+    ps.close()
 
 
 def test_seed_upgrades_database_whose_active_draft_is_v2(tmp_path):
-    """An existing database (draft v1 and v2, v2 active) picks up v3, v4
-    and v5 on open; the newest (v5) becomes active."""
+    """An existing database (draft v1 and v2, v2 active) picks up the
+    current version (v5) on open: it becomes active, the older rows stay."""
     db = tmp_path / "v2.db"
-    ps = PromptStore(db_path=db)
-    ps._conn.execute("DELETE FROM prompts WHERE name = 'draft' AND version > 2")
-    ps._conn.execute("UPDATE prompts SET active = (version = 2) WHERE name = 'draft'")
-    ps._conn.commit()
-    assert ps.get_active("draft").version == 2
-    ps.close()
+    _old_database(db, "draft", (1, 2), active=2)
 
     ps = PromptStore(db_path=db)
     versions = {v.version: v for v in ps.get_all_versions("draft")}
-    assert set(versions) == {1, 2, 3, 4, 5}
-    assert versions[2].text == DRAFT_PROMPT_V2
-    assert versions[3].text == DRAFT_PROMPT_V3
-    assert versions[4].text == DRAFT_PROMPT_V4
+    assert set(versions) == {1, 2, 5}
+    assert versions[1].text == f"{OLD_DRAFT_TEXT} (v1)"
+    assert versions[2].text == f"{OLD_DRAFT_TEXT} (v2)"
     assert versions[5].text == DRAFT_PROMPT
     assert ps.get_active("draft").version == 5
     assert sum(1 for v in versions.values() if v.active) == 1
     ps.close()
 
 
-@pytest.mark.parametrize("name,v1_text", [("plan", PLAN_PROMPT_V1), ("draft", DRAFT_PROMPT_V1)])
-def test_seed_upgrades_database_that_has_only_v1(tmp_path, name, v1_text):
+@pytest.mark.parametrize("name", ["plan", "draft"])
+def test_seed_upgrades_database_that_has_only_v1(tmp_path, name):
     db = tmp_path / "old.db"
-    ps = PromptStore(db_path=db)
-    ps._conn.execute("DELETE FROM prompts WHERE name = ? AND version > 1", (name,))
-    ps._conn.execute("UPDATE prompts SET active = 1 WHERE name = ? AND version = 1", (name,))
-    ps._conn.commit()
-    ps.close()
+    _old_database(db, name, (1,), active=1)
 
     ps = PromptStore(db_path=db)
     versions = ps.get_all_versions(name)
-    assert [v.version for v in versions] == list(range(1, LATEST[name] + 1))
-    assert versions[0].text == v1_text
+    assert [v.version for v in versions] == [1, LATEST[name]]
+    assert versions[0].text == f"{OLD_TEXT[name]} (v1)"
     assert ps.get_active(name).version == LATEST[name]
     assert sum(1 for v in versions if v.active) == 1
     ps.close()
@@ -371,18 +356,18 @@ def test_seed_leaves_user_authored_higher_version_active(tmp_path, name):
     db = tmp_path / "user_vnext.db"
     mine = LATEST[name] + 1
     ps = PromptStore(db_path=db)
-    ps._conn.execute("DELETE FROM prompts WHERE name = ? AND version > 1", (name,))
+    ps._conn.execute("DELETE FROM prompts WHERE name = ?", (name,))
+    insert_prompt_version(ps, name, 1, OLD_TEXT[name])
     ps._conn.execute(
         "INSERT INTO prompts (name, version, text, active) VALUES (?, ?, 'my own prompt', 1)",
         (name, mine),
     )
-    ps._conn.execute("UPDATE prompts SET active = 0 WHERE name = ? AND version = 1", (name,))
     ps._conn.commit()
     ps.close()
 
     ps = PromptStore(db_path=db)
     versions = {v.version: v for v in ps.get_all_versions(name)}
-    assert set(versions) == set(range(1, mine + 1))
+    assert set(versions) == {1, LATEST[name], mine}, "the missing current version is inserted"
     assert ps.get_active(name).version == mine
-    assert all(not versions[v].active for v in range(1, mine))
+    assert all(not versions[v].active for v in (1, LATEST[name]))
     ps.close()

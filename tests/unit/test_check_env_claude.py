@@ -11,8 +11,7 @@ from types import SimpleNamespace
 import anthropic
 import pytest
 
-from qa_agent import check_env as ce
-from qa_agent import models as models_mod
+from qa_agent import check_env as ce, models as models_mod
 from qa_agent.models import SpendLedger
 
 SECRET = "sk-test-placeholder-value-1234567890"

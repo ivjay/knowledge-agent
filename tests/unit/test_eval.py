@@ -32,8 +32,9 @@ from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.models import MockModel
-from qa_agent.prompts import DRAFT_PROMPT_V1, PromptStore
+from qa_agent.prompts import PromptStore
 from qa_agent.servers.scholar import server as scholar_server
+from tests.unit.pipeline_stubs import OLD_DRAFT_TEXT, insert_prompt_version
 
 QUESTIONS_FILE = PROJECT_ROOT / "evals" / "questions.jsonl"
 RUN_EVAL_PY = PROJECT_ROOT / "evals" / "run_eval.py"
@@ -300,25 +301,6 @@ SIX_QUESTIONS = [
 ]
 
 
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "eval.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "eval.db")
-    yield ps
-    ps.close()
-
-
 @pytest.fixture(autouse=True)
 def _offline(monkeypatch, tmp_path):
     for name in ("KILL_SWITCH", "SOURCES_DISABLED", "RETRIEVE_TOP_K"):
@@ -436,11 +418,12 @@ class RecordingDraftModel(MockModel):
 
 def test_prompt_override_is_honoured(store, index, prompt_store):
     model = RecordingDraftModel()
+    insert_prompt_version(prompt_store, "draft", 1, OLD_DRAFT_TEXT)
     active_before = prompt_store.get_active("draft").version
     assert active_before != 1
     result = _suite(store, index, prompt_store, questions=SIX_QUESTIONS[:1], draft_model=model,
                     prompt_overrides={"draft": 1})
-    assert DRAFT_PROMPT_V1 in model.systems
+    assert OLD_DRAFT_TEXT in model.systems
     assert result["prompt_versions"]["draft"] == 1
     run = store.get_run(result["per_question"][0]["run_id"])
     assert json.loads(run["prompt_versions"])["draft"] == 1

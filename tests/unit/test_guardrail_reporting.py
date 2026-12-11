@@ -24,12 +24,6 @@ from qa_agent.prompts import PromptStore
 from tests.unit.pipeline_stubs import EvidenceScholar, ScriptedDraftModel, ScriptedVerifyModel
 
 
-@pytest.fixture(autouse=True)
-def _controls_off(monkeypatch):
-    for name in ("KILL_SWITCH", "SOURCES_DISABLED"):
-        monkeypatch.delenv(name, raising=False)
-
-
 @pytest.fixture
 def env(tmp_path):
     store = EvidenceStore(db_path=tmp_path / "t.db")

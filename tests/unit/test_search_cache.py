@@ -10,8 +10,6 @@ import asyncio
 import pytest
 
 from qa_agent.evidence import search_cache
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.harness.record import cassette_key
 from qa_agent.nodes import retrieve as R
 from qa_agent.servers import ratelimit
@@ -100,18 +98,6 @@ def test_purge_and_stats(clock):
 
 
 # --- retrieve ---------------------------------------------------------------
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
 
 
 @pytest.fixture(autouse=True)

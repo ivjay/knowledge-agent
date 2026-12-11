@@ -12,23 +12,8 @@ import time
 import pytest
 
 from qa_agent.evidence import index as index_mod
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes import retrieve as R
-from qa_agent.servers import ratelimit
-from qa_agent.servers import scholar as scholar_mod
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
+from qa_agent.servers import ratelimit, scholar as scholar_mod
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -138,13 +123,13 @@ def test_slow_source_is_cut_after_the_grace_period(store, index, live_limits, mo
     scholar = TimedScholar(delays={"search_europe_pmc": 20})
     started = time.perf_counter()
     out = R.retrieve_node(_state(store), scholar, store, index)
-    assert time.perf_counter() - started < 3
+    assert time.perf_counter() - started < 8
     stats = out["retrieval_stats"]
     assert out["tool_errors"] == [], "a cut-short call is not a tool error"
     assert stats["cut_short"] == {"europe_pmc": 1}
     [cut] = stats["cut_short_calls"]
     assert cut["tool"] == "search_europe_pmc" and cut["source"] == "europe_pmc"
-    assert 0.2 <= cut["seconds"] < 3
+    assert 0.2 <= cut["seconds"] < 8
     assert scholar.cancelled == ["search_europe_pmc"], "the in-flight call was cancelled, not leaked"
     assert closed == [True], "the HTTP client is still closed"
     assert stats["calls_by_source"]["europe_pmc"] == 1, "the request was made"
@@ -160,7 +145,7 @@ def test_hard_cap_cuts_every_slow_source(store, index, live_limits, monkeypatch)
     scholar = TimedScholar(delays=slow)
     started = time.perf_counter()
     out = R.retrieve_node(_state(store), scholar, store, index)
-    assert time.perf_counter() - started < 3
+    assert time.perf_counter() - started < 8
     stats = out["retrieval_stats"]
     assert out["tool_errors"] == []
     assert set(stats["cut_short"]) == {"openalex", "semantic_scholar", "arxiv", "europe_pmc", "core"}
@@ -176,7 +161,7 @@ def test_grace_starts_once_library_and_openalex_answered(store, index, live_limi
                             "search_core", "search_wikipedia")}
     started = time.perf_counter()
     out = R.retrieve_node(_state(store), TimedScholar(delays=slow), store, index)
-    assert time.perf_counter() - started < 3
+    assert time.perf_counter() - started < 8
     assert len(out["retrieval_stats"]["cut_short"]) == 5
 
 

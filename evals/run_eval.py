@@ -56,6 +56,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+from qa_agent import prompts as prompts_mod  # noqa: E402
 from qa_agent.config import get_settings  # noqa: E402
 from qa_agent.evals import runner  # noqa: E402
 from qa_agent.evals.cassettes import OFFLINE_MODES, apply_eval_env  # noqa: E402
@@ -64,7 +65,6 @@ from qa_agent.evidence.store import EvidenceStore  # noqa: E402
 from qa_agent.harness.record import eval_cassette_dir  # noqa: E402
 from qa_agent.harness.replay import ReplayableServer, format_cassette_summary  # noqa: E402
 from qa_agent.models import MockModel, get_draft_model, get_verify_model  # noqa: E402
-from qa_agent import prompts as prompts_mod  # noqa: E402
 from qa_agent.prompts import PromptStore  # noqa: E402
 from qa_agent.servers.scholar import server as scholar_server  # noqa: E402
 
@@ -91,7 +91,7 @@ def parse_prompt_overrides(items: list[str] | None) -> dict[str, int]:
         try:
             overrides[name.strip()] = int(version)
         except ValueError:
-            raise SystemExit(f"--prompt-override {item!r}: version must be an integer")
+            raise SystemExit(f"--prompt-override {item!r}: version must be an integer") from None
     return overrides
 
 

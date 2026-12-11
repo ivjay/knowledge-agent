@@ -74,6 +74,7 @@ from qa_agent.models import BaseModel
 from qa_agent.prompts import PromptStore
 from qa_agent.replyjson import parse_json_object
 from qa_agent.verify.claims import extract_passage_ids, split_claims
+from qa_agent.verify.recheck import check_support
 from qa_agent.verify.rules import (
     TIER_BACKGROUND_ONLY,
     TIER_UNATTRIBUTED,
@@ -82,7 +83,6 @@ from qa_agent.verify.rules import (
     compute_faithfulness,
     is_library,
 )
-from qa_agent.verify.recheck import check_support
 from qa_agent.verify.text import (
     BRACKET_RE,
     LOCATE_MIN_OVERLAP,
@@ -90,8 +90,8 @@ from qa_agent.verify.text import (
     cohere_removed as _cohere_removed,
     content_words as _content_words,
     heading_level as _heading_level,
-    is_heading_like as _is_heading_like,
     is_content_sentence as _is_content_sentence,
+    is_heading_like as _is_heading_like,
     join_pieces as _join_pieces,
     locate_claim as _locate_claim,
     short_sentence as _short_sentence,
@@ -486,7 +486,7 @@ def _prune_answer(
         unsupported |= unverified
         grown, labels = _cohere_removed(pieces, removed | unverified,
                                         label_ok=lambda label: _label_reads_as_heading(
-                                            label, bad_words, vocab))
+                                            label, bad_words, vocab))  # noqa: B023 - called in this pass
         if grown == removed:
             break
         removed = grown

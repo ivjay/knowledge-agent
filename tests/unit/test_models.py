@@ -22,8 +22,6 @@ import pytest
 from google.genai import errors as genai_errors
 
 from qa_agent import models as models_mod
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import run_pipeline
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.models import (
@@ -33,7 +31,6 @@ from qa_agent.models import (
     ModelUnavailableError,
     SyncTokenBucket,
 )
-from qa_agent.prompts import PromptStore
 from qa_agent.servers.scholar import server
 
 # The Gemini cooldown table is persisted to a JSON file. Point it away from the
@@ -1461,25 +1458,6 @@ class UnavailableModel(MockModel):
 
     def generate(self, system: str, user: str) -> str:
         raise ModelUnavailableError([(self._name, RuntimeError("503 UNAVAILABLE"))])
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
 
 
 @pytest.fixture

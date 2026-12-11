@@ -14,7 +14,8 @@ import logging
 
 from qa_agent import prompts as prompts_mod
 from qa_agent.nodes.plan import plan_node
-from qa_agent.prompts import PLAN_PROMPT, PLAN_PROMPT_V3, PromptStore
+from qa_agent.prompts import PLAN_PROMPT, PromptStore
+from tests.unit.pipeline_stubs import OLD_PLAN_TEXT
 from tests.unit.test_langfuse_prompts import FakeLangfuse
 
 
@@ -45,7 +46,8 @@ def _store(tmp_path, monkeypatch, remote_text):
 
 
 def test_a_stale_remote_plan_prompt_falls_back_to_the_local_one(tmp_path, monkeypatch, caplog):
-    store = _store(tmp_path, monkeypatch, PLAN_PROMPT_V3)
+    assert '"safety"' not in OLD_PLAN_TEXT
+    store = _store(tmp_path, monkeypatch, OLD_PLAN_TEXT)
     try:
         with caplog.at_level(logging.WARNING, logger="qa_agent.prompts"):
             served = store.get_active("plan")

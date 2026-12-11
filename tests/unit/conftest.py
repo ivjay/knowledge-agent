@@ -1,4 +1,14 @@
-"""Console test fixtures: a recorded run in a temp database, and page scripts.
+"""Fixtures shared by the unit tests (tests/unit and tests/unit/pages).
+
+- ``store`` -> an empty EvidenceStore, ``prompt_store`` -> a PromptStore
+  seeded with the code's prompts (both on tmp_path / "test.db", one database
+  as in the app), ``index`` -> an empty EvidenceIndex. A test file that needs
+  a different one (seeded, another source) defines its own under the same
+  name, which replaces these.
+- ``_controls_off`` (autouse): KILL_SWITCH and SOURCES_DISABLED are unset,
+  so no test depends on the developer's environment.
+
+Console test fixtures: a recorded run in a temp database, and page scripts.
 
 - ``recorded_run`` -> RecordedRun(store, index, prompt_store, run_id,
   db_path, seed). The database is seeded once per session with
@@ -43,6 +53,32 @@ class RecordedRun:
 
     def __iter__(self):  # store, index, prompt_store, run_id = recorded_run
         return iter((self.store, self.index, self.prompt_store, self.run_id))
+
+
+@pytest.fixture
+def store(tmp_path):
+    s = EvidenceStore(db_path=tmp_path / "test.db")
+    yield s
+    s.close()
+
+
+@pytest.fixture
+def prompt_store(tmp_path):
+    ps = PromptStore(db_path=tmp_path / "test.db")
+    yield ps
+    ps.close()
+
+
+@pytest.fixture
+def index(tmp_path):
+    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
+
+
+@pytest.fixture(autouse=True)
+def _controls_off(monkeypatch):
+    """Tests must not depend on whatever the developer has in .env."""
+    for name in ("KILL_SWITCH", "SOURCES_DISABLED"):
+        monkeypatch.delenv(name, raising=False)
 
 
 @pytest.fixture(autouse=True)

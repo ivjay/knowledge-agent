@@ -211,3 +211,36 @@ def record_replay_run(store, index, prompt_store, question: str = REPLAY_QUESTIO
             final = event
     assert final is not None
     return final[1]["run_id"]
+
+
+# --- an older prompt version for a test ---------------------------------------
+#
+# The code seeds only the current version of each prompt (prompts._DEFAULTS),
+# and PromptStore.add_version only numbers upwards. A test of a mechanism
+# that needs an older version (activate it, override to it, Langfuse serving
+# it, the contract check) inserts one with insert_prompt_version, as an
+# existing database would hold it.
+
+# Routes MockModel to its plan handler ("search terms"); has no "safety"
+# field, so it fails prompts.PROMPT_CONTRACTS["plan"].
+OLD_PLAN_TEXT = (
+    "You are a planner from an earlier version. Reply with JSON holding one "
+    'key "search_terms": a list of 1-3 search terms for the question.'
+)
+# Routes MockModel to its draft handler ("research writer"); lacks the
+# answer-first opening of prompts.PROMPT_CONTRACTS["draft"].
+OLD_DRAFT_TEXT = (
+    "You are a research writer from an earlier version. Draft a short answer "
+    "from the passages and cite each one as [passage id]."
+)
+
+
+def insert_prompt_version(prompt_store, name: str, version: int, text: str) -> None:
+    """Insert an inactive (name, version, text) row straight into the prompts
+    table of a PromptStore (or of the store behind a PromptView)."""
+    conn = getattr(prompt_store, "_store", prompt_store)._conn
+    conn.execute(
+        "INSERT INTO prompts (name, version, text, active) VALUES (?, ?, ?, 0)",
+        (name, version, text),
+    )
+    conn.commit()

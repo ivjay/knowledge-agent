@@ -5,7 +5,6 @@ The .env loader is stubbed so the report reflects only what the test sets.
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import pytest

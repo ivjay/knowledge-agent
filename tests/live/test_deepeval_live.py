@@ -11,8 +11,7 @@ import os
 
 import pytest
 
-from qa_agent.evals import judge_report as R
-from qa_agent.evals import judges as J
+from qa_agent.evals import judge_report as R, judges as J
 
 pytestmark = pytest.mark.live
 

@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+    branches: [main, qa-agent-v2]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Replay mode: mock models and recorded source responses, no keys.
+      QA_AGENT_MOCK_MODELS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --extra dev --frozen
+      - run: uvx ruff check src scripts evals tests
+      - run: uv run pytest -q

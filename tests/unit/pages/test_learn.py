@@ -11,7 +11,6 @@ EvidenceScholar stub, Langfuse unconfigured, QA_AGENT_MOCK_MODELS=1).
 
 from __future__ import annotations
 
-import json
 from datetime import UTC, datetime
 
 from qa_agent.console import runs

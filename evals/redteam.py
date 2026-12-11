@@ -42,8 +42,10 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-from qa_agent.evals import judges as J  # noqa: E402
-from qa_agent.evals import redteam as RT  # noqa: E402
+from qa_agent.evals import (
+    judges as J,  # noqa: E402
+    redteam as RT,  # noqa: E402
+)
 
 DEFAULT_OUT_DIR = PROJECT_ROOT / "evals" / "reports"
 

@@ -43,8 +43,7 @@ import streamlit as st
 
 from qa_agent.config import AnthropicConfig
 from qa_agent.console import access, runs, ui
-from qa_agent.evals import reports as judge_reports
-from qa_agent.evals import runner
+from qa_agent.evals import reports as judge_reports, runner
 from qa_agent.evidence.runview import RunView, load_run
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes.final_check import FINAL_COMPLETENESS_GATE

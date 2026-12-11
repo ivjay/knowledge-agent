@@ -14,8 +14,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from qa_agent import models as models_mod
-from qa_agent import prompts as prompts_mod
+from qa_agent import models as models_mod, prompts as prompts_mod
 from qa_agent.models import GeminiModel, GroqModel, MockModel
 from qa_agent.prompts import (
     LangfuseNotConfiguredError,
@@ -24,6 +23,7 @@ from qa_agent.prompts import (
     current_langfuse_prompt,
     remote_prompt_name,
 )
+from tests.unit.pipeline_stubs import OLD_PLAN_TEXT, insert_prompt_version
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -288,9 +288,10 @@ def test_override_by_version_serves_that_local_version(store, fake):
     test_prompt_numbering.py): no Langfuse fetch by version."""
     fake.seed("qa-agent/plan", "plan one")
     fake.seed("qa-agent/plan", "plan two")
+    insert_prompt_version(store, "plan", 1, OLD_PLAN_TEXT)
     view = store.with_overrides({"plan": 1})
     prompt = view.get_active("plan")
-    assert prompt.text == store.get_local("plan", 1).text and prompt.version == 1
+    assert prompt.text == OLD_PLAN_TEXT and prompt.version == 1
     assert prompt.source == "local"
     assert all(call["version"] is None for call in fake.get_calls)
     assert store.get_active("plan").text == "plan two"
@@ -305,6 +306,7 @@ def test_override_unknown_version_rejected(store, fake):
 
 def test_active_versions_reports_local_numbers_for_langfuse_texts(store, fake):
     fake.seed("qa-agent/plan", "a")
+    insert_prompt_version(store, "plan", 2, OLD_PLAN_TEXT)
     fake.seed("qa-agent/plan", store.get_local("plan", 2).text)
     versions = store.active_versions()
     assert versions["plan"] == 2  # Langfuse v2 holds local v2's text
@@ -349,6 +351,7 @@ def test_remote_methods_raise_when_not_configured(local_store):
 def test_local_methods_still_work_in_langfuse_mode(store, fake):
     new_version = store.add_version("plan", "local only", activate=True)
     assert store.get_local_active("plan").version == new_version
+    insert_prompt_version(store, "plan", 1, OLD_PLAN_TEXT)
     store.activate_version("plan", 1)
     assert store.get_local_active("plan").version == 1
 

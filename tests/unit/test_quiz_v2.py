@@ -11,10 +11,8 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from qa_agent.evidence import learning_store as ls
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.models import MockModel, ModelUnavailableError
 from qa_agent.nodes import quiz
-from qa_agent.prompts import PromptStore
 
 GD = {"id": "aa11", "title": "Gradient descent",
       "text": "Gradient descent updates the parameters along the negative gradient of the loss. It repeats."}
@@ -22,20 +20,6 @@ BP = {"id": "bb22", "title": "Backpropagation",
       "text": "Backpropagation computes the gradient of the loss with respect to every weight."}
 PASSAGES = [GD, BP]
 NOW = datetime(2026, 12, 6, 12, tzinfo=timezone.utc)
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "quiz.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "quiz.db")
-    yield ps
-    ps.close()
 
 
 class CountingModel(MockModel):

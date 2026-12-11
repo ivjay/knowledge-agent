@@ -3,10 +3,7 @@ newest DeepEval and red-team reports read from files, owner mode only."""
 
 from __future__ import annotations
 
-from qa_agent.evals import judge_report as R
-from qa_agent.evals import judges as J
-from qa_agent.evals import redteam as RT
-from qa_agent.evals import reports
+from qa_agent.evals import judge_report as R, judges as J, redteam as RT, reports
 from tests.unit.deepeval_seed import QUESTIONS, seed_judge_db
 
 MODULE = "evaluations"

@@ -16,16 +16,9 @@ import pytest
 from qa_agent import guardrails
 from qa_agent.models import BaseModel, MockModel
 from qa_agent.nodes.plan import parse_plan_response, plan_node
-from qa_agent.prompts import PLAN_PROMPT, PLAN_PROMPT_V3, PLAN_PROMPT_V4, PromptStore
+from qa_agent.prompts import PLAN_PROMPT
 
 QUESTION = "How does the transformer attention mechanism work?"
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "prompts.db")
-    yield ps
-    ps.close()
 
 
 class Scripted(BaseModel):
@@ -44,13 +37,12 @@ class Scripted(BaseModel):
 BASE = {"question_type": "mechanism", "search_terms": ["attention"], "concepts": [], "background_terms": []}
 
 
-def test_v4_is_the_active_plan_prompt(prompt_store):
-    """v5 (answer first) is active now and keeps the v4 safety field word
-    for word (tests/unit/test_answer_first.py); v4 stays seeded."""
+def test_the_active_plan_prompt_carries_the_safety_field(prompt_store):
+    """v5 (answer first) is active and keeps the safety field added in v4
+    (tests/unit/test_answer_first.py)."""
     active = prompt_store.get_active("plan")
     assert active.version == 5 and active.text == PLAN_PROMPT
-    assert prompt_store.get("plan", 4).text == PLAN_PROMPT_V4
-    assert prompt_store.get("plan", 3).text == PLAN_PROMPT_V3
+    assert '"safety"' in active.text
 
 
 def test_v4_prompt_names_the_safety_field_and_the_allowed_examples():

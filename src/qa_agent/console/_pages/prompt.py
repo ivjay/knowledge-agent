@@ -42,7 +42,12 @@ from qa_agent.console._pages.evaluations import (
 from qa_agent.evals import runner
 from qa_agent.evidence.runview import RunView, load_run
 from qa_agent.evidence.store import EvidenceStore
-from qa_agent.prompts import LangfuseNotConfiguredError, PromptStore, remote_prompt_name
+from qa_agent.prompts import (
+    PROMPT_NAMES,
+    LangfuseNotConfiguredError,
+    PromptStore,
+    remote_prompt_name,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -52,8 +57,6 @@ TRIAL_KEY = "prompt_trial_id"
 SHOW_KEY = "prompt_show_version"
 PROMOTE_KEY = "prompt_promote_pending"
 DEFAULT_TRIAL_QUESTIONS = 5
-# Prompts of the retired post pipeline: kept in the store for old runs.
-RETIRED_PROMPTS = frozenset({"compose_post"})
 
 
 def _owner_or_error(action: str) -> bool:
@@ -341,9 +344,10 @@ def render() -> None:
     if view is not None:
         runs.run_header(view)
     used = _run_versions(view)
-    # The retired post prompt stays in the store for old runs; it is listed
-    # only when the run shown used it.
-    names = [n for n in ps.list_names() if n not in RETIRED_PROMPTS or n in used]
+    # A name the code no longer uses (compose_post of the retired post
+    # pipeline, in a database made before its removal) stays in the store for
+    # old runs; it is listed only when the run shown used it.
+    names = [n for n in ps.list_names() if n in PROMPT_NAMES or n in used]
     if not names:
         ui.empty_state("No prompts", "The prompt store seeds its defaults on first open; reload this page.")
         return

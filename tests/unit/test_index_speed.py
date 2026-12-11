@@ -10,7 +10,6 @@ import pytest
 
 from qa_agent.evidence import index as index_mod
 from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes.retrieve import LIBRARY_WHERE
 
 
@@ -108,13 +107,6 @@ def test_warm_up_never_raises(monkeypatch):
 
 
 # --- store.add_passages -----------------------------------------------------
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
 
 
 def test_add_passages_inserts_in_order_and_returns_ids(store):

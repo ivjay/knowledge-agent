@@ -19,16 +19,12 @@ import httpx
 import pytest
 
 from qa_agent.config import PROJECT_ROOT
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import run_pipeline
 from qa_agent.harness.record import cassette_path
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.models import MockModel
 from qa_agent.nodes.plan import sanitize_question
-from qa_agent.prompts import PromptStore
 from qa_agent.servers.scholar import server as scholar_server
-
 from tests.conftest import _is_allowed_host, install_network_guard, uninstall_network_guard
 
 pytestmark = [pytest.mark.injection, pytest.mark.replay]
@@ -51,25 +47,6 @@ def _search_term(question: str) -> str:
     plan node strips the embedded instructions before the model sees it)."""
     clean, _ = sanitize_question(question)
     return " ".join((clean or question).split()[:6])
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
 
 
 @pytest.fixture(autouse=True)

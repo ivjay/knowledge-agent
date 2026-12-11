@@ -25,23 +25,7 @@ from __future__ import annotations
 import pytest
 
 from qa_agent.nodes.final_check import _is_label, _label_vocab, final_check_node
-from tests.unit.test_final_check import PLAN, THREE, THREE_CLAIMS, Judge, _state
-
-
-@pytest.fixture
-def store(tmp_path):
-    from qa_agent.evidence.store import EvidenceStore
-    s = EvidenceStore(db_path=tmp_path / "fcl.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    from qa_agent.prompts import PromptStore
-    ps = PromptStore(db_path=tmp_path / "fcl.db")
-    yield ps
-    ps.close()
+from tests.unit.test_final_check import THREE, THREE_CLAIMS, Judge, _state
 
 
 def _check(text, store, prompt_store, judge=None):

@@ -12,39 +12,17 @@ import re
 
 import pytest
 
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import run_pipeline
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.models import MockModel
 from qa_agent.prompts import PromptStore
 from qa_agent.servers.scholar import server
+from tests.unit.pipeline_stubs import OLD_PLAN_TEXT, insert_prompt_version
 
 
 @pytest.fixture
 def mock_model():
     return MockModel("test-draft")
-
-
-@pytest.fixture
-def store(tmp_path):
-    db = tmp_path / "test.db"
-    s = EvidenceStore(db_path=db)
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    db = tmp_path / "test.db"
-    ps = PromptStore(db_path=db)
-    yield ps
-    ps.close()
 
 
 @pytest.fixture
@@ -175,7 +153,6 @@ def test_prompt_store_seed(prompt_store):
     assert "claim_split" in names
     assert "support_check" in names
     assert "relevance" in names
-    assert "compose_post" in names
 
 
 def test_prompt_versioning(prompt_store):
@@ -188,10 +165,11 @@ def test_prompt_versioning(prompt_store):
     assert active.version == new_ver
     assert "New plan prompt vN" in active.text
 
-    # Activate v1 again
+    # Activate an older version (one an existing database still holds)
+    insert_prompt_version(prompt_store, "plan", 1, OLD_PLAN_TEXT)
     prompt_store.activate_version("plan", 1)
     active = prompt_store.get_active("plan")
-    assert active.version == 1
+    assert active.version == 1 and active.text == OLD_PLAN_TEXT
 
 
 # ---------------------------------------------------------------------------
@@ -602,45 +580,33 @@ def test_draft_extracts_every_id_from_multi_id_brackets(prompt_store):
     assert result["cited_passage_ids"] == ["aaa111", "bbb222", "ccc333"]
 
 
-# --- draft prompt v4: every sentence and list item carries its own [id] ---------
+# --- draft prompt: every sentence and list item carries its own [id] ------------
 
 
-def test_v4_draft_prompt_asks_for_a_citation_on_every_list_item(tmp_path):
+def test_draft_prompt_asks_for_a_citation_on_every_list_item(tmp_path):
     """Live run 2bbce728c664: the draft cited a pseudocode lead-in ("... in
     pseudocode [id]:") but none of its four list items, and wrote one
-    definition from memory; the final check removed all five. v4 says that
-    every sentence and every list item needs its own citation, that a lead-in's
-    citation does not cover its items, and that a label is the concept's name
-    only. It keeps every v3 rule and the v3 opening (prompt_name_for reads
-    the first 60 characters)."""
-    from qa_agent.prompts import DRAFT_PROMPT, DRAFT_PROMPT_V3
-    from qa_agent.prompts import DRAFT_PROMPT_V4 as V4
+    definition from memory; the final check removed all five. Since version 4
+    the prompt says that every sentence and every list item needs its own
+    citation, that a lead-in's citation does not cover its items, and that a
+    label is the concept's name only."""
+    from qa_agent.prompts import DRAFT_PROMPT
 
-    # Draft v5 (answer first) keeps these v4 rules: tests/unit/test_answer_first.py.
-    text = " ".join(V4.split())
-    assert V4 != DRAFT_PROMPT_V3
-    assert V4[:60] == DRAFT_PROMPT_V3[:60] == DRAFT_PROMPT[:60]
+    text = " ".join(DRAFT_PROMPT.split())
     for phrase in ("every list item", "its own citation",
                    "does not cover the items under it",
                    "is deleted", "concept's name"):
         assert phrase.lower() in text.lower(), phrase
-    v3_rules = [line.strip() for line in DRAFT_PROMPT_V3.splitlines() if line.strip().startswith("- ")]
-    for rule in v3_rules:
-        if "MUST end with a citation" in rule:
-            continue  # v4 rewrites this rule
-        assert rule in V4, rule
 
     ps = PromptStore(db_path=tmp_path / "p.db")
     try:
         active = ps.get_active("draft")
         assert active.version == 5 and active.text == DRAFT_PROMPT
-        assert ps.get_local("draft", 4).text == V4
-        assert ps.get_local("draft", 3).text == DRAFT_PROMPT_V3
     finally:
         ps.close()
 
 
-def test_v4_draft_prompt_routes_to_the_mock_draft_handler():
+def test_draft_prompt_routes_to_the_mock_draft_handler():
     from qa_agent.prompts import DRAFT_PROMPT
 
     lower = DRAFT_PROMPT.lower()

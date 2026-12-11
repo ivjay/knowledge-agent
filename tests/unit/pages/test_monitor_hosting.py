@@ -8,7 +8,6 @@ import pytest
 
 from qa_agent.console._pages import monitor
 
-
 # --- pure helpers ---------------------------------------------------------------------
 
 

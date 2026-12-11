@@ -21,13 +21,6 @@ CREATE TABLE quiz_results (
 """
 
 
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "learn.db")
-    yield s
-    s.close()
-
-
 def _old_db(path) -> sqlite3.Connection:
     conn = sqlite3.connect(str(path))
     conn.executescript(OLD_QUIZ_RESULTS)

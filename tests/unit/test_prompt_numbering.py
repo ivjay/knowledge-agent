@@ -22,7 +22,8 @@ import pytest
 
 from qa_agent import prompts as prompts_mod
 from qa_agent.config import PROJECT_ROOT
-from qa_agent.prompts import DRAFT_PROMPT_V4, PromptStore
+from qa_agent.prompts import PromptStore
+from tests.unit.pipeline_stubs import OLD_DRAFT_TEXT, insert_prompt_version
 from tests.unit.test_langfuse_prompts import fake, store  # noqa: F401 - fixtures
 
 RUN_EVAL_PY = PROJECT_ROOT / "evals" / "run_eval.py"
@@ -39,7 +40,7 @@ def _code_highest(name: str) -> tuple[int, str]:
 def test_langfuse_served_text_is_recorded_by_its_local_version(store, fake):  # noqa: F811
     v5, v5_text = _code_highest("draft")
     fake.seed("qa-agent/draft", "an old text no local version has", labels=[])
-    fake.seed("qa-agent/draft", DRAFT_PROMPT_V4, labels=[])
+    fake.seed("qa-agent/draft", OLD_DRAFT_TEXT, labels=[])
     fake.seed("qa-agent/draft", v5_text)  # remote v3 holds local v5 text
     assert store.get_active("draft").version == 3  # what Langfuse calls it
     assert store.active_versions()["draft"] == v5
@@ -56,14 +57,15 @@ def test_langfuse_text_with_no_local_version_is_marked(store, fake):  # noqa: F8
 
 def test_override_names_a_local_version_under_the_langfuse_source(store, fake):  # noqa: F811
     _, v5_text = _code_highest("draft")
-    fake.seed("qa-agent/draft", DRAFT_PROMPT_V4, labels=[])
+    insert_prompt_version(store, "draft", 4, OLD_DRAFT_TEXT)  # local v4, as an older database holds it
+    fake.seed("qa-agent/draft", OLD_DRAFT_TEXT, labels=[])
     fake.seed("qa-agent/draft", "remote v2 text", labels=[])
     fake.seed("qa-agent/draft", "remote v3 text", labels=[])
     fake.seed("qa-agent/draft", v5_text)  # remote v4 = local v5
     calls_before = len(fake.get_calls)
     view = store.with_overrides({"draft": 4})
     prompt = view.get_active("draft")
-    assert prompt.text == DRAFT_PROMPT_V4 and prompt.version == 4
+    assert prompt.text == OLD_DRAFT_TEXT and prompt.version == 4
     assert all(c["version"] is None for c in fake.get_calls[calls_before:])
     assert view.active_versions()["draft"] == 4
     assert store.with_overrides({"draft": 5}).get_active("draft").text == v5_text
@@ -91,10 +93,12 @@ def _seed_db_with_a_newer_active_prompt(path) -> int:
     try:
         newer = ps.add_version("draft", "a draft text activated by hand in data/", activate=True)
         code_v, _ = _code_highest("draft")
-        # An old row whose text drifted from the code.
-        ps._conn.execute("UPDATE prompts SET text = ? WHERE name = 'plan' AND version = 1",
-                         ("drifted plan v1",))
+        # A code version whose text drifted from the code, and an older
+        # version the code no longer defines.
+        ps._conn.execute("UPDATE prompts SET text = ? WHERE name = 'plan' AND version = ?",
+                         ("drifted plan text", _code_highest("plan")[0]))
         ps._conn.commit()
+        insert_prompt_version(ps, "plan", 1, "an older plan text the code no longer defines")
         assert ps.get_local_active("draft").version == newer > code_v
         return newer
     finally:
@@ -113,7 +117,8 @@ def test_offline_snapshot_serves_the_code_prompts(tmp_path):
         code_v, code_text = _code_highest("draft")
         assert ps.get_local_active("draft").version == code_v
         assert ps.get_local_active("draft").text == code_text
-        assert ps.get_local("plan", 1).text == prompts_mod.PLAN_PROMPT_V1
+        assert ps.get_local_active("plan").text == prompts_mod.PLAN_PROMPT
+        assert ps.get_local("plan", 1).text == "an older plan text the code no longer defines"
         # The hand-made version stays for --prompt-override, inactive.
         assert ps.get_local("draft", newer) is not None
         for name in {n for n, _, _ in prompts_mod._DEFAULTS}:
@@ -150,6 +155,9 @@ def test_reset_to_code_defaults(tmp_path):
         ps.reset_to_code_defaults()
         assert ps.get_local_active("draft").version == _code_highest("draft")[0]
         assert ps.get_local("draft", newer).active is False
-        assert ps.get_local("plan", 1).text == prompts_mod.PLAN_PROMPT_V1
+        assert ps.get_local_active("plan").text == prompts_mod.PLAN_PROMPT
+        # A version the code does not define stays as it is, inactive.
+        old = ps.get_local("plan", 1)
+        assert old.text == "an older plan text the code no longer defines" and old.active is False
     finally:
         ps.close()

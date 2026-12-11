@@ -19,7 +19,6 @@ import logging
 import pytest
 
 from qa_agent.config import ControlConfig, Settings
-from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.nodes.retrieve import _library_index_hits, retrieve_node
@@ -43,18 +42,6 @@ SOURCE_TOOL = {
 
 
 # --- fixtures ---------------------------------------------------------------
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
 
 class SpanRecorder:
     """Stands in for the Langfuse client; records update_current_span kwargs."""
@@ -1707,3 +1694,22 @@ def test_store_passage_strips_markup_from_title_and_abstract():
     assert passage["title"] == "Shell-shaped condensates & traps"
     assert passage["text"] == "Abstract Shell-shaped gases form when p < 0.05 and n > 3. Results H2O <10 K. <script>x</script>"
     assert passage["_row"]["text"] == passage["text"]
+
+
+def test_wikipedia_background_terms_run_side_by_side(store, index, span):
+    """Wikipedia has no limiter of ours: its background terms are sent
+    together, not one after another."""
+    scholar = InFlightScholar()
+    state = _plan_state(store, "How does attention work?", ["t1"],
+                        ["Transformer (deep learning)", "Attention (machine learning)", "Softmax function"])
+    retrieve_node(state, scholar, store, index)
+    assert scholar.max_per_tool["search_wikipedia"] == 3
+
+
+def test_stats_time_the_work_after_the_fetch(store, index, span):
+    """Storing, indexing and ranking are timed too, so the step's time
+    outside the network calls can be read from the run record."""
+    scholar = StubScholar(results={**_all_empty(), "search_papers": [_paper("A paper", "Some abstract text.")]})
+    stats = retrieve_node(_state(store, "q", ["t1"]), scholar, store, index)["retrieval_stats"]
+    for key in ("fetch_seconds", "store_seconds", "rank_seconds"):
+        assert isinstance(stats[key], float) and stats[key] >= 0, key

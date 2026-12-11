@@ -4,31 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
 import yaml
 
-from qa_agent.evidence.store import EvidenceStore
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.library.ingest import load_manifest, chunk_text
-
-
-# ---------------------------------------------------------------------------
-# Fixtures
-# ---------------------------------------------------------------------------
-
-@pytest.fixture
-def store(tmp_path):
-    """Create a fresh store in a temp directory."""
-    db = tmp_path / "test.db"
-    s = EvidenceStore(db_path=db)
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
+from qa_agent.library.ingest import chunk_text, load_manifest
 
 # ---------------------------------------------------------------------------
 # Resource CRUD tests

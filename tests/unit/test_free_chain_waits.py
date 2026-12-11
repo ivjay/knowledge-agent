@@ -34,14 +34,14 @@ from qa_agent.models import (
 from qa_agent.prompts import PromptStore, reset_langfuse_state
 from qa_agent.verify.support import check_claims_support_all
 from tests.unit.test_claude_fallback import StubModel
-from tests.unit.test_models import FakeGroqClient, _GroqResponse, _groq_ok
+from tests.unit.test_models import FakeGroqClient, _groq_ok, _GroqResponse
 from tests.unit.test_speed_limits import (
     LITE,
     PRIMARY,
     Scripted,
     TimedGenai,
-    _Clock,
     _claims_in,
+    _Clock,
     _deadline,
     _items,
     _passages,

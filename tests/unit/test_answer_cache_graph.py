@@ -13,11 +13,8 @@ import pytest
 
 from qa_agent import graph as graph_module
 from qa_agent.evidence import answer_cache as ac
-from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.runview import load_run
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import iter_pipeline, run_pipeline
-from qa_agent.prompts import PromptStore
 from tests.unit.test_graph import CountingModel, FakeApp, StubScholar
 
 QUESTION = "How does binary search find a value in a sorted list?"
@@ -27,25 +24,6 @@ ANSWERED = {
     "answer_passage_ids": ["p1"],
     "verification_passed": True,
 }
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
 
 
 @pytest.fixture(autouse=True)

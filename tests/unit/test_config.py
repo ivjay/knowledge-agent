@@ -1,6 +1,6 @@
 """Tests for configuration loading."""
 
-from qa_agent.config import get_settings, LangfuseConfig, ControlConfig, Settings
+from qa_agent.config import ControlConfig, LangfuseConfig, Settings, get_settings
 
 
 def test_settings_loads():

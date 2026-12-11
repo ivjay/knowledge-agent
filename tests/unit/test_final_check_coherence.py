@@ -11,27 +11,8 @@ Offline: a scripted judge and a temp SQLite store.
 
 from __future__ import annotations
 
-import pytest
-
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes.final_check import final_check_node
-from qa_agent.prompts import PromptStore
-
 from tests.unit.test_final_check import THREE, THREE_CLAIMS, Judge, _claims, _state
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "fcc.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "fcc.db")
-    yield ps
-    ps.close()
 
 
 def test_a_sentence_pointing_back_at_a_pruned_one_goes_with_it(store, prompt_store):

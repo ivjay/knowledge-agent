@@ -12,7 +12,6 @@ import re
 
 import pytest
 
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import run_pipeline
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.models import MockModel
@@ -26,33 +25,14 @@ from qa_agent.verify.rules import (
     compute_faithfulness,
 )
 from qa_agent.verify.support import check_support
-from qa_agent.evidence.index import EvidenceIndex
+from tests.unit.pipeline_stubs import insert_prompt_version
+
+OLD_SPLIT_TEXT = "Split the answer into claims. An earlier version of the text."
 
 
 @pytest.fixture
 def mock_model():
     return MockModel("test-verify")
-
-
-@pytest.fixture
-def store(tmp_path):
-    db = tmp_path / "test.db"
-    s = EvidenceStore(db_path=db)
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    db = tmp_path / "test.db"
-    ps = PromptStore(db_path=db)
-    yield ps
-    ps.close()
 
 
 @pytest.fixture
@@ -354,14 +334,17 @@ def test_prompt_seed_upgrades_existing_database(tmp_path):
     db = tmp_path / "old.db"
     ps = PromptStore(db_path=db)
     # Simulate the old database: only v1 exists and is active
-    ps._conn.execute("DELETE FROM prompts WHERE name = 'claim_split' AND version > 1")
+    ps._conn.execute("DELETE FROM prompts WHERE name = 'claim_split'")
+    insert_prompt_version(ps, "claim_split", 1, OLD_SPLIT_TEXT)
     ps._conn.execute("UPDATE prompts SET active = 1 WHERE name = 'claim_split' AND version = 1")
     ps._conn.commit()
+    assert ps.get_active("claim_split").version == 1
     ps.close()
 
     ps = PromptStore(db_path=db)
     versions = ps.get_all_versions("claim_split")
     assert [v.version for v in versions][:2] == [1, 2]
+    assert versions[0].text == OLD_SPLIT_TEXT
     active = ps.get_active("claim_split")
     assert active.version == 2
     assert sum(1 for v in versions if v.active) == 1
@@ -372,11 +355,11 @@ def test_prompt_seed_does_not_override_user_authored_higher_version(tmp_path):
     """A user-authored v3 that is active stays active when default v2 is seeded."""
     db = tmp_path / "user_v3.db"
     ps = PromptStore(db_path=db)
-    ps._conn.execute("DELETE FROM prompts WHERE name = 'claim_split' AND version > 1")
+    ps._conn.execute("DELETE FROM prompts WHERE name = 'claim_split'")
+    insert_prompt_version(ps, "claim_split", 1, OLD_SPLIT_TEXT)
     ps._conn.execute(
         "INSERT INTO prompts (name, version, text, active) VALUES ('claim_split', 3, 'my own splitter', 1)"
     )
-    ps._conn.execute("UPDATE prompts SET active = 0 WHERE name = 'claim_split' AND version = 1")
     ps._conn.commit()
     ps.close()
 
@@ -414,6 +397,7 @@ def test_prompt_seed_keeps_user_choice_when_new_version_already_present(tmp_path
     """Re-opening a database must not override a version the user activated."""
     db = tmp_path / "choice.db"
     ps = PromptStore(db_path=db)
+    insert_prompt_version(ps, "claim_split", 1, OLD_SPLIT_TEXT)
     ps.activate_version("claim_split", 1)
     ps.close()
     ps = PromptStore(db_path=db)

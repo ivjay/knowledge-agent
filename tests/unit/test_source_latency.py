@@ -9,14 +9,6 @@ from datetime import datetime, timezone
 import pytest
 
 from qa_agent.evidence.source_health import SOURCES, latency_by_source, source_health
-from qa_agent.evidence.store import EvidenceStore
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "latency.db")
-    yield s
-    s.close()
 
 
 def _run(store, output: dict, *, mode: str = "live", origin: str = "manual") -> str:

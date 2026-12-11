@@ -21,29 +21,12 @@ from __future__ import annotations
 
 import pytest
 
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes.final_check import final_check_node
 from qa_agent.nodes.verify import _label_reads_as_heading, verify_node
-from qa_agent.prompts import PromptStore
 from qa_agent.verify.text import content_words, opens_with_reference, split_sentences
 from tests.unit.test_final_check import THREE, THREE_CLAIMS, Judge, _state
 from tests.unit.test_prune_coherence import DROPOUT_ROWS, _node_case
 from tests.unit.test_verify import _ensure_delete_claims
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "t.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "t.db")
-    yield ps
-    ps.close()
-
 
 # --- 1. labels of removed sentences ------------------------------------------------
 

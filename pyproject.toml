@@ -1,11 +1,17 @@
 [project]
 name = "qa-agent"
 version = "0.0.1"
-description = "Source-grounded Q&A agent that cites stored passages, verifies claims, and publishes approved posts."
+description = "Source-grounded Q&A agent that cites stored passages, verifies every claim, checks the whole answer, and gives only answers that pass."
 requires-python = ">=3.12"
 dependencies = [
     "langfuse>=2.0",
     "streamlit>=1.30",
+    # Used by the console pages directly; they also come with streamlit.
+    "pandas>=2.0",
+    "altair>=5.0",
+    "numpy>=1.26",
+    # The spend and usage file locks (qa_agent.models); also comes with huggingface-hub.
+    "filelock>=3.12",
     "python-dotenv>=1.0",
     "mcp>=2.3,<3",
     "httpx>=0.27",
@@ -17,9 +23,7 @@ dependencies = [
     "tokenizers>=0.20",
     "rank-bm25>=0.2",
     "langgraph>=0.2",
-    "langchain-core>=0.3",
     "google-genai>=1.0",
-    "plotly>=7.2.0",
     "pyyaml>=6.0",
     "pypdf>=7.2.0",
     "anthropic>=1,<2",
@@ -32,6 +36,7 @@ dev = [
     "deepeval>=4.3.7",
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
+    "pytest-timeout>=2.3",
 ]
 
 [build-system]
@@ -48,7 +53,25 @@ packages = ["src/qa_agent"]
 [tool.uv]
 override-dependencies = ["click>=8.4.2,<9"]
 
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+# E501: long strings in prompts and tests. E402: scripts set the path or env
+# before their imports. B905: zip() over lists built to the same length.
+ignore = ["E501", "E402", "B905", "E741", "B007"]
+
+[tool.ruff.lint.per-file-ignores]
+# F811: a fixture imported by name is also a test argument.
+"tests/**" = ["F811", "F841", "B017", "B023", "E731"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
 [tool.pytest.ini_options]
+# One stuck test fails after five minutes and does not hang the run.
+timeout = 300
 testpaths = ["tests"]
 # deepeval (dev extra) registers a pytest plugin that imports deepeval at
 # startup (seconds) and sets up its telemetry; this suite never needs it.

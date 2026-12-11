@@ -48,3 +48,5 @@ skills-lock.json
 
 # Generated eval reports
 evals/reports/
+evals/candidates.jsonl
+.deepeval/

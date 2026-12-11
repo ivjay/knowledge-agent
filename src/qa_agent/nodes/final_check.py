@@ -63,12 +63,12 @@ from qa_agent.replyjson import parse_json_object
 from qa_agent.verify.claims import extract_passage_ids
 from qa_agent.verify.recheck import ranked_candidate_ids, recheck_text
 from qa_agent.verify.text import (
-    match_key,
     PASSAGE_TEXT_CHARS,
     cohere_removed,
     is_content_sentence,
     join_pieces,
     locate_claim,
+    match_key,
     passage_text,
     short_sentence,
     split_sentences,

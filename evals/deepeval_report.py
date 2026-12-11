@@ -39,9 +39,11 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 from qa_agent.config import get_settings  # noqa: E402
-from qa_agent.evals import judge_report as R  # noqa: E402
-from qa_agent.evals import judges as J  # noqa: E402
-from qa_agent.evals import runner  # noqa: E402
+from qa_agent.evals import (
+    judge_report as R,  # noqa: E402
+    judges as J,  # noqa: E402
+    runner,  # noqa: E402
+)
 
 DEFAULT_OUT_DIR = PROJECT_ROOT / "evals" / "reports"
 

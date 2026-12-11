@@ -16,13 +16,10 @@ from qa_agent.servers import scholar as scholar_mod
 from tests.unit.test_retrieve_speed import (  # noqa: F401 - fixtures used by name
     TimedScholar,
     _state,
-    index,
     live_limits,
     quiet_span,
-    store,
     warm_model,
 )
-
 
 # --- 9. the grace starts only after real answers ------------------------------------
 

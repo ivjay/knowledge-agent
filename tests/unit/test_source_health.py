@@ -6,17 +6,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-import pytest
-
 from qa_agent.evidence.source_health import SOURCES, source_health
-from qa_agent.evidence.store import EvidenceStore
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "health.db")
-    yield s
-    s.close()
 
 
 def _run(store, output: dict, *, mode: str = "live", origin: str = "manual",

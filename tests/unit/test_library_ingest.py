@@ -10,8 +10,6 @@ from pathlib import Path
 import pytest
 import yaml
 
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.library import ingest as ingest_module
 from qa_agent.library.ingest import (
     MAX_CONTENT_URLS,
@@ -25,18 +23,6 @@ from qa_agent.library.ingest import (
 )
 
 MANIFEST = Path(__file__).resolve().parents[2] / "library" / "manifest.yaml"
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
 
 
 class StubFetcher:

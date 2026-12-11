@@ -21,10 +21,8 @@ from __future__ import annotations
 
 import pytest
 
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes import verify as verify_mod
 from qa_agent.nodes.verify import verify_node
-from qa_agent.prompts import PromptStore
 from qa_agent.verify.text import (
     cohere_removed,
     join_pieces,
@@ -40,20 +38,6 @@ from tests.unit.test_verify import (
     _prune_setup,
     _seed_run,
 )
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
 
 
 def _sentences(text: str) -> list[str]:

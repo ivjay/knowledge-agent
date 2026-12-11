@@ -8,7 +8,6 @@ never deleted.
 import shutil
 from datetime import datetime, timezone
 
-
 from qa_agent.config import get_settings
 from qa_agent.evidence.rebuild import rebuild_index
 from qa_agent.evidence.store import EvidenceStore

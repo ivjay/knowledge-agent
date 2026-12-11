@@ -11,8 +11,7 @@ import httpx
 import pytest
 
 from qa_agent.harness.replay import ReplayableServer
-from qa_agent.servers import learning
-from qa_agent.servers import scholar as scholar_mod
+from qa_agent.servers import learning, scholar as scholar_mod
 
 
 class FakeClock:

@@ -18,8 +18,6 @@ from __future__ import annotations
 import json
 from types import SimpleNamespace
 
-import pytest
-
 from qa_agent import guardrails
 from qa_agent.console import access, runs
 from qa_agent.console._pages import demo

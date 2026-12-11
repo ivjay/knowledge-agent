@@ -21,13 +21,11 @@ import pytest
 from mcp.server import MCPServer
 
 from qa_agent.config import PROJECT_ROOT
-from qa_agent.evals import cassettes as eval_cassettes
-from qa_agent.evals import runner
+from qa_agent.evals import cassettes as eval_cassettes, runner
 from qa_agent.evidence.store import EvidenceStore
 from qa_agent.harness import record
 from qa_agent.harness.record import cassette_path, eval_cassette_dir, save_cassette
 from qa_agent.harness.replay import CassetteStats, MissingCassetteError, ReplayableServer
-from qa_agent.models import MockModel
 from qa_agent.nodes.retrieve import NO_RECORDING_NOTE, retrieve_node
 from qa_agent.prompts import PromptStore
 from qa_agent.servers import scholar
@@ -90,20 +88,6 @@ def cassette_dir(tmp_path, monkeypatch):
     path = tmp_path / "cassettes"
     monkeypatch.setattr(record, "CASSETTE_DIR", path)
     return path
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "t.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "t.db")
-    yield ps
-    ps.close()
 
 
 @pytest.fixture

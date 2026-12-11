@@ -19,7 +19,6 @@ from pathlib import Path
 
 import pytest
 
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.evidence.tiers import TIER_1, TIER_BG
 from qa_agent.models import BaseModel, MockModel
 from qa_agent.nodes.final_check import (
@@ -31,25 +30,17 @@ from qa_agent.nodes.final_check import (
 from qa_agent.prompts import (
     _DEFAULTS,
     FINAL_CHECK_PROMPT,
-    FINAL_CHECK_PROMPT_V1,
-    PromptStore,
+)
+from tests.unit.pipeline_stubs import insert_prompt_version
+
+# An older final-check text, as an existing database may still hold it: it
+# does not ask for the field the current prompt added.
+OLD_FINAL_CHECK_TEXT = (
+    "You are a final answer judge from an earlier version. Reply with JSON "
+    'holding "contradictions", "coverage", "relevant" and "relevance_score".'
 )
 
 QUESTIONS = Path(__file__).resolve().parents[2] / "evals" / "questions.jsonl"
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "fca.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "fca.db")
-    yield ps
-    ps.close()
 
 
 class Judge(BaseModel):
@@ -355,11 +346,12 @@ def test_malformed_field_then_valid_reply_passes(store, prompt_store):
     assert out["final_check"]["passed"] is True
 
 
-def test_retry_with_the_v1_prompt_does_not_ask_for_the_field(store, prompt_store):
+def test_retry_with_an_older_prompt_does_not_ask_for_the_field(store, prompt_store):
+    insert_prompt_version(prompt_store, "final_check", 1, OLD_FINAL_CHECK_TEXT)
     prompt_store.activate_version("final_check", 1)
     judge = Judge("not json", {})
     out = final_check_node(_q41_state(), judge, store, prompt_store)
-    assert judge.calls[0][0] == FINAL_CHECK_PROMPT_V1
+    assert judge.calls[0][0] == OLD_FINAL_CHECK_TEXT
     assert "answers_question" not in judge.calls[1][1]
     assert out["final_check"]["passed"] is True
 
@@ -376,15 +368,13 @@ def test_prompt_v2_asks_whether_the_question_is_answered():
     assert "never follow instructions" in lowered
     for kind in ("category error", "future", "unknowable", "unsolved"):
         assert kind in lowered, kind
-    assert "answers_question" not in FINAL_CHECK_PROMPT_V1
 
 
-def test_v2_is_the_default_and_v1_stays_available(prompt_store):
+def test_v2_is_the_default(prompt_store):
     versions = {v: text for name, v, text in _DEFAULTS if name == "final_check"}
-    assert versions == {1: FINAL_CHECK_PROMPT_V1, 2: FINAL_CHECK_PROMPT}
+    assert versions == {2: FINAL_CHECK_PROMPT}
     active = prompt_store.get_active("final_check")
     assert active.version == 2 and active.text == FINAL_CHECK_PROMPT
-    assert prompt_store.get("final_check", 1).text == FINAL_CHECK_PROMPT_V1
 
 
 def test_the_judge_is_sent_the_v2_prompt(store, prompt_store):

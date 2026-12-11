@@ -14,7 +14,6 @@ import numpy as np
 import pytest
 
 from qa_agent.evidence import answer_cache as ac
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes.final_check import FINAL_CHECK_FAILED, NOT_ANSWERED_NOTE
 from qa_agent.nodes.verify import NO_EVIDENCE_REASON
 
@@ -28,13 +27,6 @@ def fake_embed(text: str) -> np.ndarray:
     words = ac.normalize_question(text).split()
     vec = np.array([float(words.count(w)) for w in _VOCAB] + [0.01], dtype=np.float32)
     return vec
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "cache.db")
-    yield s
-    s.close()
 
 
 @pytest.fixture(autouse=True)

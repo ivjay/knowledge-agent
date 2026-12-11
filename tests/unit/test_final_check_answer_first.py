@@ -17,30 +17,13 @@ from __future__ import annotations
 
 import pytest
 
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.nodes.final_check import FINAL_COMPLETENESS_GATE, final_check_node
-from qa_agent.prompts import PromptStore
-
 from tests.unit.test_final_check import THREE, THREE_CLAIMS, Judge, _state
 
 Q = "What does attention do in a transformer?"
 TARGET = {"term": "attention in a transformer", "sub_question": "what does attention do in a transformer"}
 OTHERS = [{"term": t, "sub_question": f"What is {t}?"}
           for t in ("tokens", "embeddings", "softmax", "positional encoding")]
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "fca1.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "fca1.db")
-    yield ps
-    ps.close()
 
 
 def _reply(covered: list[int], verdict: str = "direct", n: int = 5) -> dict:

@@ -16,7 +16,6 @@ import pytest
 from qa_agent import prompts as prompts_mod
 from qa_agent.models import MockModel, ModelUnavailableError
 from qa_agent.nodes import quiz
-from qa_agent.prompts import PromptStore
 
 WIKI = {"id": "f6345722a70e", "title": "Gradient descent",
         "text": "Gradient descent is a method for unconstrained mathematical optimization. It is a first-order "
@@ -55,13 +54,6 @@ SGD_ADV = {"id": "c2f703db491e", "title": "Recent Advances in Stochastic Gradien
                    "effective. This study introduces several versions of SGD and its variant, which are already in "
                    "the PyTorch optimizer, including SGD, Adagrad, adadelta, RMSprop, Adam, AdamW, and so on."}
 LIVE = [WIKI, CS229, CS229_SGD, SURVEY, SURVEY_DESCENT, SGD_ADV]
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "quiz.db")
-    yield ps
-    ps.close()
 
 
 class Scripted(MockModel):
@@ -367,10 +359,9 @@ def test_mock_quiz_reaches_the_target_in_one_call(prompt_store, level):
     assert len(calls) == 1 and out["short_by"] == 0
 
 
-def test_quiz_prompt_v3_is_registered_and_v2_stays_importable(prompt_store):
+def test_quiz_prompt_v3_is_registered(prompt_store):
     assert prompt_store.get_active("quiz").version == 3
     assert prompt_store.get_active("quiz").text == prompts_mod.QUIZ_PROMPT
-    assert prompt_store.get("quiz", 2).text == prompts_mod.QUIZ_PROMPT_V2
     text = " ".join(prompts_mod.QUIZ_PROMPT.lower().split())
     assert "quiz author" in text and "spare" in text
     assert "same kind of thing as the answer" in text and "title" in text

@@ -562,7 +562,7 @@ One count per fact: the seal counts claims, the "Sources cited" heading counts s
 - Pass `alt=` on every dataframe.
 
 ### Charts (Altair via `st.altair_chart`, one shared theme from `ui`)
-- One engine across the app: Altair. Plotly is retired from Analyze and Monitor; `ui.plotly_layout` is deprecated.
+- One engine across the app: Altair. Plotly is retired and no longer a dependency.
 - **Theme:** transparent background; axis labels and titles Fira Sans 12 px in `ink-soft`; gridlines `rule`; domain off; at most 6 ticks on a quantitative axis.
 - **Colour:** neutral quantities in `ink`, a second series in `chart-neutral-2`. Semantic inks only when the chart encodes tier, verdict or outcome, with one fixed outcome map shared by every chart: answered and explained = supported; abstained and halted = not-found; failed verification, error and interrupted = contradicted; in progress and legacy = pending.
 - **Gates:** a dashed `pencil` rule, its label placed at the right end outside the plot area, never over the data.

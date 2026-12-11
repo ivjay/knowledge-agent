@@ -12,7 +12,6 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.runview import (
     ANSWERED_STATUSES,
     REASON_CATEGORIES,
@@ -24,36 +23,15 @@ from qa_agent.evidence.runview import (
     reason_category,
     status_group,
 )
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import iter_pipeline
 from qa_agent.models import MockModel
 from qa_agent.nodes.verify import NO_TIER_REASON
-from qa_agent.prompts import PromptStore
 from tests.unit.pipeline_stubs import (
     E2E_QUESTION,
     EvidenceScholar,
     ScriptedDraftModel,
     ScriptedVerifyModel,
 )
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
 
 
 @pytest.fixture(autouse=True)

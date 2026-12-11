@@ -11,9 +11,7 @@ import json
 import pytest
 
 from qa_agent.config import PROJECT_ROOT
-from qa_agent.evals import judges as J
-from qa_agent.evals import runner
-from qa_agent.evals import synth as S
+from qa_agent.evals import judges as J, runner, synth as S
 from qa_agent.evidence.store import EvidenceStore
 
 LONG = "Attention lets every token weigh every other token when building its representation. " * 4

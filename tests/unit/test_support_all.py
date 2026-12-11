@@ -17,12 +17,12 @@ from qa_agent.evidence.tiers import TIER_1, TIER_3, TIER_BG
 from qa_agent.models import BaseModel, MockModel, ModelUnavailableError
 from qa_agent.prompts import SUPPORT_ALL_PROMPT, PromptStore, current_prompt_name, reset_langfuse_state
 from qa_agent.verify import support
-from qa_agent.verify.text import PASSAGE_TEXT_CHARS
 from qa_agent.verify.support import (
     SUPPORT_ALL_PASSAGE_CHARS,
     check_claims_support_all,
     check_claims_support_batched,
 )
+from qa_agent.verify.text import PASSAGE_TEXT_CHARS
 
 PAPER = "Gradient descent finds a local minimum of a differentiable function by stepping downhill."
 WIKI = "Gradient descent is a first-order iterative algorithm used to minimise a function."

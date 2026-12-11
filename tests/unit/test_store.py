@@ -3,21 +3,10 @@
 from __future__ import annotations
 
 import json
-import tempfile
-from pathlib import Path
 
 import pytest
 
 from qa_agent.evidence.store import EvidenceStore
-
-
-@pytest.fixture
-def store(tmp_path):
-    """Create a fresh store in a temp directory."""
-    db = tmp_path / "test.db"
-    s = EvidenceStore(db_path=db)
-    yield s
-    s.close()
 
 
 def test_create_and_get_run(store):

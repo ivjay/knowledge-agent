@@ -15,12 +15,10 @@ import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 
 from qa_agent import graph as graph_module
-from qa_agent.evidence.index import EvidenceIndex
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import (
+    FINAL_STATUSES,
     NODE_ORDER,
     PipelineState,
-    FINAL_STATUSES,
     StepRunner,
     build_graph,
     iter_pipeline,
@@ -30,43 +28,17 @@ from qa_agent.graph import (
 )
 from qa_agent.harness.replay import ReplayableServer
 from qa_agent.models import MockModel, ModelUnavailableError
-from qa_agent.prompts import DRAFT_PROMPT_V1, PromptStore
 from tests.unit.pipeline_stubs import (
     E2E_QUESTION,
+    OLD_DRAFT_TEXT,
     EvidenceScholar,
     PruningVerifyModel,
     ScriptedDraftModel,
     ScriptedVerifyModel,
+    insert_prompt_version,
 )
 
-
 # --- fixtures ---------------------------------------------------------------
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
-
-
-@pytest.fixture(autouse=True)
-def _controls_off(monkeypatch):
-    """Tests must not depend on whatever the developer has in .env."""
-    for name in ("KILL_SWITCH", "SOURCES_DISABLED"):
-        monkeypatch.delenv(name, raising=False)
-
 
 class CountingModel(MockModel):
     """MockModel that counts generate() calls and records system prompts."""
@@ -724,6 +696,7 @@ def test_iter_pipeline_consumer_stopping_after_final_check_keeps_the_real_status
 def test_iter_pipeline_prompt_overrides_reach_the_nodes(monkeypatch, store, index, prompt_store):
     calls: dict = {}
     _stub_nodes(monkeypatch, [dict(PASS)], calls)
+    insert_prompt_version(prompt_store, "draft", 1, OLD_DRAFT_TEXT)
     active_before = prompt_store.get_active("draft").version
     assert active_before != 1
     events = _events(store, index, prompt_store, prompt_overrides={"draft": 1})

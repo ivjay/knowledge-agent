@@ -9,8 +9,7 @@ import sqlite3
 
 import pytest
 
-from qa_agent.evals import judge_report as R
-from qa_agent.evals import judges as J
+from qa_agent.evals import judge_report as R, judges as J
 from tests.unit.deepeval_seed import QUESTIONS, seed_judge_db
 
 ALL = {J.GEMINI, J.GROQ, J.OPENROUTER, J.HAIKU}

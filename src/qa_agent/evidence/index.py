@@ -81,8 +81,7 @@ from typing import Any, Iterator
 
 import chromadb
 import numpy as np
-from filelock import FileLock
-from filelock import Timeout as FileLockTimeout
+from filelock import FileLock, Timeout as FileLockTimeout
 from rank_bm25 import BM25Okapi, BM25Plus
 
 from qa_agent.config import get_settings

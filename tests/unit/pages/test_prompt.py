@@ -158,3 +158,27 @@ def test_promote_is_a_two_step_confirm(recorded_run, page_script, monkeypatch):
     at.button(key=f"promote_confirm_{name}").click().run()
     assert not at.exception, [e.value for e in at.exception]
     assert promoted == [(name, 2, "production")]
+
+
+def test_rows_of_an_older_database_do_not_break_the_page(recorded_run, page_script):
+    """An existing database still holds prompts the code no longer seeds: the
+    retired compose_post and older versions. The retired name is not listed;
+    an older version is listed with the current one."""
+    from qa_agent.prompts import PROMPT_NAMES
+    from tests.unit.pipeline_stubs import OLD_PLAN_TEXT, insert_prompt_version
+
+    _, _, prompt_store, run_id = recorded_run
+    insert_prompt_version(prompt_store, "compose_post", 1, "an old post text")
+    insert_prompt_version(prompt_store, "compose_post", 2, "a later post text")
+    prompt_store._conn.execute("UPDATE prompts SET active = 1 WHERE name = 'compose_post' AND version = 2")
+    prompt_store._conn.commit()
+    insert_prompt_version(prompt_store, "plan", 1, OLD_PLAN_TEXT)
+    at = page_script(MODULE, run_id).run()
+    assert not at.exception, [e.value for e in at.exception]
+    options = list(at.selectbox(key="prompt_name").options)
+    assert "compose_post" not in options
+    assert sorted(options) == sorted(PROMPT_NAMES)
+    at.selectbox(key="prompt_name").set_value("plan").run()
+    assert not at.exception, [e.value for e in at.exception]
+    versions = next(d.value for d in at.dataframe if "local" in d.value.columns)
+    assert len(versions) == 2

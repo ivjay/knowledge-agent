@@ -31,7 +31,8 @@ guardrails -> answer cache -> plan -> retrieve -> draft -> verify -> final_check
 - CORE (Tier 1) — open-access full text, no key
 - arXiv (Tier 3) — preprints, 3s rate limit
 - Wikipedia (Background) — definitions, established concepts
-- Crossref (Check) — DOI verification
+- Crossref (Check) — DOI verification (the verify_doi tool; the pipeline
+  does not call it yet)
 
 ## Models
 - Writer: Claude Opus 5.5 (claude-opus-5-5, ANTHROPIC_MODEL) drafts answers.
@@ -60,7 +61,7 @@ guardrails -> answer cache -> plan -> retrieve -> draft -> verify -> final_check
 
 ## Decisions
 - Language: English only.
-- Question sources: manual input and X mentions.
+- Question sources: manual input.
 - Langfuse: cloud (hipaa.cloud.langfuse.com).
 
 ## Commands

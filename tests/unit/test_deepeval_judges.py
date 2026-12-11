@@ -279,8 +279,9 @@ def test_build_model_keeps_one_family():
 
 
 def test_canned_instance_fills_every_field():
-    from pydantic import BaseModel as Schema
     from typing import List, Literal, Optional
+
+    from pydantic import BaseModel as Schema
 
     class V(Schema):
         verdict: Literal["yes", "no"]

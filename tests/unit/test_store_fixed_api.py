@@ -7,22 +7,12 @@ live data/qa_agent.db (never the file itself)."""
 from __future__ import annotations
 
 import json
-import shutil
 import sqlite3
-from pathlib import Path
 
 import pytest
 
 from qa_agent.config import PROJECT_ROOT
 from qa_agent.evidence.store import EvidenceStore, tokenize_query
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
 
 # --- runs -------------------------------------------------------------------------
 

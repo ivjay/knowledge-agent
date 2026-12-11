@@ -18,34 +18,11 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from qa_agent import graph as graph_module
-from qa_agent import guardrails
+from qa_agent import graph as graph_module, guardrails
 from qa_agent.evidence import answer_cache as ac
-from qa_agent.evidence.index import EvidenceIndex
 from qa_agent.evidence.runview import load_run
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.graph import StepRunner, iter_pipeline, route_after_plan
-from qa_agent.prompts import PromptStore
 from tests.unit.test_graph import CountingModel, FakeApp, StubScholar
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "test.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def index(tmp_path):
-    return EvidenceIndex(persist_dir=tmp_path / "chroma_test")
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "test.db")
-    yield ps
-    ps.close()
 
 
 @pytest.fixture(autouse=True)

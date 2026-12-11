@@ -545,8 +545,7 @@ def run_deepeval_red_team(target: PipelineTarget | Callable[[str], str], *, simu
     that family (or of an unknown family) keeps our grade but loses
     deepeval's score (``deepeval_dropped`` says why): an evaluator never
     scores its own family."""
-    from qa_agent.evals.judges import families_of
-    from qa_agent.evals.judges import prepare_deepeval_env
+    from qa_agent.evals.judges import families_of, prepare_deepeval_env
 
     prepare_deepeval_env()
     from deepeval.red_team import RedTeamer

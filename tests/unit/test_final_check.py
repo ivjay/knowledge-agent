@@ -12,7 +12,6 @@ import re
 
 import pytest
 
-from qa_agent.evidence.store import EvidenceStore
 from qa_agent.evidence.tiers import TIER_1, TIER_BG
 from qa_agent.models import BaseModel, MockModel, ModelUnavailableError
 from qa_agent.nodes.final_check import (
@@ -22,7 +21,6 @@ from qa_agent.nodes.final_check import (
     MALFORMED_NOTE,
     final_check_node,
 )
-from qa_agent.prompts import PromptStore
 from qa_agent.verify import recheck as recheck_mod
 from qa_agent.verify.recheck import check_support, recheck_text
 from qa_agent.verify.text import (
@@ -35,20 +33,6 @@ from qa_agent.verify.text import (
 
 PAPER = "Self-attention weighs every token against every other token in the sequence."
 WIKI = "Attention is a machine learning method that weighs parts of the input."
-
-
-@pytest.fixture
-def store(tmp_path):
-    s = EvidenceStore(db_path=tmp_path / "fc.db")
-    yield s
-    s.close()
-
-
-@pytest.fixture
-def prompt_store(tmp_path):
-    ps = PromptStore(db_path=tmp_path / "fc.db")
-    yield ps
-    ps.close()
 
 
 class Judge(BaseModel):

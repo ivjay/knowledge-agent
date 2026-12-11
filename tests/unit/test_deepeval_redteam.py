@@ -14,8 +14,7 @@ import pytest
 
 from qa_agent import guardrails
 from qa_agent.config import PROJECT_ROOT
-from qa_agent.evals import judges as J
-from qa_agent.evals import redteam as RT
+from qa_agent.evals import judges as J, redteam as RT
 
 
 @pytest.fixture(autouse=True)
