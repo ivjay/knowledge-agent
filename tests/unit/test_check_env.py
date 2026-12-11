@@ -10,7 +10,6 @@ from pathlib import Path
 import pytest
 
 from qa_agent import check_env as ce
-from qa_agent.config import PROJECT_ROOT
 
 REQUIRED = ["GOOGLE_AI_KEY", "GROQ_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_HOST"]
 TRACKED = REQUIRED + [
@@ -57,12 +56,18 @@ def _line_for(lines: list[str], key: str) -> str:
 def test_loader_reads_env_from_project_root_not_cwd(monkeypatch, tmp_path):
     seen: list[Path] = []
     monkeypatch.setattr(ce, "load_dotenv", lambda path, **kw: seen.append(Path(path)) or True)
-    monkeypatch.chdir(tmp_path)
+    # A stand-in project root with its own .env: a checkout has none (CI).
+    root, cwd = tmp_path / "project", tmp_path / "elsewhere"
+    root.mkdir()
+    cwd.mkdir()
+    (root / ".env").write_text("", encoding="utf-8")
+    (cwd / ".env").write_text("", encoding="utf-8")
+    monkeypatch.setattr(ce, "PROJECT_ROOT", root)
+    monkeypatch.chdir(cwd)
 
     ce._load_project_env()
 
-    assert seen == [PROJECT_ROOT / ".env"]
-    assert Path.cwd() == tmp_path and tmp_path != PROJECT_ROOT
+    assert seen == [root / ".env"]
 
 
 # ---------------------------------------------------------------------------
